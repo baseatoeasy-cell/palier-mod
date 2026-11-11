@@ -42,12 +42,22 @@ minecraft {
 }
 
 repositories {
-    // No compile-time dependency on other mods: Behemoth Moon, Majrusz, Extra Golems... are reached
-    // by id or by reflection at runtime, so the mod keeps working (and fails safely) if they change.
+    // Behemoth Moon, Majrusz, Extra Golems... are reached by id or by reflection at runtime, so the mod keeps
+    // working (and fails safely) if they change. Only Jade's API is used at compile time (optional at runtime).
+    maven {
+        name = 'Modrinth'
+        url = 'https://api.modrinth.com/maven'
+        content {
+            includeGroup 'maven.modrinth'
+        }
+    }
 }
 
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+
+    // Jade 11.13.3 for Forge 1.20.1 (the version of the pack): mob level line under the health.
+    compileOnly fg.deobf("maven.modrinth:jade:xJQHCmWJ")
 }
 
 tasks.named('processResources', ProcessResources).configure {

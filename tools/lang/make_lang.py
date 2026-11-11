@@ -1,0 +1,307 @@
+import json, sys, os
+out = sys.argv[1]
+fr = {}
+en = {}
+def add(key, f, e):
+    fr[key] = f; en[key] = e
+
+add("key.categories.paliers", "Behemoon : Paliers", "Behemoon: Tiers")
+add("key.paliers.open", "Menu des paliers", "Tier menu")
+
+tiers = {
+ "debutant": ("Débutant", "Beginner"),
+ "aventurier": ("Aventurier", "Adventurer"),
+ "expert": ("Expert", "Expert"),
+ "maitre": ("Maître", "Master"),
+ "legende": ("Légende", "Legend"),
+ "mystere": ("???", "???"),
+}
+for k,(f,e) in tiers.items():
+    add("paliers.tier."+k, f, e)
+
+add("paliers.unknown", "?", "?")
+
+# messages
+add("paliers.msg.welcome", "Bienvenue dans Behemoon ! Tu commences au palier Débutant. Appuie sur %s pour ouvrir le menu des paliers.",
+    "Welcome to Behemoon! You start at the Beginner tier. Press %s to open the tier menu.")
+add("paliers.msg.ready", "Tu peux passer au palier %s ! Ouvre le menu des paliers (%s) quand tu te sens prêt.",
+    "You can move up to the %s tier! Open the tier menu (%s) when you feel ready.")
+add("paliers.msg.door_open", "L'End s'ouvre à toi. Entre dans un portail de l'End pour tenter de devenir %s.",
+    "The End opens to you. Step into an End portal to try to become %s.")
+add("paliers.msg.promoted_all", "%s a atteint le palier %s !", "%s reached the %s tier!")
+add("paliers.msg.promoted_subtitle", "Nouveau palier atteint", "New tier reached")
+add("paliers.msg.end_consent", "C'est décidé. Passe le portail : quand l'Ender Dragon tombera, tu deviendras Maître.",
+    "It is decided. Go through the portal: when the Ender Dragon falls, you will become a Master.")
+add("paliers.msg.end_sealed", "L'End est scellé. Conditions de Maître : %s/%s.", "The End is sealed. Master conditions: %s/%s.")
+add("paliers.msg.end_sealed_tier", "L'End est scellé. Deviens d'abord %s.", "The End is sealed. Become %s first.")
+add("paliers.msg.seal_locked", "Ce sceau ne répond qu'à partir du palier %s.", "This seal only answers from the %s tier.")
+
+# info / commands
+add("paliers.info.header", "%s : palier %s", "%s: %s tier")
+add("paliers.info.none", "Aucun palier suivant disponible pour l'instant.", "No next tier available for now.")
+add("paliers.info.next", "Pour le palier %s :", "For the %s tier:")
+add("paliers.cmd.reload", "Config des paliers relue (%s).", "Tier config reloaded (%s).")
+add("paliers.cmd.set", "%s est maintenant au palier %s.", "%s is now at the %s tier.")
+add("paliers.cmd.verify_ok", "Tous les identifiants de la config existent dans le pack.", "Every id of the config exists in the pack.")
+add("paliers.cmd.verify_problems", "%s identifiant(s) ne trouvent rien dans le pack :", "%s id(s) match nothing in the pack:")
+add("paliers.cmd.verify_extra_dim", "Dimension comptée mais absente de la liste « counted » : %s", "Dimension counted but missing from the \"counted\" list: %s")
+add("paliers.cmd.candidates", "%s mobs costauds (150 PV ou plus) ne sont pas traités comme des boss :", "%s strong mobs (150+ health) are not treated as bosses:")
+
+# menu
+add("paliers.menu.title", "Paliers", "Tiers")
+add("paliers.menu.brand", "B E H E M O O N", "B E H E M O O N")
+add("paliers.menu.ready", "Je suis prêt", "I am ready")
+add("paliers.menu.confirm", "Confirmer (pas de retour)", "Confirm (no going back)")
+add("paliers.menu.not_ready", "Pas encore", "Not yet")
+add("paliers.menu.enter_end", "J'entre dans l'End", "I enter the End")
+add("paliers.menu.continue", "Continuer", "Continue")
+add("paliers.menu.close", "Fermer", "Close")
+add("paliers.menu.conditions", "Conditions (dans l'ordre que tu veux)", "Conditions (in any order)")
+add("paliers.menu.conditions_done", "Conditions de ce palier", "Conditions of this tier")
+add("paliers.menu.final_prefix", "Puis : ", "Then: ")
+add("paliers.menu.hint_ready", "Tout est prêt. Pas de retour possible une fois le palier franchi.", "Everything is ready. There is no going back once you move up.")
+add("paliers.menu.hint_progress", "Tout ce que tu as fait depuis le premier jour compte déjà.", "Everything you did since day one already counts.")
+add("paliers.menu.hint_end", "L'End reste scellé tant que les autres conditions ne sont pas remplies.", "The End stays sealed until the other conditions are met.")
+add("paliers.menu.hint_door", "L'End s'ouvre : passe un portail de l'End pour donner ton accord.", "The End opens: step into an End portal to give your consent.")
+add("paliers.menu.hint_dragon", "Tu as donné ton accord : tue l'Ender Dragon pour devenir Maître (s'il est déjà mort, fais-le revenir avec 4 cristaux de l'End).",
+    "You gave your consent: kill the Ender Dragon to become a Master (if it is already dead, bring it back with 4 End crystals).")
+add("paliers.menu.status_current", "Ton palier", "Your tier")
+add("paliers.menu.status_reached", "Atteint", "Reached")
+add("paliers.menu.status_ready", "Prêt !", "Ready!")
+add("paliers.menu.status_next", "Prochain palier", "Next tier")
+add("paliers.menu.status_later", "Plus tard", "Later")
+add("paliers.menu.slide", "%s/%s", "%s/%s")
+add("paliers.menu.levels", "Monstres niveau %s à %s", "Mobs level %s to %s")
+add("paliers.menu.boss", "Boss +%s %%", "Bosses +%s%%")
+add("paliers.menu.banner_dimension", "Nouvelle dimension : %s (%s/%s)", "New dimension: %s (%s/%s)")
+add("paliers.menu.banner_ready", "Tu es prêt pour le palier suivant !", "You are ready for the next tier!")
+add("paliers.menu.banner_end", "Le seuil de l'End", "The threshold of the End")
+add("paliers.menu.banner_promoted", "Nouveau palier atteint !", "New tier reached!")
+
+# what changes
+add("paliers.change.debutant",
+    "Le début de l'aventure. Seules les lunes classiques se lèvent (lune de sang, de la moisson, bleue). Remplis les conditions du palier suivant dans l'ordre que tu veux : tout ce que tu fais depuis le premier jour est noté. Aucune dimension n'est fermée, sauf l'End.",
+    "The adventure begins. Only the classic moons rise (blood, harvest, blue). Meet the next tier's conditions in any order: everything you do since day one is written down. No dimension is closed, except the End.")
+add("paliers.change.aventurier",
+    "Les monstres montent en niveau : plus de vie, plus de dégâts, et plus d'expérience (+3 % par niveau). Majrusz passe au stade Aventurier. Les lunes restent classiques.",
+    "Mobs level up: more health, more damage, and more experience (+3% per level). Majrusz moves to the Adventurer stage. The moons stay classic.")
+add("paliers.change.expert",
+    "Toutes les lunes peuvent maintenant se lever : super lunes et Lune Béhémoth, et les sceaux lunaires avancés répondent. Les boss deviennent plus coriaces (+25 % de vie par joueur en plus). Majrusz passe au stade Expert.",
+    "Every moon can now rise: super moons and the Behemoth Moon, and the advanced lunar seals answer. Bosses get tougher (+25% health per extra player). Majrusz moves to the Expert stage.")
+add("paliers.change.maitre",
+    "Le palier se gagne dans l'End : quand toutes les autres conditions sont remplies, l'End s'ouvre. Entre, et tue l'Ender Dragon. Majrusz passe au stade Maître.",
+    "This tier is won in the End: once every other condition is met, the End opens. Go in, and kill the Ender Dragon. Majrusz moves to the Master stage.")
+add("paliers.change.legende",
+    "Le sommet. Atteindre Légende, c'est finir Behemoon... et lever le voile sur un dernier palier.",
+    "The summit. Reaching Legend means finishing Behemoon... and lifting the veil on one last tier.")
+add("paliers.change.mystere",
+    "Un palier caché attend ceux qui ont tout vu. Il se révélera plus tard, au-delà de la Lune Béhémoth.",
+    "A hidden tier awaits those who have seen everything. It will reveal itself later, beyond the Behemoth Moon.")
+
+# conditions
+conds = {
+ "aventurier_armure": ("Une armure complète en fer, ou mieux", "A full set of iron armor, or better"),
+ "aventurier_monstres": ("Tuer %s monstres hostiles", "Kill %s hostile mobs"),
+ "aventurier_sac": ("Fabriquer un sac à dos", "Craft a backpack"),
+ "aventurier_grotte": ("Visiter une grotte d'Alex's Caves", "Visit an Alex's Caves cave"),
+ "aventurier_dimension": ("Franchir une dimension (n'importe laquelle)", "Cross into a dimension (any)"),
+ "expert_dimensions": ("Visiter %s dimensions, dont le Nether et l'Otherside", "Visit %s dimensions, including the Nether and the Otherside"),
+ "expert_armure": ("Une armure complète en diamant, ou mieux", "A full set of diamond armor, or better"),
+ "expert_enchante": ("Casque, plastron, jambières, bottes, épée et pioche enchantés", "Enchanted helmet, chestplate, leggings, boots, sword and pickaxe"),
+ "expert_avion": ("Fabriquer un avion (Immersive Aircraft)", "Build an aircraft (Immersive Aircraft)"),
+ "expert_rottweiler": ("Adopter un rottweiler", "Adopt a rottweiler"),
+ "expert_peche": ("Pêcher dans l'Overworld et dans la lave du Nether", "Fish in the Overworld and in the Nether's lava"),
+ "expert_monstres": ("Tuer %s monstres hostiles", "Kill %s hostile mobs"),
+ "expert_golem": ("Construire un golem en or (Extra Golems)", "Build a gold golem (Extra Golems)"),
+ "maitre_netherite": ("Une armure complète en Netherite", "A full set of Netherite armor"),
+ "maitre_imperium": ("Une armure complète en Imperium (Mystical Agriculture)", "A full set of Imperium armor (Mystical Agriculture)"),
+ "maitre_masque": ("Fabriquer un masque Kitsune ou Oni (Samurai Dynasty)", "Craft a Kitsune or Oni mask (Samurai Dynasty)"),
+ "maitre_lune": ("Survivre à une Lune Béhémoth", "Survive a Behemoth Moon"),
+ "maitre_monstres": ("Tuer %s monstres hostiles", "Kill %s hostile mobs"),
+ "maitre_villageois": ("Amener un villageois au niveau Maître", "Bring a villager to the Master level"),
+ "maitre_golem": ("Construire un golem de diamant", "Build a diamond golem"),
+ "maitre_cristal": ("Obtenir un cristal Spirited (Powah)", "Get a Spirited crystal (Powah)"),
+ "maitre_abeilles": ("Faire naître %s abeilles de Productive Bees", "Breed %s Productive Bees bees"),
+ "maitre_raid": ("Gagner un raid de village", "Win a village raid"),
+ "maitre_eolienne": ("Fabriquer une éolienne (Mekanism Generators)", "Build a wind generator (Mekanism Generators)"),
+ "maitre_dragon": ("entrer dans l'End et tuer l'Ender Dragon", "enter the End and kill the Ender Dragon"),
+ "legende_wither": ("Tuer le Wither", "Kill the Wither"),
+ "legende_cataclysm": ("Vaincre un boss de L'Ender's Cataclysm", "Defeat a L'Ender's Cataclysm boss"),
+ "legende_bomd": ("Vaincre un boss de Bosses of Mass Destruction", "Defeat a Bosses of Mass Destruction boss"),
+ "legende_dimensions": ("Visiter toutes les dimensions", "Visit every dimension"),
+ "legende_phare": ("Fabriquer le Phare météore (Behemoth Moon)", "Build the Meteor Beacon (Behemoth Moon)"),
+ "legende_behemoth": ("Obtenir une pièce d'armure Béhémoth", "Get a piece of Behemoth armor"),
+ "legende_golem": ("Construire un golem de Netherite", "Build a Netherite golem"),
+ "legende_supremium": ("Produire du Supremium (Mystical Agriculture)", "Produce Supremium (Mystical Agriculture)"),
+ "legende_monstres": ("Tuer %s monstres hostiles", "Kill %s hostile mobs"),
+ "legende_dragon_iaf": ("Tuer un dragon d'Ice and Fire", "Kill an Ice and Fire dragon"),
+ "legende_dragon_saint": ("Tuer un dragon de Saint's Dragons", "Kill a Saint's Dragons dragon"),
+ "legende_hydre": ("Vaincre l'Hydre (Twilight Forest)", "Defeat the Hydra (Twilight Forest)"),
+ "legende_camera": ("Fabriquer une caméra de surveillance (SecurityCraft)", "Build a security camera (SecurityCraft)"),
+ "legende_ars": ("Un ensemble complet d'armure d'Ars Nouveau", "A full Ars Nouveau armor set"),
+ "legende_me": ("Un réseau ME : ME Drive, terminal et Energy Acceptor (AE2)", "An ME network: ME Drive, terminal and Energy Acceptor (AE2)"),
+}
+for k,(f,e) in conds.items():
+    add("paliers.cond."+k, f, e)
+
+for k,(f,e) in {"head":("Casque","Helmet"),"chest":("Plastron","Chestplate"),"legs":("Jambières","Leggings"),"feet":("Bottes","Boots")}.items():
+    add("paliers.slot."+k, f, e)
+for k,(f,e) in {"helmet":("Casque","Helmet"),"chestplate":("Plastron","Chestplate"),"leggings":("Jambières","Leggings"),"boots":("Bottes","Boots"),"sword":("Épée","Sword"),"pickaxe":("Pioche","Pickaxe")}.items():
+    add("paliers.category."+k, f, e)
+
+dims = {
+ "minecraft.overworld": ("L'Overworld", "The Overworld"),
+ "minecraft.the_nether": ("Le Nether", "The Nether"),
+ "minecraft.the_end": ("L'End", "The End"),
+ "aether.the_aether": ("L'Aether", "The Aether"),
+ "twilightforest.twilight_forest": ("La Forêt du Crépuscule", "The Twilight Forest"),
+ "undergarden.undergarden": ("L'Undergarden", "The Undergarden"),
+ "the_bumblezone.the_bumblezone": ("La Bumblezone", "The Bumblezone"),
+ "deeperdarker.otherside": ("L'Otherside", "The Otherside"),
+ "eternal_starlight.starlight": ("Eternal Starlight", "Eternal Starlight"),
+ "prehistoricfauna.triassic": ("Le Trias", "The Triassic"),
+ "prehistoricfauna.jurassic": ("Le Jurassique", "The Jurassic"),
+ "prehistoricfauna.cretaceous": ("Le Crétacé", "The Cretaceous"),
+}
+for k,(f,e) in dims.items():
+    add("paliers.dim."+k, f, e)
+
+
+# jade
+add("paliers.jade.level", "Niveau %s", "Level %s")
+add("paliers.jade.boss", "Boss renforcé : +%s %% de vie", "Empowered boss: +%s%% health")
+add("paliers.jade.boss_plain", "Boss", "Boss")
+add("config.jade.plugin_paliers.level", "Niveau des monstres (Paliers)", "Mob level (Tiers)")
+
+# menu additions
+add("paliers.menu.armor_points", "%s/%s pts d'armure", "%s/%s armor pts")
+add("paliers.menu.fish_count", "%s/%s poissons", "%s/%s fish")
+add("paliers.menu.help_tooltip", "Tout savoir sur les paliers", "Everything about the tiers")
+add("paliers.menu.signature", "made by Artha", "made by Artha")
+add("paliers.menu.next_hint", "Prochain palier : %s (%s/%s conditions remplies). Flèche → pour voir le détail.",
+    "Next tier: %s (%s/%s conditions met). Arrow → to see them.")
+add("paliers.menu.next_ready", "Le palier %s t'attend (%s/%s) : flèche →, puis « Je suis prêt ».",
+    "The %s tier awaits you (%s/%s): arrow →, then \"I am ready\".")
+add("paliers.menu.next_none", "Tu es au sommet... pour l'instant.", "You are at the top... for now.")
+
+# help page
+add("paliers.help.title", "Tout savoir sur les paliers", "Everything about the tiers")
+add("paliers.help.back", "Retour", "Back")
+help_fr = [
+ ("Les paliers",
+  "Chaque joueur a son propre palier : Débutant, Aventurier, Expert, Maître, Légende... et un dernier, caché.\n"
+  "• Chaque palier a ses conditions. Elles se remplissent dans l'ordre que tu veux, et tout ce que tu fais depuis le premier jour compte déjà.\n"
+  "• Quand tout est rempli, le bouton « Je suis prêt » apparaît. Pas de retour en arrière : prends ton temps.\n"
+  "• Plus ton palier est haut, plus le monde est dangereux... et plus il rapporte (expérience, butin).\n"
+  "• Touche %1$s : ce menu, à tout moment. Il s'ouvre aussi tout seul la première fois que tu arrives dans une dimension."),
+ ("Le niveau des monstres",
+  "Chaque monstre hostile reçoit un niveau, tiré au hasard dans la tranche du palier du joueur le plus proche.\n"
+  "Par niveau au-dessus de 1 : +%1$s %% de vie, +%2$s %% de dégâts et +%3$s %% d'expérience.\n"
+  "• Le niveau s'affiche sous la vie du monstre quand tu le regardes (Jade).\n"
+  "• Les nains de Dwarf's Tyranny et les recrues ont aussi un niveau.\n"
+  "• Tes créatures apprivoisées et tes recrues prennent TON palier : elles montent en niveau avec toi, jamais avec celui d'un autre joueur.\n"
+  "• En multijoueur, un monstre prend le palier du joueur le plus proche : les niveaux se mélangent quand des joueurs de paliers différents jouent ensemble."),
+ ("Les boss",
+  "Les boss n'ont pas de niveau : ils sont renforcés d'après le palier le plus haut présent à moins de %1$s blocs.\n"
+  "• Expert : +%2$s %% de vie et de dégâts.\n"
+  "• Maître : +%3$s %%.\n"
+  "• Légende : +%4$s %%.\n"
+  "• +%5$s %% de vie pour chaque joueur en plus.\n"
+  "• Sont concernés : le Wither, l'Ender Dragon, les boss de Cataclysm, de la Twilight Forest, de l'Aether, de BOMD, les dragons d'Ice and Fire et de Saint's Dragons, Mowzie's, Goety (Apôtre, Vizir), Alex's Caves, le roi squelette nain..."),
+ ("Les lunes",
+  "• Débutant et Aventurier : seulement les lunes classiques (lune de sang, de la moisson, bleue).\n"
+  "• À partir du palier %1$s : les super lunes et la Lune Béhémoth, à condition qu'au moins un joueur de ce palier ou plus soit connecté.\n"
+  "• En dessous, tu vois la lune, mais la Lune Béhémoth ne fait apparaître aucun monstre près de toi.\n"
+  "• Les Sceaux lunaires des super lunes et de la Lune Béhémoth ne répondent qu'à partir de ce palier."),
+ ("La Lune Béhémoth",
+  "• Rare : environ 6 %% de chance par nuit, et au moins 12 nuits entre deux. Impossible de dormir.\n"
+  "• Seuls les monstres les plus redoutables apparaissent (Mutants, Born in Chaos, Mowzie's, Saint's Dragons...), aussi sous terre et sur l'eau.\n"
+  "• Les vagues : 5 vagues de 2 minutes. À chaque vague, les monstres gagnent +15 %% de stats et arrivent plus vite, avec un Ravageur du Béhémoth et 4 Traqueurs par joueur. Ces bonus s'ajoutent au niveau de palier.\n"
+  "• Expérience ×2 pendant la lune.\n"
+  "• Survis jusqu'à l'aube : c'est le Jour Heureux ! Célérité, vitesse et chance, récoltes et expérience ×2, aucun monstre hostile, soins à l'aube, armure réparée selon tes victimes, le Marchand du Jour Heureux et le Marchand de la Lune (éclats, sceaux)."),
+ ("La difficulté de Majrusz",
+  "Majrusz's Progressive Difficulty suit ton palier :\n"
+  "• Débutant : creepers parfois chargés, groupes de squelettes et de morts-vivants, explosions plus dangereuses.\n"
+  "• Aventurier : un peu plus d'apparitions, de butin double et d'expérience ; les creepers se divisent en 3 mini-creepers.\n"
+  "• Expert : groupes d'ennemis avec un chef (Born in Chaos, mineurs zombies, araignée mère...), réactions en chaîne de creepers, creepers qui explosent à travers les murs, jockeys, zombies de joueurs, éclairs des noyés.\n"
+  "• Maître : les endermen téléportent leur cible, pillards à feux d'artifice, l'Esprit du chaos.\n"
+  "• Légende : tout au maximum (apparitions +30 %%, butin double 15 %%, saignements plus forts, 8 mini-creepers).\n"
+  "• L'Armée des morts-vivants se lève quand tu tues 25 morts-vivants (puis 100) : ses vagues suivent ton palier."),
+ ("Les dimensions et l'End",
+  "• Aucune dimension n'est fermée, sauf l'End. Elles comptent toutes, dans n'importe quel ordre.\n"
+  "• L'End s'ouvre quand toutes les autres conditions du palier %1$s sont remplies. Au portail, le menu te demande ton accord.\n"
+  "• Tue ensuite l'Ender Dragon (à moins de %2$s blocs) pour devenir %1$s. S'il est déjà mort, fais-le revenir avec 4 cristaux de l'End."),
+ ("En multijoueur",
+  "• Chacun a son palier et avance à son rythme. Quand un joueur monte, tout le monde est prévenu.\n"
+  "• Un boss ou un dragon tué compte pour tous les joueurs à moins de %1$s blocs.\n"
+  "• Un golem construit compte pour les joueurs à moins de 16 blocs.\n"
+  "• Joueurs de paliers différents ensemble : monstres mélangés, et les boss suivent le palier le plus haut."),
+ ("Besoin d'aide ?",
+  "Bloqué sur une condition ? Les quêtes du pack (bientôt disponibles) expliquent chaque mod et te guident pas à pas vers chaque palier.\n"
+  "• /paliers : ta progression dans le chat.\n"
+  "• JEI : touche R sur un objet pour sa recette, U pour ses usages."),
+]
+help_en = [
+ ("The tiers",
+  "Every player has their own tier: Beginner, Adventurer, Expert, Master, Legend... and a last, hidden one.\n"
+  "• Each tier has its conditions. Meet them in any order: everything you did since day one already counts.\n"
+  "• When everything is met, the \"I am ready\" button appears. There is no going back: take your time.\n"
+  "• The higher your tier, the more dangerous the world... and the more it pays (experience, loot).\n"
+  "• Key %1$s: this menu, at any time. It also opens by itself the first time you arrive in a dimension."),
+ ("Mob levels",
+  "Every hostile mob gets a level, drawn at random in the band of the nearest player's tier.\n"
+  "Per level above 1: +%1$s%% health, +%2$s%% damage and +%3$s%% experience.\n"
+  "• The level shows under the mob's health when you look at it (Jade).\n"
+  "• Dwarf's Tyranny dwarves and recruits have a level too.\n"
+  "• Your tamed creatures and recruits take YOUR tier: they level up with you, never with another player.\n"
+  "• In multiplayer, a mob takes the nearest player's tier: levels mix when players of different tiers play together."),
+ ("Bosses",
+  "Bosses have no level: they are empowered by the highest tier present within %1$s blocks.\n"
+  "• Expert: +%2$s%% health and damage.\n"
+  "• Master: +%3$s%%.\n"
+  "• Legend: +%4$s%%.\n"
+  "• +%5$s%% health for each extra player.\n"
+  "• This covers the Wither, the Ender Dragon, the bosses of Cataclysm, the Twilight Forest, the Aether, BOMD, the Ice and Fire and Saint's Dragons dragons, Mowzie's, Goety (Apostle, Vizier), Alex's Caves, the skeleton dwarf king..."),
+ ("Moons",
+  "• Beginner and Adventurer: only the classic moons (blood, harvest, blue).\n"
+  "• From the %1$s tier: the super moons and the Behemoth Moon, as long as at least one player of that tier or higher is online.\n"
+  "• Below it, you see the moon, but the Behemoth Moon spawns no mob near you.\n"
+  "• The Lunar Seals of the super moons and the Behemoth Moon only answer from that tier."),
+ ("The Behemoth Moon",
+  "• Rare: about 6%% per night, and at least 12 nights apart. No sleeping.\n"
+  "• Only the most fearsome mobs spawn (Mutants, Born in Chaos, Mowzie's, Saint's Dragons...), underground and on the water too.\n"
+  "• Waves: 5 waves of 2 minutes. Each wave, mobs gain +15%% stats and come faster, with a Behemoth Ravager and 4 Stalkers per player. These bonuses add up with tier levels.\n"
+  "• Experience ×2 during the moon.\n"
+  "• Survive until dawn: Happy Day! Haste, speed and luck, crops and experience ×2, no hostile mob, healing at dawn, armor repaired according to your kills, the Happy Day Merchant and the Moon Merchant (shards, seals)."),
+ ("Majrusz's difficulty",
+  "Majrusz's Progressive Difficulty follows your tier:\n"
+  "• Beginner: creepers sometimes charged, groups of skeletons and undead, deadlier explosions.\n"
+  "• Adventurer: a bit more spawns, double loot and experience; creepers split into 3 creeperlings.\n"
+  "• Expert: enemy groups with a leader (Born in Chaos, zombie miners, mother spider...), creeper chain reactions, creepers exploding through walls, jockeys, player zombies, drowned lightning.\n"
+  "• Master: endermen teleport their target, pillagers with fireworks, the Spirit of Chaos.\n"
+  "• Legend: everything maxed (spawns +30%%, double loot 15%%, stronger bleeding, 8 creeperlings).\n"
+  "• The Undead Army rises when you kill 25 undead (then 100): its waves follow your tier."),
+ ("Dimensions and the End",
+  "• No dimension is closed, except the End. They all count, in any order.\n"
+  "• The End opens once every other condition of the %1$s tier is met. At the portal, the menu asks for your consent.\n"
+  "• Then kill the Ender Dragon (within %2$s blocks) to become %1$s. If it is already dead, bring it back with 4 End crystals."),
+ ("Multiplayer",
+  "• Everyone has their tier and goes at their own pace. When a player moves up, everyone is told.\n"
+  "• A boss or dragon killed counts for every player within %1$s blocks.\n"
+  "• A golem built counts for the players within 16 blocks.\n"
+  "• Players of different tiers together: mixed mobs, and bosses follow the highest tier."),
+ ("Need help?",
+  "Stuck on a condition? The pack's quests (coming soon) explain every mod and guide you step by step to each tier.\n"
+  "• /paliers: your progress in the chat.\n"
+  "• JEI: R on an item for its recipe, U for its uses."),
+]
+for i, ((tf, bf), (te, be)) in enumerate(zip(help_fr, help_en), start=1):
+    add("paliers.help.%d.title" % i, tf, te)
+    add("paliers.help.%d.body" % i, bf, be)
+
+os.makedirs(out, exist_ok=True)
+for name, d in (("fr_fr", fr), ("fr_ca", fr), ("en_us", en)):
+    with open(os.path.join(out, name + ".json"), "w", encoding="utf-8") as fh:
+        json.dump(d, fh, ensure_ascii=False, indent=2)
+        fh.write("\n")
+print(len(fr), "keys")

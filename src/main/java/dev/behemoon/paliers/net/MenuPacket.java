@@ -23,7 +23,8 @@ public final class MenuPacket {
     /** Opened right after reaching a new tier. */
     public static final int MODE_PROMOTED = 4;
 
-    public record Detail(String key, String fallback, int cur, int target, boolean done) {
+    /** unit: lang key used to show cur/target (e.g. armor points), or "" for a plain "cur/target". */
+    public record Detail(String key, String fallback, int cur, int target, boolean done, String unit) {
     }
 
     public record CondView(String id, String key, String fallback, int cur, int target, boolean done, boolean isFinal,
@@ -44,6 +45,14 @@ public final class MenuPacket {
     public String dimension = "";
     public int dimsVisited;
     public int dimsTotal;
+    // numbers of the config, for the help page
+    public float healthPerLevel;
+    public float damagePerLevel;
+    public float xpPerLevel;
+    public float bossExtraPlayer;
+    public int moonTier;
+    public int bossRadius;
+    public int endRadius;
     public final List<TierView> tiers = new ArrayList<>();
 
     public void encode(FriendlyByteBuf buf) {
@@ -56,6 +65,13 @@ public final class MenuPacket {
         buf.writeUtf(dimension);
         buf.writeVarInt(dimsVisited);
         buf.writeVarInt(dimsTotal);
+        buf.writeFloat(healthPerLevel);
+        buf.writeFloat(damagePerLevel);
+        buf.writeFloat(xpPerLevel);
+        buf.writeFloat(bossExtraPlayer);
+        buf.writeVarInt(moonTier);
+        buf.writeVarInt(bossRadius);
+        buf.writeVarInt(endRadius);
         buf.writeVarInt(tiers.size());
         for (TierView t : tiers) {
             buf.writeVarInt(t.tier());
@@ -79,6 +95,7 @@ public final class MenuPacket {
                     buf.writeVarInt(d.cur());
                     buf.writeVarInt(d.target());
                     buf.writeBoolean(d.done());
+                    buf.writeUtf(d.unit());
                 }
             }
         }
@@ -95,6 +112,13 @@ public final class MenuPacket {
         p.dimension = buf.readUtf();
         p.dimsVisited = buf.readVarInt();
         p.dimsTotal = buf.readVarInt();
+        p.healthPerLevel = buf.readFloat();
+        p.damagePerLevel = buf.readFloat();
+        p.xpPerLevel = buf.readFloat();
+        p.bossExtraPlayer = buf.readFloat();
+        p.moonTier = buf.readVarInt();
+        p.bossRadius = buf.readVarInt();
+        p.endRadius = buf.readVarInt();
         int tierCount = buf.readVarInt();
         for (int i = 0; i < tierCount; i++) {
             int tier = buf.readVarInt();
@@ -115,7 +139,7 @@ public final class MenuPacket {
                 int detailCount = buf.readVarInt();
                 List<Detail> details = new ArrayList<>();
                 for (int k = 0; k < detailCount; k++) {
-                    details.add(new Detail(buf.readUtf(), buf.readUtf(), buf.readVarInt(), buf.readVarInt(), buf.readBoolean()));
+                    details.add(new Detail(buf.readUtf(), buf.readUtf(), buf.readVarInt(), buf.readVarInt(), buf.readBoolean(), buf.readUtf()));
                 }
                 conds.add(new CondView(id, key, fallback, cur, target, done, isFinal, details));
             }

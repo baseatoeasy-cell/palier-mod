@@ -45,6 +45,7 @@ public final class MobLevels {
     public static final String TAG_TIER = "paliers.tier";
     public static final String TAG_DONE = "paliers.done";
     public static final String TAG_BOSS = "paliers.boss";
+    public static final String TAG_BOSS_BONUS = "paliers.bossBonus";
 
     private static final UUID HEALTH_ID = UUID.fromString("5b0f8a4e-2d0b-4f3e-9b6a-6a1f0c7d3e01");
     private static final UUID DAMAGE_ID = UUID.fromString("5b0f8a4e-2d0b-4f3e-9b6a-6a1f0c7d3e02");
@@ -190,6 +191,7 @@ public final class MobLevels {
         setModifier(mob, Attributes.ATTACK_DAMAGE, BOSS_DAMAGE_ID, damage);
         mob.setHealth(mob.getMaxHealth());
         mob.getPersistentData().putInt(TAG_BOSS, highest);
+        mob.getPersistentData().putInt(TAG_BOSS_BONUS, (int) Math.round(health * 100.0));
     }
 
     private static void setModifier(LivingEntity entity, Attribute attribute, UUID id, double amount) {

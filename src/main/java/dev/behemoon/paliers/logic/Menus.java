@@ -45,6 +45,13 @@ public final class Menus {
         }
         packet.dimsVisited = visited;
         packet.dimsTotal = cfg.countedDimensions.size();
+        packet.healthPerLevel = (float) cfg.healthPerLevel;
+        packet.damagePerLevel = (float) cfg.damagePerLevel;
+        packet.xpPerLevel = (float) cfg.xpPerLevel;
+        packet.bossExtraPlayer = (float) cfg.bossPerExtraPlayer;
+        packet.moonTier = cfg.moonRequiredTier;
+        packet.bossRadius = cfg.bossRadius;
+        packet.endRadius = cfg.endFinalRadius;
         for (int tier = 0; tier <= Tier.MAX; tier++) {
             int[] band = cfg.band(tier);
             int boss = (int) Math.round(cfg.bossHealth[tier] * 100.0);

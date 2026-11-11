@@ -157,6 +157,8 @@ public final class PaliersCommand {
             }
         }
         check(problems, "bosses.entities", "entity", cfg.bossEntities, entities);
+        check(problems, "levels.extra_entities", "entity", cfg.extraEntities, entities);
+        check(problems, "levels.excluded_entities", "entity", cfg.excludedEntities, entities);
         check(problems, "moons.advanced_seals", "item", cfg.advancedSeals, items);
 
         if (problems.isEmpty()) {

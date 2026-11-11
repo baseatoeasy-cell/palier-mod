@@ -99,7 +99,7 @@ public final class Progression {
                         cur++;
                     }
                     details.add(new MenuPacket.Detail("paliers.slot." + SLOT_KEYS[i], SLOT_KEYS[i],
-                            Math.min(p.armor[i], c.minDefense[i]), c.minDefense[i], ok));
+                            Math.min(p.armor[i], c.minDefense[i]), c.minDefense[i], ok, "paliers.menu.armor_points"));
                 }
                 done = cur >= 4;
             }
@@ -127,7 +127,7 @@ public final class Progression {
                 done = !set.isEmpty() && bestMet >= set.size();
                 if (set.size() > 1) {
                     for (PatternList part : set) {
-                        details.add(new MenuPacket.Detail(itemNameKey(part), part.sources().get(0), 0, 0, anyMatch(p.seen, part)));
+                        details.add(new MenuPacket.Detail(itemNameKey(part), part.sources().get(0), 0, 0, anyMatch(p.seen, part), ""));
                     }
                 }
             }
@@ -169,7 +169,7 @@ public final class Progression {
                     if (ok) {
                         cur++;
                     }
-                    details.add(new MenuPacket.Detail("paliers.category." + cat, cat, 0, 0, ok));
+                    details.add(new MenuPacket.Detail("paliers.category." + cat, cat, 0, 0, ok, ""));
                 }
                 done = cur >= target;
             }
@@ -184,7 +184,7 @@ public final class Progression {
                     target += need;
                     done &= caught >= need;
                     MenuPacket.Detail dim = dimensionDetail(e.getKey(), caught >= need);
-                    details.add(new MenuPacket.Detail(dim.key(), dim.fallback(), Math.min(caught, need), need, caught >= need));
+                    details.add(new MenuPacket.Detail(dim.key(), dim.fallback(), Math.min(caught, need), need, caught >= need, "paliers.menu.fish_count"));
                 }
             }
             case PLACED -> {
@@ -195,7 +195,7 @@ public final class Progression {
                     if (ok) {
                         cur++;
                     }
-                    details.add(new MenuPacket.Detail(itemNameKey(group), group.sources().isEmpty() ? "?" : group.sources().get(0), 0, 0, ok));
+                    details.add(new MenuPacket.Detail(itemNameKey(group), group.sources().isEmpty() ? "?" : group.sources().get(0), 0, 0, ok, ""));
                 }
                 done = cur >= target;
             }
@@ -267,7 +267,7 @@ public final class Progression {
     }
 
     static MenuPacket.Detail dimensionDetail(String dim, boolean ok) {
-        return new MenuPacket.Detail(dimensionKey(dim), prettyId(dim), 0, 0, ok);
+        return new MenuPacket.Detail(dimensionKey(dim), prettyId(dim), 0, 0, ok, "");
     }
 
     public static String dimensionKey(String dim) {

@@ -6,6 +6,7 @@ import dev.behemoon.paliers.net.MenuPacket;
 import dev.behemoon.paliers.net.Net;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -17,21 +18,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The tier menu: one slide per tier, darker and darker. It shows what changes, the mob levels, and the
- * player's progress on each condition. "I am ready" appears on the next tier's slide once every condition
- * is met (two clicks: there is no going back).
+ * The tier menu: one slide per tier over its own pixel-art scene (from a sunny valley to a shattered moon),
+ * with the BEHEMOON logo in the tier's style. Shows what changes, the mob levels and the player's progress.
+ * "I am ready" appears on the next tier's slide once every condition is met (two clicks: no going back).
+ * The "?" button (top left of the screen) opens the help page.
  */
 public final class PaliersScreen extends Screen {
 
-    // bgTop, bgBottom, border, accent, text, dim text, done, not done, moon
-    private static final int[][] PALETTE = {
-            {0xF2EADFC2, 0xF2D8C59A, 0xFF7A5C2E, 0xFF3F7A2E, 0xFF3A2C18, 0xFF6E5A3A, 0xFF2E7D32, 0xFFB03A2E, 0xFFF6F2DE},
-            {0xF23A2E1C, 0xF2251B10, 0xFFB7862F, 0xFFF0C060, 0xFFF2E6CC, 0xFFB8A27A, 0xFF7CCB6A, 0xFFE06A55, 0xFFF2D49A},
-            {0xF22C2638, 0xF2181420, 0xFF7E68A8, 0xFFC8A0F0, 0xFFE8E0F4, 0xFF9C90B0, 0xFF7CCB6A, 0xFFE06A6A, 0xFFD8B8F0},
-            {0xF2121A33, 0xF2090D1A, 0xFF8A2A2A, 0xFFFF5A5A, 0xFFDDE4F5, 0xFF8890A8, 0xFF6CC46A, 0xFFFF6A6A, 0xFFFF8A7A},
-            {0xF20E0710, 0xF2040205, 0xFF7A1840, 0xFFE0306A, 0xFFEADDE6, 0xFF8E7A88, 0xFF6CC46A, 0xFFFF4A70, 0xFFE0306A},
-            {0xF2000000, 0xF2000000, 0xFF2A2A2A, 0xFF8A8A8A, 0xFFBDBDBD, 0xFF6A6A6A, 0xFF6A9A6A, 0xFF9A5A5A, 0xFF2E2E2E},
-    };
     private static final int ROW = 11;
 
     private record Row(FormattedCharSequence text, int color, String right, int indent, String mark, int markColor) {
@@ -43,18 +36,34 @@ public final class PaliersScreen extends Screen {
     private int maxScroll = 0;
     private boolean confirming = false;
     private boolean actionSent = false;
+    private boolean keepOpenForHelp = false;
+
+    private float scale;
     private int left;
     private int top;
     private int panelW;
     private int panelH;
-    private int contentTop;
-    private int contentBottom;
+    private int logoH;
+    private int nameY;
+    private int statusY;
+    private int boxTop;
+    private int boxBottom;
     private final List<Row> rows = new ArrayList<>();
 
     public PaliersScreen(MenuPacket data) {
+        this(data, -1);
+    }
+
+    PaliersScreen(MenuPacket data, int slide) {
         super(Component.translatable("paliers.menu.title"));
         this.data = data;
-        this.slide = data.mode == MenuPacket.MODE_PROMOTED ? data.tier : Math.min(Tier.MAX, data.tier + 1);
+        if (slide >= 0) {
+            this.slide = slide;
+        } else if (data.mode == MenuPacket.MODE_VIEW || data.mode == MenuPacket.MODE_PROMOTED) {
+            this.slide = data.tier; // the key opens on the player's own tier
+        } else {
+            this.slide = Math.min(Tier.MAX, data.tier + 1);
+        }
     }
 
     @Override
@@ -66,19 +75,28 @@ public final class PaliersScreen extends Screen {
 
     @Override
     protected void init() {
-        panelW = Math.min(width - 16, 380);
-        panelH = Math.min(height - 16, 256);
+        scale = MenuArt.scale(width, height);
+        panelW = Math.round(MenuArt.PANEL_W * scale);
+        panelH = Math.round(MenuArt.PANEL_H * scale);
         left = (width - panelW) / 2;
         top = (height - panelH) / 2;
-        contentTop = top + 74;
-        contentBottom = top + panelH - 30;
+        logoH = Math.round(MenuArt.LOGO_H / 2.0F * scale);
+        nameY = top + 4 + logoH + 2;
+        statusY = nameY + 17;
+        boxTop = statusY + 14;
+        boxBottom = top + panelH - 28;
 
-        addRenderableWidget(Button.builder(Component.literal("<"), b -> go(-1)).bounds(left + 6, top + 6, 18, 18).build());
-        addRenderableWidget(Button.builder(Component.literal(">"), b -> go(1)).bounds(left + panelW - 24, top + 6, 18, 18).build());
+        addRenderableWidget(Button.builder(Component.literal("<"), b -> go(-1)).bounds(left + 6, nameY - 2, 16, 16).build());
+        addRenderableWidget(Button.builder(Component.literal(">"), b -> go(1)).bounds(left + panelW - 22, nameY - 2, 16, 16).build());
+
+        Button help = Button.builder(Component.literal("?"), b -> openHelp()).bounds(5, 5, 20, 20).build();
+        help.setTooltip(Tooltip.create(Component.translatable("paliers.menu.help_tooltip")));
+        addRenderableWidget(help);
 
         List<Button> bottom = new ArrayList<>();
         boolean isNext = slide == data.tier + 1;
-        boolean lockedSlide = tierView(slide) == null || tierView(slide).locked();
+        MenuPacket.TierView view = tierView(slide);
+        boolean lockedSlide = view == null || view.locked();
         if (isNext && data.ready && !lockedSlide) {
             Component label = confirming ? Component.translatable("paliers.menu.confirm") : Component.translatable("paliers.menu.ready");
             bottom.add(Button.builder(label, b -> onReady()).bounds(0, 0, confirming ? 170 : 120, 20).build());
@@ -97,7 +115,7 @@ public final class PaliersScreen extends Screen {
         }
         int x = left + (panelW - total) / 2;
         for (Button b : bottom) {
-            b.setPosition(x, top + panelH - 25);
+            b.setPosition(x, top + panelH - 24);
             addRenderableWidget(b);
             x += b.getWidth() + 6;
         }
@@ -121,31 +139,33 @@ public final class PaliersScreen extends Screen {
         return null;
     }
 
-    private int[] colors() {
-        return PALETTE[Mth.clamp(slide, 0, PALETTE.length - 1)];
+    private int accent() {
+        return MenuArt.ACCENT[MenuArt.clampTier(slide)];
     }
 
     // ------------------------------------------------------------------ rows
 
     private void buildRows() {
         rows.clear();
-        int[] c = colors();
-        int textWidth = panelW - 28;
+        int textWidth = panelW - 40;
         MenuPacket.TierView view = tierView(slide);
 
         if (view == null || view.locked()) {
-            addWrapped(Component.translatable("paliers.change.mystere"), c[4], 0, textWidth);
-            maxScroll = Math.max(0, rows.size() * ROW - (contentBottom - contentTop));
+            addWrapped(Component.translatable("paliers.change.mystere"), MenuArt.TEXT, textWidth);
+            finishRows();
             return;
         }
-        addWrapped(Component.translatable("paliers.change." + Tier.id(slide)), c[4], 0, textWidth);
+        addWrapped(Component.translatable("paliers.change." + Tier.id(slide)), MenuArt.TEXT, textWidth);
+        if (slide == data.tier) {
+            addNextTierHint(textWidth);
+        }
         if (slide == 0) {
-            maxScroll = Math.max(0, rows.size() * ROW - (contentBottom - contentTop));
+            finishRows();
             return;
         }
-        rows.add(new Row(FormattedCharSequence.EMPTY, c[4], "", 0, "", 0));
+        rows.add(new Row(FormattedCharSequence.EMPTY, MenuArt.TEXT, "", 0, "", 0));
         rows.add(new Row(Component.translatable(slide <= data.tier ? "paliers.menu.conditions_done" : "paliers.menu.conditions")
-                .getVisualOrderText(), c[3], "", 0, "", 0));
+                .getVisualOrderText(), accent(), "", 0, "", 0));
         for (MenuPacket.CondView cond : view.conds()) {
             MutableComponent label = Component.translatableWithFallback(cond.key(), cond.fallback(), cond.target());
             if (cond.isFinal()) {
@@ -155,33 +175,59 @@ public final class PaliersScreen extends Screen {
             int rightWidth = right.isEmpty() ? 0 : font.width(right) + 6;
             List<FormattedCharSequence> lines = font.split(label, textWidth - 12 - rightWidth);
             for (int i = 0; i < lines.size(); i++) {
-                rows.add(new Row(lines.get(i), cond.done() ? c[5] : c[4], i == 0 ? right : "", 12,
-                        i == 0 ? (cond.done() ? "✔" : "✘") : "", cond.done() ? c[6] : c[7]));
+                rows.add(new Row(lines.get(i), cond.done() ? MenuArt.DIM : MenuArt.TEXT, i == 0 ? right : "", 12,
+                        i == 0 ? (cond.done() ? "✔" : "✘") : "", cond.done() ? MenuArt.DONE : MenuArt.TODO));
             }
             for (MenuPacket.Detail d : cond.details()) {
                 MutableComponent name = Component.translatableWithFallback(d.key(), d.fallback());
-                String dRight = d.target() > 0 ? d.cur() + "/" + d.target() : "";
-                rows.add(new Row(name.getVisualOrderText(), c[5], dRight, 26, d.done() ? "✔" : "•",
-                        d.done() ? c[6] : c[5]));
+                String dRight = "";
+                if (d.target() > 0) {
+                    dRight = d.unit().isEmpty() ? d.cur() + "/" + d.target()
+                            : Component.translatable(d.unit(), d.cur(), d.target()).getString();
+                }
+                rows.add(new Row(name.getVisualOrderText(), MenuArt.DIM, dRight, 26, d.done() ? "✔" : "•",
+                        d.done() ? MenuArt.DONE : MenuArt.DIM));
             }
         }
         if (slide == data.tier + 1) {
-            rows.add(new Row(FormattedCharSequence.EMPTY, c[4], "", 0, "", 0));
+            rows.add(new Row(FormattedCharSequence.EMPTY, MenuArt.TEXT, "", 0, "", 0));
             String hint;
             if (slide == data.endTier) {
                 hint = data.endConsent ? "paliers.menu.hint_dragon" : data.doorOpen ? "paliers.menu.hint_door" : "paliers.menu.hint_end";
             } else {
                 hint = data.ready ? "paliers.menu.hint_ready" : "paliers.menu.hint_progress";
             }
-            addWrapped(Component.translatable(hint), c[3], 0, textWidth);
+            addWrapped(Component.translatable(hint), accent(), textWidth);
         }
-        maxScroll = Math.max(0, rows.size() * ROW - (contentBottom - contentTop));
+        finishRows();
     }
 
-    private void addWrapped(Component text, int color, int indent, int width) {
-        for (FormattedCharSequence line : font.split(text, width - indent)) {
-            rows.add(new Row(line, color, "", indent, "", 0));
+    /** On the player's own tier: a word about the next one, and the arrow to see it. */
+    private void addNextTierHint(int textWidth) {
+        MenuPacket.TierView next = tierView(slide + 1);
+        rows.add(new Row(FormattedCharSequence.EMPTY, MenuArt.TEXT, "", 0, "", 0));
+        if (next == null || next.locked()) {
+            addWrapped(Component.translatable("paliers.menu.next_none"), accent(), textWidth);
+            return;
         }
+        int done = 0;
+        for (MenuPacket.CondView c : next.conds()) {
+            if (c.done()) {
+                done++;
+            }
+        }
+        addWrapped(Component.translatable(data.ready ? "paliers.menu.next_ready" : "paliers.menu.next_hint",
+                Tier.name(slide + 1), done, next.conds().size()), accent(), textWidth);
+    }
+
+    private void addWrapped(Component text, int color, int width) {
+        for (FormattedCharSequence line : font.split(text, width)) {
+            rows.add(new Row(line, color, "", 0, "", 0));
+        }
+    }
+
+    private void finishRows() {
+        maxScroll = Math.max(0, rows.size() * ROW + 4 - (boxBottom - boxTop));
     }
 
     // ------------------------------------------------------------------ drawing
@@ -189,95 +235,93 @@ public final class PaliersScreen extends Screen {
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         renderBackground(g);
-        int[] c = colors();
+        int t = MenuArt.clampTier(slide);
         int right = left + panelW;
         int bottom = top + panelH;
-
-        g.fillGradient(left, top, right, bottom, c[0], c[1]);
-        g.fill(left, top, right, top + 1, c[2]);
-        g.fill(left, bottom - 1, right, bottom, c[2]);
-        g.fill(left, top, left + 1, bottom, c[2]);
-        g.fill(right - 1, top, right, bottom, c[2]);
-        g.fill(left + 3, top + 3, right - 3, top + 4, c[2] & 0x60FFFFFF);
-        g.fill(left + 3, bottom - 4, right - 3, bottom - 3, c[2] & 0x60FFFFFF);
-
         int cx = left + panelW / 2;
-        drawCentered(g, Component.translatable("paliers.menu.brand"), cx, top + 7, c[3]);
 
-        // tier name, bigger
-        Component name = Component.translatable(Tier.langKey(slide));
-        if (tierView(slide) != null && tierView(slide).locked()) {
-            name = Component.literal("???");
-        }
-        g.pose().pushPose();
-        g.pose().translate(cx, top + 19, 0);
-        g.pose().scale(1.6F, 1.6F, 1.0F);
-        int nameWidth = font.width(name);
-        g.drawString(font, name, -nameWidth / 2, 0, c[4], slide != 0);
-        g.pose().popPose();
+        MenuArt.background(g, t, left, top, panelW, panelH);
+        MenuArt.frame(g, left - 1, top - 1, right + 1, bottom + 1, 0xFF000000);
+        MenuArt.frame(g, left, top, right, bottom, MenuArt.BORDER[t]);
+        MenuArt.logo(g, t, cx, top + 4, scale);
 
-        drawMoon(g, left + 38, top + 30, 5 + slide * 2, c[8]);
-        drawMoon(g, right - 38, top + 30, 5 + slide * 2, c[8]);
-
-        // status and numbers
-        String statusKey;
-        if (slide == data.tier) {
-            statusKey = "paliers.menu.status_current";
-        } else if (slide < data.tier) {
-            statusKey = "paliers.menu.status_reached";
-        } else if (slide == data.tier + 1) {
-            statusKey = data.ready ? "paliers.menu.status_ready" : "paliers.menu.status_next";
-        } else {
-            statusKey = "paliers.menu.status_later";
-        }
-        drawCentered(g, Component.translatable("paliers.menu.slide", slide + 1, Tier.COUNT)
-                .append(" • ").append(Component.translatable(statusKey)), cx, top + 36, c[5]);
         MenuPacket.TierView view = tierView(slide);
-        if (view != null && !view.locked()) {
-            MutableComponent line = Component.translatable("paliers.menu.levels", view.bandMin(), view.bandMax());
+        boolean locked = view == null || view.locked();
+        if (locked) {
+            MenuArt.unknownTitle(g, cx, nameY - 4, Math.round(26 * scale));
+        } else {
+            Component name = Component.translatable(Tier.langKey(slide));
+            int w = Math.round(font.width(name) * 1.5F);
+            g.fill(cx - w / 2 - 8, nameY - 2, cx + w / 2 + 8, nameY + 14, 0x90000000);
+            g.pose().pushPose();
+            g.pose().translate(cx, nameY, 0);
+            g.pose().scale(1.5F, 1.5F, 1.0F);
+            g.drawString(font, name, -font.width(name) / 2, 0, accent(), true);
+            g.pose().popPose();
+
+            MutableComponent status = Component.translatable(statusKey());
+            status.append("  •  ").append(Component.translatable("paliers.menu.levels", view.bandMin(), view.bandMax()));
             if (view.bossBonus() > 0) {
-                line.append(" • ").append(Component.translatable("paliers.menu.boss", view.bossBonus()));
+                status.append("  •  ").append(Component.translatable("paliers.menu.boss", view.bossBonus()));
             }
-            drawCentered(g, line, cx, top + 47, c[4]);
-        }
-        Component banner = banner();
-        if (banner != null) {
-            drawCentered(g, banner, cx, top + 59, c[3]);
+            MenuArt.textBand(g, font, status, cx, statusY, MenuArt.TEXT, 0x90000000);
         }
 
-        // content
-        g.fill(left + 8, contentTop - 3, right - 8, contentTop - 2, c[2] & 0x80FFFFFF);
-        g.enableScissor(left + 6, contentTop, right - 6, contentBottom);
-        int y = contentTop + 2 - scroll;
+        // conditions box
+        int x0 = left + 10;
+        int x1 = right - 10;
+        g.fill(x0, boxTop, x1, boxBottom, MenuArt.BOX[t]);
+        MenuArt.frame(g, x0, boxTop, x1, boxBottom, (MenuArt.BORDER[t] & 0x00FFFFFF) | 0xA0000000);
+        Component banner = banner();
+        int listTop = boxTop + 4;
+        if (banner != null) {
+            g.fill(x0 + 1, boxTop + 1, x1 - 1, boxTop + 13, 0x60000000);
+            g.drawCenteredString(font, banner, cx, boxTop + 3, accent());
+            listTop = boxTop + 16;
+        }
+        g.enableScissor(x0 + 1, listTop, x1 - 1, boxBottom - 1);
+        int y = listTop - scroll;
         for (Row row : rows) {
-            if (y > contentTop - ROW && y < contentBottom) {
-                int x = left + 12 + row.indent();
+            if (y > listTop - ROW && y < boxBottom) {
+                int x = x0 + 8 + row.indent();
                 if (!row.mark().isEmpty()) {
-                    g.drawString(font, row.mark(), x - 10, y, row.markColor(), false);
+                    g.drawString(font, row.mark(), x - 10, y, row.markColor(), true);
                 }
-                g.drawString(font, row.text(), x, y, row.color(), false);
+                g.drawString(font, row.text(), x, y, row.color(), true);
                 if (!row.right().isEmpty()) {
-                    g.drawString(font, row.right(), right - 14 - font.width(row.right()), y, row.color(), false);
+                    g.drawString(font, row.right(), x1 - 8 - font.width(row.right()), y, row.color(), true);
                 }
             }
             y += ROW;
         }
         g.disableScissor();
         if (maxScroll > 0) {
-            int trackH = contentBottom - contentTop;
+            int trackH = boxBottom - listTop;
             int barH = Math.max(12, trackH * trackH / (trackH + maxScroll));
-            int barY = contentTop + (trackH - barH) * scroll / maxScroll;
-            g.fill(right - 6, barY, right - 4, barY + barH, c[2]);
+            int barY = listTop + (trackH - barH) * scroll / maxScroll;
+            g.fill(x1 - 4, barY, x1 - 2, barY + barH, accent());
         }
 
         // slide dots
-        int dotsX = left + 10;
         for (int i = 0; i <= Tier.MAX; i++) {
-            int color = i == slide ? c[3] : (i <= data.tier ? c[5] : c[2] & 0x80FFFFFF);
-            g.fill(dotsX + i * 7, bottom - 14, dotsX + i * 7 + 4, bottom - 10, color);
+            int color = i == slide ? accent() : (i <= data.tier ? MenuArt.DIM : 0x80404040);
+            g.fill(left + 10 + i * 7, bottom - 13, left + 14 + i * 7, bottom - 9, 0xFF000000);
+            g.fill(left + 10 + i * 7, bottom - 14, left + 14 + i * 7, bottom - 10, color);
         }
 
+        MenuArt.signature(g, font, width, height);
         super.render(g, mouseX, mouseY, partialTick);
+    }
+
+    private String statusKey() {
+        if (slide == data.tier) {
+            return "paliers.menu.status_current";
+        } else if (slide < data.tier) {
+            return "paliers.menu.status_reached";
+        } else if (slide == data.tier + 1) {
+            return data.ready ? "paliers.menu.status_ready" : "paliers.menu.status_next";
+        }
+        return "paliers.menu.status_later";
     }
 
     private Component banner() {
@@ -290,23 +334,6 @@ public final class PaliersScreen extends Screen {
             case MenuPacket.MODE_PROMOTED -> Component.translatable("paliers.menu.banner_promoted");
             default -> null;
         };
-    }
-
-    private void drawCentered(GuiGraphics g, Component text, int cx, int y, int color) {
-        g.drawString(font, text, cx - font.width(text) / 2, y, color, slide != 0);
-    }
-
-    /** A filled disc (the moon grows and reddens with the tiers). */
-    private static void drawMoon(GuiGraphics g, int cx, int cy, int radius, int color) {
-        for (int dy = -radius; dy <= radius; dy++) {
-            int half = (int) Math.round(Math.sqrt((double) radius * radius - dy * dy));
-            g.fill(cx - half, cy + dy, cx + half + 1, cy + dy + 1, color);
-        }
-        // a darker crescent shadow on the right side
-        for (int dy = -radius; dy <= radius; dy++) {
-            int half = (int) Math.round(Math.sqrt((double) radius * radius - dy * dy));
-            g.fill(cx + half / 3, cy + dy, cx + half + 1, cy + dy + 1, 0x55000000);
-        }
     }
 
     static String dimensionKey(String dim) {
@@ -347,6 +374,13 @@ public final class PaliersScreen extends Screen {
         return super.keyPressed(keyCode, scanCode, modifiers);
     }
 
+    private void openHelp() {
+        keepOpenForHelp = true;
+        if (minecraft != null) {
+            minecraft.setScreen(new PaliersHelpScreen(data, slide));
+        }
+    }
+
     private void onReady() {
         if (!confirming) {
             confirming = true;
@@ -366,7 +400,8 @@ public final class PaliersScreen extends Screen {
 
     @Override
     public void removed() {
-        if (!actionSent) {
+        // going to the help page keeps the menu "open" for the server (End consent waits)
+        if (!actionSent && !keepOpenForHelp) {
             actionSent = true;
             Net.CHANNEL.sendToServer(new ActionPacket(ActionPacket.CLOSE));
         }
