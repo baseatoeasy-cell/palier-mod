@@ -155,6 +155,8 @@ public final class PaliersScreen extends Screen {
             finishRows();
             return;
         }
+        addStats(view, textWidth);
+        rows.add(new Row(FormattedCharSequence.EMPTY, MenuArt.TEXT, "", 0, "", 0));
         addWrapped(Component.translatable("paliers.change." + Tier.id(slide)), MenuArt.TEXT, textWidth);
         if (slide == data.tier) {
             addNextTierHint(textWidth);
@@ -200,6 +202,22 @@ public final class PaliersScreen extends Screen {
             addWrapped(Component.translatable(hint), accent(), textWidth);
         }
         finishRows();
+    }
+
+    /** Mob bonuses of the tier (from its lowest to its highest level), bosses and the skill cap. */
+    private void addStats(MenuPacket.TierView view, int textWidth) {
+        addWrapped(Component.translatable("paliers.menu.stats",
+                MenuArt.range(view.hpMin(), view.hpMax()), MenuArt.range(view.dmgMin(), view.dmgMax()),
+                MenuArt.range(view.resMin(), view.resMax())), accent(), textWidth);
+        if (view.bossBonus() > 0 || view.bossDamage() > 0 || view.bossRes() > 0) {
+            addWrapped(Component.translatable("paliers.menu.boss_stats", view.bossBonus(), view.bossDamage(), view.bossRes()),
+                    MenuArt.DIM, textWidth);
+        } else {
+            addWrapped(Component.translatable("paliers.menu.boss_none"), MenuArt.DIM, textWidth);
+        }
+        if (data.jlf) {
+            addWrapped(Component.translatable("paliers.menu.jlf_cap", view.jlfCap()), MenuArt.DIM, textWidth);
+        }
     }
 
     /** On the player's own tier: a word about the next one, and the arrow to see it. */
@@ -261,9 +279,6 @@ public final class PaliersScreen extends Screen {
 
             MutableComponent status = Component.translatable(statusKey());
             status.append("  •  ").append(Component.translatable("paliers.menu.levels", view.bandMin(), view.bandMax()));
-            if (view.bossBonus() > 0) {
-                status.append("  •  ").append(Component.translatable("paliers.menu.boss", view.bossBonus()));
-            }
             MenuArt.textBand(g, font, status, cx, statusY, MenuArt.TEXT, 0x90000000);
         }
 

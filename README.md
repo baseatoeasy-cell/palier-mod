@@ -20,12 +20,14 @@ Mod Forge 1.20.1 (Forge 47) du modpack **Behemoon** : la difficulté par paliers
 - **L'End** est la seule porte fermée : il s'ouvre quand toutes les autres conditions de Maître sont remplies ; tuer le dragon donne Maître.
 - **Lunes (Behemoth Moon)** : super lunes et Lune Béhémoth seulement si un joueur Expert ou plus est connecté ; pas d'apparitions autour des joueurs en dessous ; sceaux avancés bloqués. Behemoth Moon n'est pas modifié (le mod lit sa liste de lunes et la filtre, et tout se désactive tout seul si Behemoth Moon change).
 - **Majrusz's Progressive Difficulty** : le stade du joueur suit son palier (`/gamestage`).
+- **Résistance** : les mobs à niveau et les boss encaissent moins de dégâts selon le palier (après leur armure).
+- **Just Leveling Fork** : le palier plafonne les compétences (8 / 16 / 24 / 32 / 32) ; `/paliers jlf` ajoute les verrous de toutes les armes, armures et outils moddés à la config de JLF (niveau calculé d'après les stats ; les objets demandés par les conditions restent utilisables dès le palier d'avant).
 
 ## Config
 
 `config/paliers/paliers.json` (créé au premier lancement). Identifiants modifiables sans recompiler, expressions régulières acceptées.
 
-Commandes : `/paliers`, `/paliers menu`, `/paliers info <joueur>`, `/paliers set <joueur> <0-5>`, `/paliers verifier`, `/paliers candidats`, `/paliers reload`.
+Commandes : `/paliers`, `/paliers menu`, `/paliers info <joueur>`, `/paliers set <joueur> <0-5>`, `/paliers verifier`, `/paliers candidats`, `/paliers jlf`, `/paliers reload`.
 
 ## Compilation
 

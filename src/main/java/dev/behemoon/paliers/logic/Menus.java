@@ -45,9 +45,8 @@ public final class Menus {
         }
         packet.dimsVisited = visited;
         packet.dimsTotal = cfg.countedDimensions.size();
-        packet.healthPerLevel = (float) cfg.healthPerLevel;
-        packet.damagePerLevel = (float) cfg.damagePerLevel;
         packet.xpPerLevel = (float) cfg.xpPerLevel;
+        packet.jlf = cfg.jlfEnabled && dev.behemoon.paliers.compat.JustLeveling.loaded();
         packet.bossExtraPlayer = (float) cfg.bossPerExtraPlayer;
         packet.moonTier = cfg.moonRequiredTier;
         packet.bossRadius = cfg.bossRadius;
@@ -62,7 +61,12 @@ public final class Menus {
                     conds.add(Progression.view(p, c));
                 }
             }
-            packet.tiers.add(new MenuPacket.TierView(tier, locked, band[0], band[1], boss, conds));
+            packet.tiers.add(new MenuPacket.TierView(tier, locked, band[0], band[1], boss, conds,
+                    (float) cfg.health[tier][0], (float) cfg.health[tier][1],
+                    (float) cfg.damage[tier][0], (float) cfg.damage[tier][1],
+                    (float) cfg.resistance[tier][0], (float) cfg.resistance[tier][1],
+                    (int) Math.round(cfg.bossDamage[tier] * 100.0), (int) Math.round(cfg.bossResistance[tier] * 100.0),
+                    cfg.jlfCap(tier)));
         }
         return packet;
     }

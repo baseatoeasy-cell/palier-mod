@@ -43,6 +43,7 @@ import java.util.stream.Collectors;
  * /paliers set &lt;player&gt; &lt;0-5&gt;  (op) sets a tier
  * /paliers verifier            (op) ids of the config that match nothing in this pack
  * /paliers candidats           (op) strong mobs (150+ health) not treated as bosses
+ * /paliers jlf                 (op) adds every modded weapon / armor / tool to Just Leveling Fork's locks
  * /paliers reload              (op) reads config/paliers/paliers.json again
  */
 public final class PaliersCommand {
@@ -67,6 +68,7 @@ public final class PaliersCommand {
                                         .executes(PaliersCommand::set))))
                 .then(Commands.literal("verifier").requires(s -> s.hasPermission(2)).executes(ctx -> verify(ctx.getSource())))
                 .then(Commands.literal("candidats").requires(s -> s.hasPermission(2)).executes(ctx -> candidates(ctx.getSource())))
+                .then(Commands.literal("jlf").requires(s -> s.hasPermission(2)).executes(ctx -> jlf(ctx.getSource())))
                 .then(Commands.literal("reload").requires(s -> s.hasPermission(2)).executes(ctx -> {
                     String result = PaliersConfig.reload();
                     ctx.getSource().sendSuccess(() -> Component.translatable("paliers.cmd.reload", result), true);
@@ -87,6 +89,33 @@ public final class PaliersCommand {
         Progression.setTier(player, tier, true);
         ctx.getSource().sendSuccess(() -> Component.translatable("paliers.cmd.set", player.getDisplayName(), Tier.name(tier)), true);
         return 1;
+    }
+
+    // ------------------------------------------------------------------ Just Leveling
+
+    private static int jlf(CommandSourceStack source) {
+        dev.behemoon.paliers.compat.JustLeveling.Report report = dev.behemoon.paliers.compat.JustLeveling.generate();
+        if (!report.ok()) {
+            source.sendFailure(Component.translatable("paliers.cmd.jlf_error", report.error()));
+            return 0;
+        }
+        source.sendSuccess(() -> Component.translatable("paliers.cmd.jlf_done", report.added(), report.lowered())
+                .withStyle(ChatFormatting.GREEN), true);
+        StringBuilder levels = new StringBuilder();
+        report.byLevel().forEach((level, count) -> levels.append("  ").append(level).append(" : ").append(count));
+        source.sendSuccess(() -> Component.translatable("paliers.cmd.jlf_levels", levels.toString().trim())
+                .withStyle(ChatFormatting.GRAY), false);
+        StringBuilder aptitudes = new StringBuilder();
+        report.byAptitude().forEach((aptitude, count) -> aptitudes.append("  ").append(aptitude).append(" ").append(count));
+        source.sendSuccess(() -> Component.translatable("paliers.cmd.jlf_aptitudes", aptitudes.toString().trim())
+                .withStyle(ChatFormatting.GRAY), false);
+        if (report.listFile() != null) {
+            source.sendSuccess(() -> Component.translatable("paliers.cmd.jlf_list", "config/paliers/" + report.listFile().getFileName())
+                    .withStyle(ChatFormatting.GRAY), false);
+        }
+        source.sendSuccess(() -> Component.translatable(report.reloaded() ? "paliers.cmd.jlf_reloaded" : "paliers.cmd.jlf_restart")
+                .withStyle(ChatFormatting.YELLOW), false);
+        return report.added();
     }
 
     // ------------------------------------------------------------------ verifier

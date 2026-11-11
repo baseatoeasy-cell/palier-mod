@@ -6,6 +6,7 @@ import dev.behemoon.paliers.logic.MobLevels;
 import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
@@ -23,6 +24,7 @@ public enum LevelProvider implements IEntityComponentProvider, IServerDataProvid
     private static final String LEVEL = "paliersLevel";
     private static final String TIER = "paliersTier";
     private static final String BOSS = "paliersBoss";
+    private static final String RES = "paliersRes";
 
     @Override
     public ResourceLocation getUid() {
@@ -38,6 +40,10 @@ public enum LevelProvider implements IEntityComponentProvider, IServerDataProvid
             data.putInt(LEVEL, level);
             data.putInt(TIER, tags.getInt(MobLevels.TAG_TIER));
         }
+        float res = tags.getFloat(MobLevels.TAG_RESISTANCE);
+        if (res > 0) {
+            data.putInt(RES, Math.round(res * 100.0F));
+        }
         if (tags.contains(MobLevels.TAG_BOSS_BONUS)) {
             data.putInt(BOSS, tags.getInt(MobLevels.TAG_BOSS_BONUS));
             data.putInt(TIER, tags.getInt(MobLevels.TAG_BOSS));
@@ -51,15 +57,27 @@ public enum LevelProvider implements IEntityComponentProvider, IServerDataProvid
         int level = server.contains(LEVEL) ? server.getInt(LEVEL) : entity.getPersistentData().getInt(MobLevels.TAG_LEVEL);
         int tier = server.contains(TIER) ? server.getInt(TIER) : entity.getPersistentData().getInt(MobLevels.TAG_TIER);
         int color = Tier.COLORS[Tier.clamp(tier)];
+        int res = server.contains(RES) ? server.getInt(RES)
+                : Math.round(entity.getPersistentData().getFloat(MobLevels.TAG_RESISTANCE) * 100.0F);
         if (level > 0) {
-            tooltip.add(Component.translatable("paliers.jade.level", level)
-                    .withStyle(s -> s.withColor(TextColor.fromRgb(color))));
+            MutableComponent line = Component.translatable("paliers.jade.level", level)
+                    .withStyle(s -> s.withColor(TextColor.fromRgb(color)));
+            if (res > 0) {
+                line.append(Component.literal("  \u2022  ").withStyle(ChatFormatting.DARK_GRAY))
+                        .append(Component.translatable("paliers.jade.resistance", res).withStyle(ChatFormatting.GRAY));
+            }
+            tooltip.add(line);
         }
         if (server.contains(BOSS)) {
             int bonus = server.getInt(BOSS);
             TextColor bossColor = bonus > 0 ? TextColor.fromRgb(color) : TextColor.fromLegacyFormat(ChatFormatting.GRAY);
-            tooltip.add(Component.translatable(bonus > 0 ? "paliers.jade.boss" : "paliers.jade.boss_plain", bonus)
-                    .withStyle(s -> s.withColor(bossColor)));
+            MutableComponent line = Component.translatable(bonus > 0 ? "paliers.jade.boss" : "paliers.jade.boss_plain", bonus)
+                    .withStyle(s -> s.withColor(bossColor));
+            if (res > 0) {
+                line.append(Component.literal("  \u2022  ").withStyle(ChatFormatting.DARK_GRAY))
+                        .append(Component.translatable("paliers.jade.resistance", res).withStyle(ChatFormatting.GRAY));
+            }
+            tooltip.add(line);
         }
     }
 }

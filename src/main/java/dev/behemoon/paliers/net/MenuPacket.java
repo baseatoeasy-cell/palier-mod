@@ -31,7 +31,10 @@ public final class MenuPacket {
                            List<Detail> details) {
     }
 
-    public record TierView(int tier, boolean locked, int bandMin, int bandMax, int bossBonus, List<CondView> conds) {
+    /** Stats of a tier: bonuses at the lowest / highest level of the band (ratios), boss bonuses (percent). */
+    public record TierView(int tier, boolean locked, int bandMin, int bandMax, int bossBonus, List<CondView> conds,
+                           float hpMin, float hpMax, float dmgMin, float dmgMax, float resMin, float resMax,
+                           int bossDamage, int bossRes, int jlfCap) {
     }
 
     public int mode;
@@ -46,9 +49,9 @@ public final class MenuPacket {
     public int dimsVisited;
     public int dimsTotal;
     // numbers of the config, for the help page
-    public float healthPerLevel;
-    public float damagePerLevel;
     public float xpPerLevel;
+    /** Just Leveling Fork is present and capped by the tiers. */
+    public boolean jlf;
     public float bossExtraPlayer;
     public int moonTier;
     public int bossRadius;
@@ -65,9 +68,8 @@ public final class MenuPacket {
         buf.writeUtf(dimension);
         buf.writeVarInt(dimsVisited);
         buf.writeVarInt(dimsTotal);
-        buf.writeFloat(healthPerLevel);
-        buf.writeFloat(damagePerLevel);
         buf.writeFloat(xpPerLevel);
+        buf.writeBoolean(jlf);
         buf.writeFloat(bossExtraPlayer);
         buf.writeVarInt(moonTier);
         buf.writeVarInt(bossRadius);
@@ -79,6 +81,15 @@ public final class MenuPacket {
             buf.writeVarInt(t.bandMin());
             buf.writeVarInt(t.bandMax());
             buf.writeVarInt(t.bossBonus());
+            buf.writeFloat(t.hpMin());
+            buf.writeFloat(t.hpMax());
+            buf.writeFloat(t.dmgMin());
+            buf.writeFloat(t.dmgMax());
+            buf.writeFloat(t.resMin());
+            buf.writeFloat(t.resMax());
+            buf.writeVarInt(t.bossDamage());
+            buf.writeVarInt(t.bossRes());
+            buf.writeVarInt(t.jlfCap());
             buf.writeVarInt(t.conds().size());
             for (CondView c : t.conds()) {
                 buf.writeUtf(c.id());
@@ -112,9 +123,8 @@ public final class MenuPacket {
         p.dimension = buf.readUtf();
         p.dimsVisited = buf.readVarInt();
         p.dimsTotal = buf.readVarInt();
-        p.healthPerLevel = buf.readFloat();
-        p.damagePerLevel = buf.readFloat();
         p.xpPerLevel = buf.readFloat();
+        p.jlf = buf.readBoolean();
         p.bossExtraPlayer = buf.readFloat();
         p.moonTier = buf.readVarInt();
         p.bossRadius = buf.readVarInt();
@@ -126,6 +136,15 @@ public final class MenuPacket {
             int bandMin = buf.readVarInt();
             int bandMax = buf.readVarInt();
             int bossBonus = buf.readVarInt();
+            float hpMin = buf.readFloat();
+            float hpMax = buf.readFloat();
+            float dmgMin = buf.readFloat();
+            float dmgMax = buf.readFloat();
+            float resMin = buf.readFloat();
+            float resMax = buf.readFloat();
+            int bossDamage = buf.readVarInt();
+            int bossRes = buf.readVarInt();
+            int jlfCap = buf.readVarInt();
             int condCount = buf.readVarInt();
             List<CondView> conds = new ArrayList<>();
             for (int j = 0; j < condCount; j++) {
@@ -143,7 +162,8 @@ public final class MenuPacket {
                 }
                 conds.add(new CondView(id, key, fallback, cur, target, done, isFinal, details));
             }
-            p.tiers.add(new TierView(tier, locked, bandMin, bandMax, bossBonus, conds));
+            p.tiers.add(new TierView(tier, locked, bandMin, bandMax, bossBonus, conds,
+                    hpMin, hpMax, dmgMin, dmgMax, resMin, resMax, bossDamage, bossRes, jlfCap));
         }
         return p;
     }

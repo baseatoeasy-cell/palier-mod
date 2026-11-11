@@ -192,22 +192,14 @@ help_fr = [
   "Chaque joueur a son propre palier : Débutant, Aventurier, Expert, Maître, Légende... et un dernier, caché.\n"
   "• Chaque palier a ses conditions. Elles se remplissent dans l'ordre que tu veux, et tout ce que tu fais depuis le premier jour compte déjà.\n"
   "• Quand tout est rempli, le bouton « Je suis prêt » apparaît. Pas de retour en arrière : prends ton temps.\n"
-  "• Plus ton palier est haut, plus le monde est dangereux... et plus il rapporte (expérience, butin).\n"
+  "• Plus ton palier est haut, plus le monde est dangereux... et plus il rapporte (expérience, butin, compétences).\n"
   "• Touche %1$s : ce menu, à tout moment. Il s'ouvre aussi tout seul la première fois que tu arrives dans une dimension."),
  ("Le niveau des monstres",
-  "Chaque monstre hostile reçoit un niveau, tiré au hasard dans la tranche du palier du joueur le plus proche.\n"
-  "Par niveau au-dessus de 1 : +%1$s %% de vie, +%2$s %% de dégâts et +%3$s %% d'expérience.\n"
-  "• Le niveau s'affiche sous la vie du monstre quand tu le regardes (Jade).\n"
-  "• Les nains de Dwarf's Tyranny et les recrues ont aussi un niveau.\n"
-  "• Tes créatures apprivoisées et tes recrues prennent TON palier : elles montent en niveau avec toi, jamais avec celui d'un autre joueur.\n"
-  "• En multijoueur, un monstre prend le palier du joueur le plus proche : les niveaux se mélangent quand des joueurs de paliers différents jouent ensemble."),
+  "Chaque monstre hostile reçoit un niveau, tiré au hasard dans la tranche du palier du joueur le plus proche. Plus le niveau est haut dans la tranche, plus les bonus sont forts (du plus bas au plus haut niveau) :"),
  ("Les boss",
-  "Les boss n'ont pas de niveau : ils sont renforcés d'après le palier le plus haut présent à moins de %1$s blocs.\n"
-  "• Expert : +%2$s %% de vie et de dégâts.\n"
-  "• Maître : +%3$s %%.\n"
-  "• Légende : +%4$s %%.\n"
-  "• +%5$s %% de vie pour chaque joueur en plus.\n"
-  "• Sont concernés : le Wither, l'Ender Dragon, les boss de Cataclysm, de la Twilight Forest, de l'Aether, de BOMD, les dragons d'Ice and Fire et de Saint's Dragons, Mowzie's, Goety (Apôtre, Vizir), Alex's Caves, le roi squelette nain..."),
+  "Les boss n'ont pas de niveau : ils sont renforcés d'après le palier le plus haut présent à moins de %1$s blocs, avec +%2$s %% de vie pour chaque joueur en plus :"),
+ ("Compétences et équipement (Just Leveling)",
+  "Avec Just Leveling, tu dépenses ton expérience pour monter tes compétences (Force, Défense, Construction, Magie, Dextérité...). Armes, armures et outils, mods compris, demandent un niveau de compétence. Ton palier fixe le niveau maximum de chaque compétence :"),
  ("Les lunes",
   "• Débutant et Aventurier : seulement les lunes classiques (lune de sang, de la moisson, bleue).\n"
   "• À partir du palier %1$s : les super lunes et la Lune Béhémoth, à condition qu'au moins un joueur de ce palier ou plus soit connecté.\n"
@@ -216,7 +208,7 @@ help_fr = [
  ("La Lune Béhémoth",
   "• Rare : environ 6 %% de chance par nuit, et au moins 12 nuits entre deux. Impossible de dormir.\n"
   "• Seuls les monstres les plus redoutables apparaissent (Mutants, Born in Chaos, Mowzie's, Saint's Dragons...), aussi sous terre et sur l'eau.\n"
-  "• Les vagues : 5 vagues de 2 minutes. À chaque vague, les monstres gagnent +15 %% de stats et arrivent plus vite, avec un Ravageur du Béhémoth et 4 Traqueurs par joueur. Ces bonus s'ajoutent au niveau de palier.\n"
+  "• Les vagues : 5 vagues de 2 minutes. À chaque vague, les monstres gagnent +15 %% de stats et arrivent plus vite, avec un Ravageur du Béhémoth et 4 Traqueurs par joueur. Ces bonus s'ajoutent au niveau et à la résistance du palier.\n"
   "• Expérience ×2 pendant la lune.\n"
   "• Survis jusqu'à l'aube : c'est le Jour Heureux ! Célérité, vitesse et chance, récoltes et expérience ×2, aucun monstre hostile, soins à l'aube, armure réparée selon tes victimes, le Marchand du Jour Heureux et le Marchand de la Lune (éclats, sceaux)."),
  ("La difficulté de Majrusz",
@@ -246,22 +238,14 @@ help_en = [
   "Every player has their own tier: Beginner, Adventurer, Expert, Master, Legend... and a last, hidden one.\n"
   "• Each tier has its conditions. Meet them in any order: everything you did since day one already counts.\n"
   "• When everything is met, the \"I am ready\" button appears. There is no going back: take your time.\n"
-  "• The higher your tier, the more dangerous the world... and the more it pays (experience, loot).\n"
+  "• The higher your tier, the more dangerous the world... and the more it pays (experience, loot, skills).\n"
   "• Key %1$s: this menu, at any time. It also opens by itself the first time you arrive in a dimension."),
  ("Mob levels",
-  "Every hostile mob gets a level, drawn at random in the band of the nearest player's tier.\n"
-  "Per level above 1: +%1$s%% health, +%2$s%% damage and +%3$s%% experience.\n"
-  "• The level shows under the mob's health when you look at it (Jade).\n"
-  "• Dwarf's Tyranny dwarves and recruits have a level too.\n"
-  "• Your tamed creatures and recruits take YOUR tier: they level up with you, never with another player.\n"
-  "• In multiplayer, a mob takes the nearest player's tier: levels mix when players of different tiers play together."),
+  "Every hostile mob gets a level, drawn at random in the band of the nearest player's tier. The higher the level within the band, the stronger the bonuses (from the lowest to the highest level):"),
  ("Bosses",
-  "Bosses have no level: they are empowered by the highest tier present within %1$s blocks.\n"
-  "• Expert: +%2$s%% health and damage.\n"
-  "• Master: +%3$s%%.\n"
-  "• Legend: +%4$s%%.\n"
-  "• +%5$s%% health for each extra player.\n"
-  "• This covers the Wither, the Ender Dragon, the bosses of Cataclysm, the Twilight Forest, the Aether, BOMD, the Ice and Fire and Saint's Dragons dragons, Mowzie's, Goety (Apostle, Vizier), Alex's Caves, the skeleton dwarf king..."),
+  "Bosses have no level: they are empowered by the highest tier present within %1$s blocks, with +%2$s%% health for each extra player:"),
+ ("Skills and gear (Just Leveling)",
+  "With Just Leveling, you spend your experience to raise your skills (Strength, Defense, Building, Magic, Dexterity...). Weapons, armor and tools, modded ones included, require a skill level. Your tier sets the maximum level of every skill:"),
  ("Moons",
   "• Beginner and Adventurer: only the classic moons (blood, harvest, blue).\n"
   "• From the %1$s tier: the super moons and the Behemoth Moon, as long as at least one player of that tier or higher is online.\n"
@@ -270,7 +254,7 @@ help_en = [
  ("The Behemoth Moon",
   "• Rare: about 6%% per night, and at least 12 nights apart. No sleeping.\n"
   "• Only the most fearsome mobs spawn (Mutants, Born in Chaos, Mowzie's, Saint's Dragons...), underground and on the water too.\n"
-  "• Waves: 5 waves of 2 minutes. Each wave, mobs gain +15%% stats and come faster, with a Behemoth Ravager and 4 Stalkers per player. These bonuses add up with tier levels.\n"
+  "• Waves: 5 waves of 2 minutes. Each wave, mobs gain +15%% stats and come faster, with a Behemoth Ravager and 4 Stalkers per player. These bonuses add up with the tier's level and resistance.\n"
   "• Experience ×2 during the moon.\n"
   "• Survive until dawn: Happy Day! Haste, speed and luck, crops and experience ×2, no hostile mob, healing at dawn, armor repaired according to your kills, the Happy Day Merchant and the Moon Merchant (shards, seals)."),
  ("Majrusz's difficulty",
@@ -295,6 +279,56 @@ help_en = [
   "• /paliers: your progress in the chat.\n"
   "• JEI: R on an item for its recipe, U for its uses."),
 ]
+add("paliers.help.2.line", "(niv. %s-%s) : vie +%s %%, dégâts +%s %%, résistance %s %%",
+    "(lv. %s-%s): health +%s%%, damage +%s%%, resistance %s%%")
+add("paliers.help.2.more",
+    "• +%1$s %% d'expérience par niveau au-dessus de 1.\n"
+    "• La résistance réduit les dégâts que le monstre reçoit, après son armure.\n"
+    "• Le niveau et la résistance s'affichent sous la vie du monstre quand tu le regardes (Jade).\n"
+    "• Les nains de Dwarf's Tyranny et les recrues ont aussi un niveau.\n"
+    "• Tes créatures apprivoisées et tes recrues prennent TON palier : elles montent avec toi, jamais avec celui d'un autre joueur.\n"
+    "• En multijoueur, un monstre prend le palier du joueur le plus proche : les niveaux se mélangent quand des joueurs de paliers différents jouent ensemble.",
+    "• +%1$s%% experience per level above 1.\n"
+    "• Resistance reduces the damage the mob takes, after its armor.\n"
+    "• The level and the resistance show under the mob's health when you look at it (Jade).\n"
+    "• Dwarf's Tyranny dwarves and recruits have a level too.\n"
+    "• Your tamed creatures and recruits take YOUR tier: they level up with you, never with another player.\n"
+    "• In multiplayer, a mob takes the nearest player's tier: levels mix when players of different tiers play together.")
+add("paliers.help.3.line", "vie +%s %%, dégâts +%s %%, résistance %s %%", "health +%s%%, damage +%s%%, resistance %s%%")
+add("paliers.help.3.none", "pas de bonus", "no bonus")
+add("paliers.help.3.more",
+    "• Sont concernés : le Wither, l'Ender Dragon, les boss de Cataclysm, de la Twilight Forest, de l'Aether, de BOMD, les dragons d'Ice and Fire et de Saint's Dragons, Mowzie's, Goety (Apôtre, Vizir), Alex's Caves, le roi squelette nain...",
+    "• This covers the Wither, the Ender Dragon, the bosses of Cataclysm, the Twilight Forest, the Aether, BOMD, the Ice and Fire and Saint's Dragons dragons, Mowzie's, Goety (Apostle, Vizier), Alex's Caves, the skeleton dwarf king...")
+add("paliers.help.4.line", "niveau %s maximum", "level %s maximum")
+add("paliers.help.4.more",
+    "En pratique : fer en Débutant, diamant en Aventurier, Netherite en Expert, le reste à partir de Maître (même logique pour l'équipement des mods, selon ses stats).\n"
+    "• Tu peux garder un objet bloqué dans ton inventaire (il compte pour les conditions), mais pas l'équiper ni t'en servir.\n"
+    "• Les objets demandés par les conditions d'un palier sont utilisables dès le palier d'avant.\n"
+    "• Le niveau demandé s'affiche dans la description de l'objet.",
+    "In practice: iron as a Beginner, diamond as an Adventurer, Netherite as an Expert, the rest from Master (same logic for modded gear, by its stats).\n"
+    "• You can keep a locked item in your inventory (it counts for the conditions), but not equip or use it.\n"
+    "• The items a tier's conditions ask for are usable from the tier before.\n"
+    "• The required level shows in the item's tooltip.")
+add("paliers.help.4.absent", "Just Leveling Fork n'est pas installé.", "Just Leveling Fork is not installed.")
+
+# stats, Just Leveling
+add("paliers.menu.stats", "Monstres : vie +%s %%, dégâts +%s %%, résistance %s %%", "Mobs: health +%s%%, damage +%s%%, resistance %s%%")
+add("paliers.menu.boss_stats", "Boss : vie +%s %%, dégâts +%s %%, résistance %s %%", "Bosses: health +%s%%, damage +%s%%, resistance %s%%")
+add("paliers.menu.boss_none", "Boss : pas de bonus", "Bosses: no bonus")
+add("paliers.menu.jlf_cap", "Compétences (Just Leveling) : niveau %s maximum", "Skills (Just Leveling): level %s maximum")
+add("paliers.jade.resistance", "Résistance %s %%", "Resistance %s%%")
+add("paliers.msg.jlf_cap", "Ton palier %s limite tes compétences au niveau %s (%s).", "Your %s tier caps your skills at level %s (%s).")
+add("paliers.msg.jlf_cap_next", "Le palier %s permet d'aller jusqu'à %s.", "The %s tier allows up to %s.")
+add("paliers.cmd.jlf_error", "Just Leveling : %s", "Just Leveling: %s")
+add("paliers.cmd.jlf_done", "Just Leveling : %s objets moddés ajoutés aux verrous, %s exigences abaissées (objets demandés par les conditions).",
+    "Just Leveling: %s modded items added to the locks, %s requirements lowered (items asked for by the conditions).")
+add("paliers.cmd.jlf_levels", "Par niveau requis : %s", "By required level: %s")
+add("paliers.cmd.jlf_aptitudes", "Par compétence : %s", "By skill: %s")
+add("paliers.cmd.jlf_list", "Liste complète : %s (ancien fichier gardé : just_leveling_fork.lock_items.json.avant-paliers)",
+    "Full list: %s (old file kept: just_leveling_fork.lock_items.json.avant-paliers)")
+add("paliers.cmd.jlf_reloaded", "Verrous appliqués tout de suite. Reconnecte-toi pour les voir dans la description des objets.",
+    "Locks applied right away. Reconnect to see them in the item tooltips.")
+add("paliers.cmd.jlf_restart", "Redémarre le jeu ou le serveur pour appliquer les verrous.", "Restart the game or the server to apply the locks.")
 for i, ((tf, bf), (te, be)) in enumerate(zip(help_fr, help_en), start=1):
     add("paliers.help.%d.title" % i, tf, te)
     add("paliers.help.%d.body" % i, bf, be)

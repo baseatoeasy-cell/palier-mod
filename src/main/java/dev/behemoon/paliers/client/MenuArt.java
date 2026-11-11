@@ -104,6 +104,13 @@ final class MenuArt {
         g.drawString(font, text, width - font.width(text) - 5, height - 12, 0xB8C8C0D0, true);
     }
 
+    /** "12,5→35" (percent of a min/max ratio pair), or a single value when both are equal. */
+    static String range(float min, float max) {
+        String a = pct(min);
+        String b = pct(max);
+        return a.equals(b) ? a : a + "→" + b;
+    }
+
     /** Percent, French style (comma) when the game is in French. */
     static String pct(double ratio) {
         double value = Math.round(ratio * 1000.0) / 10.0;

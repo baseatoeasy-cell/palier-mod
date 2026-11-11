@@ -1,9 +1,12 @@
 package dev.behemoon.paliers;
 
 import com.mojang.logging.LogUtils;
+import dev.behemoon.paliers.compat.JustLeveling;
 import dev.behemoon.paliers.config.PaliersConfig;
 import dev.behemoon.paliers.net.Net;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.slf4j.Logger;
 
 /**
@@ -24,5 +27,11 @@ public final class Paliers {
     public Paliers() {
         Net.register();
         PaliersConfig.reload();
+        FMLJavaModLoadingContext.get().getModEventBus().addListener(this::setup);
+    }
+
+    private void setup(FMLCommonSetupEvent event) {
+        // after every mod's constructor: Just Leveling Fork has set up its own level-up hook by now
+        event.enqueueWork(JustLeveling::install);
     }
 }

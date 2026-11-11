@@ -8,6 +8,7 @@ import dev.behemoon.paliers.net.LevelPacket;
 import dev.behemoon.paliers.net.Net;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
@@ -24,6 +25,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.common.Tags;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.living.AnimalTameEvent;
+import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.event.entity.living.LivingExperienceDropEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
@@ -46,6 +48,10 @@ public final class MobLevels {
     public static final String TAG_DONE = "paliers.done";
     public static final String TAG_BOSS = "paliers.boss";
     public static final String TAG_BOSS_BONUS = "paliers.bossBonus";
+    /** Share of the damage taken that is ignored (0.1 = 10 %). */
+    public static final String TAG_RESISTANCE = "paliers.resistance";
+    /** Never more than this, whatever the config says. */
+    private static final float MAX_RESISTANCE = 0.8F;
 
     private static final UUID HEALTH_ID = UUID.fromString("5b0f8a4e-2d0b-4f3e-9b6a-6a1f0c7d3e01");
     private static final UUID DAMAGE_ID = UUID.fromString("5b0f8a4e-2d0b-4f3e-9b6a-6a1f0c7d3e02");
@@ -155,8 +161,9 @@ public final class MobLevels {
         int level = band[0] + mob.getRandom().nextInt(band[1] - band[0] + 1);
         CompoundTag data = mob.getPersistentData();
         float ratio = mob.getMaxHealth() > 0 ? mob.getHealth() / mob.getMaxHealth() : 1.0F;
-        setModifier(mob, Attributes.MAX_HEALTH, HEALTH_ID, (level - 1) * cfg.healthPerLevel);
-        setModifier(mob, Attributes.ATTACK_DAMAGE, DAMAGE_ID, (level - 1) * cfg.damagePerLevel);
+        setModifier(mob, Attributes.MAX_HEALTH, HEALTH_ID, cfg.atLevel(cfg.health, tier, level));
+        setModifier(mob, Attributes.ATTACK_DAMAGE, DAMAGE_ID, cfg.atLevel(cfg.damage, tier, level));
+        data.putFloat(TAG_RESISTANCE, (float) cfg.atLevel(cfg.resistance, tier, level));
         mob.setHealth(Math.max(1.0F, (fresh ? 1.0F : ratio) * mob.getMaxHealth()));
         data.putInt(TAG_LEVEL, level);
         data.putInt(TAG_TIER, tier);
@@ -192,6 +199,7 @@ public final class MobLevels {
         mob.setHealth(mob.getMaxHealth());
         mob.getPersistentData().putInt(TAG_BOSS, highest);
         mob.getPersistentData().putInt(TAG_BOSS_BONUS, (int) Math.round(health * 100.0));
+        mob.getPersistentData().putFloat(TAG_RESISTANCE, (float) cfg.bossResistance[highest]);
     }
 
     private static void setModifier(LivingEntity entity, Attribute attribute, UUID id, double amount) {
@@ -243,6 +251,22 @@ public final class MobLevels {
                 }
             }
         }
+    }
+
+    // ------------------------------------------------------------------ resistance
+
+    /** Leveled mobs and bosses ignore part of the damage they take (after their armor). */
+    @SubscribeEvent(priority = EventPriority.LOW)
+    public static void onDamage(LivingDamageEvent event) {
+        LivingEntity entity = event.getEntity();
+        if (entity.level().isClientSide() || entity instanceof Player) {
+            return;
+        }
+        float resistance = entity.getPersistentData().getFloat(TAG_RESISTANCE);
+        if (resistance <= 0.0F || event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            return;
+        }
+        event.setAmount(event.getAmount() * (1.0F - Math.min(MAX_RESISTANCE, resistance)));
     }
 
     // ------------------------------------------------------------------ experience and display

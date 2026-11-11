@@ -17,7 +17,7 @@ import java.util.List;
 public final class PaliersHelpScreen extends Screen {
 
     private static final int ROW = 11;
-    private static final int SECTIONS = 9;
+    private static final int SECTIONS = 10;
 
     private record Row(FormattedCharSequence text, int color, boolean header) {
     }
@@ -70,10 +70,33 @@ public final class PaliersHelpScreen extends Screen {
                 rows.add(new Row(FormattedCharSequence.EMPTY, MenuArt.TEXT, false));
             }
             rows.add(new Row(Component.translatable("paliers.help." + i + ".title").getVisualOrderText(), accent, true));
-            if (i == 2) {
-                addParagraphs(bandsLine(), MenuArt.DIM, width);
-            }
             addParagraphs(body(i), MenuArt.TEXT, width);
+            switch (i) {
+                case 2 -> {
+                    for (Component line : levelLines()) {
+                        addParagraphs(line, MenuArt.DIM, width);
+                    }
+                    addParagraphs(Component.translatable("paliers.help.2.more", MenuArt.pct(data.xpPerLevel)), MenuArt.TEXT, width);
+                }
+                case 3 -> {
+                    for (Component line : bossLines()) {
+                        addParagraphs(line, MenuArt.DIM, width);
+                    }
+                    addParagraphs(Component.translatable("paliers.help.3.more"), MenuArt.TEXT, width);
+                }
+                case 4 -> {
+                    if (data.jlf) {
+                        for (Component line : capLines()) {
+                            addParagraphs(line, MenuArt.DIM, width);
+                        }
+                        addParagraphs(Component.translatable("paliers.help.4.more"), MenuArt.TEXT, width);
+                    } else {
+                        addParagraphs(Component.translatable("paliers.help.4.absent"), MenuArt.DIM, width);
+                    }
+                }
+                default -> {
+                }
+            }
         }
         maxScroll = Math.max(0, rows.size() * ROW + 6 - (boxBottom - boxTop));
     }
@@ -83,41 +106,54 @@ public final class PaliersHelpScreen extends Screen {
         String key = "paliers.help." + i + ".body";
         return switch (i) {
             case 1 -> Component.translatable(key, Component.keybind("key.paliers.open"));
-            case 2 -> Component.translatable(key, MenuArt.pct(data.healthPerLevel), MenuArt.pct(data.damagePerLevel),
-                    MenuArt.pct(data.xpPerLevel));
-            case 3 -> Component.translatable(key, data.bossRadius, bossBonus(Tier.EXPERT), bossBonus(Tier.MAITRE),
-                    bossBonus(Tier.LEGENDE), MenuArt.pct(data.bossExtraPlayer));
-            case 4 -> Component.translatable(key, Tier.name(data.moonTier));
-            case 7 -> Component.translatable(key, Tier.name(data.endTier), data.endRadius);
-            case 8 -> Component.translatable(key, data.bossRadius);
+            case 3 -> Component.translatable(key, data.bossRadius, MenuArt.pct(data.bossExtraPlayer));
+            case 5 -> Component.translatable(key, Tier.name(data.moonTier));
+            case 8 -> Component.translatable(key, Tier.name(data.endTier), data.endRadius);
+            case 9 -> Component.translatable(key, data.bossRadius);
             default -> Component.translatable(key);
         };
     }
 
-    private int bossBonus(int tier) {
+    private List<MenuPacket.TierView> shownTiers() {
+        List<MenuPacket.TierView> out = new ArrayList<>();
         for (MenuPacket.TierView view : data.tiers) {
-            if (view.tier() == tier) {
-                return view.bossBonus();
+            if (!view.locked() && view.tier() <= Tier.LEGENDE) {
+                out.add(view);
             }
         }
-        return 0;
+        return out;
     }
 
-    /** "Beginner 1-5 · Adventurer 6-15 · ..." */
-    private Component bandsLine() {
-        MutableComponent line = Component.empty();
-        boolean first = true;
-        for (MenuPacket.TierView view : data.tiers) {
-            if (view.locked() || view.tier() > Tier.LEGENDE) {
-                continue;
-            }
-            if (!first) {
-                line.append("  •  ");
-            }
-            first = false;
-            line.append(Tier.name(view.tier())).append(" " + view.bandMin() + "-" + view.bandMax());
+    /** "Débutant (niv. 1-5) : vie +0→10 %, dégâts +0→6 %, résistance 0 %" */
+    private List<Component> levelLines() {
+        List<Component> out = new ArrayList<>();
+        for (MenuPacket.TierView v : shownTiers()) {
+            out.add(Component.literal("\u2022 ").append(Tier.name(v.tier())).append(" ")
+                    .append(Component.translatable("paliers.help.2.line", v.bandMin(), v.bandMax(),
+                            MenuArt.range(v.hpMin(), v.hpMax()), MenuArt.range(v.dmgMin(), v.dmgMax()),
+                            MenuArt.range(v.resMin(), v.resMax()))));
         }
-        return line;
+        return out;
+    }
+
+    private List<Component> bossLines() {
+        List<Component> out = new ArrayList<>();
+        for (MenuPacket.TierView v : shownTiers()) {
+            Component text = v.bossBonus() > 0 || v.bossDamage() > 0 || v.bossRes() > 0
+                    ? Component.translatable("paliers.help.3.line", v.bossBonus(), v.bossDamage(), v.bossRes())
+                    : Component.translatable("paliers.help.3.none");
+            out.add(Component.literal("\u2022 ").append(Tier.name(v.tier())).append(" : ").append(text));
+        }
+        return out;
+    }
+
+    private List<Component> capLines() {
+        List<Component> out = new ArrayList<>();
+        for (MenuPacket.TierView v : shownTiers()) {
+            out.add(Component.literal("\u2022 ").append(Tier.name(v.tier())).append(" : ")
+                    .append(Component.translatable("paliers.help.4.line", v.jlfCap())));
+        }
+        return out;
     }
 
     /** Splits on "\n" (paragraphs) then wraps each paragraph. */

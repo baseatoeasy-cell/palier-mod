@@ -25,6 +25,8 @@ import java.util.Map;
 public final class PaliersConfig {
 
     private static final String DEFAULT_RESOURCE = "/paliers/default_config.json";
+    /** Bumped when the defaults change in a way old files must follow (the old file is backed up). */
+    private static final int CONFIG_VERSION = 2;
     private static volatile PaliersConfig current = null;
 
     // ------------------------------------------------------------------ values
@@ -32,8 +34,10 @@ public final class PaliersConfig {
     public final String[] majruszStages = {"normal", "adventurer", "expert", "master", "legend", "legend"};
 
     public final int[][] bands = {{1, 5}, {6, 15}, {16, 20}, {21, 30}, {31, 40}, {31, 40}};
-    public double healthPerLevel = 0.025;
-    public double damagePerLevel = 0.015;
+    /** Bonus at the lowest and highest level of each tier's band: [tier][0 = min, 1 = max]. */
+    public final double[][] health = {{0, 0.10}, {0.125, 0.35}, {0.375, 0.475}, {0.50, 0.725}, {0.75, 0.975}, {0.75, 0.975}};
+    public final double[][] damage = {{0, 0.06}, {0.075, 0.21}, {0.225, 0.285}, {0.30, 0.435}, {0.45, 0.585}, {0.45, 0.585}};
+    public final double[][] resistance = {{0, 0}, {0, 0.05}, {0.05, 0.10}, {0.10, 0.20}, {0.20, 0.30}, {0.20, 0.30}};
     public double xpPerLevel = 0.03;
     public int playerRadius = 128;
     public PatternList extraEntities = PatternList.EMPTY;
@@ -42,6 +46,7 @@ public final class PaliersConfig {
 
     public final double[] bossHealth = {0, 0, 0.15, 0.30, 0.80, 0.80};
     public final double[] bossDamage = {0, 0, 0.15, 0.30, 0.80, 0.80};
+    public final double[] bossResistance = {0, 0, 0.05, 0.10, 0.20, 0.20};
     public double bossPerExtraPlayer = 0.25;
     public int bossRadius = 128;
     public boolean bossUseForgeTag = true;
@@ -55,6 +60,9 @@ public final class PaliersConfig {
     public final List<String> countedDimensions = new ArrayList<>();
     public PatternList excludedDimensions = PatternList.EMPTY;
     public boolean newDimensionMenu = true;
+
+    public boolean jlfEnabled = true;
+    public final int[] jlfCap = {8, 16, 24, 32, 32, 32};
 
     public int readyPromptMinutes = 20;
     public int menuDelayTicks = 40;
@@ -109,7 +117,22 @@ public final class PaliersConfig {
                 }
             }
             user = parse(Files.readString(path, StandardCharsets.UTF_8));
-            message = "ok";
+            int version = user.has("config_version") ? user.get("config_version").getAsInt() : 1;
+            if (version < CONFIG_VERSION) {
+                Path backup = path.resolveSibling("paliers.v" + version + ".json.bak");
+                Files.copy(path, backup, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                try (InputStream in = Paliers.class.getResourceAsStream(DEFAULT_RESOURCE)) {
+                    if (in != null) {
+                        Files.write(path, in.readAllBytes());
+                    }
+                }
+                Paliers.LOGGER.warn("[Paliers] {} was from an older version: replaced by the new defaults (old file kept as {})",
+                        path, backup.getFileName());
+                user = parse(Files.readString(path, StandardCharsets.UTF_8));
+                message = "updated to version " + CONFIG_VERSION + " (old file: " + backup.getFileName() + ")";
+            } else {
+                message = "ok";
+            }
         } catch (Exception e) {
             Paliers.LOGGER.error("[Paliers] Could not read {} - using the defaults", path, e);
             message = e.getClass().getSimpleName() + ": " + e.getMessage();
@@ -188,8 +211,15 @@ public final class PaliersConfig {
                 bands[i] = new int[]{min, max};
             }
         }
-        healthPerLevel = Cond.dbl(levels, "health_per_level", healthPerLevel);
-        damagePerLevel = Cond.dbl(levels, "damage_per_level", damagePerLevel);
+        JsonArray stats = Cond.array(levels, "stats");
+        if (stats != null) {
+            for (int i = 0; i < Math.min(stats.size(), health.length); i++) {
+                JsonObject st = stats.get(i).getAsJsonObject();
+                readRange(Cond.array(st, "health"), health[i]);
+                readRange(Cond.array(st, "damage"), damage[i]);
+                readRange(Cond.array(st, "resistance"), resistance[i]);
+            }
+        }
         xpPerLevel = Cond.dbl(levels, "xp_per_level", xpPerLevel);
         playerRadius = Cond.integer(levels, "player_radius", playerRadius);
         extraEntities = new PatternList(Cond.strings(levels, "extra_entities"));
@@ -199,6 +229,7 @@ public final class PaliersConfig {
         JsonObject bosses = obj(json, "bosses");
         readDoubles(Cond.array(bosses, "health_bonus"), bossHealth);
         readDoubles(Cond.array(bosses, "damage_bonus"), bossDamage);
+        readDoubles(Cond.array(bosses, "resistance"), bossResistance);
         bossPerExtraPlayer = Cond.dbl(bosses, "per_extra_player_health", bossPerExtraPlayer);
         bossRadius = Cond.integer(bosses, "radius", bossRadius);
         bossUseForgeTag = Cond.bool(bosses, "use_forge_bosses_tag", bossUseForgeTag);
@@ -214,6 +245,15 @@ public final class PaliersConfig {
         countedDimensions.addAll(Cond.strings(dims, "counted"));
         excludedDimensions = new PatternList(Cond.strings(dims, "excluded"));
         newDimensionMenu = Cond.bool(dims, "new_dimension_menu", newDimensionMenu);
+
+        JsonObject jlf = obj(json, "just_leveling");
+        jlfEnabled = Cond.bool(jlf, "enabled", jlfEnabled);
+        JsonArray caps = Cond.array(jlf, "aptitude_cap");
+        if (caps != null) {
+            for (int i = 0; i < Math.min(caps.size(), jlfCap.length); i++) {
+                jlfCap[i] = Math.max(1, caps.get(i).getAsInt());
+            }
+        }
 
         JsonObject menu = obj(json, "menu");
         readyPromptMinutes = Math.max(0, Cond.integer(menu, "ready_prompt_minutes", readyPromptMinutes));
@@ -262,6 +302,14 @@ public final class PaliersConfig {
         return json.has(key) && json.get(key).isJsonObject() ? json.getAsJsonObject(key) : new JsonObject();
     }
 
+    private static void readRange(JsonArray arr, double[] into) {
+        if (arr == null || arr.size() == 0) {
+            return;
+        }
+        into[0] = arr.get(0).getAsDouble();
+        into[1] = arr.size() > 1 ? arr.get(1).getAsDouble() : into[0];
+    }
+
     private static void readDoubles(JsonArray arr, double[] into) {
         if (arr == null) {
             return;
@@ -275,6 +323,22 @@ public final class PaliersConfig {
 
     public int[] band(int tier) {
         return bands[Tier.clamp(tier)];
+    }
+
+    /** Value of a [min, max] range at a level of the tier's band (linear). */
+    public double atLevel(double[][] table, int tier, int level) {
+        int t = Tier.clamp(tier);
+        int[] band = band(t);
+        double[] range = table[t];
+        if (band[1] <= band[0]) {
+            return range[1];
+        }
+        double f = Math.max(0, Math.min(1, (level - band[0]) / (double) (band[1] - band[0])));
+        return range[0] + (range[1] - range[0]) * f;
+    }
+
+    public int jlfCap(int tier) {
+        return jlfCap[Tier.clamp(tier)];
     }
 
     public String majruszStage(int tier) {
