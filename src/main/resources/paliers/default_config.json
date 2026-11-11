@@ -1,0 +1,181 @@
+{
+  "_info": [
+    "Behemoon : Paliers - configuration (config/paliers/paliers.json).",
+    "Supprime ce fichier pour retrouver les valeurs par defaut. /paliers reload relit le fichier sans redemarrer.",
+    "Les identifiants acceptent les expressions regulieres (ex : \"cataclysm:.*\"). /paliers verifier liste ceux qui ne trouvent rien.",
+    "Index des paliers : 0 Debutant, 1 Aventurier, 2 Expert, 3 Maitre, 4 Legende, 5 Mystere."
+  ],
+
+  "majrusz_stages": ["normal", "adventurer", "expert", "master", "legend", "legend"],
+
+  "levels": {
+    "bands": [[1, 5], [6, 15], [16, 20], [21, 30], [31, 40], [31, 40]],
+    "health_per_level": 0.025,
+    "damage_per_level": 0.015,
+    "xp_per_level": 0.03,
+    "player_radius": 128,
+    "extra_entities": [
+      "recruits:.*",
+      "recruitsvillages:.*",
+      "dwarfs_tyranny:.*",
+      ".*:.*dwarf.*"
+    ],
+    "excluded_entities": [
+      "minecraft:armor_stand"
+    ],
+    "owned_follow_owner": true
+  },
+
+  "bosses": {
+    "health_bonus": [0.0, 0.0, 0.15, 0.30, 0.80, 0.80],
+    "damage_bonus": [0.0, 0.0, 0.15, 0.30, 0.80, 0.80],
+    "per_extra_player_health": 0.25,
+    "radius": 128,
+    "use_forge_bosses_tag": true,
+    "persistent_tags": ["apoth.boss"],
+    "entities": [
+      "minecraft:(ender_dragon|wither|warden|elder_guardian)",
+      "cataclysm:(ignis|netherite_monstrosity|ender_guardian|the_harbinger|the_leviathan|ancient_remnant|maledictus|scylla)",
+      "twilightforest:(naga|lich|minoshroom|hydra|knight_phantom|ur_ghast|alpha_yeti|snow_queen)",
+      "aether:(slider|valkyrie_queen|sun_spirit)",
+      "bosses_of_mass_destruction:(lich|obsidilith|gauntlet|void_blossom)",
+      "iceandfire:(fire_dragon|ice_dragon|lightning_dragon|cyclops|gorgon|hydra|sea_serpent)",
+      "saintsdragons:(ignivorus|raevyx|nulljaw)",
+      "mowziesmobs:(frostmaw|ferrous_wroughtnaut|umvuthi|sculptor)",
+      "irons_spellbooks:dead_king",
+      "ars_nouveau:wilden_boss",
+      "born_in_chaos_v1:(lifestealer_true_form|supreme_bonescaller|krampus|sir_pumpkinhead)",
+      "aquamirae:captain_cornelia",
+      "undergarden:forgotten_guardian",
+      "eternal_starlight:(the_gatekeeper|starlight_golem|lunar_monstrosity|tangled_hatred)",
+      "goety:(apostle|vizier|hostile_redstone_monstrosity)",
+      "alexscaves:(tremorzilla|luxtructosaurus)",
+      ".*:skeleton_dwarf_king"
+    ]
+  },
+
+  "moons": {
+    "required_palier": 2,
+    "advanced_moons": [
+      "enhancedcelestials:super_.*",
+      "behemothmoon:behemoth_moon"
+    ],
+    "advanced_seals": [
+      "behemothmoon:seal_super_.*",
+      "behemothmoon:seal_behemoth_moon"
+    ]
+  },
+
+  "dimensions": {
+    "counted": [
+      "minecraft:the_nether",
+      "minecraft:the_end",
+      "aether:the_aether",
+      "twilightforest:twilight_forest",
+      "undergarden:undergarden",
+      "the_bumblezone:the_bumblezone",
+      "deeperdarker:otherside",
+      "eternal_starlight:starlight",
+      "prehistoricfauna:triassic",
+      "prehistoricfauna:jurassic",
+      "prehistoricfauna:cretaceous"
+    ],
+    "excluded": [
+      "minecraft:overworld",
+      "ae2:spatial_storage",
+      "irons_spellbooks:pocket_dimension",
+      "flying_stuff:.*"
+    ],
+    "new_dimension_menu": true
+  },
+
+  "menu": {
+    "ready_prompt_minutes": 20,
+    "menu_delay_ticks": 40
+  },
+
+  "end_door": {
+    "dimension": "minecraft:the_end",
+    "palier": 3,
+    "final_radius": 192
+  },
+
+  "paliers": [
+    {
+      "palier": 1,
+      "conditions": [
+        { "id": "aventurier_armure", "type": "armor", "min_defense": [2, 6, 5, 2] },
+        { "id": "aventurier_monstres", "type": "kills", "count": 100 },
+        { "id": "aventurier_sac", "type": "items", "sets": [["sophisticatedbackpacks:(.*_)?backpack"]] },
+        { "id": "aventurier_grotte", "type": "biome", "patterns": ["alexscaves:.*"] },
+        { "id": "aventurier_dimension", "type": "dimensions", "count": 1 }
+      ]
+    },
+    {
+      "palier": 2,
+      "conditions": [
+        { "id": "expert_dimensions", "type": "dimensions", "count": 4, "required": ["minecraft:the_nether", "deeperdarker:otherside"] },
+        { "id": "expert_armure", "type": "armor", "min_defense": [3, 8, 6, 3] },
+        { "id": "expert_enchante", "type": "enchanted", "categories": ["helmet", "chestplate", "leggings", "boots", "sword", "pickaxe"] },
+        { "id": "expert_avion", "type": "items", "sets": [
+          ["immersive_aircraft:(airship|cargo_airship|warship|biplane|gyrodyne|quadrocopter|bamboo_hopper)"],
+          ["man_of_many_planes:(scarlet_biplane|economy_plane)"]
+        ] },
+        { "id": "expert_rottweiler", "type": "tamed", "patterns": ["rottweilercompanions:.*"], "count": 1 },
+        { "id": "expert_peche", "type": "fished", "per_dimension": { "minecraft:overworld": 50, "minecraft:the_nether": 10 } },
+        { "id": "expert_monstres", "type": "kills", "count": 500 },
+        { "id": "expert_golem", "type": "golem", "entity": "golems:golem", "materials": ["golems:gold"], "radius": 16 }
+      ]
+    },
+    {
+      "palier": 3,
+      "conditions": [
+        { "id": "maitre_netherite", "type": "items", "sets": [["minecraft:netherite_helmet", "minecraft:netherite_chestplate", "minecraft:netherite_leggings", "minecraft:netherite_boots"]] },
+        { "id": "maitre_imperium", "type": "items", "sets": [["mysticalagriculture:imperium_helmet", "mysticalagriculture:imperium_chestplate", "mysticalagriculture:imperium_leggings", "mysticalagriculture:imperium_boots"]] },
+        { "id": "maitre_masque", "type": "items", "sets": [["samurai_dynasty:kitsune_mask"], ["samurai_dynasty:oni_mask"]] },
+        { "id": "maitre_lune", "type": "advancement", "advancement": "behemothmoon:survived_behemoth_moon" },
+        { "id": "maitre_monstres", "type": "kills", "count": 1000 },
+        { "id": "maitre_villageois", "type": "villager_master" },
+        { "id": "maitre_golem", "type": "golem", "entity": "golems:golem", "materials": ["golems:diamond"], "radius": 16 },
+        { "id": "maitre_cristal", "type": "items", "sets": [["powah:crystal_spirited"]] },
+        { "id": "maitre_abeilles", "type": "bred", "patterns": ["productivebees:.*"], "count": 2 },
+        { "id": "maitre_raid", "type": "advancement", "advancement": "minecraft:adventure/hero_of_the_village" },
+        { "id": "maitre_eolienne", "type": "items", "sets": [["mekanismgenerators:wind_generator"]] },
+        { "id": "maitre_dragon", "type": "kill", "patterns": ["minecraft:ender_dragon"], "count": 1, "final": true }
+      ]
+    },
+    {
+      "palier": 4,
+      "conditions": [
+        { "id": "legende_wither", "type": "kill", "patterns": ["minecraft:wither"], "count": 1 },
+        { "id": "legende_cataclysm", "type": "kill", "patterns": ["cataclysm:(ignis|netherite_monstrosity|ender_guardian|the_harbinger|the_leviathan|ancient_remnant|maledictus|scylla)"], "count": 1 },
+        { "id": "legende_bomd", "type": "kill", "patterns": ["bosses_of_mass_destruction:(lich|obsidilith|gauntlet|void_blossom)"], "count": 1 },
+        { "id": "legende_dimensions", "type": "dimensions", "all": true },
+        { "id": "legende_phare", "type": "items", "sets": [["behemothmoon:meteor_beacon"]] },
+        { "id": "legende_behemoth", "type": "items", "sets": [["behemothmoon:behemoth_(helmet|chestplate|leggings|boots)"]] },
+        { "id": "legende_golem", "type": "golem", "entity": "golems:golem", "materials": ["golems:netherite"], "radius": 16 },
+        { "id": "legende_supremium", "type": "items", "sets": [["mysticalagriculture:supremium_(essence|ingot)"]] },
+        { "id": "legende_monstres", "type": "kills", "count": 2000 },
+        { "id": "legende_dragon_iaf", "type": "kill", "patterns": ["iceandfire:(fire_dragon|ice_dragon|lightning_dragon)"], "count": 1 },
+        { "id": "legende_dragon_saint", "type": "kill", "patterns": ["saintsdragons:(ignivorus|raevyx|nulljaw|cindervane|volitans)"], "count": 1 },
+        { "id": "legende_hydre", "type": "kill", "patterns": ["twilightforest:hydra"], "count": 1 },
+        { "id": "legende_camera", "type": "items", "sets": [["securitycraft:security_camera"]] },
+        { "id": "legende_ars", "type": "items", "sets": [
+          ["ars_nouveau:sorcerer_hood", "ars_nouveau:sorcerer_robes", "ars_nouveau:sorcerer_leggings", "ars_nouveau:sorcerer_boots"],
+          ["ars_nouveau:arcanist_hood", "ars_nouveau:arcanist_robes", "ars_nouveau:arcanist_leggings", "ars_nouveau:arcanist_boots"],
+          ["ars_nouveau:battlemage_hood", "ars_nouveau:battlemage_robes", "ars_nouveau:battlemage_leggings", "ars_nouveau:battlemage_boots"]
+        ] },
+        { "id": "legende_me", "type": "placed", "groups": [
+          ["ae2:drive"],
+          ["ae2:(terminal|crafting_terminal)"],
+          ["ae2:(energy_acceptor|cable_energy_acceptor)"]
+        ] }
+      ]
+    },
+    {
+      "palier": 5,
+      "locked": true,
+      "conditions": []
+    }
+  ]
+}

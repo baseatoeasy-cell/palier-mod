@@ -1,0 +1,236 @@
+package dev.behemoon.paliers.command;
+
+import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import dev.behemoon.paliers.Tier;
+import dev.behemoon.paliers.config.Cond;
+import dev.behemoon.paliers.config.PaliersConfig;
+import dev.behemoon.paliers.config.PatternList;
+import dev.behemoon.paliers.logic.Menus;
+import dev.behemoon.paliers.logic.MobLevels;
+import dev.behemoon.paliers.logic.Progression;
+import dev.behemoon.paliers.net.MenuPacket;
+import net.minecraft.ChatFormatting;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.attributes.DefaultAttributes;
+import net.minecraft.world.level.Level;
+import net.minecraftforge.registries.ForgeRegistries;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
+
+/**
+ * /paliers                     your tier and what the next one asks
+ * /paliers menu                opens the tier menu
+ * /paliers info &lt;player&gt;       (op) another player's tier
+ * /paliers set &lt;player&gt; &lt;0-5&gt;  (op) sets a tier
+ * /paliers verifier            (op) ids of the config that match nothing in this pack
+ * /paliers candidats           (op) strong mobs (150+ health) not treated as bosses
+ * /paliers reload              (op) reads config/paliers/paliers.json again
+ */
+public final class PaliersCommand {
+
+    private PaliersCommand() {
+    }
+
+    public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
+        dispatcher.register(Commands.literal("paliers")
+                .executes(ctx -> info(ctx.getSource(), ctx.getSource().getPlayerOrException()))
+                .then(Commands.literal("menu").executes(ctx -> {
+                    Menus.send(ctx.getSource().getPlayerOrException(), MenuPacket.MODE_VIEW, "");
+                    return 1;
+                }))
+                .then(Commands.literal("info")
+                        .executes(ctx -> info(ctx.getSource(), ctx.getSource().getPlayerOrException()))
+                        .then(Commands.argument("player", EntityArgument.player()).requires(s -> s.hasPermission(2))
+                                .executes(ctx -> info(ctx.getSource(), EntityArgument.getPlayer(ctx, "player")))))
+                .then(Commands.literal("set").requires(s -> s.hasPermission(2))
+                        .then(Commands.argument("player", EntityArgument.player())
+                                .then(Commands.argument("palier", IntegerArgumentType.integer(0, Tier.MAX))
+                                        .executes(PaliersCommand::set))))
+                .then(Commands.literal("verifier").requires(s -> s.hasPermission(2)).executes(ctx -> verify(ctx.getSource())))
+                .then(Commands.literal("candidats").requires(s -> s.hasPermission(2)).executes(ctx -> candidates(ctx.getSource())))
+                .then(Commands.literal("reload").requires(s -> s.hasPermission(2)).executes(ctx -> {
+                    String result = PaliersConfig.reload();
+                    ctx.getSource().sendSuccess(() -> Component.translatable("paliers.cmd.reload", result), true);
+                    return 1;
+                })));
+    }
+
+    private static int info(CommandSourceStack source, ServerPlayer player) {
+        for (Component line : Progression.describe(player)) {
+            source.sendSuccess(() -> line, false);
+        }
+        return 1;
+    }
+
+    private static int set(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
+        ServerPlayer player = EntityArgument.getPlayer(ctx, "player");
+        int tier = IntegerArgumentType.getInteger(ctx, "palier");
+        Progression.setTier(player, tier, true);
+        ctx.getSource().sendSuccess(() -> Component.translatable("paliers.cmd.set", player.getDisplayName(), Tier.name(tier)), true);
+        return 1;
+    }
+
+    // ------------------------------------------------------------------ verifier
+
+    private static int verify(CommandSourceStack source) {
+        MinecraftServer server = source.getServer();
+        PaliersConfig cfg = PaliersConfig.get();
+        Set<String> items = ForgeRegistries.ITEMS.getKeys().stream().map(ResourceLocation::toString).collect(Collectors.toSet());
+        Set<String> blocks = ForgeRegistries.BLOCKS.getKeys().stream().map(ResourceLocation::toString).collect(Collectors.toSet());
+        Set<String> entities = ForgeRegistries.ENTITY_TYPES.getKeys().stream().map(ResourceLocation::toString).collect(Collectors.toSet());
+        Set<String> biomes = server.registryAccess().registryOrThrow(Registries.BIOME).keySet().stream()
+                .map(ResourceLocation::toString).collect(Collectors.toSet());
+        Set<String> dims = new java.util.HashSet<>();
+        for (ResourceKey<Level> key : server.levelKeys()) {
+            dims.add(key.location().toString());
+        }
+        List<Component> problems = new ArrayList<>();
+
+        for (Cond c : cfg.allConditions()) {
+            switch (c.type) {
+                case KILL, TAMED, BRED -> check(problems, c.id, "entity", c.patterns, entities);
+                case BIOME -> check(problems, c.id, "biome", c.patterns, biomes);
+                case ITEMS -> {
+                    for (List<PatternList> set : c.sets) {
+                        for (PatternList part : set) {
+                            check(problems, c.id, "item", part, items);
+                        }
+                    }
+                }
+                case PLACED -> {
+                    for (PatternList group : c.groups) {
+                        Set<String> both = new java.util.HashSet<>(items);
+                        both.addAll(blocks);
+                        check(problems, c.id, "item", group, both);
+                    }
+                }
+                case GOLEM -> {
+                    if (!entities.contains(c.entity)) {
+                        problems.add(problem(c.id, "entity", c.entity));
+                    }
+                }
+                case ADVANCEMENT -> {
+                    if (c.advancement == null || server.getAdvancements().getAdvancement(c.advancement) == null) {
+                        problems.add(problem(c.id, "advancement", String.valueOf(c.advancement)));
+                    }
+                }
+                case DIMENSIONS -> {
+                    for (String dim : c.required) {
+                        if (!dims.contains(dim)) {
+                            problems.add(problem(c.id, "dimension", dim));
+                        }
+                    }
+                }
+                case FISHED -> {
+                    for (String dim : c.perDimension.keySet()) {
+                        if (!dims.contains(dim)) {
+                            problems.add(problem(c.id, "dimension", dim));
+                        }
+                    }
+                }
+                default -> {
+                }
+            }
+        }
+        for (String dim : cfg.countedDimensions) {
+            if (!dims.contains(dim)) {
+                problems.add(problem("dimensions.counted", "dimension", dim));
+            }
+        }
+        check(problems, "bosses.entities", "entity", cfg.bossEntities, entities);
+        check(problems, "moons.advanced_seals", "item", cfg.advancedSeals, items);
+
+        if (problems.isEmpty()) {
+            source.sendSuccess(() -> Component.translatable("paliers.cmd.verify_ok").withStyle(ChatFormatting.GREEN), false);
+        } else {
+            source.sendSuccess(() -> Component.translatable("paliers.cmd.verify_problems", problems.size()).withStyle(ChatFormatting.GOLD), false);
+            for (Component line : problems) {
+                source.sendSuccess(() -> line, false);
+            }
+        }
+        // Dimensions of the pack that are neither counted nor excluded: they count for the "N dimensions" conditions.
+        for (String dim : dims) {
+            if (cfg.countsDimension(dim) && !cfg.countedDimensions.contains(dim)) {
+                source.sendSuccess(() -> Component.translatable("paliers.cmd.verify_extra_dim", dim).withStyle(ChatFormatting.GRAY), false);
+            }
+        }
+        return problems.size();
+    }
+
+    private static void check(List<Component> problems, String where, String kind, PatternList patterns, Collection<String> ids) {
+        for (PatternList single : patterns.split()) {
+            boolean found = false;
+            for (String id : ids) {
+                if (single.matches(id)) {
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) {
+                problems.add(problem(where, kind, single.sources().get(0)));
+            }
+        }
+    }
+
+    private static Component problem(String where, String kind, String id) {
+        return Component.literal(" ✘ ").withStyle(ChatFormatting.RED)
+                .append(Component.literal(id).withStyle(ChatFormatting.WHITE))
+                .append(Component.literal("  (" + kind + ", " + where + ")").withStyle(ChatFormatting.DARK_GRAY));
+    }
+
+    // ------------------------------------------------------------------ candidats
+
+    @SuppressWarnings("unchecked")
+    private static int candidates(CommandSourceStack source) {
+        List<String> lines = new ArrayList<>();
+        for (EntityType<?> type : ForgeRegistries.ENTITY_TYPES.getValues()) {
+            try {
+                if (!DefaultAttributes.hasSupplier(type)) {
+                    continue;
+                }
+                AttributeSupplier supplier = DefaultAttributes.getSupplier((EntityType<? extends LivingEntity>) type);
+                double health = supplier.getBaseValue(Attributes.MAX_HEALTH);
+                if (health < 150.0) {
+                    continue;
+                }
+                String id = String.valueOf(ForgeRegistries.ENTITY_TYPES.getKey(type));
+                boolean boss = type.is(net.minecraftforge.common.Tags.EntityTypes.BOSSES) || PaliersConfig.get().bossEntities.matches(id);
+                if (!boss) {
+                    lines.add(String.format("%s (%.0f)", id, health));
+                }
+            } catch (Throwable ignored) {
+                // no health attribute
+            }
+        }
+        lines.sort(String::compareTo);
+        source.sendSuccess(() -> Component.translatable("paliers.cmd.candidates", lines.size()).withStyle(ChatFormatting.GOLD), false);
+        for (String line : lines) {
+            source.sendSuccess(() -> Component.literal(" - " + line).withStyle(ChatFormatting.GRAY), false);
+        }
+        return lines.size();
+    }
+
+    @SuppressWarnings("unused")
+    private static boolean isBoss(LivingEntity entity) {
+        return MobLevels.isBoss(entity, String.valueOf(ForgeRegistries.ENTITY_TYPES.getKey(entity.getType())));
+    }
+}

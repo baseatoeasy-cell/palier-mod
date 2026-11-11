@@ -1,0 +1,123 @@
+package dev.behemoon.paliers.data;
+
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
+import net.minecraft.nbt.Tag;
+
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+
+/** Everything remembered about one player (their journal, from day 1). */
+public final class PlayerProgress {
+
+    public int tier = 0;
+    public boolean initialized = false;
+    public long kills = 0;
+    /** Dimensions visited (ids), the overworld excluded. */
+    public final Set<String> dims = new HashSet<>();
+    /** Counters of the conditions, by condition id (kills of a boss, golems built, bees bred...). */
+    public final Map<String, Integer> counters = new HashMap<>();
+    /** Items carried at least once (only the items some condition looks for). */
+    public final Set<String> seen = new HashSet<>();
+    /** Best armor points carried, per slot: head, chest, legs, feet. */
+    public final int[] armor = new int[4];
+    /** Enchanted gear categories carried (helmet, chestplate, leggings, boots, sword, pickaxe). */
+    public final Set<String> enchanted = new HashSet<>();
+    /** Blocks / parts placed (only the ids some condition looks for). */
+    public final Set<String> placed = new HashSet<>();
+    /** Fish caught, per dimension. */
+    public final Map<String, Integer> fish = new HashMap<>();
+    public int lastFishStat = -1;
+    /** Agreed to enter the End (Maitre door). */
+    public boolean endConsent = false;
+    /** Game time of the last automatic "you are ready" menu. */
+    public long lastReadyPrompt = Long.MIN_VALUE / 2;
+    /** Tier for which the "you are ready" message was already sent. */
+    public int readyNotified = -1;
+
+    // not saved
+    public int fishEventsSinceScan = 0;
+
+    public int counter(String id) {
+        return counters.getOrDefault(id, 0);
+    }
+
+    public void add(String id, int amount) {
+        counters.merge(id, amount, Integer::sum);
+    }
+
+    public void atLeast(String id, int value) {
+        if (counter(id) < value) {
+            counters.put(id, value);
+        }
+    }
+
+    public CompoundTag save() {
+        CompoundTag tag = new CompoundTag();
+        tag.putInt("tier", tier);
+        tag.putBoolean("initialized", initialized);
+        tag.putLong("kills", kills);
+        tag.put("dims", strings(dims));
+        CompoundTag c = new CompoundTag();
+        counters.forEach(c::putInt);
+        tag.put("counters", c);
+        tag.put("seen", strings(seen));
+        tag.putIntArray("armor", armor);
+        tag.put("enchanted", strings(enchanted));
+        tag.put("placed", strings(placed));
+        CompoundTag f = new CompoundTag();
+        fish.forEach(f::putInt);
+        tag.put("fish", f);
+        tag.putInt("lastFishStat", lastFishStat);
+        tag.putBoolean("endConsent", endConsent);
+        tag.putLong("lastReadyPrompt", lastReadyPrompt);
+        tag.putInt("readyNotified", readyNotified);
+        return tag;
+    }
+
+    public static PlayerProgress load(CompoundTag tag) {
+        PlayerProgress p = new PlayerProgress();
+        p.tier = tag.getInt("tier");
+        p.initialized = tag.getBoolean("initialized");
+        p.kills = tag.getLong("kills");
+        readStrings(tag, "dims", p.dims);
+        CompoundTag c = tag.getCompound("counters");
+        for (String key : c.getAllKeys()) {
+            p.counters.put(key, c.getInt(key));
+        }
+        readStrings(tag, "seen", p.seen);
+        int[] armor = tag.getIntArray("armor");
+        System.arraycopy(armor, 0, p.armor, 0, Math.min(4, armor.length));
+        readStrings(tag, "enchanted", p.enchanted);
+        readStrings(tag, "placed", p.placed);
+        CompoundTag f = tag.getCompound("fish");
+        for (String key : f.getAllKeys()) {
+            p.fish.put(key, f.getInt(key));
+        }
+        p.lastFishStat = tag.contains("lastFishStat") ? tag.getInt("lastFishStat") : -1;
+        p.endConsent = tag.getBoolean("endConsent");
+        if (tag.contains("lastReadyPrompt")) {
+            p.lastReadyPrompt = tag.getLong("lastReadyPrompt");
+        }
+        p.readyNotified = tag.contains("readyNotified") ? tag.getInt("readyNotified") : -1;
+        return p;
+    }
+
+    private static ListTag strings(Set<String> set) {
+        ListTag list = new ListTag();
+        for (String s : set) {
+            list.add(StringTag.valueOf(s));
+        }
+        return list;
+    }
+
+    private static void readStrings(CompoundTag tag, String key, Set<String> into) {
+        ListTag list = tag.getList(key, Tag.TAG_STRING);
+        for (int i = 0; i < list.size(); i++) {
+            into.add(list.getString(i));
+        }
+    }
+}

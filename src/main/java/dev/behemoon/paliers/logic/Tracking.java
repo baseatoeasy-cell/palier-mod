@@ -1,0 +1,462 @@
+package dev.behemoon.paliers.logic;
+
+import dev.behemoon.paliers.Paliers;
+import dev.behemoon.paliers.Tier;
+import dev.behemoon.paliers.compat.Majrusz;
+import dev.behemoon.paliers.compat.Reflect;
+import dev.behemoon.paliers.config.Cond;
+import dev.behemoon.paliers.config.PaliersConfig;
+import dev.behemoon.paliers.config.PatternList;
+import dev.behemoon.paliers.data.PaliersData;
+import dev.behemoon.paliers.data.PlayerProgress;
+import net.minecraft.advancements.Advancement;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.stats.Stats;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.SwordItem;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraftforge.common.ToolActions;
+import net.minecraftforge.common.util.FakePlayer;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.EntityJoinLevelEvent;
+import net.minecraftforge.event.entity.living.BabyEntitySpawnEvent;
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraftforge.event.entity.player.AdvancementEvent;
+import net.minecraftforge.event.entity.player.ItemFishedEvent;
+import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.event.entity.player.TradeWithVillagerEvent;
+import net.minecraftforge.event.level.BlockEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+
+/** Fills each player's journal: everything the conditions look at, from day 1, in any order. */
+@Mod.EventBusSubscriber(modid = Paliers.MODID)
+public final class Tracking {
+
+    private static final int SCAN_INTERVAL = 40;
+    private static final EquipmentSlot[] SLOTS = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
+
+    private record PendingVillager(Villager villager, UUID player, long until) {
+    }
+
+    private static final List<PendingVillager> VILLAGERS = new ArrayList<>();
+
+    private Tracking() {
+    }
+
+    static boolean isRealPlayer(Entity entity) {
+        return entity instanceof ServerPlayer && !(entity instanceof FakePlayer);
+    }
+
+    // ------------------------------------------------------------------ login
+
+    @SubscribeEvent
+    public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer player) || player instanceof FakePlayer) {
+            return;
+        }
+        PlayerProgress p = Progression.progress(player);
+        boolean first = !p.initialized;
+        if (first) {
+            p.initialized = true;
+            p.tier = Tier.DEBUTANT;
+            PaliersData.get(player.server).setDirty();
+        }
+        UUID id = player.getUUID();
+        MinecraftServer server = player.server;
+        Scheduler.later(20, () -> {
+            ServerPlayer online = server.getPlayerList().getPlayer(id);
+            if (online != null) {
+                Majrusz.sync(online, Progression.tier(online));
+                if (first) {
+                    online.sendSystemMessage(Component.translatable("paliers.msg.welcome",
+                            Component.keybind("key.paliers.open").withStyle(net.minecraft.ChatFormatting.YELLOW)));
+                }
+            }
+        });
+    }
+
+    @SubscribeEvent
+    public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
+        Menus.forget(event.getEntity().getUUID());
+    }
+
+    // ------------------------------------------------------------------ periodic scan
+
+    @SubscribeEvent
+    public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
+        if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer player) || player instanceof FakePlayer) {
+            return;
+        }
+        if ((player.tickCount + (player.getUUID().hashCode() & 31)) % SCAN_INTERVAL != 0) {
+            return;
+        }
+        try {
+            scan(player, (player.tickCount / SCAN_INTERVAL) % 5 == 0);
+        } catch (Throwable t) {
+            Paliers.LOGGER.error("[Paliers] Scan failed for {}", player.getGameProfile().getName(), t);
+        }
+    }
+
+    static void scan(ServerPlayer player, boolean slow) {
+        PaliersConfig cfg = PaliersConfig.get();
+        PlayerProgress p = Progression.progress(player);
+        boolean changed = false;
+
+        Inventory inventory = player.getInventory();
+        for (int i = 0; i < inventory.getContainerSize(); i++) {
+            ItemStack stack = inventory.getItem(i);
+            if (!stack.isEmpty()) {
+                changed |= see(p, cfg, stack);
+            }
+        }
+
+        String dim = player.level().dimension().location().toString();
+        Optional<ResourceKey<Biome>> biome = player.level().getBiome(player.blockPosition()).unwrapKey();
+        String biomeId = biome.map(k -> k.location().toString()).orElse("");
+
+        // Fish: counted on each catch; the vanilla statistic catches the hooks that do not post the event.
+        int stat = player.getStats().getValue(Stats.CUSTOM.get(Stats.FISH_CAUGHT));
+        if (p.lastFishStat < 0) {
+            p.lastFishStat = stat;
+            changed = true;
+        } else if (stat != p.lastFishStat) {
+            int extra = stat - p.lastFishStat - p.fishEventsSinceScan;
+            if (extra > 0) {
+                p.fish.merge(dim, extra, Integer::sum);
+            }
+            p.lastFishStat = stat;
+            changed = true;
+        }
+        p.fishEventsSinceScan = 0;
+
+        for (Cond c : cfg.allConditions()) {
+            switch (c.type) {
+                case BIOME -> {
+                    if (p.counter(c.id) < 1 && c.patterns.matches(biomeId)) {
+                        p.atLeast(c.id, 1);
+                        changed = true;
+                    }
+                }
+                case ADVANCEMENT -> {
+                    if (p.counter(c.id) < 1 && c.advancement != null) {
+                        Advancement adv = player.server.getAdvancements().getAdvancement(c.advancement);
+                        if (adv != null && player.getAdvancements().getOrStartProgress(adv).isDone()) {
+                            p.atLeast(c.id, 1);
+                            changed = true;
+                        }
+                    }
+                }
+                case TAMED -> {
+                    if (slow && p.counter(c.id) < c.count) {
+                        int owned = countOwnedNearby(player, c.patterns);
+                        if (owned > p.counter(c.id)) {
+                            p.atLeast(c.id, owned);
+                            changed = true;
+                        }
+                    }
+                }
+                default -> {
+                }
+            }
+        }
+
+        if (changed) {
+            PaliersData.get(player.server).setDirty();
+        }
+        Progression.refresh(player);
+    }
+
+    /** Remembers what a carried stack brings: watched item, armor points, enchanted category. */
+    static boolean see(PlayerProgress p, PaliersConfig cfg, ItemStack stack) {
+        boolean changed = false;
+        if (cfg.isWatched(stack.getItem()) && p.seen.add(Ids.of(stack.getItem()))) {
+            changed = true;
+        }
+        if (stack.getItem() instanceof ArmorItem armor) {
+            EquipmentSlot slot = armor.getEquipmentSlot();
+            for (int i = 0; i < 4; i++) {
+                if (SLOTS[i] == slot) {
+                    int value = armorPoints(stack, armor, slot);
+                    if (value > p.armor[i]) {
+                        p.armor[i] = value;
+                        changed = true;
+                    }
+                    if (stack.isEnchanted()) {
+                        changed |= p.enchanted.add(new String[]{"helmet", "chestplate", "leggings", "boots"}[i]);
+                    }
+                }
+            }
+        } else if (stack.isEnchanted()) {
+            if (stack.getItem() instanceof SwordItem || stack.canPerformAction(ToolActions.SWORD_SWEEP)) {
+                changed |= p.enchanted.add("sword");
+            }
+            if (stack.canPerformAction(ToolActions.PICKAXE_DIG)) {
+                changed |= p.enchanted.add("pickaxe");
+            }
+        }
+        return changed;
+    }
+
+    private static int armorPoints(ItemStack stack, ArmorItem armor, EquipmentSlot slot) {
+        double total = 0;
+        try {
+            for (AttributeModifier modifier : stack.getAttributeModifiers(slot).get(Attributes.ARMOR)) {
+                if (modifier.getOperation() == AttributeModifier.Operation.ADDITION) {
+                    total += modifier.getAmount();
+                }
+            }
+        } catch (Throwable ignored) {
+            // some mods compute modifiers lazily
+        }
+        return Math.max(armor.getDefense(), (int) Math.floor(total + 0.0001));
+    }
+
+    private static int countOwnedNearby(ServerPlayer player, PatternList types) {
+        int count = 0;
+        UUID id = player.getUUID();
+        for (Entity entity : player.level().getEntities(player, player.getBoundingBox().inflate(32.0), e -> types.matches(Ids.of(e)))) {
+            if (id.equals(Reflect.owner(entity))) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    // ------------------------------------------------------------------ kills
+
+    @SubscribeEvent
+    public static void onDeath(LivingDeathEvent event) {
+        LivingEntity victim = event.getEntity();
+        if (!(victim.level() instanceof ServerLevel level)) {
+            return;
+        }
+        PaliersConfig cfg = PaliersConfig.get();
+        PaliersData data = PaliersData.get(level.getServer());
+        Entity killer = event.getSource().getEntity();
+        if (isRealPlayer(killer) && MobLevels.isHostile(victim)) {
+            data.of(killer.getUUID()).kills++;
+            data.setDirty();
+        }
+        String id = Ids.of(victim);
+        for (Cond c : cfg.allConditions()) {
+            if (c.type != Cond.Type.KILL || !c.patterns.matches(id)) {
+                continue;
+            }
+            int radius = c.isFinal ? Math.max(c.radius, cfg.endFinalRadius) : c.radius;
+            for (ServerPlayer player : creditedPlayers(level, victim, killer, radius)) {
+                PlayerProgress p = data.of(player.getUUID());
+                p.add(c.id, 1);
+                data.setDirty();
+                if (c.isFinal) {
+                    Gates.onFinalKill(player, c);
+                }
+            }
+        }
+    }
+
+    /** The killer, plus every player within the radius in the same dimension. */
+    static List<ServerPlayer> creditedPlayers(ServerLevel level, Entity center, Entity killer, int radius) {
+        List<ServerPlayer> out = new ArrayList<>();
+        if (isRealPlayer(killer) && killer.level() == level) {
+            out.add((ServerPlayer) killer);
+        }
+        if (radius > 0) {
+            double max = (double) radius * radius;
+            for (ServerPlayer player : level.players()) {
+                if (!out.contains(player) && !(player instanceof FakePlayer) && !player.isSpectator() && player.distanceToSqr(center) <= max) {
+                    out.add(player);
+                }
+            }
+        }
+        return out;
+    }
+
+    // ------------------------------------------------------------------ fishing, breeding, trading
+
+    @SubscribeEvent
+    public static void onFished(ItemFishedEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player && !(player instanceof FakePlayer)) {
+            PlayerProgress p = Progression.progress(player);
+            p.fish.merge(player.level().dimension().location().toString(), 1, Integer::sum);
+            p.fishEventsSinceScan++;
+            PaliersData.get(player.server).setDirty();
+        }
+    }
+
+    @SubscribeEvent
+    public static void onBaby(BabyEntitySpawnEvent event) {
+        Player cause = event.getCausedByPlayer();
+        if (!(cause instanceof ServerPlayer player) || player instanceof FakePlayer || event.getParentA() == null) {
+            return;
+        }
+        String id = Ids.of(event.getParentA());
+        PaliersData data = PaliersData.get(player.server);
+        for (Cond c : PaliersConfig.get().allConditions()) {
+            if (c.type == Cond.Type.BRED && c.patterns.matches(id)) {
+                data.of(player.getUUID()).add(c.id, 1);
+                data.setDirty();
+            }
+        }
+    }
+
+    @SubscribeEvent
+    public static void onTrade(TradeWithVillagerEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player && event.getAbstractVillager() instanceof Villager villager) {
+            if (!checkVillager(player.server, villager, player.getUUID())) {
+                VILLAGERS.add(new PendingVillager(villager, player.getUUID(), player.server.overworld().getGameTime() + 300L));
+            }
+        }
+    }
+
+    /** The villager reaches master level a little after the trade: checked again for 15 s. */
+    private static boolean checkVillager(MinecraftServer server, Villager villager, UUID player) {
+        if (villager.getVillagerData().getLevel() < 5) {
+            return false;
+        }
+        PaliersData data = PaliersData.get(server);
+        for (Cond c : PaliersConfig.get().allConditions()) {
+            if (c.type == Cond.Type.VILLAGER_MASTER) {
+                data.of(player).atLeast(c.id, 1);
+                data.setDirty();
+            }
+        }
+        return true;
+    }
+
+    // ------------------------------------------------------------------ golems
+
+    @SubscribeEvent
+    public static void onJoin(EntityJoinLevelEvent event) {
+        if (event.loadedFromDisk() || !(event.getLevel() instanceof ServerLevel level)) {
+            return;
+        }
+        Entity entity = event.getEntity();
+        String id = Ids.of(entity);
+        List<Cond> golems = new ArrayList<>();
+        for (Cond c : PaliersConfig.get().allConditions()) {
+            if (c.type == Cond.Type.GOLEM && c.entity.equals(id)) {
+                golems.add(c);
+            }
+        }
+        if (golems.isEmpty()) {
+            return;
+        }
+        Scheduler.later(1, () -> {
+            String material = Reflect.golemMaterial(entity);
+            if (material == null) {
+                return;
+            }
+            PaliersData data = PaliersData.get(level.getServer());
+            for (Cond c : golems) {
+                if (!c.materials.isEmpty() && !c.materials.matches(material)) {
+                    continue;
+                }
+                for (ServerPlayer player : creditedPlayers(level, entity, null, c.radius)) {
+                    data.of(player.getUUID()).add(c.id, 1);
+                    data.setDirty();
+                }
+            }
+        });
+    }
+
+    // ------------------------------------------------------------------ placing (ME system...)
+
+    @SubscribeEvent
+    public static void onPlace(BlockEvent.EntityPlaceEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer player) || player instanceof FakePlayer) {
+            return;
+        }
+        recordPlaced(player, Ids.of(event.getPlacedBlock().getBlock()));
+    }
+
+    /** Parts (terminals...) are not blocks: counted when used on a block of their own mod (a cable). */
+    @SubscribeEvent
+    public static void onUseOnBlock(PlayerInteractEvent.RightClickBlock event) {
+        if (!(event.getEntity() instanceof ServerPlayer player) || player instanceof FakePlayer || event.getItemStack().isEmpty()) {
+            return;
+        }
+        String item = Ids.of(event.getItemStack().getItem());
+        String block = Ids.of(event.getLevel().getBlockState(event.getPos()).getBlock());
+        if (Ids.namespace(item).equals(Ids.namespace(block))) {
+            recordPlaced(player, item);
+        }
+    }
+
+    private static void recordPlaced(ServerPlayer player, String id) {
+        for (Cond c : PaliersConfig.get().allConditions()) {
+            if (c.type != Cond.Type.PLACED) {
+                continue;
+            }
+            for (PatternList group : c.groups) {
+                if (group.matches(id)) {
+                    if (Progression.progress(player).placed.add(id)) {
+                        PaliersData.get(player.server).setDirty();
+                    }
+                    return;
+                }
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ advancements
+
+    @SubscribeEvent
+    public static void onAdvancement(AdvancementEvent.AdvancementEarnEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer player)) {
+            return;
+        }
+        for (Cond c : PaliersConfig.get().allConditions()) {
+            if (c.type == Cond.Type.ADVANCEMENT && event.getAdvancement().getId().equals(c.advancement)) {
+                Progression.progress(player).atLeast(c.id, 1);
+                PaliersData.get(player.server).setDirty();
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ server tick
+
+    @SubscribeEvent
+    public static void onServerTick(TickEvent.ServerTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) {
+            return;
+        }
+        Scheduler.tick();
+        MinecraftServer server = net.minecraftforge.server.ServerLifecycleHooks.getCurrentServer();
+        if (server == null || VILLAGERS.isEmpty() || server.getTickCount() % 20 != 0) {
+            return;
+        }
+        long now = server.overworld().getGameTime();
+        Iterator<PendingVillager> it = VILLAGERS.iterator();
+        while (it.hasNext()) {
+            PendingVillager pending = it.next();
+            if (pending.villager().isRemoved() || now > pending.until() || checkVillager(server, pending.villager(), pending.player())) {
+                it.remove();
+            }
+        }
+    }
+
+    static void clear() {
+        VILLAGERS.clear();
+    }
+}
