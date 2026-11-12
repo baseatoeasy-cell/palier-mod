@@ -315,6 +315,7 @@ public final class Progression {
         data(player.server).setDirty();
         Majrusz.sync(player, p.tier);
         MobLevels.refreshOwned(player.server, player.getUUID());
+        GearGate.sync(player, false);
         if (announce && p.tier > old) {
             Component name = Tier.name(p.tier);
             player.server.getPlayerList().broadcastSystemMessage(

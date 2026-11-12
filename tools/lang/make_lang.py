@@ -200,8 +200,8 @@ help_fr = [
   "Chaque monstre hostile reçoit un niveau, tiré au hasard dans la tranche du palier du joueur le plus proche. Plus le niveau est haut dans la tranche, plus les bonus sont forts (du plus bas au plus haut niveau) :"),
  ("Les boss",
   "Les boss n'ont pas de niveau : ils sont renforcés d'après le palier le plus haut présent à moins de %1$s blocs, avec +%2$s %% de vie pour chaque joueur en plus :"),
- ("Compétences et équipement (Just Leveling)",
-  "Avec Just Leveling, tu dépenses ton expérience pour monter tes compétences (Force, Défense, Construction, Magie, Dextérité...). Armes, armures et outils, mods compris, demandent un niveau de compétence. Ton palier fixe le niveau maximum de chaque compétence :"),
+ ("Compétences et équipement",
+  "Avec Just Leveling, tu dépenses ton expérience pour monter tes compétences (Force, Défense, Construction, Magie, Dextérité...). Armes, armures et outils, mods compris, demandent un niveau de compétence. Ton palier fixe le niveau maximum de chaque compétence et l'équipement que tu peux porter :"),
  ("Les lunes",
   "• Débutant et Aventurier : seulement les lunes classiques (lune de sang, de la moisson, bleue).\n"
   "• À partir du palier %1$s : les super lunes et la Lune Béhémoth, à condition qu'au moins un joueur de ce palier ou plus soit connecté.\n"
@@ -246,8 +246,8 @@ help_en = [
   "Every hostile mob gets a level, drawn at random in the band of the nearest player's tier. The higher the level within the band, the stronger the bonuses (from the lowest to the highest level):"),
  ("Bosses",
   "Bosses have no level: they are empowered by the highest tier present within %1$s blocks, with +%2$s%% health for each extra player:"),
- ("Skills and gear (Just Leveling)",
-  "With Just Leveling, you spend your experience to raise your skills (Strength, Defense, Building, Magic, Dexterity...). Weapons, armor and tools, modded ones included, require a skill level. Your tier sets the maximum level of every skill:"),
+ ("Skills and gear",
+  "With Just Leveling, you spend your experience to raise your skills (Strength, Defense, Building, Magic, Dexterity...). Weapons, armor and tools, modded ones included, require a skill level. Your tier sets the maximum level of every skill and the gear you can wear:"),
  ("Moons",
   "• Beginner and Adventurer: only the classic moons (blood, harvest, blue).\n"
   "• From the %1$s tier: the super moons and the Behemoth Moon, as long as at least one player of that tier or higher is online.\n"
@@ -303,15 +303,18 @@ add("paliers.help.3.more",
     "• This covers the Wither, the Ender Dragon, the bosses of Cataclysm, the Twilight Forest, the Aether, BOMD, the Ice and Fire and Saint's Dragons dragons, Mowzie's, Goety (Apostle, Vizier), Alex's Caves, the skeleton dwarf king...")
 add("paliers.help.4.line", "niveau %s maximum", "level %s maximum")
 add("paliers.help.4.more",
-    "En pratique : fer en Débutant, diamant en Aventurier, Netherite en Expert, le reste à partir de Maître (même logique pour l'équipement des mods, selon ses stats).\n"
-    "• Tu peux garder un objet bloqué dans ton inventaire (il compte pour les conditions), mais pas l'équiper ni t'en servir.\n"
+    "En pratique : fer en Débutant, diamant en Aventurier, Netherite en Expert, le reste à partir de Maître.\n"
+    "• L'équipement des mods suit la même logique, d'après ses stats : il est réservé à son palier (« Palier requis » dans sa description) en plus du niveau de compétence. Il est recalculé à chaque lancement : un mod ajouté plus tard est pris en compte tout seul.\n"
+    "• Tu peux garder un objet bloqué dans ton inventaire (il compte pour les conditions), mais pas le porter, frapper, miner ou t'en servir.\n"
     "• Les objets demandés par les conditions d'un palier sont utilisables dès le palier d'avant.\n"
-    "• Le niveau demandé s'affiche dans la description de l'objet.",
-    "In practice: iron as a Beginner, diamond as an Adventurer, Netherite as an Expert, the rest from Master (same logic for modded gear, by its stats).\n"
-    "• You can keep a locked item in your inventory (it counts for the conditions), but not equip or use it.\n"
+    "• Le palier et le niveau demandés s'affichent dans la description de l'objet.",
+    "In practice: iron as a Beginner, diamond as an Adventurer, Netherite as an Expert, the rest from Master.\n"
+    "• Modded gear follows the same logic, from its stats: it is reserved to its tier (\"Required tier\" in its tooltip) on top of the skill level. It is recomputed at every launch: a mod added later is handled by itself.\n"
+    "• You can keep a locked item in your inventory (it counts for the conditions), but not wear it, hit, mine or use it.\n"
     "• The items a tier's conditions ask for are usable from the tier before.\n"
-    "• The required level shows in the item's tooltip.")
-add("paliers.help.4.absent", "Just Leveling Fork n'est pas installé.", "Just Leveling Fork is not installed.")
+    "• The required tier and level show in the item's tooltip.")
+add("paliers.help.4.absent", "Just Leveling Fork n'est pas installé : l'équipement des mods reste réservé à son palier.",
+    "Just Leveling Fork is not installed: modded gear stays reserved to its tier.")
 
 # stats, Just Leveling
 add("paliers.menu.stats", "Monstres : vie +%s %%, dégâts +%s %%, résistance %s %%", "Mobs: health +%s%%, damage +%s%%, resistance %s%%")
@@ -322,15 +325,21 @@ add("paliers.jade.resistance", "Résistance %s %%", "Resistance %s%%")
 add("paliers.msg.jlf_cap", "Ton palier %s limite tes compétences au niveau %s (%s).", "Your %s tier caps your skills at level %s (%s).")
 add("paliers.msg.jlf_cap_next", "Le palier %s permet d'aller jusqu'à %s.", "The %s tier allows up to %s.")
 add("paliers.cmd.jlf_error", "Just Leveling : %s", "Just Leveling: %s")
-add("paliers.cmd.jlf_done", "Just Leveling : %s objets moddés examinés, %s équipements trouvés, %s ajoutés aux verrous, %s déjà verrouillés (lancement précédent), %s exigences abaissées (objets des conditions).",
-    "Just Leveling: %s modded items scanned, %s gear items found, %s added to the locks, %s already locked (previous run), %s requirements lowered (condition items).")
-add("paliers.cmd.jlf_levels", "Par niveau requis : %s", "By required level: %s")
-add("paliers.cmd.jlf_aptitudes", "Par compétence : %s", "By skill: %s")
-add("paliers.cmd.jlf_list", "Liste de tous les objets moddés verrouillés : %s (ancien fichier gardé : just_leveling_fork.lock_items.json.avant-paliers)",
-    "List of every locked modded item: %s (old file kept: just_leveling_fork.lock_items.json.avant-paliers)")
-add("paliers.cmd.jlf_reloaded", "Verrous appliqués tout de suite. Reconnecte-toi pour les voir dans la description des objets.",
-    "Locks applied right away. Reconnect to see them in the item tooltips.")
-add("paliers.cmd.jlf_restart", "Redémarre le jeu ou le serveur pour appliquer les verrous.", "Restart the game or the server to apply the locks.")
+add("paliers.cmd.jlf_list_ok", "Just Leveling : %s verrous dans sa liste (les joueurs en acceptent %s au maximum).",
+    "Just Leveling: %s locks in its list (players accept %s at most).")
+add("paliers.cmd.jlf_fixed", "Liste réparée : %s → %s entrées (%s anciens verrous de Paliers retirés, %s exigences abaissées pour les conditions, %s retirées au-delà de la limite).",
+    "List repaired: %s → %s entries (%s old Paliers locks removed, %s requirements lowered for the conditions, %s removed over the limit).")
+add("paliers.cmd.gear_done", "Équipement moddé : %s objets examinés, %s réservés à un palier. %s",
+    "Modded gear: %s items scanned, %s reserved to a tier. %s")
+add("paliers.cmd.gear_list", "Liste complète par palier : %s", "Full list by tier: %s")
+add("paliers.msg.gear_locked", "%s : réservé au palier %s.", "%s: reserved for the %s tier.")
+add("paliers.msg.gear_skill", "%s : il faut %s niveau %s.", "%s: requires %s level %s.")
+add("paliers.tooltip.gear_tier", "Palier requis : %s", "Required tier: %s")
+add("paliers.menu.gear", "Équipement (mods compris) : jusqu'au niveau %s", "Gear (modded included): up to %s level")
+add("paliers.menu.gear_all", "Équipement : tout est permis, même le plus puissant", "Gear: everything allowed, even the strongest")
+add("paliers.gear.iron", "du fer", "iron")
+add("paliers.gear.diamond", "du diamant", "diamond")
+add("paliers.gear.netherite", "de la Netherite", "Netherite")
 for i, ((tf, bf), (te, be)) in enumerate(zip(help_fr, help_en), start=1):
     add("paliers.help.%d.title" % i, tf, te)
     add("paliers.help.%d.body" % i, bf, be)

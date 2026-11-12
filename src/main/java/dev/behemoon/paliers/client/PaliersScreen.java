@@ -218,6 +218,9 @@ public final class PaliersScreen extends Screen {
         if (data.jlf) {
             addWrapped(Component.translatable("paliers.menu.jlf_cap", view.jlfCap()), MenuArt.DIM, textWidth);
         }
+        if (data.gear || data.jlf) {
+            addWrapped(MenuArt.gear(view.jlfCap()), MenuArt.DIM, textWidth);
+        }
     }
 
     /** On the player's own tier: a word about the next one, and the arrow to see it. */

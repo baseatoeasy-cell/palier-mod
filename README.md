@@ -21,7 +21,7 @@ Mod Forge 1.20.1 (Forge 47) du modpack **Behemoon** : la difficulté par paliers
 - **Lunes (Behemoth Moon)** : super lunes et Lune Béhémoth seulement si un joueur Expert ou plus est connecté ; pas d'apparitions autour des joueurs en dessous ; sceaux avancés bloqués. Behemoth Moon n'est pas modifié (le mod lit sa liste de lunes et la filtre, et tout se désactive tout seul si Behemoth Moon change).
 - **Majrusz's Progressive Difficulty** : le stade du joueur suit son palier (`/gamestage`).
 - **Résistance** : les mobs à niveau et les boss encaissent moins de dégâts selon le palier (après leur armure).
-- **Just Leveling Fork** : le palier plafonne les compétences (8 / 16 / 24 / 32 / 32) ; `/paliers jlf` ajoute les verrous de toutes les armes, armures et outils moddés à la config de JLF (niveau calculé d'après les stats ; les objets demandés par les conditions restent utilisables dès le palier d'avant).
+- **Just Leveling Fork** : le palier plafonne les compétences (8 / 16 / 24 / 32 / 32). L'équipement moddé (armes, armures, outils, boucliers, arcs) est réservé à son palier d'après ses stats (comme le diamant = Aventurier, la Netherite = Expert, au-dessus = Maître) et demande le niveau de compétence correspondant ; c'est recalculé à chaque démarrage, sans limite de nombre (les mods ajoutés ensuite sont pris en compte tout seuls). La liste de verrous de JLF n'est plus remplie par Paliers : elle est vérifiée à chaque démarrage et gardée sous 1 024 entrées (au-delà, JLF déconnecte les joueurs). `/paliers jlf` refait ces vérifications et écrit `config/paliers/equipement_par_palier.txt`.
 
 ## Config
 

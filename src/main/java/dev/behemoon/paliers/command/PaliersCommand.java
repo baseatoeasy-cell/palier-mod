@@ -43,7 +43,7 @@ import java.util.stream.Collectors;
  * /paliers set &lt;player&gt; &lt;0-5&gt;  (op) sets a tier
  * /paliers verifier            (op) ids of the config that match nothing in this pack
  * /paliers candidats           (op) strong mobs (150+ health) not treated as bosses
- * /paliers jlf                 (op) adds every modded weapon / armor / tool to Just Leveling Fork's locks
+ * /paliers jlf                 (op) checks Just Leveling's lock list and recomputes the modded gear per tier
  * /paliers reload              (op) reads config/paliers/paliers.json again
  */
 public final class PaliersCommand {
@@ -71,6 +71,8 @@ public final class PaliersCommand {
                 .then(Commands.literal("jlf").requires(s -> s.hasPermission(2)).executes(ctx -> jlf(ctx.getSource())))
                 .then(Commands.literal("reload").requires(s -> s.hasPermission(2)).executes(ctx -> {
                     String result = PaliersConfig.reload();
+                    dev.behemoon.paliers.logic.GearGate.rebuild(PaliersConfig.get().jlfAutoFix);
+                    dev.behemoon.paliers.logic.GearGate.syncAll(ctx.getSource().getServer());
                     ctx.getSource().sendSuccess(() -> Component.translatable("paliers.cmd.reload", result), true);
                     return 1;
                 })));
@@ -94,29 +96,34 @@ public final class PaliersCommand {
     // ------------------------------------------------------------------ Just Leveling
 
     private static int jlf(CommandSourceStack source) {
-        dev.behemoon.paliers.compat.JustLeveling.Report report = dev.behemoon.paliers.compat.JustLeveling.generate();
-        if (!report.ok()) {
-            source.sendFailure(Component.translatable("paliers.cmd.jlf_error", report.error()));
-            return 0;
+        dev.behemoon.paliers.logic.GearGate.Report report = dev.behemoon.paliers.logic.GearGate.rebuild(true);
+        dev.behemoon.paliers.logic.GearGate.syncAll(source.getServer());
+        dev.behemoon.paliers.compat.JustLeveling.Prep jlf = report.jlf();
+        if (!jlf.ok()) {
+            source.sendFailure(Component.translatable("paliers.cmd.jlf_error", jlf.error()));
+        } else {
+            source.sendSuccess(() -> Component.translatable("paliers.cmd.jlf_list_ok", jlf.after(),
+                            dev.behemoon.paliers.compat.JustLeveling.CLIENT_LIMIT)
+                    .withStyle(ChatFormatting.GREEN), true);
+            if (jlf.legacyRemoved() > 0 || jlf.lowered() > 0 || jlf.trimmed() > 0) {
+                source.sendSuccess(() -> Component.translatable("paliers.cmd.jlf_fixed", jlf.before(), jlf.after(),
+                                jlf.legacyRemoved(), jlf.lowered(), jlf.trimmed())
+                        .withStyle(ChatFormatting.YELLOW), false);
+            }
         }
-        source.sendSuccess(() -> Component.translatable("paliers.cmd.jlf_done", report.scanned(), report.gear(), report.added(),
-                        report.already(), report.lowered())
-                .withStyle(ChatFormatting.GREEN), true);
-        StringBuilder levels = new StringBuilder();
-        report.byLevel().forEach((level, count) -> levels.append("  ").append(level).append(" : ").append(count));
-        source.sendSuccess(() -> Component.translatable("paliers.cmd.jlf_levels", levels.toString().trim())
-                .withStyle(ChatFormatting.GRAY), false);
-        StringBuilder aptitudes = new StringBuilder();
-        report.byAptitude().forEach((aptitude, count) -> aptitudes.append("  ").append(aptitude).append(" ").append(count));
-        source.sendSuccess(() -> Component.translatable("paliers.cmd.jlf_aptitudes", aptitudes.toString().trim())
-                .withStyle(ChatFormatting.GRAY), false);
+        net.minecraft.network.chat.MutableComponent tiers = Component.empty();
+        for (int t = 0; t < report.byTier().length; t++) {
+            if (report.byTier()[t] > 0) {
+                tiers.append("  ").append(Tier.name(t)).append(" : " + report.byTier()[t]);
+            }
+        }
+        source.sendSuccess(() -> Component.translatable("paliers.cmd.gear_done", report.scanned(), report.gated(), tiers)
+                .withStyle(ChatFormatting.GREEN), false);
         if (report.listFile() != null) {
-            source.sendSuccess(() -> Component.translatable("paliers.cmd.jlf_list", "config/paliers/" + report.listFile().getFileName())
+            source.sendSuccess(() -> Component.translatable("paliers.cmd.gear_list", "config/paliers/" + report.listFile().getFileName())
                     .withStyle(ChatFormatting.GRAY), false);
         }
-        source.sendSuccess(() -> Component.translatable(report.reloaded() ? "paliers.cmd.jlf_reloaded" : "paliers.cmd.jlf_restart")
-                .withStyle(ChatFormatting.YELLOW), false);
-        return report.added();
+        return report.gated();
     }
 
     // ------------------------------------------------------------------ verifier

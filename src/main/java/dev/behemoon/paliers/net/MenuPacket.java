@@ -52,6 +52,8 @@ public final class MenuPacket {
     public float xpPerLevel;
     /** Just Leveling Fork is present and capped by the tiers. */
     public boolean jlf;
+    /** Modded gear reserved by tier (GearGate). */
+    public boolean gear;
     public float bossExtraPlayer;
     public int moonTier;
     public int bossRadius;
@@ -70,6 +72,7 @@ public final class MenuPacket {
         buf.writeVarInt(dimsTotal);
         buf.writeFloat(xpPerLevel);
         buf.writeBoolean(jlf);
+        buf.writeBoolean(gear);
         buf.writeFloat(bossExtraPlayer);
         buf.writeVarInt(moonTier);
         buf.writeVarInt(bossRadius);
@@ -125,6 +128,7 @@ public final class MenuPacket {
         p.dimsTotal = buf.readVarInt();
         p.xpPerLevel = buf.readFloat();
         p.jlf = buf.readBoolean();
+        p.gear = buf.readBoolean();
         p.bossExtraPlayer = buf.readFloat();
         p.moonTier = buf.readVarInt();
         p.bossRadius = buf.readVarInt();

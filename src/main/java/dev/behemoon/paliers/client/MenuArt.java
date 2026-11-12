@@ -118,4 +118,14 @@ final class MenuArt {
         String lang = Minecraft.getInstance().getLanguageManager().getSelected();
         return lang != null && lang.startsWith("fr") ? text.replace('.', ',') : text;
     }
+
+    /** "Équipement : jusqu'au niveau du diamant" for a skill cap (8 iron, 16 diamond, 24 Netherite, above: all). */
+    static net.minecraft.network.chat.Component gear(int cap) {
+        if (cap >= 32) {
+            return net.minecraft.network.chat.Component.translatable("paliers.menu.gear_all");
+        }
+        String level = cap >= 24 ? "netherite" : cap >= 16 ? "diamond" : "iron";
+        return net.minecraft.network.chat.Component.translatable("paliers.menu.gear",
+                net.minecraft.network.chat.Component.translatable("paliers.gear." + level));
+    }
 }

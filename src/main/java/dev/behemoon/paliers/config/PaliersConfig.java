@@ -63,6 +63,14 @@ public final class PaliersConfig {
 
     public boolean jlfEnabled = true;
     public final int[] jlfCap = {8, 16, 24, 32, 32, 32};
+    /** Checks / repairs Just Leveling's lock list at every server start. */
+    public boolean jlfAutoFix = true;
+    /** Most entries left in Just Leveling's lock list (its clients refuse more than 1024). */
+    public int jlfMaxEntries = 1000;
+
+    /** Modded gear reserved to its tier (from its stats). */
+    public boolean gearEnabled = true;
+    public PatternList gearIgnored = PatternList.EMPTY;
 
     public int readyPromptMinutes = 20;
     public int menuDelayTicks = 40;
@@ -254,6 +262,12 @@ public final class PaliersConfig {
                 jlfCap[i] = Math.max(1, caps.get(i).getAsInt());
             }
         }
+        jlfAutoFix = Cond.bool(jlf, "auto_fix", jlfAutoFix);
+        jlfMaxEntries = Math.max(1, Math.min(1024, Cond.integer(jlf, "max_entries", jlfMaxEntries)));
+
+        JsonObject gear = obj(json, "gear");
+        gearEnabled = Cond.bool(gear, "enabled", gearEnabled);
+        gearIgnored = new PatternList(Cond.strings(gear, "ignored"));
 
         JsonObject menu = obj(json, "menu");
         readyPromptMinutes = Math.max(0, Cond.integer(menu, "ready_prompt_minutes", readyPromptMinutes));

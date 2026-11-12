@@ -85,12 +85,13 @@ public final class PaliersHelpScreen extends Screen {
                     addParagraphs(Component.translatable("paliers.help.3.more"), MenuArt.TEXT, width);
                 }
                 case 4 -> {
-                    if (data.jlf) {
+                    if (data.jlf || data.gear) {
                         for (Component line : capLines()) {
                             addParagraphs(line, MenuArt.DIM, width);
                         }
                         addParagraphs(Component.translatable("paliers.help.4.more"), MenuArt.TEXT, width);
-                    } else {
+                    }
+                    if (!data.jlf) {
                         addParagraphs(Component.translatable("paliers.help.4.absent"), MenuArt.DIM, width);
                     }
                 }
@@ -150,8 +151,11 @@ public final class PaliersHelpScreen extends Screen {
     private List<Component> capLines() {
         List<Component> out = new ArrayList<>();
         for (MenuPacket.TierView v : shownTiers()) {
-            out.add(Component.literal("\u2022 ").append(Tier.name(v.tier())).append(" : ")
-                    .append(Component.translatable("paliers.help.4.line", v.jlfCap())));
+            MutableComponent line = Component.literal("\u2022 ").append(Tier.name(v.tier())).append(" : ");
+            if (data.jlf) {
+                line.append(Component.translatable("paliers.help.4.line", v.jlfCap())).append(" \u2022 ");
+            }
+            out.add(line.append(MenuArt.gear(v.jlfCap())));
         }
         return out;
     }

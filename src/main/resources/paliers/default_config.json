@@ -101,9 +101,17 @@
   },
 
   "just_leveling": {
-    "_info": "Just Leveling Fork : niveau maximum des competences selon le palier. /paliers jlf ajoute les verrous de l'equipement modde.",
+    "_info": "Just Leveling Fork : niveau maximum des competences selon le palier. auto_fix : verifie sa liste de verrous a chaque demarrage (jamais plus de max_entries entrees : ses joueurs refusent plus de 1024).",
     "enabled": true,
-    "aptitude_cap": [8, 16, 24, 32, 32, 32]
+    "aptitude_cap": [8, 16, 24, 32, 32, 32],
+    "auto_fix": true,
+    "max_entries": 1000
+  },
+
+  "gear": {
+    "_info": "Equipement modde (armures, armes, outils, boucliers, arcs) reserve a son palier d'apres ses stats : comme le diamant = Aventurier, comme la netherite = Expert, au-dessus = Maitre. Calcule tout seul a chaque demarrage, meme pour les mods ajoutes ensuite. ignored : objets ou mods a laisser libres (ex : \"monmod:.*\").",
+    "enabled": true,
+    "ignored": []
   },
 
   "menu": {

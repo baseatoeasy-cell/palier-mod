@@ -47,6 +47,7 @@ public final class Menus {
         packet.dimsTotal = cfg.countedDimensions.size();
         packet.xpPerLevel = (float) cfg.xpPerLevel;
         packet.jlf = cfg.jlfEnabled && dev.behemoon.paliers.compat.JustLeveling.loaded();
+        packet.gear = cfg.gearEnabled && GearGate.count() > 0;
         packet.bossExtraPlayer = (float) cfg.bossPerExtraPlayer;
         packet.moonTier = cfg.moonRequiredTier;
         packet.bossRadius = cfg.bossRadius;

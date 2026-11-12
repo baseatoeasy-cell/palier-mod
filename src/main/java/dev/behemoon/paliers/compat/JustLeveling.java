@@ -6,35 +6,15 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import com.google.common.collect.Multimap;
 import dev.behemoon.paliers.Paliers;
 import dev.behemoon.paliers.Tier;
-import dev.behemoon.paliers.config.Cond;
 import dev.behemoon.paliers.config.PaliersConfig;
-import dev.behemoon.paliers.config.PatternList;
 import dev.behemoon.paliers.logic.Progression;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.ai.attributes.Attribute;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.item.ArmorItem;
-import net.minecraft.world.item.AxeItem;
-import net.minecraft.world.item.DiggerItem;
-import net.minecraft.world.item.ElytraItem;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ProjectileWeaponItem;
-import net.minecraft.world.item.ShieldItem;
-import net.minecraft.world.item.SwordItem;
-import net.minecraft.world.item.TieredItem;
-import net.minecraftforge.common.ToolActions;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.loading.FMLPaths;
-import net.minecraftforge.registries.ForgeRegistries;
 
 import javax.annotation.Nullable;
 import java.lang.reflect.Field;
@@ -42,16 +22,11 @@ import java.lang.reflect.Method;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
-import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.HashSet;
-import java.util.LinkedHashMap;
-import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
-import java.util.TreeMap;
 import java.util.function.BiPredicate;
 
 /**
@@ -59,8 +34,8 @@ import java.util.function.BiPredicate;
  * <ul>
  *     <li>the tier caps the aptitude levels (Débutant 8, Aventurier 16, Expert 24...), through JLF's own
  *     level-up cancellation hook (the existing hook, KubeJS's, is kept and called first);</li>
- *     <li>/paliers jlf adds lock entries for every modded weapon, armor and tool to JLF's lock list, with a level
- *     computed from their stats (iron 8, diamond 16, netherite 24, above 32).</li>
+ *     <li>JLF's lock list is kept under the 1024 entries its clients accept (see {@link #prepare});
+ *     modded gear is reserved by GearGate, with the same levels, without any count limit.</li>
  * </ul>
  * Only reflection on JLF's public classes: if JLF changes, the cap simply stops (nothing breaks).
  */
@@ -78,13 +53,8 @@ public final class JustLeveling {
     private static Method aptitudeName;
     @Nullable
     private static Method aptitudeKey;
-
-    // armor points + toughness per slot (head, chest, legs, feet)
-    private static final int[] CHAIN = {2, 5, 4, 1};
-    private static final int[] IRON = {2, 6, 5, 2};
-    private static final int[] DIAMOND = {5, 10, 8, 5};
-    private static final int[] NETHERITE = {6, 11, 9, 6};
-    private static final EquipmentSlot[] SLOTS = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
+    @Nullable
+    private static Method clientGet;
 
     private JustLeveling() {
     }
@@ -149,22 +119,11 @@ public final class JustLeveling {
     }
 
     private static int aptitudeLevel(ServerPlayer player, Object aptitude) throws ReflectiveOperationException {
-        if (progressGet == null) {
-            Class<?> service = Class.forName("com.seniors.justlevelingfork.common.player.PlayerProgressService");
-            progressGet = service.getMethod("get", ServerPlayer.class);
-            Class<?> progress = Class.forName("com.seniors.justlevelingfork.common.player.PlayerProgress");
-            progressLevel = progress.getMethod("getAptitudeLevel", String.class);
-        }
         if (aptitudeName == null) {
             aptitudeName = aptitude.getClass().getMethod("getName");
             aptitudeKey = aptitude.getClass().getMethod("getKey");
         }
-        Object optional = progressGet.invoke(null, player);
-        if (!(optional instanceof Optional<?> opt) || opt.isEmpty()) {
-            return -1;
-        }
-        Object value = progressLevel.invoke(opt.get(), (String) aptitudeName.invoke(aptitude));
-        return value instanceof Integer i ? i : -1;
+        return level(player, (String) aptitudeName.invoke(aptitude));
     }
 
     private static Component aptitudeName(Object aptitude) {
@@ -178,145 +137,216 @@ public final class JustLeveling {
         return Component.literal(String.valueOf(aptitude));
     }
 
-    // ------------------------------------------------------------------ lock list for modded gear
+    // ------------------------------------------------------------------ aptitude levels (for GearGate)
 
-    public record Report(boolean ok, String error, int scanned, int gear, int added, int already, int lowered,
-                         Map<Integer, Integer> byLevel, Map<String, Integer> byAptitude, boolean reloaded, Path listFile) {
-    }
-
-    private record Requirement(String aptitude, int level) {
-    }
-
-    /** Adds the modded weapons, armor and tools to JLF's lock list (existing entries are kept). */
-    public static Report generate() {
-        Path file = FMLPaths.CONFIGDIR.get().resolve(LOCK_FILE);
-        Map<Integer, Integer> byLevel = new TreeMap<>();
-        Map<String, Integer> byAptitude = new TreeMap<>();
+    /** Aptitude level of a player on the server ("Defense" or "defense"), -1 if unknown. */
+    public static int level(ServerPlayer player, String aptitude) {
         if (!loaded()) {
-            return new Report(false, "Just Leveling Fork absent", 0, 0, 0, 0, 0, byLevel, byAptitude, false, null);
-        }
-        if (!Files.exists(file)) {
-            return new Report(false, LOCK_FILE + " introuvable / not found", 0, 0, 0, 0, 0, byLevel, byAptitude, false, null);
+            return -1;
         }
         try {
-            JsonArray list = JsonParser.parseString(Files.readString(file, StandardCharsets.UTF_8)).getAsJsonArray();
-            Set<String> existing = new HashSet<>();
-            for (JsonElement e : list) {
-                if (e.isJsonObject() && e.getAsJsonObject().has("Item")) {
-                    existing.add(e.getAsJsonObject().get("Item").getAsString());
-                }
+            if (progressGet == null) {
+                Class<?> service = Class.forName("com.seniors.justlevelingfork.common.player.PlayerProgressService");
+                progressGet = service.getMethod("get", ServerPlayer.class);
             }
-            Map<String, Integer> caps = conditionCaps();
+            Object optional = progressGet.invoke(null, player);
+            if (!(optional instanceof Optional<?> opt) || opt.isEmpty()) {
+                return -1;
+            }
+            return levelOf(opt.get(), aptitude);
+        } catch (Throwable t) {
+            return -1;
+        }
+    }
 
-            // existing entries needed by a condition (End crystals for the dragon...) are lowered to the cap
-            int lowered = 0;
-            for (JsonElement e : list) {
-                if (!e.isJsonObject()) {
-                    continue;
-                }
-                JsonObject entry = e.getAsJsonObject();
-                Integer cap = caps.get(entry.get("Item").getAsString());
-                if (cap == null || !entry.has("Aptitudes")) {
-                    continue;
-                }
-                for (JsonElement a : entry.getAsJsonArray("Aptitudes")) {
-                    JsonObject apt = a.getAsJsonObject();
-                    if (apt.has("Level") && apt.get("Level").getAsInt() > cap) {
-                        apt.addProperty("Level", cap);
-                        lowered++;
+    /** Aptitude level of the local player (client side, JLF's own synced copy), -1 if unknown. */
+    public static int clientLevel(String aptitude) {
+        if (!loaded()) {
+            return -1;
+        }
+        try {
+            if (clientGet == null) {
+                clientGet = Class.forName("com.seniors.justlevelingfork.common.player.PlayerProgressClientState").getMethod("get");
+            }
+            Object optional = clientGet.invoke(null);
+            if (!(optional instanceof Optional<?> opt) || opt.isEmpty()) {
+                return -1;
+            }
+            return levelOf(opt.get(), aptitude);
+        } catch (Throwable t) {
+            return -1;
+        }
+    }
+
+    private static int levelOf(Object progress, String aptitude) throws ReflectiveOperationException {
+        if (progressLevel == null) {
+            progressLevel = progress.getClass().getMethod("getAptitudeLevel", String.class);
+        }
+        Object value = progressLevel.invoke(progress, aptitude.toLowerCase(Locale.ROOT));
+        return value instanceof Integer i ? i : -1;
+    }
+
+    /** JLF's translation key of an aptitude ("aptitude.justlevelingfork.defense"). */
+    public static String aptitudeKey(String aptitude) {
+        return "aptitude." + MOD_ID + "." + aptitude.toLowerCase(Locale.ROOT);
+    }
+
+    // ------------------------------------------------------------------ JLF lock list
+
+    /**
+     * Just Leveling sends its whole lock list to every player who connects, and the client refuses more than
+     * 1024 entries ("Invalid lock items count"). Modded gear is therefore handled by GearGate, not by this list.
+     */
+    public static final int CLIENT_LIMIT = 1024;
+
+    /** Items present in JLF's list (GearGate leaves them to JLF). */
+    private static Set<String> lockedIds = new HashSet<>();
+
+    public record Prep(boolean ok, String error, int before, int after, int legacyRemoved, int trimmed, int lowered,
+                       boolean written, boolean reloaded) {
+    }
+
+    public static Set<String> lockedIds() {
+        return lockedIds;
+    }
+
+    /**
+     * Keeps JLF's list usable, every time the server starts:
+     * <ul>
+     *     <li>removes, once, the modded entries Paliers 1.2.1 added (they are compared with the copy kept before);</li>
+     *     <li>lowers the requirement of items a tier's conditions ask for (End crystals...);</li>
+     *     <li>never leaves more than max_entries (vanilla first): a player could not connect anymore.</li>
+     * </ul>
+     * Writes only if something changed, then reloads JLF's list in memory.
+     */
+    public static Prep prepare(Map<String, Integer> caps, boolean fix) {
+        Path file = FMLPaths.CONFIGDIR.get().resolve(LOCK_FILE);
+        if (!loaded()) {
+            lockedIds = new HashSet<>();
+            return new Prep(false, "Just Leveling Fork absent", 0, 0, 0, 0, 0, false, false);
+        }
+        if (!Files.exists(file)) {
+            lockedIds = new HashSet<>();
+            return new Prep(true, "", 0, 0, 0, 0, 0, false, false);
+        }
+        JsonArray list;
+        String original;
+        try {
+            original = Files.readString(file, StandardCharsets.UTF_8);
+            list = JsonParser.parseString(original).getAsJsonArray();
+        } catch (Exception e) {
+            Paliers.LOGGER.warn("[Paliers] {} unreadable, left as it is: {}", LOCK_FILE, e.toString());
+            lockedIds = new HashSet<>();
+            return new Prep(false, LOCK_FILE + " : " + e.getClass().getSimpleName(), 0, 0, 0, 0, 0, false, false);
+        }
+        int before = list.size();
+        int legacy = 0;
+        int lowered = 0;
+        int trimmed = 0;
+        if (fix) {
+            try {
+                Path backup = file.resolveSibling(LOCK_FILE + ".avant-paliers");
+                Path marker = FMLPaths.CONFIGDIR.get().resolve("paliers").resolve("jlf_nettoyage_1.2.2.txt");
+                // 1. entries added by /paliers jlf in 1.2.1 (modded, absent from the copy made before)
+                if (Files.exists(backup) && !Files.exists(marker)) {
+                    Set<String> kept = ids(JsonParser.parseString(Files.readString(backup, StandardCharsets.UTF_8)).getAsJsonArray());
+                    JsonArray cleaned = new JsonArray();
+                    for (JsonElement e : list) {
+                        String id = id(e);
+                        if (id != null && !id.startsWith("minecraft:") && !kept.contains(id)) {
+                            legacy++;
+                        } else {
+                            cleaned.add(e);
+                        }
                     }
+                    list = cleaned;
+                    Files.createDirectories(marker.getParent());
+                    Files.writeString(marker, "Paliers 1.2.2 : " + legacy + " verrous ajoutes par /paliers jlf (1.2.1) retires de "
+                            + LOCK_FILE + ".\nL'equipement modde est maintenant reserve par palier par Paliers lui-meme.\n"
+                            + "Supprimer ce fichier relance ce nettoyage au prochain demarrage.\n", StandardCharsets.UTF_8);
                 }
-            }
-
-            List<String> lines = new ArrayList<>();
-            int added = 0;
-            int scanned = 0;
-            int gear = 0;
-            int already = 0;
-            for (Map.Entry<ResourceKey<Item>, Item> entry : ForgeRegistries.ITEMS.getEntries()) {
-                String id = entry.getKey().location().toString();
-                String ns = entry.getKey().location().getNamespace();
-                if (ns.equals("minecraft") || ns.equals(MOD_ID)) {
-                    continue;
-                }
-                scanned++;
-                if (existing.contains(id)) {
-                    already++;
-                    gear++;
-                    lines.add(id + " : " + describe(list, id));
-                    continue;
-                }
-                List<Requirement> reqs = requirements(entry.getValue());
-                if (!reqs.isEmpty()) {
-                    gear++;
-                }
-                Integer cap = caps.get(id);
-                JsonArray aptitudes = new JsonArray();
-                StringBuilder text = new StringBuilder();
-                for (Requirement r : reqs) {
-                    int level = cap == null ? r.level() : Math.min(r.level(), cap);
-                    if (level < 2) {
+                // 2. condition items stay usable one tier earlier
+                for (JsonElement e : list) {
+                    String id = id(e);
+                    Integer cap = id == null ? null : caps.get(id);
+                    if (cap == null || !e.getAsJsonObject().has("Aptitudes")) {
                         continue;
                     }
-                    JsonObject apt = new JsonObject();
-                    apt.addProperty("Aptitude", r.aptitude());
-                    apt.addProperty("Level", level);
-                    aptitudes.add(apt);
-                    text.append(' ').append(r.aptitude()).append(' ').append(level);
-                    byAptitude.merge(r.aptitude(), 1, Integer::sum);
-                    byLevel.merge(level, 1, Integer::sum);
+                    for (JsonElement a : e.getAsJsonObject().getAsJsonArray("Aptitudes")) {
+                        JsonObject apt = a.getAsJsonObject();
+                        if (apt.has("Level") && apt.get("Level").getAsInt() > cap) {
+                            apt.addProperty("Level", cap);
+                            lowered++;
+                        }
+                    }
                 }
-                if (aptitudes.isEmpty()) {
-                    continue;
+                // 3. never more than the client accepts
+                int limit = Math.max(1, Math.min(CLIENT_LIMIT, PaliersConfig.get().jlfMaxEntries));
+                if (list.size() > limit) {
+                    JsonArray kept = new JsonArray();
+                    for (int pass = 0; pass < 2; pass++) {
+                        for (JsonElement e : list) {
+                            String id = id(e);
+                            boolean vanilla = id != null && id.startsWith("minecraft:");
+                            if ((pass == 0) == vanilla && kept.size() < limit) {
+                                kept.add(e);
+                            }
+                        }
+                    }
+                    trimmed = list.size() - kept.size();
+                    Paliers.LOGGER.warn("[Paliers] {} had {} entries, Just Leveling clients accept {} at most: {} removed (modded first)",
+                            LOCK_FILE, list.size(), CLIENT_LIMIT, trimmed);
+                    list = kept;
                 }
-                JsonObject lock = new JsonObject();
-                lock.addProperty("Item", id);
-                lock.add("Aptitudes", aptitudes);
-                lock.addProperty("Droppable", false);
-                list.add(lock);
-                lines.add(id + " :" + text + (cap != null ? "   (condition de palier)" : "") + "   (nouveau)");
-                added++;
+            } catch (Exception e) {
+                Paliers.LOGGER.error("[Paliers] Could not check the Just Leveling lock list", e);
+                lockedIds = ids(list);
+                return new Prep(false, e.getClass().getSimpleName() + ": " + e.getMessage(), before, list.size(), 0, 0, 0, false, false);
             }
-
-            Path backup = file.resolveSibling(LOCK_FILE + ".avant-paliers");
-            if (!Files.exists(backup)) {
-                Files.copy(file, backup, StandardCopyOption.REPLACE_EXISTING);
-            }
-            Gson gson = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
-            Files.writeString(file, gson.toJson(list), StandardCharsets.UTF_8);
-
-            Path listFile = FMLPaths.CONFIGDIR.get().resolve("paliers").resolve("jlf_verrous_ajoutes.txt");
-            Files.createDirectories(listFile.getParent());
-            lines.sort(String::compareTo);
-            Files.write(listFile, lines, StandardCharsets.UTF_8);
-
-            return new Report(true, "", scanned, gear, added, already, lowered, byLevel, byAptitude, reloadJlf(), listFile);
-        } catch (Exception e) {
-            Paliers.LOGGER.error("[Paliers] Could not write the Just Leveling lock list", e);
-            return new Report(false, e.getClass().getSimpleName() + ": " + e.getMessage(), 0, 0, 0, 0, 0, byLevel, byAptitude, false, null);
         }
+        lockedIds = ids(list);
+        boolean written = false;
+        boolean reloaded = false;
+        if (legacy > 0 || lowered > 0 || trimmed > 0) {
+            try {
+                Path backup = file.resolveSibling(LOCK_FILE + ".avant-paliers");
+                if (!Files.exists(backup)) {
+                    Files.writeString(backup, original, StandardCharsets.UTF_8);
+                }
+                Gson gson = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
+                Files.writeString(file, gson.toJson(list), StandardCharsets.UTF_8);
+                written = true;
+                reloaded = reloadJlf();
+                Paliers.LOGGER.info("[Paliers] Just Leveling lock list: {} -> {} entries ({} old Paliers entries removed, {} lowered, {} over the limit)",
+                        before, list.size(), legacy, lowered, trimmed);
+            } catch (Exception e) {
+                Paliers.LOGGER.error("[Paliers] Could not write the Just Leveling lock list", e);
+                return new Prep(false, e.getClass().getSimpleName() + ": " + e.getMessage(), before, list.size(), legacy, trimmed, lowered, false, false);
+            }
+        }
+        return new Prep(true, "", before, list.size(), legacy, trimmed, lowered, written, reloaded);
     }
 
-    /** "Defense 16 Strength 8" for an entry already in the list. */
-    private static String describe(JsonArray list, String id) {
-        StringBuilder out = new StringBuilder();
+    @Nullable
+    private static String id(JsonElement e) {
+        if (e.isJsonObject() && e.getAsJsonObject().has("Item")) {
+            return e.getAsJsonObject().get("Item").getAsString();
+        }
+        return null;
+    }
+
+    private static Set<String> ids(JsonArray list) {
+        Set<String> out = new HashSet<>();
         for (JsonElement e : list) {
-            if (!e.isJsonObject() || !id.equals(e.getAsJsonObject().get("Item").getAsString())) {
-                continue;
+            String id = id(e);
+            if (id != null) {
+                out.add(id);
             }
-            JsonObject entry = e.getAsJsonObject();
-            if (entry.has("Aptitudes")) {
-                for (JsonElement a : entry.getAsJsonArray("Aptitudes")) {
-                    JsonObject apt = a.getAsJsonObject();
-                    out.append(apt.get("Aptitude").getAsString()).append(' ').append(apt.get("Level").getAsInt()).append(' ');
-                }
-            }
-            break;
         }
-        return out.toString().trim();
+        return out;
     }
 
-    /** Applies the new list at once (server side); clients see the locks in tooltips after reconnecting. */
+    /** Applies the list at once (server side); players get it when they connect. */
     private static boolean reloadJlf() {
         try {
             Class<?> store = Class.forName("com.seniors.justlevelingfork.config.ForgeLockItemStore");
@@ -327,179 +357,5 @@ public final class JustLeveling {
             Paliers.LOGGER.info("[Paliers] Just Leveling lock list not reloaded live ({}), a restart applies it", t.toString());
             return false;
         }
-    }
-
-    /**
-     * Items a tier's conditions ask for must stay usable one tier earlier: their level is capped to the cap of
-     * the tier below (e.g. Imperium armor, asked for Maître, is usable in Expert). End crystals (to bring back
-     * the dragon) follow the End door.
-     */
-    private static Map<String, Integer> conditionCaps() {
-        PaliersConfig cfg = PaliersConfig.get();
-        Map<String, Integer> caps = new HashMap<>();
-        List<PatternList> patterns = new ArrayList<>();
-        List<Integer> limits = new ArrayList<>();
-        for (Cond c : cfg.allConditions()) {
-            if (c.type != Cond.Type.ITEMS || c.tier < 1) {
-                continue;
-            }
-            for (List<PatternList> set : c.sets) {
-                for (PatternList part : set) {
-                    patterns.add(part);
-                    limits.add(cfg.jlfCap(c.tier - 1));
-                }
-            }
-        }
-        patterns.add(PatternList.of("minecraft:end_crystal", "minecraft:ender_eye"));
-        limits.add(cfg.jlfCap(cfg.endTier - 1));
-        for (Map.Entry<ResourceKey<Item>, Item> entry : ForgeRegistries.ITEMS.getEntries()) {
-            String id = entry.getKey().location().toString();
-            for (int i = 0; i < patterns.size(); i++) {
-                if (patterns.get(i).matches(id)) {
-                    caps.merge(id, limits.get(i), Math::min);
-                }
-            }
-        }
-        return caps;
-    }
-
-    // ------------------------------------------------------------------ stats -> levels
-
-    private static List<Requirement> requirements(Item item) {
-        List<Requirement> out = new ArrayList<>();
-        ItemStack stack;
-        try {
-            stack = new ItemStack(item);
-        } catch (Throwable t) {
-            return out;
-        }
-        try {
-            if (item instanceof ArmorItem armor) {
-                int slot = slotIndex(armor.getEquipmentSlot());
-                if (slot >= 0) {
-                    int score = Math.max(armor.getDefense() + Math.round(armor.getToughness()),
-                            (int) Math.floor(sum(stack, armor.getEquipmentSlot(), Attributes.ARMOR)
-                                    + sum(stack, armor.getEquipmentSlot(), Attributes.ARMOR_TOUGHNESS) + 0.001));
-                    out.add(new Requirement("Defense", armorLevel(slot, score)));
-                }
-            } else if (item instanceof ElytraItem) {
-                out.add(new Requirement("Dexterity", 30));
-            } else if (item instanceof ShieldItem || stack.canPerformAction(ToolActions.SHIELD_BLOCK)) {
-                int level = durabilityLevel(stack.getMaxDamage(), 336, 800, 1600, 4);
-                out.add(new Requirement("Defense", level));
-                out.add(new Requirement("Constitution", level));
-            } else if (item instanceof ProjectileWeaponItem) {
-                int level = durabilityLevel(stack.getMaxDamage(), 465, 1000, 2000, 6);
-                out.add(new Requirement("Dexterity", level));
-                out.add(new Requirement("Strength", Math.max(2, level * 2 / 3)));
-            } else if (item instanceof TieredItem tiered) {
-                int level = tierLevel(tiered.getTier());
-                if (item instanceof AxeItem || stack.canPerformAction(ToolActions.AXE_DIG)) {
-                    out.add(new Requirement("Strength", level));
-                    out.add(new Requirement("Building", level));
-                } else if (item instanceof SwordItem) {
-                    out.add(new Requirement("Strength", level));
-                } else if (item instanceof DiggerItem || stack.canPerformAction(ToolActions.PICKAXE_DIG)
-                        || stack.canPerformAction(ToolActions.SHOVEL_DIG) || stack.canPerformAction(ToolActions.HOE_DIG)) {
-                    out.add(new Requirement("Building", level));
-                } else {
-                    out.add(new Requirement("Strength", Math.max(level, damageLevel(sum(stack, EquipmentSlot.MAINHAND, Attributes.ATTACK_DAMAGE)))));
-                }
-            } else if (stack.getMaxStackSize() == 1 && stack.isDamageableItem()) {
-                double damage = sum(stack, EquipmentSlot.MAINHAND, Attributes.ATTACK_DAMAGE);
-                if (damage > 0) {
-                    out.add(new Requirement("Strength", damageLevel(damage)));
-                }
-            }
-        } catch (Throwable ignored) {
-            // an item that fails to describe itself is left alone
-        }
-        return out;
-    }
-
-    private static int slotIndex(EquipmentSlot slot) {
-        for (int i = 0; i < SLOTS.length; i++) {
-            if (SLOTS[i] == slot) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    private static int armorLevel(int slot, int score) {
-        if (score < CHAIN[slot]) {
-            return 0;
-        }
-        if (score < IRON[slot]) {
-            return 4;
-        }
-        if (score <= IRON[slot]) {
-            return 8;
-        }
-        if (score <= DIAMOND[slot]) {
-            return 16;
-        }
-        if (score <= NETHERITE[slot]) {
-            return 24;
-        }
-        return 32;
-    }
-
-    /** Vanilla tiers: iron (level 2, +2) = 8, diamond (3, +3) = 16, netherite (4, +4) = 24, above = 32. */
-    private static int tierLevel(net.minecraft.world.item.Tier tier) {
-        @SuppressWarnings("deprecation")
-        int harvest = tier.getLevel();
-        float bonus = tier.getAttackDamageBonus();
-        int byHarvest = harvest <= 1 ? 0 : harvest == 2 ? 8 : harvest == 3 ? 16 : harvest == 4 ? 24 : 32;
-        int byBonus = bonus <= 1.0F ? 0 : bonus <= 2.0F ? 8 : bonus <= 3.0F ? 16 : bonus <= 4.0F ? 24 : 32;
-        return Math.max(byHarvest, byBonus);
-    }
-
-    /** Weapons without a tier: compared to the swords (iron 5, diamond 6, netherite 7 attack damage). */
-    private static int damageLevel(double damage) {
-        if (damage <= 4.0) {
-            return 0;
-        }
-        if (damage <= 5.0) {
-            return 8;
-        }
-        if (damage <= 6.5) {
-            return 16;
-        }
-        if (damage <= 8.0) {
-            return 24;
-        }
-        return 32;
-    }
-
-    private static int durabilityLevel(int durability, int a, int b, int c, int base) {
-        if (durability <= a) {
-            return base;
-        }
-        if (durability <= b) {
-            return Math.max(base, 8);
-        }
-        if (durability <= c) {
-            return 16;
-        }
-        return 24;
-    }
-
-    private static double sum(ItemStack stack, EquipmentSlot slot, Attribute attribute) {
-        double total = 0;
-        Multimap<Attribute, AttributeModifier> modifiers = stack.getAttributeModifiers(slot);
-        for (AttributeModifier modifier : modifiers.get(attribute)) {
-            if (modifier.getOperation() == AttributeModifier.Operation.ADDITION) {
-                total += modifier.getAmount();
-            }
-        }
-        return total;
-    }
-
-    /** For the report: "8" -> number of entries. */
-    public static Map<String, Integer> sortedCounts(Map<Integer, Integer> byLevel) {
-        Map<String, Integer> out = new LinkedHashMap<>();
-        byLevel.forEach((k, v) -> out.put(String.valueOf(k), v));
-        return out;
     }
 }
