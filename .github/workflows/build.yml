@@ -18,17 +18,28 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
-      - name: Build
+      - name: Build Paliers
         run: |
           chmod +x ./gradlew
           ./gradlew build --no-daemon
+      - name: Build Behemoon Menu
+        run: |
+          chmod +x ./behemoon-menu/gradlew
+          cd behemoon-menu && ./gradlew build --no-daemon
+      - name: Zip the interface resource pack
+        run: |
+          mkdir -p /tmp/out
+          cd resourcepack && zip -q -r -X /tmp/out/Behemoon-Interface.zip pack.mcmeta pack.png assets
       - uses: actions/upload-artifact@v4
         with:
-          name: paliers-jar
-          path: build/libs/*.jar
-      - name: Publish the jar on the "builds" branch
+          name: behemoon-builds
+          path: |
+            build/libs/*.jar
+            behemoon-menu/build/libs/*.jar
+            /tmp/out/*.zip
+      - name: Publish on the "builds" branch
         run: |
-          mkdir -p /tmp/out && cp build/libs/*.jar /tmp/out/
+          cp build/libs/*.jar behemoon-menu/build/libs/*.jar /tmp/out/
           rm -f /tmp/out/*-sources.jar /tmp/out/*-slim.jar
           cd /tmp/out
           git init -q -b builds
