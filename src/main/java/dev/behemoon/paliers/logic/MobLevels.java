@@ -234,6 +234,35 @@ public final class MobLevels {
         });
     }
 
+    /**
+     * Owned creatures near a player get (or update) their owner's level, whatever the way they were tamed,
+     * adopted or hatched (some mods tame without Forge's event). Called every 10 s per player.
+     */
+    public static void syncOwnedAround(ServerPlayer player) {
+        PaliersConfig cfg = PaliersConfig.get();
+        if (!cfg.ownedFollowOwner) {
+            return;
+        }
+        for (Mob mob : player.level().getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(48.0))) {
+            UUID owner = Reflect.owner(mob);
+            if (owner == null) {
+                continue;
+            }
+            String id = Ids.of(mob);
+            if (cfg.excludedEntities.matches(id) || isBoss(mob, id)) {
+                continue;
+            }
+            int tier = Progression.tierOf(player.server, owner);
+            if (tier < 0) {
+                continue;
+            }
+            CompoundTag data = mob.getPersistentData();
+            if (data.getInt(TAG_LEVEL) <= 0 || data.getInt(TAG_TIER) != tier) {
+                assign(mob, tier, false);
+            }
+        }
+    }
+
     /** After a tier change: the player's loaded creatures follow. */
     public static void refreshOwned(MinecraftServer server, UUID owner) {
         if (!PaliersConfig.get().ownedFollowOwner) {

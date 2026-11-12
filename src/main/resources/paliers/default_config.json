@@ -1,5 +1,5 @@
 {
-  "config_version": 2,
+  "config_version": 3,
 
   "_info": [
     "Behemoon : Paliers - configuration (config/paliers/paliers.json).",
@@ -26,6 +26,7 @@
     "player_radius": 128,
     "extra_entities": [
       "recruits:.*",
+      "hedges_bestiary:.*",
       "dwarfs_tyranny:.*",
       ".*:.*dwarf.*"
     ],
@@ -140,7 +141,8 @@
         { "id": "expert_rottweiler", "type": "tamed", "patterns": ["rottweilercompanions:.*"], "count": 1 },
         { "id": "expert_peche", "type": "fished", "per_dimension": { "minecraft:overworld": 50, "minecraft:the_nether": 10 } },
         { "id": "expert_monstres", "type": "kills", "count": 500 },
-        { "id": "expert_golem", "type": "golem", "entity": "golems:golem", "materials": ["golems:gold"], "radius": 16 }
+        { "id": "expert_golem", "type": "golem", "entity": "golems:golem", "materials": ["golems:gold"], "radius": 16 },
+        { "id": "expert_bestiaire", "type": "tamed", "patterns": ["hedges_bestiary:.*"], "count": 1 }
       ]
     },
     {
@@ -157,6 +159,7 @@
         { "id": "maitre_abeilles", "type": "bred", "patterns": ["productivebees:.*"], "count": 2 },
         { "id": "maitre_raid", "type": "advancement", "advancement": "minecraft:adventure/hero_of_the_village" },
         { "id": "maitre_eolienne", "type": "items", "sets": [["mekanismgenerators:wind_generator"]] },
+        { "id": "maitre_murk", "type": "tamed", "patterns": ["hedges_bestiary:murk"], "count": 1 },
         { "id": "maitre_dragon", "type": "kill", "patterns": ["minecraft:ender_dragon"], "count": 1, "final": true }
       ]
     },

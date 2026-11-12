@@ -181,6 +181,9 @@ public final class Tracking {
             }
         }
 
+        if (slow) {
+            MobLevels.syncOwnedAround(player);
+        }
         if (changed) {
             PaliersData.get(player.server).setDirty();
         }

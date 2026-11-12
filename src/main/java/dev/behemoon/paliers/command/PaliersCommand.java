@@ -99,7 +99,8 @@ public final class PaliersCommand {
             source.sendFailure(Component.translatable("paliers.cmd.jlf_error", report.error()));
             return 0;
         }
-        source.sendSuccess(() -> Component.translatable("paliers.cmd.jlf_done", report.added(), report.lowered())
+        source.sendSuccess(() -> Component.translatable("paliers.cmd.jlf_done", report.scanned(), report.gear(), report.added(),
+                        report.already(), report.lowered())
                 .withStyle(ChatFormatting.GREEN), true);
         StringBuilder levels = new StringBuilder();
         report.byLevel().forEach((level, count) -> levels.append("  ").append(level).append(" : ").append(count));

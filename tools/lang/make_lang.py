@@ -113,6 +113,8 @@ conds = {
  "expert_peche": ("Pêcher dans l'Overworld et dans la lave du Nether", "Fish in the Overworld and in the Nether's lava"),
  "expert_monstres": ("Tuer %s monstres hostiles", "Kill %s hostile mobs"),
  "expert_golem": ("Construire un golem en or (Extra Golems)", "Build a gold golem (Extra Golems)"),
+ "expert_bestiaire": ("Apprivoiser une créature de Hedge's Bestiary", "Tame a Hedge's Bestiary creature"),
+ "maitre_murk": ("Apprivoiser un Murk (Hedge's Bestiary)", "Tame a Murk (Hedge's Bestiary)"),
  "maitre_netherite": ("Une armure complète en Netherite", "A full set of Netherite armor"),
  "maitre_imperium": ("Une armure complète en Imperium (Mystical Agriculture)", "A full set of Imperium armor (Mystical Agriculture)"),
  "maitre_masque": ("Fabriquer un masque Kitsune ou Oni (Samurai Dynasty)", "Craft a Kitsune or Oni mask (Samurai Dynasty)"),
@@ -320,12 +322,12 @@ add("paliers.jade.resistance", "Résistance %s %%", "Resistance %s%%")
 add("paliers.msg.jlf_cap", "Ton palier %s limite tes compétences au niveau %s (%s).", "Your %s tier caps your skills at level %s (%s).")
 add("paliers.msg.jlf_cap_next", "Le palier %s permet d'aller jusqu'à %s.", "The %s tier allows up to %s.")
 add("paliers.cmd.jlf_error", "Just Leveling : %s", "Just Leveling: %s")
-add("paliers.cmd.jlf_done", "Just Leveling : %s objets moddés ajoutés aux verrous, %s exigences abaissées (objets demandés par les conditions).",
-    "Just Leveling: %s modded items added to the locks, %s requirements lowered (items asked for by the conditions).")
+add("paliers.cmd.jlf_done", "Just Leveling : %s objets moddés examinés, %s équipements trouvés, %s ajoutés aux verrous, %s déjà verrouillés (lancement précédent), %s exigences abaissées (objets des conditions).",
+    "Just Leveling: %s modded items scanned, %s gear items found, %s added to the locks, %s already locked (previous run), %s requirements lowered (condition items).")
 add("paliers.cmd.jlf_levels", "Par niveau requis : %s", "By required level: %s")
 add("paliers.cmd.jlf_aptitudes", "Par compétence : %s", "By skill: %s")
-add("paliers.cmd.jlf_list", "Liste complète : %s (ancien fichier gardé : just_leveling_fork.lock_items.json.avant-paliers)",
-    "Full list: %s (old file kept: just_leveling_fork.lock_items.json.avant-paliers)")
+add("paliers.cmd.jlf_list", "Liste de tous les objets moddés verrouillés : %s (ancien fichier gardé : just_leveling_fork.lock_items.json.avant-paliers)",
+    "List of every locked modded item: %s (old file kept: just_leveling_fork.lock_items.json.avant-paliers)")
 add("paliers.cmd.jlf_reloaded", "Verrous appliqués tout de suite. Reconnecte-toi pour les voir dans la description des objets.",
     "Locks applied right away. Reconnect to see them in the item tooltips.")
 add("paliers.cmd.jlf_restart", "Redémarre le jeu ou le serveur pour appliquer les verrous.", "Restart the game or the server to apply the locks.")

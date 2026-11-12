@@ -180,8 +180,8 @@ public final class JustLeveling {
 
     // ------------------------------------------------------------------ lock list for modded gear
 
-    public record Report(boolean ok, String error, int added, int lowered, Map<Integer, Integer> byLevel,
-                         Map<String, Integer> byAptitude, boolean reloaded, Path listFile) {
+    public record Report(boolean ok, String error, int scanned, int gear, int added, int already, int lowered,
+                         Map<Integer, Integer> byLevel, Map<String, Integer> byAptitude, boolean reloaded, Path listFile) {
     }
 
     private record Requirement(String aptitude, int level) {
@@ -193,10 +193,10 @@ public final class JustLeveling {
         Map<Integer, Integer> byLevel = new TreeMap<>();
         Map<String, Integer> byAptitude = new TreeMap<>();
         if (!loaded()) {
-            return new Report(false, "Just Leveling Fork absent", 0, 0, byLevel, byAptitude, false, null);
+            return new Report(false, "Just Leveling Fork absent", 0, 0, 0, 0, 0, byLevel, byAptitude, false, null);
         }
         if (!Files.exists(file)) {
-            return new Report(false, LOCK_FILE + " introuvable / not found", 0, 0, byLevel, byAptitude, false, null);
+            return new Report(false, LOCK_FILE + " introuvable / not found", 0, 0, 0, 0, 0, byLevel, byAptitude, false, null);
         }
         try {
             JsonArray list = JsonParser.parseString(Files.readString(file, StandardCharsets.UTF_8)).getAsJsonArray();
@@ -230,13 +230,26 @@ public final class JustLeveling {
 
             List<String> lines = new ArrayList<>();
             int added = 0;
+            int scanned = 0;
+            int gear = 0;
+            int already = 0;
             for (Map.Entry<ResourceKey<Item>, Item> entry : ForgeRegistries.ITEMS.getEntries()) {
                 String id = entry.getKey().location().toString();
                 String ns = entry.getKey().location().getNamespace();
-                if (ns.equals("minecraft") || ns.equals(MOD_ID) || existing.contains(id)) {
+                if (ns.equals("minecraft") || ns.equals(MOD_ID)) {
+                    continue;
+                }
+                scanned++;
+                if (existing.contains(id)) {
+                    already++;
+                    gear++;
+                    lines.add(id + " : " + describe(list, id));
                     continue;
                 }
                 List<Requirement> reqs = requirements(entry.getValue());
+                if (!reqs.isEmpty()) {
+                    gear++;
+                }
                 Integer cap = caps.get(id);
                 JsonArray aptitudes = new JsonArray();
                 StringBuilder text = new StringBuilder();
@@ -261,7 +274,7 @@ public final class JustLeveling {
                 lock.add("Aptitudes", aptitudes);
                 lock.addProperty("Droppable", false);
                 list.add(lock);
-                lines.add(id + " :" + text + (cap != null ? "   (condition de palier)" : ""));
+                lines.add(id + " :" + text + (cap != null ? "   (condition de palier)" : "") + "   (nouveau)");
                 added++;
             }
 
@@ -277,11 +290,30 @@ public final class JustLeveling {
             lines.sort(String::compareTo);
             Files.write(listFile, lines, StandardCharsets.UTF_8);
 
-            return new Report(true, "", added, lowered, byLevel, byAptitude, reloadJlf(), listFile);
+            return new Report(true, "", scanned, gear, added, already, lowered, byLevel, byAptitude, reloadJlf(), listFile);
         } catch (Exception e) {
             Paliers.LOGGER.error("[Paliers] Could not write the Just Leveling lock list", e);
-            return new Report(false, e.getClass().getSimpleName() + ": " + e.getMessage(), 0, 0, byLevel, byAptitude, false, null);
+            return new Report(false, e.getClass().getSimpleName() + ": " + e.getMessage(), 0, 0, 0, 0, 0, byLevel, byAptitude, false, null);
         }
+    }
+
+    /** "Defense 16 Strength 8" for an entry already in the list. */
+    private static String describe(JsonArray list, String id) {
+        StringBuilder out = new StringBuilder();
+        for (JsonElement e : list) {
+            if (!e.isJsonObject() || !id.equals(e.getAsJsonObject().get("Item").getAsString())) {
+                continue;
+            }
+            JsonObject entry = e.getAsJsonObject();
+            if (entry.has("Aptitudes")) {
+                for (JsonElement a : entry.getAsJsonArray("Aptitudes")) {
+                    JsonObject apt = a.getAsJsonObject();
+                    out.append(apt.get("Aptitude").getAsString()).append(' ').append(apt.get("Level").getAsInt()).append(' ');
+                }
+            }
+            break;
+        }
+        return out.toString().trim();
     }
 
     /** Applies the new list at once (server side); clients see the locks in tooltips after reconnecting. */
