@@ -73,6 +73,7 @@ public final class PaliersCommand {
                     String result = PaliersConfig.reload();
                     dev.behemoon.paliers.logic.GearGate.rebuild(PaliersConfig.get().jlfAutoFix);
                     dev.behemoon.paliers.logic.GearGate.syncAll(ctx.getSource().getServer());
+                    dev.behemoon.paliers.display.TierBadges.refreshAll();
                     ctx.getSource().sendSuccess(() -> Component.translatable("paliers.cmd.reload", result), true);
                     return 1;
                 })));

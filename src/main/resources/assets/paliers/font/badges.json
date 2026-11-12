@@ -1,0 +1,11 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "paliers:font/badges.png",
+      "height": 9,
+      "ascent": 8,
+      "chars": [""]
+    }
+  ]
+}

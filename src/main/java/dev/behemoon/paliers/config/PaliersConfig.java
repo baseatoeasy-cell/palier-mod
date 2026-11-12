@@ -68,6 +68,14 @@ public final class PaliersConfig {
     /** Most entries left in Just Leveling's lock list (its clients refuse more than 1024). */
     public int jlfMaxEntries = 1000;
 
+    /** Tier badge before player names. */
+    public boolean badgeChat = true;
+    public boolean badgeTab = true;
+    public boolean badgeNametag = true;
+    /** Sound and particles when a player reaches a tier; notice when a condition is met. */
+    public boolean celebration = true;
+    public boolean conditionNotices = true;
+
     /** Modded gear reserved to its tier (from its stats). */
     public boolean gearEnabled = true;
     public PatternList gearIgnored = PatternList.EMPTY;
@@ -264,6 +272,14 @@ public final class PaliersConfig {
         }
         jlfAutoFix = Cond.bool(jlf, "auto_fix", jlfAutoFix);
         jlfMaxEntries = Math.max(1, Math.min(1024, Cond.integer(jlf, "max_entries", jlfMaxEntries)));
+
+        JsonObject badges = obj(json, "badges");
+        badgeChat = Cond.bool(badges, "chat", badgeChat);
+        badgeTab = Cond.bool(badges, "tab", badgeTab);
+        badgeNametag = Cond.bool(badges, "nametag", badgeNametag);
+        JsonObject effects = obj(json, "effects");
+        celebration = Cond.bool(effects, "promotion", celebration);
+        conditionNotices = Cond.bool(effects, "condition_notices", conditionNotices);
 
         JsonObject gear = obj(json, "gear");
         gearEnabled = Cond.bool(gear, "enabled", gearEnabled);

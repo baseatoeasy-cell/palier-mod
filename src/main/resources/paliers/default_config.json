@@ -108,6 +108,19 @@
     "max_entries": 1000
   },
 
+  "badges": {
+    "_info": "Petit logo du palier devant le pseudo des joueurs : chat (et messages qui nomment un joueur), liste Tab, au-dessus de la tete.",
+    "chat": true,
+    "tab": true,
+    "nametag": true
+  },
+
+  "effects": {
+    "_info": "promotion : son et particules differents a chaque palier atteint. condition_notices : petit message quand une condition du palier suivant est remplie.",
+    "promotion": true,
+    "condition_notices": true
+  },
+
   "gear": {
     "_info": "Equipement modde (armures, armes, outils, boucliers, arcs) reserve a son palier d'apres ses stats : comme le diamant = Aventurier, comme la netherite = Expert, au-dessus = Maitre. Calcule tout seul a chaque demarrage, meme pour les mods ajoutes ensuite. ignored : objets ou mods a laisser libres (ex : \"monmod:.*\").",
     "enabled": true,

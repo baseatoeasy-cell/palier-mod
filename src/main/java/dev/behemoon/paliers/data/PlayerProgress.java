@@ -37,6 +37,9 @@ public final class PlayerProgress {
     public long lastReadyPrompt = Long.MIN_VALUE / 2;
     /** Tier for which the "you are ready" message was already sent. */
     public int readyNotified = -1;
+    /** Not saved: conditions of the next tier already met (for the notices), and which tier they are for. */
+    public final Set<String> noticed = new HashSet<>();
+    public int noticedTier = -1;
 
     // not saved
     public int fishEventsSinceScan = 0;

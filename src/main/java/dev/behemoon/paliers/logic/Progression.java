@@ -286,6 +286,7 @@ public final class Progression {
     public static void refresh(ServerPlayer player) {
         PlayerProgress p = progress(player);
         int next = p.tier + 1;
+        noticeConditions(player, p, next);
         if (p.readyNotified == next) {
             return;
         }
@@ -316,6 +317,9 @@ public final class Progression {
         Majrusz.sync(player, p.tier);
         MobLevels.refreshOwned(player.server, player.getUUID());
         GearGate.sync(player, false);
+        dev.behemoon.paliers.display.TierBadges.refresh(player);
+        dev.behemoon.paliers.display.TierAdvancements.sync(player);
+        p.noticedTier = -1;
         if (announce && p.tier > old) {
             Component name = Tier.name(p.tier);
             player.server.getPlayerList().broadcastSystemMessage(
@@ -323,9 +327,47 @@ public final class Progression {
             player.connection.send(new ClientboundSetTitlesAnimationPacket(10, 70, 20));
             player.connection.send(new ClientboundSetTitleTextPacket(name.copy().withStyle(ChatFormatting.BOLD)));
             player.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatable("paliers.msg.promoted_subtitle")));
-            player.playNotifySound(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.MASTER, 1.0F, 1.0F);
+            if (PaliersConfig.get().celebration) {
+                dev.behemoon.paliers.display.Celebration.play(player, p.tier);
+            } else {
+                player.playNotifySound(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.MASTER, 1.0F, 1.0F);
+            }
             Menus.send(player, MenuPacket.MODE_PROMOTED, "");
         }
+    }
+
+    /**
+     * Action bar notice when a condition of the next tier gets met: "✔ Condition remplie : ... (7/11)".
+     * The first check after a login or a tier change only remembers what is already done.
+     */
+    static void noticeConditions(ServerPlayer player, PlayerProgress p, int next) {
+        PaliersConfig cfg = PaliersConfig.get();
+        if (next > Tier.MAX || cfg.isLocked(next)) {
+            return;
+        }
+        List<Cond> conds = cfg.conditions(next);
+        java.util.Set<String> done = new java.util.HashSet<>();
+        MenuPacket.CondView newest = null;
+        for (Cond c : conds) {
+            MenuPacket.CondView v = view(p, c);
+            if (v.done()) {
+                done.add(c.id);
+                if (p.noticedTier == next && !p.noticed.contains(c.id)) {
+                    newest = v;
+                }
+            }
+        }
+        boolean first = p.noticedTier != next;
+        p.noticedTier = next;
+        p.noticed.clear();
+        p.noticed.addAll(done);
+        if (first || newest == null || !cfg.conditionNotices) {
+            return;
+        }
+        Component label = Component.translatableWithFallback(newest.key(), newest.fallback(), newest.target());
+        player.displayClientMessage(Component.translatable("paliers.msg.condition_done", label, done.size(), conds.size(),
+                Tier.name(next)).withStyle(ChatFormatting.GREEN), true);
+        player.playNotifySound(SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.MASTER, 1.0F, 1.4F);
     }
 
     /** Text summary for /paliers info. */

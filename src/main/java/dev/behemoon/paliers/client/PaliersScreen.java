@@ -27,7 +27,11 @@ public final class PaliersScreen extends Screen {
 
     private static final int ROW = 11;
 
-    private record Row(FormattedCharSequence text, int color, String right, int indent, String mark, int markColor) {
+    private record Row(FormattedCharSequence text, int color, String right, int indent, String mark, int markColor, float bar) {
+
+        Row(FormattedCharSequence text, int color, String right, int indent, String mark, int markColor) {
+            this(text, color, right, indent, mark, markColor, -1F);
+        }
     }
 
     private final MenuPacket data;
@@ -168,6 +172,15 @@ public final class PaliersScreen extends Screen {
         rows.add(new Row(FormattedCharSequence.EMPTY, MenuArt.TEXT, "", 0, "", 0));
         rows.add(new Row(Component.translatable(slide <= data.tier ? "paliers.menu.conditions_done" : "paliers.menu.conditions")
                 .getVisualOrderText(), accent(), "", 0, "", 0));
+        if (slide == data.tier + 1) {
+            int done = 0;
+            for (MenuPacket.CondView c : view.conds()) {
+                if (c.done()) {
+                    done++;
+                }
+            }
+            addBar(done, view.conds().size());
+        }
         for (MenuPacket.CondView cond : view.conds()) {
             MutableComponent label = Component.translatableWithFallback(cond.key(), cond.fallback(), cond.target());
             if (cond.isFinal()) {
@@ -239,6 +252,15 @@ public final class PaliersScreen extends Screen {
         }
         addWrapped(Component.translatable(data.ready ? "paliers.menu.next_ready" : "paliers.menu.next_hint",
                 Tier.name(slide + 1), done, next.conds().size()), accent(), textWidth);
+        addBar(done, next.conds().size());
+    }
+
+    /** Progress bar row: conditions met / total. */
+    private void addBar(int done, int total) {
+        if (total <= 0) {
+            return;
+        }
+        rows.add(new Row(FormattedCharSequence.EMPTY, MenuArt.TEXT, done + " / " + total, 0, "", 0, done / (float) total));
     }
 
     private void addWrapped(Component text, int color, int width) {
@@ -302,6 +324,11 @@ public final class PaliersScreen extends Screen {
         for (Row row : rows) {
             if (y > listTop - ROW && y < boxBottom) {
                 int x = x0 + 8 + row.indent();
+                if (row.bar() >= 0) {
+                    drawBar(g, x, y + 1, x1 - 10, row.bar(), row.right());
+                    y += ROW;
+                    continue;
+                }
                 if (!row.mark().isEmpty()) {
                     g.drawString(font, row.mark(), x - 10, y, row.markColor(), true);
                 }
@@ -329,6 +356,24 @@ public final class PaliersScreen extends Screen {
 
         MenuArt.signature(g, font, width, height);
         super.render(g, mouseX, mouseY, partialTick);
+    }
+
+    /** Bar in the tier's color, with "7 / 11" in the middle. */
+    private void drawBar(GuiGraphics g, int x0, int y, int x1, float progress, String label) {
+        int accent = accent();
+        int dark = 0xFF000000 | ((accent >> 2) & 0x3F3F3F);
+        g.fill(x0 - 1, y - 1, x1 + 1, y + 9, 0xFF000000);
+        g.fill(x0, y, x1, y + 8, 0xFF1A1420);
+        int fill = x0 + Math.round((x1 - x0) * Math.max(0F, Math.min(1F, progress)));
+        if (fill > x0) {
+            g.fillGradient(x0, y, fill, y + 8, 0xFF000000 | accent, dark);
+            // moving shine
+            long time = net.minecraft.Util.getMillis() / 25;
+            int span = fill - x0;
+            int shine = x0 + (int) (time % Math.max(1, span + 30)) - 15;
+            g.fill(Math.max(x0, shine), y, Math.min(fill, shine + 6), y + 8, 0x40FFFFFF);
+        }
+        g.drawCenteredString(font, label, (x0 + x1) / 2, y, 0xFFFFFFFF);
     }
 
     private String statusKey() {

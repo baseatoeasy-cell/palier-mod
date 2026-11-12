@@ -86,6 +86,17 @@ public final class ClientHooks {
     public static void onLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
         pending = null;
         PENDING_LEVELS.clear();
+        dev.behemoon.paliers.display.TierBadges.clearClient();
+    }
+
+    /** The names above the heads are computed once: redone after a tier change. */
+    public static void refreshPlayerNames() {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level != null) {
+            for (net.minecraft.world.entity.player.Player player : mc.level.players()) {
+                player.refreshDisplayName();
+            }
+        }
     }
 
     // ------------------------------------------------------------------ mob levels

@@ -186,6 +186,19 @@ add("paliers.menu.next_ready", "Le palier %s t'attend (%s/%s) : flèche →, pui
     "The %s tier awaits you (%s/%s): arrow →, then \"I am ready\".")
 add("paliers.menu.next_none", "Tu es au sommet... pour l'instant.", "You are at the top... for now.")
 
+add("paliers.badge.hover", "Palier : %s", "Tier: %s")
+add("paliers.msg.condition_done", "✔ %1$s (%2$s/%3$s pour %4$s)", "✔ %1$s (%2$s/%3$s for %4$s)")
+for tid, fr_t, fr_d, en_t, en_d in [
+    ("debutant", "Behemoon", "Tout commence ici. Touche P : tes paliers.", "Behemoon", "It all starts here. P key: your tiers."),
+    ("aventurier", "Aventurier", "Atteindre le palier Aventurier.", "Adventurer", "Reach the Adventurer tier."),
+    ("expert", "Expert", "Atteindre le palier Expert.", "Expert", "Reach the Expert tier."),
+    ("maitre", "Maître", "Atteindre le palier Maître.", "Master", "Reach the Master tier."),
+    ("legende", "Légende", "Atteindre le palier Légende.", "Legend", "Reach the Legend tier."),
+    ("mystere", "???", "...", "???", "..."),
+]:
+    add("paliers.adv.%s.title" % tid, fr_t, en_t)
+    add("paliers.adv.%s.desc" % tid, fr_d, en_d)
+
 # help page
 add("paliers.help.title", "Tout savoir sur les paliers", "Everything about the tiers")
 add("paliers.help.back", "Retour", "Back")
@@ -226,7 +239,8 @@ help_fr = [
   "• L'End s'ouvre quand toutes les autres conditions du palier %1$s sont remplies. Au portail, le menu te demande ton accord.\n"
   "• Tue ensuite l'Ender Dragon (à moins de %2$s blocs) pour devenir %1$s. S'il est déjà mort, fais-le revenir avec 4 cristaux de l'End."),
  ("En multijoueur",
-  "• Chacun a son palier et avance à son rythme. Quand un joueur monte, tout le monde est prévenu.\n"
+  "• Chacun a son palier et avance à son rythme. Quand un joueur monte, tout le monde est prévenu (et entend la fanfare de son palier).\n"
+  "• Le petit logo devant un pseudo (chat, liste Tab, au-dessus de la tête) montre son palier : pousse = Débutant, étoile = Aventurier, bouclier = Expert, couronne = Maître, lune = Légende.\n"
   "• Un boss ou un dragon tué compte pour tous les joueurs à moins de %1$s blocs.\n"
   "• Un golem construit compte pour les joueurs à moins de 16 blocs.\n"
   "• Joueurs de paliers différents ensemble : monstres mélangés, et les boss suivent le palier le plus haut."),
@@ -272,7 +286,8 @@ help_en = [
   "• The End opens once every other condition of the %1$s tier is met. At the portal, the menu asks for your consent.\n"
   "• Then kill the Ender Dragon (within %2$s blocks) to become %1$s. If it is already dead, bring it back with 4 End crystals."),
  ("Multiplayer",
-  "• Everyone has their tier and goes at their own pace. When a player moves up, everyone is told.\n"
+  "• Everyone has their tier and goes at their own pace. When a player moves up, everyone is told (and hears their tier's fanfare).\n"
+  "• The small logo before a name (chat, Tab list, above the head) shows the tier: sprout = Beginner, star = Adventurer, shield = Expert, crown = Master, moon = Legend.\n"
   "• A boss or dragon killed counts for every player within %1$s blocks.\n"
   "• A golem built counts for the players within 16 blocks.\n"
   "• Players of different tiers together: mixed mobs, and bosses follow the highest tier."),
