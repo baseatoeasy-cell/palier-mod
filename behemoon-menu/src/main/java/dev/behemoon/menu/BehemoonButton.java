@@ -39,6 +39,14 @@ public class BehemoonButton extends Button {
         return (r << 16) | (g << 8) | b;
     }
 
+    /** Colour of the three territories along the button (0 = left, 1 = right). */
+    static int tri(float f, boolean bright) {
+        int turquoise = bright ? 0x6CFFE0 : 0x3A9A8C;
+        int violet = bright ? 0xC89BFF : 0x6A44A0;
+        int red = bright ? 0xFF5A3A : 0xA83A2C;
+        return f < 0.5F ? lerp(turquoise, violet, f * 2F) : lerp(violet, red, (f - 0.5F) * 2F);
+    }
+
     @Override
     protected void renderWidget(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         boolean hot = this.active && this.isHoveredOrFocused();
@@ -51,8 +59,13 @@ public class BehemoonButton extends Button {
         float pulse = 0.5F + 0.5F * Mth.sin(Util.getMillis() / 230F);
 
         RenderSystem.enableBlend();
-        if (hover > 0) {
-            g.fill(x - 2, y - 2, x + w + 2, y + h + 2, argb(a * hover * (0.16F + 0.12F * pulse), 0xFF5FAE));
+        int segs = Math.max(1, w / 4);
+        if (hover > 0) { // halo in the colours of the three territories
+            for (int i = 0; i < segs; i++) {
+                int x0 = x - 2 + i * (w + 4) / segs;
+                int x1 = x - 2 + (i + 1) * (w + 4) / segs;
+                g.fill(x0, y - 2, x1, y + h + 2, argb(a * hover * (0.16F + 0.12F * pulse), tri((i + 0.5F) / segs, true)));
+            }
         }
         int body = lerp(0x120A1C, 0x2E1240, hover);
         g.fill(x, y, x + w, y + h, argb(a * (0.80F + 0.10F * hover), body));
@@ -65,22 +78,24 @@ public class BehemoonButton extends Button {
             g.fill(Math.max(x + 1, sx), y + 1, Math.min(x + w - 1, sx + 4), y + h - 1, argb(a * 0.10F * hover, 0xFFFFFF));
         }
 
-        int edge;
-        if (!this.active) {
-            edge = 0x463C50;
-        } else {
-            edge = lerp(0x5B3A7A, lerp(0xFF5FAE, 0xFFC4E4, pulse), hover);
+        // edge: turquoise (Selenians) -> violet (Crescent) -> red (Legion)
+        for (int i = 0; i < segs; i++) {
+            float f = (i + 0.5F) / segs;
+            int edge = !this.active ? 0x463C50 : lerp(tri(f, false), lerp(tri(f, true), 0xFFFFFF, pulse * 0.25F), hover);
+            int ec = argb(a, edge);
+            int x0 = x + i * w / segs;
+            int x1 = x + (i + 1) * w / segs;
+            g.fill(x0, y, x1, y + 1, ec);
+            g.fill(x0, y + h - 1, x1, y + h, ec);
         }
-        int ec = argb(a, edge);
-        g.fill(x, y, x + w, y + 1, ec);
-        g.fill(x, y + h - 1, x + w, y + h, ec);
-        g.fill(x, y, x + 1, y + h, ec);
-        g.fill(x + w - 1, y, x + w, y + h, ec);
+        int left = !this.active ? 0x463C50 : lerp(tri(0F, false), tri(0F, true), hover);
+        int right = !this.active ? 0x463C50 : lerp(tri(1F, false), tri(1F, true), hover);
+        g.fill(x, y, x + 1, y + h, argb(a, left));
+        g.fill(x + w - 1, y, x + w, y + h, argb(a, right));
         if (hover > 0.01F) { // small diamonds on the sides
             int cy = y + h / 2;
-            int dc = argb(a * hover, 0xFFD0EA);
-            g.fill(x - 3, cy - 1, x - 2, cy + 1, dc);
-            g.fill(x + w + 2, cy - 1, x + w + 3, cy + 1, dc);
+            g.fill(x - 3, cy - 1, x - 2, cy + 1, argb(a * hover, 0x9CFFEA));
+            g.fill(x + w + 2, cy - 1, x + w + 3, cy + 1, argb(a * hover, 0xFF9A7A));
         }
 
         int textColor = !this.active ? 0x8A8090 : lerp(0xDCCDEB, 0xFFF2F8, hover);

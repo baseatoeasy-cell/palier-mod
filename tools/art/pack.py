@@ -15,6 +15,14 @@ import menu as art  # noqa: E402
 
 BLACK = (0, 0, 0)
 
+def tri(f, bright):
+    """Colours of the three territories along a button: turquoise -> violet -> red."""
+    t, v, r = ((108, 255, 224), (200, 155, 255), (255, 90, 58)) if bright else ((58, 154, 140), (106, 68, 160), (168, 58, 44))
+    return art.mix(t, v, f * 2) if f < 0.5 else art.mix(v, r, (f - 0.5) * 2)
+
+
+TRI_STATES = {"normal": False, "hover": True, "track_focus": True}
+
 STATES = {
     #           body dark,      body light,     inner light,     inner dark,     outer,            vein
     "normal": ((40, 22, 54), (54, 32, 70), (112, 78, 140), (24, 12, 34), BLACK, (120, 50, 120)),
@@ -44,15 +52,20 @@ def paint(w, h, state, seed):
                 p[x, y] = vein + (255,)
             x += rng.choice((-1, 1))
             y += rng.choice((-1, 0, 1))
+    tri_mode = TRI_STATES.get(state)
     for x in range(w):
-        p[x, 0] = outer + (255,)
-        p[x, h - 1] = outer + (255,)
+        o = tri(x / max(1, w - 1), tri_mode) if tri_mode is not None else outer
+        il = art.mix(inner_l, o, 0.35) if tri_mode is not None else inner_l
+        p[x, 0] = o + (255,)
+        p[x, h - 1] = o + (255,)
         if 0 < x < w - 1:
-            p[x, 1] = inner_l + (255,)
+            p[x, 1] = il + (255,)
             p[x, h - 2] = inner_d + (255,)
+    left = tri(0, tri_mode) if tri_mode is not None else outer
+    right = tri(1, tri_mode) if tri_mode is not None else outer
     for y in range(h):
-        p[0, y] = outer + (255,)
-        p[w - 1, y] = outer + (255,)
+        p[0, y] = left + (255,)
+        p[w - 1, y] = right + (255,)
         if 0 < y < h - 1:
             p[1, y] = inner_l + (255,) if y < h - 2 else inner_d + (255,)
             p[w - 2, y] = inner_d + (255,)
@@ -95,18 +108,10 @@ def main():
                      ("header_separator", "header_separator"), ("footer_separator", "footer_separator")):
         Image.open(os.path.join(MENU_DIR, src + ".png")).save(os.path.join(gui, dst + ".png"))
 
-    icon = Image.new("RGBA", (64, 64), (10, 4, 20, 255))
-    icon.alpha_composite(art.glow(64, (255, 60, 160), power=2.0, strength=0.6))
-    icon.alpha_composite(art.moon(64, 24, seed=7))
-    rng = random.Random(3)
-    ip = icon.load()
-    for _ in range(18):
-        x, y = rng.randrange(64), rng.randrange(64)
-        if sum(ip[x, y][:3]) < 120:
-            ip[x, y] = (235, 215, 255, 255)
+    icon = Image.open(os.path.join(MENU_DIR, "icon.png")).convert("RGBA").resize((64, 64), Image.NEAREST)
     icon.save(os.path.join(out, "pack.png"))
     with open(os.path.join(out, "pack.mcmeta"), "w", encoding="utf-8") as f:
-        f.write('{\n  "pack": {\n    "pack_format": 15,\n    "description": "§dBehemoon §7: interface (boutons, menus)"\n  }\n}\n')
+        f.write('{\n  "pack": {\n    "pack_format": 15,\n    "description": "§bBe§5hem§coon §7: interface (boutons, menus)"\n  }\n}\n')
     print("pack written to", out)
 
 

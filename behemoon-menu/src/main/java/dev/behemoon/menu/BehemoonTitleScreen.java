@@ -108,8 +108,12 @@ public class BehemoonTitleScreen extends TitleScreen {
         float logoH = logoW * LOGO_H / (float) LOGO_W;
         float logoX = (this.width - logoW) / 2F;
         float logoY = Math.max(6, this.height / 4 + 48 - 16 - logoH) - (1 - intro) * 24 + Mth.sin(t * 0.9F) * 1.5F;
-        MenuScene.additive(g, MenuScene.SOFT_GLOW, logoX - 50, logoY - 40, logoW + 100, logoH + 80, 256, 256,
-                intro * (0.30F + 0.12F * Mth.sin(t * 1.3F)));
+        // one glow per territory behind its letters: turquoise, violet, red
+        float glowA = intro * (0.32F + 0.12F * Mth.sin(t * 1.3F));
+        float gs = logoH * 2.2F;
+        MenuScene.glow(g, logoX + logoW * 0.13F, logoY + logoH / 2, gs, 0.35F, 1F, 0.85F, glowA);
+        MenuScene.glow(g, logoX + logoW * 0.45F, logoY + logoH / 2, gs * 1.15F, 0.7F, 0.42F, 1F, glowA);
+        MenuScene.glow(g, logoX + logoW * 0.8F, logoY + logoH / 2, gs * 1.1F, 1F, 0.3F, 0.15F, glowA);
         g.setColor(1F, 1F, 1F, intro);
         MenuScene.blitF(g, LOGO, logoX, logoY, logoW, logoH, LOGO_W, LOGO_H);
         g.setColor(1F, 1F, 1F, 1F);
