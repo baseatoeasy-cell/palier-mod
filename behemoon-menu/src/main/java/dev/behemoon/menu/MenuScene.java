@@ -16,11 +16,11 @@ import java.util.Random;
  * The three territories of Behemoon, left to right, in one animated panorama (520 x 270 "art pixels", scaled to
  * the screen height):
  * <ul>
- *     <li>the Selenians: day, turning sun, white clouds, white towers and temple, trees, a shimmering pond,
+ *     <li>the Selenians: day under the gaze of the Dawn Watcher (jade and gold sage, ring of glyphs), white clouds, white towers and temple, trees, a shimmering pond,
  *     floating petals and turquoise fireflies;</li>
  *     <li>the Crescent people: violet night, crescent moon, jagged mountains struck by lightning, the battlefield
  *     where bolts from both sides clash;</li>
- *     <li>the Scarlet Legion: blood sky, the angry red moon, a smoking volcano, the castle with flickering
+ *     <li>the Scarlet Legion: blood sky under the Dusk Watcher (black iron tyrant, eclipsed sun), a smoking volcano, the castle with flickering
  *     windows, flames, embers and ash.</li>
  * </ul>
  * The territories melt into each other (sky, mist, veils, particles changing colour as they cross a border).
@@ -45,10 +45,14 @@ final class MenuScene {
     static final ResourceLocation FRONT = tex("front");
     static final ResourceLocation FRONT_GLOW = tex("front_glow");
     static final ResourceLocation MIST = tex("mist");
-    static final ResourceLocation SUN = tex("sun");
     static final ResourceLocation RAYS = tex("rays");
     static final ResourceLocation CRESCENT = tex("crescent");
-    static final ResourceLocation RED_MOON = tex("red_moon");
+    static final ResourceLocation DAWN = tex("watcher_dawn");
+    static final ResourceLocation DAWN_GLOW = tex("watcher_dawn_glow");
+    static final ResourceLocation GLYPHS = tex("glyph_ring");
+    static final ResourceLocation DUSK = tex("watcher_dusk");
+    static final ResourceLocation DUSK_GLOW = tex("watcher_dusk_glow");
+    static final ResourceLocation ECLIPSE = tex("eclipse");
     static final ResourceLocation FIRE = tex("fire");
     static final ResourceLocation CLOUDS = tex("clouds");
     static final ResourceLocation VEIL = tex("veil");
@@ -75,6 +79,9 @@ final class MenuScene {
     private float clashY;
     private int clashColor;
     private float nextSmoke;
+    /** How long the mouse has rested on each Presence ("look at him long enough..."). */
+    private float gazeDawn;
+    private float gazeDusk;
 
     private final List<float[]> stars = new ArrayList<>();     // x, y, phase, speed, color, big
     private final List<float[]> clouds = new ArrayList<>();    // x, y, speed, variant, scale
@@ -149,9 +156,13 @@ final class MenuScene {
 
         blitF(g, SKY, 0, 0, PW, PH, PW, PH);
         stars(g, t, par);
-        sun(g, t, par);
+        float mx = (mouseX / k - baseX) / sx;
+        float my = mouseY / k;
+        gazeDawn = gaze(gazeDawn, dt, mx >= 18 && mx <= 158 && my >= 16 && my <= 190);
+        gazeDusk = gaze(gazeDusk, dt, mx >= 360 && mx <= 510 && my >= 12 && my <= 190);
+        dawnWatcher(g, t, par);
+        duskWatcher(g, t, par);
         crescent(g, t, par);
-        redMoon(g, t, par);
         clouds(g, dt, par);
         lightning(g, t, dt, par);
 
@@ -253,23 +264,76 @@ final class MenuScene {
         }
     }
 
-    private void sun(GuiGraphics g, float t, float par) {
-        float x = 58 + par * 1.5F;
-        float y = 46 + Mth.sin(t * 0.3F) * 1.2F;
-        glow(g, x, y, 130 + Mth.sin(t * 1.1F) * 8, 1F, 0.9F, 0.55F, 0.55F);
+    private static float gaze(float value, float dt, boolean looking) {
+        return Mth.clamp(looking ? value + dt : value - dt * 0.6F, 0F, 3F);
+    }
+
+    /** The Dawn Watcher, far beyond the Selenian hills: crown of light, turning ring of glyphs, staff. */
+    private void dawnWatcher(GuiGraphics g, float t, float par) {
+        float bob = Mth.sin(t * 0.35F) * 1.5F;
+        float ox = 18 + par * 2;
+        float oy = 16 + bob;
+        float hx = ox + 74;
+        float hy = oy + 42;
+        float look = Math.min(1F, gazeDawn / 1.5F);
+        glow(g, hx, hy - 4, 130 + Mth.sin(t * 0.8F) * 8, 1F, 0.92F, 0.6F, 0.42F + 0.2F * look);
         additive(true);
         g.pose().pushPose();
-        g.pose().translate(x, y, 0);
-        g.pose().mulPose(Axis.ZP.rotationDegrees(t * 6F));
-        g.setColor(1F, 0.97F, 0.8F, 0.55F + 0.1F * Mth.sin(t * 0.9F));
-        blitF(g, RAYS, -55, -55, 110, 110, 128, 128);
-        g.pose().mulPose(Axis.ZP.rotationDegrees(-t * 10F));
-        g.setColor(1F, 0.97F, 0.8F, 0.25F);
-        blitF(g, RAYS, -40, -40, 80, 80, 128, 128);
+        g.pose().translate(hx, hy - 8, 0);
+        g.pose().mulPose(Axis.ZP.rotationDegrees(t * 5F));
+        g.setColor(1F, 0.95F, 0.75F, 0.35F + 0.25F * look);
+        blitF(g, RAYS, -48, -48, 96, 96, 128, 128);
         g.pose().popPose();
         additive(false);
+        g.pose().pushPose();
+        g.pose().translate(hx, hy, 0);
+        g.pose().mulPose(Axis.ZP.rotationDegrees(t * 8F));
+        g.setColor(1F, 1F, 1F, 0.9F);
+        blitF(g, GLYPHS, -50, -50, 100, 100, 100, 100);
+        g.pose().popPose();
         g.setColor(1F, 1F, 1F, 1F);
-        blitF(g, SUN, x - 20, y - 20, 40, 40, 40, 40);
+        blitF(g, DAWN, ox, oy, 140, 190, 140, 190);
+        additive(true);
+        g.setColor(1F, 1F, 1F, 0.55F + 0.25F * Mth.sin(t * 1.3F) + 0.3F * look);
+        blitF(g, DAWN_GLOW, ox, oy, 140, 190, 140, 190);
+        additive(false);
+        g.setColor(1F, 1F, 1F, 1F);
+        glow(g, ox + 14, oy + 9, 22, 0.45F, 1F, 0.92F, 0.5F + 0.3F * Mth.sin(t * 2F));
+        if (look > 0.05F) { // his calm eyes open on you
+            glow(g, hx - 5, hy - 1, 10, 0.8F, 1F, 1F, look);
+            glow(g, hx + 5, hy - 1, 10, 0.8F, 1F, 1F, look);
+        }
+    }
+
+    /** The Dusk Watcher, beyond the volcano: eclipsed sun, horns, hands on his great sword, burning eyes. */
+    private void duskWatcher(GuiGraphics g, float t, float par) {
+        float bob = Mth.sin(t * 0.3F + 1F) * 1.5F;
+        float ox = 360 + par * 2;
+        float oy = 12 + bob;
+        float hx = ox + 75;
+        float hy = oy + 42;
+        float beat = Math.max(0F, Mth.sin(t * 1.6F));
+        float look = Math.min(1F, gazeDusk / 1.5F);
+        glow(g, hx, hy, 160 + beat * 12, 1F, 0.22F, 0.12F, 0.45F + 0.15F * beat + 0.2F * look);
+        g.pose().pushPose();
+        g.pose().translate(hx, hy, 0);
+        g.pose().mulPose(Axis.ZP.rotationDegrees(t * 3F));
+        float pulse = 1F + 0.04F * beat;
+        g.pose().scale(pulse, pulse, 1F);
+        blitF(g, ECLIPSE, -48, -48, 96, 96, 96, 96);
+        g.pose().popPose();
+        blitF(g, DUSK, ox, oy, 150, 190, 150, 190);
+        additive(true);
+        g.setColor(1F, 1F, 1F, 0.5F + 0.3F * beat + 0.3F * look);
+        blitF(g, DUSK_GLOW, ox, oy, 150, 190, 150, 190);
+        additive(false);
+        g.setColor(1F, 1F, 1F, 1F);
+        // hateful eyes: they flare now and then, and when you stare at him
+        float eyes = Math.max(Math.max(0F, Mth.sin(t * 0.7F)) * Math.max(0F, Mth.sin(t * 2.3F)), look);
+        if (eyes > 0.05F) {
+            glow(g, hx - 6, hy, 12, 1F, 0.45F, 0.15F, eyes);
+            glow(g, hx + 6, hy, 12, 1F, 0.45F, 0.15F, eyes);
+        }
     }
 
     private void crescent(GuiGraphics g, float t, float par) {
@@ -281,20 +345,6 @@ final class MenuScene {
         g.pose().mulPose(Axis.ZP.rotationDegrees(Mth.sin(t * 0.5F) * 4F));
         blitF(g, CRESCENT, -20, -20, 40, 40, 40, 40);
         g.pose().popPose();
-    }
-
-    private void redMoon(GuiGraphics g, float t, float par) {
-        float x = 462 + par * 1.5F;
-        float y = 50 + Mth.sin(t * 0.22F) * 1.5F;
-        float beat = Math.max(0F, Mth.sin(t * 1.6F));
-        glow(g, x, y, 170 + beat * 14, 1F, 0.25F, 0.12F, 0.5F + 0.2F * beat);
-        blitF(g, RED_MOON, x - 36, y - 36, 72, 72, 72, 72);
-        // the eyes light up now and then
-        float eyes = Math.max(0F, Mth.sin(t * 0.7F)) * Math.max(0F, Mth.sin(t * 2.3F));
-        if (eyes > 0.05F) {
-            glow(g, x - 10, y - 4, 10, 1F, 0.75F, 0.2F, eyes);
-            glow(g, x + 10, y - 4, 10, 1F, 0.75F, 0.2F, eyes);
-        }
     }
 
     private void clouds(GuiGraphics g, float dt, float par) {

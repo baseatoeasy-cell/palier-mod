@@ -1,5 +1,5 @@
 {
-  "config_version": 4,
+  "config_version": 5,
 
   "_info": [
     "Behemoon : Paliers - configuration (config/paliers/paliers.json).",
@@ -183,7 +183,7 @@
         { "id": "maitre_raid", "type": "advancement", "advancement": "minecraft:adventure/hero_of_the_village" },
         { "id": "maitre_eolienne", "type": "items", "sets": [["mekanismgenerators:wind_generator"]] },
         { "id": "maitre_murk", "type": "tamed", "patterns": ["hedges_bestiary:murk"], "count": 1 },
-        { "id": "maitre_nain", "type": "traded", "patterns": ["dwarfs_tyranny:.*", ".*:.*dwarf.*"] },
+        { "id": "maitre_nain", "type": "advancement", "advancement": "dwarfs_tyranny:progression/a_fair_trade" },
         { "id": "maitre_extracteur", "type": "crafted", "patterns": ["forbidden_arcanus:soul_extractor"], "count": 1 },
         { "id": "maitre_dragon", "type": "kill", "patterns": ["minecraft:ender_dragon"], "count": 1, "final": true }
       ]

@@ -70,7 +70,9 @@ public final class Trades {
             return;
         }
         if (!(player.containerMenu instanceof MerchantMenu menu)) {
-            OPEN.remove(player.getUUID());
+            if (!shop(player)) {
+                OPEN.remove(player.getUUID());
+            }
             return;
         }
         int uses = 0;
@@ -85,6 +87,42 @@ public final class Trades {
             }
         }
     }
+
+    /**
+     * Shops with their own screen (Dwarf's Tyranny: reputation instead of emeralds). Their menu counts purchase
+     * results ("feedback sequence", code 1 or 2 = bought) and knows the seller. Read by reflection.
+     */
+    private static boolean shop(ServerPlayer player) {
+        Object menu = player.containerMenu;
+        java.lang.reflect.Method[] m = SHOPS.computeIfAbsent(menu.getClass(), type -> {
+            try {
+                return new java.lang.reflect.Method[]{type.getMethod("getPurchaseFeedbackSequence"),
+                        type.getMethod("getPurchaseFeedbackCode"), type.getMethod("getSeller")};
+            } catch (Throwable t) {
+                return new java.lang.reflect.Method[0];
+            }
+        });
+        if (m.length == 0) {
+            return false;
+        }
+        try {
+            int sequence = (Integer) m[0].invoke(menu);
+            int id = player.containerMenu.containerId;
+            int[] last = OPEN.put(player.getUUID(), new int[]{id, sequence});
+            if (last != null && last[0] == id && sequence != last[1]) {
+                int code = (Integer) m[1].invoke(menu);
+                if ((code == 1 || code == 2) && m[2].invoke(menu) instanceof Entity seller) {
+                    record(player, seller);
+                }
+            }
+            return true;
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    /** Menu class -> its purchase methods (empty: not a shop). */
+    private static final Map<Class<?>, java.lang.reflect.Method[]> SHOPS = new java.util.concurrent.ConcurrentHashMap<>();
 
     @Nullable
     private static Entity findMerchant(ServerPlayer player) {
