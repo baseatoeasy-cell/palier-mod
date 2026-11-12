@@ -21,6 +21,7 @@ public final class Lifecycle {
         PaliersConfig.reload();
         PaliersData.clearCache();
         Scheduler.clear();
+        Tracking.clear();
         // Just Leveling's lock list checked (never more than its clients accept) and modded gear sorted by tier,
         // before any player connects: a mod added or removed since last time is taken into account.
         GearGate.rebuild(PaliersConfig.get().jlfAutoFix);

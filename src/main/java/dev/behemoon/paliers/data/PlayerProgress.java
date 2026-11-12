@@ -30,6 +30,10 @@ public final class PlayerProgress {
     public final Set<String> placed = new HashSet<>();
     /** Fish caught, per dimension. */
     public final Map<String, Integer> fish = new HashMap<>();
+    /** Entity types the player traded with (villagers, dwarves, wandering traders...). */
+    public final Set<String> traded = new HashSet<>();
+    /** Villager professions the player traded with. */
+    public final Set<String> professions = new HashSet<>();
     public int lastFishStat = -1;
     /** Agreed to enter the End (Maitre door). */
     public boolean endConsent = false;
@@ -74,6 +78,8 @@ public final class PlayerProgress {
         CompoundTag f = new CompoundTag();
         fish.forEach(f::putInt);
         tag.put("fish", f);
+        tag.put("traded", strings(traded));
+        tag.put("professions", strings(professions));
         tag.putInt("lastFishStat", lastFishStat);
         tag.putBoolean("endConsent", endConsent);
         tag.putLong("lastReadyPrompt", lastReadyPrompt);
@@ -100,6 +106,8 @@ public final class PlayerProgress {
         for (String key : f.getAllKeys()) {
             p.fish.put(key, f.getInt(key));
         }
+        readStrings(tag, "traded", p.traded);
+        readStrings(tag, "professions", p.professions);
         p.lastFishStat = tag.contains("lastFishStat") ? tag.getInt("lastFishStat") : -1;
         p.endConsent = tag.getBoolean("endConsent");
         if (tag.contains("lastReadyPrompt")) {

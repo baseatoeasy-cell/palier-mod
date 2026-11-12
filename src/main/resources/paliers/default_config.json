@@ -1,5 +1,5 @@
 {
-  "config_version": 3,
+  "config_version": 4,
 
   "_info": [
     "Behemoon : Paliers - configuration (config/paliers/paliers.json).",
@@ -146,7 +146,9 @@
         { "id": "aventurier_monstres", "type": "kills", "count": 100 },
         { "id": "aventurier_sac", "type": "items", "sets": [["sophisticatedbackpacks:(.*_)?backpack"]] },
         { "id": "aventurier_grotte", "type": "biome", "patterns": ["alexscaves:.*"] },
-        { "id": "aventurier_dimension", "type": "dimensions", "count": 1 }
+        { "id": "aventurier_dimension", "type": "dimensions", "count": 1 },
+        { "id": "aventurier_recrue", "type": "tamed", "patterns": ["recruits:.*"], "count": 1 },
+        { "id": "aventurier_boussole", "type": "crafted", "patterns": ["naturescompass:naturescompass"], "count": 1 }
       ]
     },
     {
@@ -181,6 +183,8 @@
         { "id": "maitre_raid", "type": "advancement", "advancement": "minecraft:adventure/hero_of_the_village" },
         { "id": "maitre_eolienne", "type": "items", "sets": [["mekanismgenerators:wind_generator"]] },
         { "id": "maitre_murk", "type": "tamed", "patterns": ["hedges_bestiary:murk"], "count": 1 },
+        { "id": "maitre_nain", "type": "traded", "patterns": ["dwarfs_tyranny:.*", ".*:.*dwarf.*"] },
+        { "id": "maitre_extracteur", "type": "crafted", "patterns": ["forbidden_arcanus:soul_extractor"], "count": 1 },
         { "id": "maitre_dragon", "type": "kill", "patterns": ["minecraft:ender_dragon"], "count": 1, "final": true }
       ]
     },
@@ -193,6 +197,8 @@
         { "id": "legende_dimensions", "type": "dimensions", "all": true },
         { "id": "legende_phare", "type": "items", "sets": [["behemothmoon:meteor_beacon"]] },
         { "id": "legende_behemoth", "type": "items", "sets": [["behemothmoon:behemoth_(helmet|chestplate|leggings|boots)"]] },
+        { "id": "legende_enderite", "type": "items", "sets": [["enderite:enderite_helmet", "enderite:enderite_chestplate", "enderite:enderite_leggings", "enderite:enderite_boots"]] },
+        { "id": "legende_metiers", "type": "professions", "excluded": [] },
         { "id": "legende_golem", "type": "golem", "entity": "golems:golem", "materials": ["golems:netherite"], "radius": 16 },
         { "id": "legende_supremium", "type": "items", "sets": [["mysticalagriculture:supremium_(essence|ingot)"]] },
         { "id": "legende_monstres", "type": "kills", "count": 2000 },

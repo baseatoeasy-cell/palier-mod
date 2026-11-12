@@ -85,6 +85,30 @@ public final class Progression {
                 target = c.count;
                 done = cur >= target;
             }
+            case CRAFTED -> {
+                cur = Math.min(p.counter(c.id), c.count);
+                target = c.count;
+                done = cur >= target;
+            }
+            case TRADED -> {
+                cur = Math.min(1, p.counter(c.id));
+                target = 1;
+                done = cur >= 1;
+            }
+            case PROFESSIONS -> {
+                List<String> asked = Trades.requiredProfessions(c);
+                cur = 0;
+                for (String prof : asked) {
+                    boolean ok = p.professions.contains(prof);
+                    if (ok) {
+                        cur++;
+                    }
+                    String path = prof.substring(prof.indexOf(':') + 1);
+                    details.add(new MenuPacket.Detail(Trades.professionKey(prof), path, 0, 0, ok, ""));
+                }
+                target = Math.max(1, asked.size());
+                done = !asked.isEmpty() && cur >= asked.size();
+            }
             case ADVANCEMENT, VILLAGER_MASTER, BIOME -> {
                 cur = Math.min(1, p.counter(c.id));
                 target = 1;
@@ -332,7 +356,7 @@ public final class Progression {
             } else {
                 player.playNotifySound(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.MASTER, 1.0F, 1.0F);
             }
-            Menus.send(player, MenuPacket.MODE_PROMOTED, "");
+            // no menu here: the fanfare plays in full (the menu stays on the P key)
         }
     }
 

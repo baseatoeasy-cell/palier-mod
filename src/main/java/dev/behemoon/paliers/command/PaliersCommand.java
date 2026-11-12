@@ -71,6 +71,7 @@ public final class PaliersCommand {
                 .then(Commands.literal("jlf").requires(s -> s.hasPermission(2)).executes(ctx -> jlf(ctx.getSource())))
                 .then(Commands.literal("reload").requires(s -> s.hasPermission(2)).executes(ctx -> {
                     String result = PaliersConfig.reload();
+                    dev.behemoon.paliers.logic.Tracking.clear();
                     dev.behemoon.paliers.logic.GearGate.rebuild(PaliersConfig.get().jlfAutoFix);
                     dev.behemoon.paliers.logic.GearGate.syncAll(ctx.getSource().getServer());
                     dev.behemoon.paliers.display.TierBadges.refreshAll();
@@ -149,7 +150,18 @@ public final class PaliersCommand {
 
         for (Cond c : cfg.allConditions()) {
             switch (c.type) {
-                case KILL, TAMED, BRED -> check(problems, c.id, "entity", c.patterns, entities);
+                case KILL, TAMED, BRED, TRADED -> check(problems, c.id, "entity", c.patterns, entities);
+                case CRAFTED -> check(problems, c.id, "item", c.patterns, items);
+                case PROFESSIONS -> {
+                    java.util.List<String> asked = dev.behemoon.paliers.logic.Trades.requiredProfessions(c);
+                    source.sendSuccess(() -> Component.translatable("paliers.cmd.verify_professions", asked.size(), String.join(", ", asked))
+                            .withStyle(ChatFormatting.GRAY), false);
+                    java.util.List<String> none = dev.behemoon.paliers.logic.Trades.professionsWithoutTrades();
+                    if (!none.isEmpty()) {
+                        source.sendSuccess(() -> Component.translatable("paliers.cmd.verify_professions_none", String.join(", ", none))
+                                .withStyle(ChatFormatting.GRAY), false);
+                    }
+                }
                 case BIOME -> check(problems, c.id, "biome", c.patterns, biomes);
                 case ITEMS -> {
                     for (List<PatternList> set : c.sets) {

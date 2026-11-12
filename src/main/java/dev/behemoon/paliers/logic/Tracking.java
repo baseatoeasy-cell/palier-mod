@@ -167,6 +167,29 @@ public final class Tracking {
                         }
                     }
                 }
+                case CRAFTED -> {
+                    if (p.counter(c.id) < c.count) {
+                        int crafted = 0;
+                        for (net.minecraft.world.item.Item item : craftedItems(c)) {
+                            crafted += player.getStats().getValue(net.minecraft.stats.Stats.ITEM_CRAFTED.get(item));
+                        }
+                        if (crafted > p.counter(c.id)) {
+                            p.atLeast(c.id, Math.min(crafted, c.count));
+                            changed = true;
+                        }
+                    }
+                }
+                case TRADED -> {
+                    if (p.counter(c.id) < 1) {
+                        for (String type : p.traded) {
+                            if (c.patterns.matches(type)) {
+                                p.atLeast(c.id, 1);
+                                changed = true;
+                                break;
+                            }
+                        }
+                    }
+                }
                 case TAMED -> {
                     if (slow && p.counter(c.id) < c.count) {
                         int owned = countOwnedNearby(player, c.patterns);
@@ -325,6 +348,9 @@ public final class Tracking {
 
     @SubscribeEvent
     public static void onTrade(TradeWithVillagerEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player && event.getAbstractVillager() != null) {
+            Trades.record(player, event.getAbstractVillager());
+        }
         if (event.getEntity() instanceof ServerPlayer player && event.getAbstractVillager() instanceof Villager villager) {
             if (!checkVillager(player.server, villager, player.getUUID())) {
                 VILLAGERS.add(new PendingVillager(villager, player.getUUID(), player.server.overworld().getGameTime() + 300L));
@@ -459,7 +485,24 @@ public final class Tracking {
         }
     }
 
-    static void clear() {
+    /** Items matching a CRAFTED condition (computed once). */
+    private static final java.util.Map<String, java.util.List<net.minecraft.world.item.Item>> CRAFTED_ITEMS = new java.util.HashMap<>();
+
+    static java.util.List<net.minecraft.world.item.Item> craftedItems(Cond c) {
+        return CRAFTED_ITEMS.computeIfAbsent(c.id, k -> {
+            java.util.List<net.minecraft.world.item.Item> list = new java.util.ArrayList<>();
+            for (var e : net.minecraftforge.registries.ForgeRegistries.ITEMS.getEntries()) {
+                if (c.patterns.matches(e.getKey().location())) {
+                    list.add(e.getValue());
+                }
+            }
+            return list;
+        });
+    }
+
+    public static void clear() {
         VILLAGERS.clear();
+        CRAFTED_ITEMS.clear();
+        Trades.clear();
     }
 }

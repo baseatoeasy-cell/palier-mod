@@ -29,7 +29,7 @@ add("paliers.msg.ready", "Tu peux passer au palier %s ! Ouvre le menu des palier
 add("paliers.msg.door_open", "L'End s'ouvre à toi. Entre dans un portail de l'End pour tenter de devenir %s.",
     "The End opens to you. Step into an End portal to try to become %s.")
 add("paliers.msg.promoted_all", "%s a atteint le palier %s !", "%s reached the %s tier!")
-add("paliers.msg.promoted_subtitle", "Nouveau palier atteint", "New tier reached")
+add("paliers.msg.promoted_subtitle", "Nouveau palier atteint • touche P", "New tier reached • P key")
 add("paliers.msg.end_consent", "C'est décidé. Passe le portail : quand l'Ender Dragon tombera, tu deviendras Maître.",
     "It is decided. Go through the portal: when the Ender Dragon falls, you will become a Master.")
 add("paliers.msg.end_sealed", "L'End est scellé. Conditions de Maître : %s/%s.", "The End is sealed. Master conditions: %s/%s.")
@@ -105,6 +105,8 @@ conds = {
  "aventurier_sac": ("Fabriquer un sac à dos", "Craft a backpack"),
  "aventurier_grotte": ("Visiter une grotte d'Alex's Caves", "Visit an Alex's Caves cave"),
  "aventurier_dimension": ("Franchir une dimension (n'importe laquelle)", "Cross into a dimension (any)"),
+ "aventurier_recrue": ("Avoir une recrue (Villager Recruits)", "Have a recruit (Villager Recruits)"),
+ "aventurier_boussole": ("Fabriquer une Nature's Compass", "Craft a Nature's Compass"),
  "expert_dimensions": ("Visiter %s dimensions, dont le Nether et l'Otherside", "Visit %s dimensions, including the Nether and the Otherside"),
  "expert_armure": ("Une armure complète en diamant, ou mieux", "A full set of diamond armor, or better"),
  "expert_enchante": ("Casque, plastron, jambières, bottes, épée et pioche enchantés", "Enchanted helmet, chestplate, leggings, boots, sword and pickaxe"),
@@ -115,6 +117,8 @@ conds = {
  "expert_golem": ("Construire un golem en or (Extra Golems)", "Build a gold golem (Extra Golems)"),
  "expert_bestiaire": ("Apprivoiser une créature de Hedge's Bestiary", "Tame a Hedge's Bestiary creature"),
  "maitre_murk": ("Apprivoiser un Murk (Hedge's Bestiary)", "Tame a Murk (Hedge's Bestiary)"),
+ "maitre_nain": ("Faire un échange avec un nain (Dwarf's Tyranny)", "Trade with a dwarf (Dwarf's Tyranny)"),
+ "maitre_extracteur": ("Fabriquer un Soul Extractor (Forbidden & Arcanus)", "Craft a Soul Extractor (Forbidden & Arcanus)"),
  "maitre_netherite": ("Une armure complète en Netherite", "A full set of Netherite armor"),
  "maitre_imperium": ("Une armure complète en Imperium (Mystical Agriculture)", "A full set of Imperium armor (Mystical Agriculture)"),
  "maitre_masque": ("Fabriquer un masque Kitsune ou Oni (Samurai Dynasty)", "Craft a Kitsune or Oni mask (Samurai Dynasty)"),
@@ -132,6 +136,8 @@ conds = {
  "legende_bomd": ("Vaincre un boss de Bosses of Mass Destruction", "Defeat a Bosses of Mass Destruction boss"),
  "legende_dimensions": ("Visiter toutes les dimensions", "Visit every dimension"),
  "legende_phare": ("Fabriquer le Phare météore (Behemoth Moon)", "Build the Meteor Beacon (Behemoth Moon)"),
+ "legende_enderite": ("Une armure complète en Enderite", "A full set of Enderite armor"),
+ "legende_metiers": ("Commercer avec chaque métier de villageois (vanilla et mods)", "Trade with every villager profession (vanilla and modded)"),
  "legende_behemoth": ("Obtenir une pièce d'armure Béhémoth", "Get a piece of Behemoth armor"),
  "legende_golem": ("Construire un golem de Netherite", "Build a Netherite golem"),
  "legende_supremium": ("Produire du Supremium (Mystical Agriculture)", "Produce Supremium (Mystical Agriculture)"),
@@ -186,6 +192,8 @@ add("paliers.menu.next_ready", "Le palier %s t'attend (%s/%s) : flèche →, pui
     "The %s tier awaits you (%s/%s): arrow →, then \"I am ready\".")
 add("paliers.menu.next_none", "Tu es au sommet... pour l'instant.", "You are at the top... for now.")
 
+add("paliers.cmd.verify_professions", "Métiers de villageois demandés (%s) : %s", "Villager professions asked for (%s): %s")
+add("paliers.cmd.verify_professions_none", "Métiers sans échange, laissés de côté : %s", "Professions without trades, left aside: %s")
 add("paliers.badge.hover", "Palier : %s", "Tier: %s")
 add("paliers.msg.condition_done", "✔ %1$s (%2$s/%3$s pour %4$s)", "✔ %1$s (%2$s/%3$s for %4$s)")
 for tid, fr_t, fr_d, en_t, en_d in [

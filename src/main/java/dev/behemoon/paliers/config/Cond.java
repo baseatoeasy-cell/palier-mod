@@ -43,7 +43,13 @@ public final class Cond {
         /** A villager brought to the master level (5) by trading. */
         VILLAGER_MASTER,
         /** Blocks / parts placed: one of each group. */
-        PLACED
+        PLACED,
+        /** An item of the list crafted (the game's "crafted" statistic: counts crafts made before too). */
+        CRAFTED,
+        /** A trade made with a merchant of the listed entity types (villagers, dwarves...). */
+        TRADED,
+        /** A trade made with every villager profession of the game (vanilla and modded), except "excluded". */
+        PROFESSIONS
     }
 
     public final String id;
@@ -71,6 +77,8 @@ public final class Cond {
     public PatternList materials = PatternList.EMPTY;
     @Nullable
     public ResourceLocation advancement;
+    /** PROFESSIONS: professions not asked for (patterns). */
+    public PatternList excluded = PatternList.EMPTY;
 
     private Cond(String id, int tier, Type type) {
         this.id = id;
@@ -135,6 +143,7 @@ public final class Cond {
         c.materials = new PatternList(strings(json, "materials"));
         String adv = str(json, "advancement", "");
         c.advancement = adv.isEmpty() ? null : ResourceLocation.tryParse(adv);
+        c.excluded = new PatternList(strings(json, "excluded"));
         return c;
     }
 
