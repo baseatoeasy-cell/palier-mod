@@ -17,7 +17,7 @@ public final class GearPacket {
     /** Entries per packet (the table of a big pack is sent in several parts). */
     public static final int PART = 256;
 
-    public record Entry(String id, int tier, String[] aptitudes, int[] levels) {
+    public record Entry(String id, int tier, String[] aptitudes, int[] levels, boolean jlf) {
     }
 
     public final int tier;
@@ -41,6 +41,7 @@ public final class GearPacket {
         for (Entry e : entries) {
             buf.writeUtf(e.id());
             buf.writeVarInt(e.tier());
+            buf.writeBoolean(e.jlf());
             buf.writeVarInt(e.aptitudes().length);
             for (int i = 0; i < e.aptitudes().length; i++) {
                 buf.writeUtf(e.aptitudes()[i], 64);
@@ -58,6 +59,7 @@ public final class GearPacket {
         for (int n = 0; n < size; n++) {
             String id = buf.readUtf();
             int t = buf.readVarInt();
+            boolean jlf = buf.readBoolean();
             int count = Math.min(buf.readVarInt(), 16);
             String[] aptitudes = new String[count];
             int[] levels = new int[count];
@@ -65,7 +67,7 @@ public final class GearPacket {
                 aptitudes[i] = buf.readUtf(64);
                 levels[i] = buf.readVarInt();
             }
-            entries.add(new Entry(id, t, aptitudes, levels));
+            entries.add(new Entry(id, t, aptitudes, levels, jlf));
         }
         return new GearPacket(tier, table, reset, entries);
     }

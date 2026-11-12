@@ -305,12 +305,14 @@ add("paliers.help.4.line", "niveau %s maximum", "level %s maximum")
 add("paliers.help.4.more",
     "En pratique : fer en Débutant, diamant en Aventurier, Netherite en Expert, le reste à partir de Maître.\n"
     "• L'équipement des mods suit la même logique, d'après ses stats : il est réservé à son palier (« Palier requis » dans sa description) en plus du niveau de compétence. Il est recalculé à chaque lancement : un mod ajouté plus tard est pris en compte tout seul.\n"
-    "• Tu peux garder un objet bloqué dans ton inventaire (il compte pour les conditions), mais pas le porter, frapper, miner ou t'en servir.\n"
+    "• Il faut les deux : le bon palier ET le niveau de compétence. Le palier ouvre la limite, l'expérience dépensée dans Just Leveling fait le reste.\n"
+    "• Tu peux garder un objet bloqué dans ton inventaire (il compte pour les conditions), mais pas le porter, frapper, miner ou t'en servir. Une armure bloquée, vanilla ou moddée, retourne dans l'inventaire.\n"
     "• Les objets demandés par les conditions d'un palier sont utilisables dès le palier d'avant.\n"
     "• Le palier et le niveau demandés s'affichent dans la description de l'objet.",
     "In practice: iron as a Beginner, diamond as an Adventurer, Netherite as an Expert, the rest from Master.\n"
     "• Modded gear follows the same logic, from its stats: it is reserved to its tier (\"Required tier\" in its tooltip) on top of the skill level. It is recomputed at every launch: a mod added later is handled by itself.\n"
-    "• You can keep a locked item in your inventory (it counts for the conditions), but not wear it, hit, mine or use it.\n"
+    "• You need both: the right tier AND the skill level. The tier raises the limit, the experience spent in Just Leveling does the rest.\n"
+    "• You can keep a locked item in your inventory (it counts for the conditions), but not wear it, hit, mine or use it. Locked armor, vanilla or modded, goes back to the inventory.\n"
     "• The items a tier's conditions ask for are usable from the tier before.\n"
     "• The required tier and level show in the item's tooltip.")
 add("paliers.help.4.absent", "Just Leveling Fork n'est pas installé : l'équipement des mods reste réservé à son palier.",
@@ -333,7 +335,8 @@ add("paliers.cmd.gear_done", "Équipement moddé : %s objets examinés, %s rése
     "Modded gear: %s items scanned, %s reserved to a tier. %s")
 add("paliers.cmd.gear_list", "Liste complète par palier : %s", "Full list by tier: %s")
 add("paliers.msg.gear_locked", "%s : réservé au palier %s.", "%s: reserved for the %s tier.")
-add("paliers.msg.gear_skill", "%s : il faut %s niveau %s.", "%s: requires %s level %s.")
+add("paliers.msg.gear_skill", "%1$s : il faut %2$s %3$s dans Just Leveling (tu es à %4$s).", "%1$s: needs %2$s %3$s in Just Leveling (you have %4$s).")
+add("paliers.cmd.gear_jlf", "Objets de la liste Just Leveling (vanilla...) : %s, palier affiché, armures bloquées sans le niveau.", "Items of the Just Leveling list (vanilla...): %s, tier shown, armor blocked without the level.")
 add("paliers.tooltip.gear_tier", "Palier requis : %s", "Required tier: %s")
 add("paliers.menu.gear", "Équipement (mods compris) : jusqu'au niveau %s", "Gear (modded included): up to %s level")
 add("paliers.menu.gear_all", "Équipement : tout est permis, même le plus puissant", "Gear: everything allowed, even the strongest")

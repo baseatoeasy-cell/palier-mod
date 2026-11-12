@@ -119,6 +119,10 @@ public final class PaliersCommand {
         }
         source.sendSuccess(() -> Component.translatable("paliers.cmd.gear_done", report.scanned(), report.gated(), tiers)
                 .withStyle(ChatFormatting.GREEN), false);
+        if (report.jlfItems() > 0) {
+            source.sendSuccess(() -> Component.translatable("paliers.cmd.gear_jlf", report.jlfItems())
+                    .withStyle(ChatFormatting.GREEN), false);
+        }
         if (report.listFile() != null) {
             source.sendSuccess(() -> Component.translatable("paliers.cmd.gear_list", "config/paliers/" + report.listFile().getFileName())
                     .withStyle(ChatFormatting.GRAY), false);

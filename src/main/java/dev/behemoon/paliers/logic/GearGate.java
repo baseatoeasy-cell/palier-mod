@@ -56,11 +56,15 @@ import java.util.UUID;
 @Mod.EventBusSubscriber(modid = Paliers.MODID)
 public final class GearGate {
 
-    /** Tier and skill levels needed for an item. */
-    public record Gate(int tier, String[] aptitudes, int[] levels) {
+    /**
+     * Tier and skill levels needed for an item. jlf: the item is in Just Leveling's own list (vanilla gear...):
+     * JLF already blocks its use and shows its requirements; Paliers adds the tier, and stops the armor from being
+     * worn (JLF lets locked armor be put on from the inventory).
+     */
+    public record Gate(int tier, String[] aptitudes, int[] levels, boolean jlf) {
     }
 
-    public record Report(JustLeveling.Prep jlf, int scanned, int gated, int[] byTier, @Nullable Path listFile) {
+    public record Report(JustLeveling.Prep jlf, int scanned, int gated, int[] byTier, int jlfItems, @Nullable Path listFile) {
     }
 
     /** Server side: item -> gate (tier and/or skill levels). */
@@ -129,7 +133,7 @@ public final class GearGate {
                 if (max < 2 || (tier == 0 && !JustLeveling.loaded())) {
                     continue; // Débutant gear only asks for a skill level, and only with Just Leveling
                 }
-                Gate gate = new Gate(tier, names.toArray(new String[0]), levels.stream().mapToInt(Integer::intValue).toArray());
+                Gate gate = new Gate(tier, names.toArray(new String[0]), levels.stream().mapToInt(Integer::intValue).toArray(), false);
                 map.put(entry.getValue(), gate);
                 byTier[tier]++;
                 StringBuilder line = new StringBuilder(id).append(" :");
@@ -140,6 +144,27 @@ public final class GearGate {
                     line.append("   (objet d'une condition de palier)");
                 }
                 lines.computeIfAbsent(tier, k -> new ArrayList<>()).add(line.toString());
+            }
+        }
+        // Just Leveling's own list (vanilla gear, anvils...): same tiers, from JLF's levels
+        int jlfItems = 0;
+        if (cfg.gearEnabled) {
+            for (Map.Entry<String, List<GearLevels.Requirement>> entry : JustLeveling.lockedRequirements().entrySet()) {
+                ResourceLocation key = ResourceLocation.tryParse(entry.getKey());
+                Item item = key == null ? null : ForgeRegistries.ITEMS.getValue(key);
+                if (item == null || item == net.minecraft.world.item.Items.AIR || entry.getValue().isEmpty()) {
+                    continue;
+                }
+                String[] names = new String[entry.getValue().size()];
+                int[] levels = new int[names.length];
+                int max = 0;
+                for (int i = 0; i < names.length; i++) {
+                    names[i] = entry.getValue().get(i).aptitude();
+                    levels[i] = entry.getValue().get(i).level();
+                    max = Math.max(max, levels[i]);
+                }
+                map.put(item, new Gate(tierFor(cfg, max), names, levels, true));
+                jlfItems++;
             }
         }
         serverGates = map;
@@ -164,7 +189,7 @@ public final class GearGate {
             listFile = null;
         }
         Paliers.LOGGER.info("[Paliers] Modded gear reserved by tier: {} items (of {} modded items)", map.size(), scanned);
-        return new Report(prep, scanned, map.size(), byTier, listFile);
+        return new Report(prep, scanned, map.size() - jlfItems, byTier, jlfItems, listFile);
     }
 
     /** Lowest tier whose skill cap reaches the level. */
@@ -239,7 +264,7 @@ public final class GearGate {
             return;
         }
         List<GearPacket.Entry> all = new ArrayList<>();
-        serverGates.forEach((item, gate) -> all.add(new GearPacket.Entry(Ids.of(item), gate.tier(), gate.aptitudes(), gate.levels())));
+        serverGates.forEach((item, gate) -> all.add(new GearPacket.Entry(Ids.of(item), gate.tier(), gate.aptitudes(), gate.levels(), gate.jlf())));
         if (all.isEmpty()) {
             Net.toPlayer(player, new GearPacket(tier, true, true, List.of()));
             return;
@@ -261,7 +286,7 @@ public final class GearGate {
             ResourceLocation id = ResourceLocation.tryParse(e.id());
             Item item = id == null ? null : ForgeRegistries.ITEMS.getValue(id);
             if (item != null) {
-                map.put(item, new Gate(e.tier(), e.aptitudes(), e.levels()));
+                map.put(item, new Gate(e.tier(), e.aptitudes(), e.levels(), e.jlf()));
             }
         }
         clientGates = map;
@@ -284,9 +309,17 @@ public final class GearGate {
 
     // ------------------------------------------------------------------ checks
 
-    /** Null if the player can use the stack; otherwise why not. Same answer on both sides. */
     @Nullable
     static Component denial(Player player, ItemStack stack) {
+        return denial(player, stack, false);
+    }
+
+    /**
+     * Null if the player can use the stack; otherwise why not. Same answer on both sides. Items of JLF's list:
+     * JLF checks the skills itself, except for armor worn (JLF lets it be put on), checked here.
+     */
+    @Nullable
+    static Component denial(Player player, ItemStack stack, boolean worn) {
         if (stack.isEmpty() || player.isCreative() || player.isSpectator() || player instanceof FakePlayer) {
             return null;
         }
@@ -306,13 +339,16 @@ public final class GearGate {
         if (tier < gate.tier()) {
             return Component.translatable("paliers.msg.gear_locked", stack.getHoverName(), Tier.name(gate.tier()));
         }
+        if (gate.jlf() && !worn) {
+            return null;
+        }
         for (int i = 0; i < gate.aptitudes().length; i++) {
             String aptitude = gate.aptitudes()[i];
             int level = client ? JustLeveling.clientLevel(aptitude)
                     : JustLeveling.level((ServerPlayer) player, aptitude);
             if (level >= 0 && level < gate.levels()[i]) {
                 return Component.translatable("paliers.msg.gear_skill", stack.getHoverName(),
-                        Component.translatable(JustLeveling.aptitudeKey(aptitude)), gate.levels()[i]);
+                        Component.translatable(JustLeveling.aptitudeKey(aptitude)), gate.levels()[i], level);
             }
         }
         return null;
@@ -338,7 +374,7 @@ public final class GearGate {
         }
         for (EquipmentSlot slot : ARMOR) {
             ItemStack worn = player.getItemBySlot(slot);
-            Component why = denial(player, worn);
+            Component why = denial(player, worn, true);
             if (why == null) {
                 continue;
             }
@@ -356,7 +392,7 @@ public final class GearGate {
     @SubscribeEvent
     public static void onEquip(LivingEquipmentChangeEvent event) {
         if (event.getEntity() instanceof ServerPlayer player && event.getSlot().getType() == EquipmentSlot.Type.ARMOR
-                && denial(player, event.getTo()) != null) {
+                && denial(player, event.getTo(), true) != null) {
             Scheduler.later(1, () -> checkArmor(player));
         }
     }

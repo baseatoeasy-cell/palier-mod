@@ -9,6 +9,7 @@ import com.google.gson.JsonParser;
 import dev.behemoon.paliers.Paliers;
 import dev.behemoon.paliers.Tier;
 import dev.behemoon.paliers.config.PaliersConfig;
+import dev.behemoon.paliers.logic.GearLevels;
 import dev.behemoon.paliers.logic.Progression;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -22,7 +23,10 @@ import java.lang.reflect.Method;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
@@ -200,14 +204,19 @@ public final class JustLeveling {
     public static final int CLIENT_LIMIT = 1024;
 
     /** Items present in JLF's list (GearGate leaves them to JLF). */
-    private static Set<String> lockedIds = new HashSet<>();
+    private static Map<String, List<GearLevels.Requirement>> locked = new HashMap<>();
 
     public record Prep(boolean ok, String error, int before, int after, int legacyRemoved, int trimmed, int lowered,
                        boolean written, boolean reloaded) {
     }
 
     public static Set<String> lockedIds() {
-        return lockedIds;
+        return locked.keySet();
+    }
+
+    /** JLF's own requirements, item by item (from its list as it is after prepare). */
+    public static Map<String, List<GearLevels.Requirement>> lockedRequirements() {
+        return locked;
     }
 
     /**
@@ -222,11 +231,11 @@ public final class JustLeveling {
     public static Prep prepare(Map<String, Integer> caps, boolean fix) {
         Path file = FMLPaths.CONFIGDIR.get().resolve(LOCK_FILE);
         if (!loaded()) {
-            lockedIds = new HashSet<>();
+            locked = new HashMap<>();
             return new Prep(false, "Just Leveling Fork absent", 0, 0, 0, 0, 0, false, false);
         }
         if (!Files.exists(file)) {
-            lockedIds = new HashSet<>();
+            locked = new HashMap<>();
             return new Prep(true, "", 0, 0, 0, 0, 0, false, false);
         }
         JsonArray list;
@@ -236,7 +245,7 @@ public final class JustLeveling {
             list = JsonParser.parseString(original).getAsJsonArray();
         } catch (Exception e) {
             Paliers.LOGGER.warn("[Paliers] {} unreadable, left as it is: {}", LOCK_FILE, e.toString());
-            lockedIds = new HashSet<>();
+            locked = new HashMap<>();
             return new Prep(false, LOCK_FILE + " : " + e.getClass().getSimpleName(), 0, 0, 0, 0, 0, false, false);
         }
         int before = list.size();
@@ -300,11 +309,11 @@ public final class JustLeveling {
                 }
             } catch (Exception e) {
                 Paliers.LOGGER.error("[Paliers] Could not check the Just Leveling lock list", e);
-                lockedIds = ids(list);
+                locked = requirements(list);
                 return new Prep(false, e.getClass().getSimpleName() + ": " + e.getMessage(), before, list.size(), 0, 0, 0, false, false);
             }
         }
-        lockedIds = ids(list);
+        locked = requirements(list);
         boolean written = false;
         boolean reloaded = false;
         if (legacy > 0 || lowered > 0 || trimmed > 0) {
@@ -333,6 +342,29 @@ public final class JustLeveling {
             return e.getAsJsonObject().get("Item").getAsString();
         }
         return null;
+    }
+
+    private static Map<String, List<GearLevels.Requirement>> requirements(JsonArray list) {
+        Map<String, List<GearLevels.Requirement>> out = new HashMap<>();
+        for (JsonElement e : list) {
+            String id = id(e);
+            if (id == null || !e.getAsJsonObject().has("Aptitudes")) {
+                continue;
+            }
+            List<GearLevels.Requirement> reqs = new ArrayList<>();
+            try {
+                for (JsonElement a : e.getAsJsonObject().getAsJsonArray("Aptitudes")) {
+                    JsonObject apt = a.getAsJsonObject();
+                    if (apt.has("Aptitude") && apt.has("Level")) {
+                        reqs.add(new GearLevels.Requirement(apt.get("Aptitude").getAsString(), apt.get("Level").getAsInt()));
+                    }
+                }
+            } catch (Exception ignored) {
+                // malformed entry: JLF ignores it too
+            }
+            out.put(id, reqs);
+        }
+        return out;
     }
 
     private static Set<String> ids(JsonArray list) {
