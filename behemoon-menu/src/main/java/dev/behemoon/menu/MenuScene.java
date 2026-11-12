@@ -128,8 +128,8 @@ final class MenuScene {
         }
 
         // the Behemoth Moon
-        float mx = wa * 0.70F - par * 3F;
-        float my = 82 + Mth.sin(t * 0.25F) * 1.5F;
+        float mx = wa * 0.80F - par * 3F;
+        float my = 72 + Mth.sin(t * 0.25F) * 1.5F;
         float glowSize = 300 * (1F + 0.04F * Mth.sin(t * 0.9F));
         additive(g, MOON_GLOW, mx - glowSize / 2, my - glowSize / 2, glowSize, glowSize, 256, 256,
                 0.55F + 0.15F * Mth.sin(t * 1.1F) + flash * 0.5F);
