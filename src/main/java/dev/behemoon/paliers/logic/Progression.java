@@ -343,6 +343,7 @@ public final class Progression {
         GearGate.sync(player, false);
         dev.behemoon.paliers.display.TierBadges.refresh(player);
         dev.behemoon.paliers.display.TierAdvancements.sync(player);
+        dev.behemoon.paliers.display.ConditionAdvancements.sync(player, p, true);
         p.noticedTier = -1;
         if (announce && p.tier > old) {
             Component name = Tier.name(p.tier);
@@ -376,6 +377,7 @@ public final class Progression {
             MenuPacket.CondView v = view(p, c);
             if (v.done()) {
                 done.add(c.id);
+                dev.behemoon.paliers.display.ConditionAdvancements.award(player, c.id);
                 if (p.noticedTier == next && !p.noticed.contains(c.id)) {
                     newest = v;
                 }

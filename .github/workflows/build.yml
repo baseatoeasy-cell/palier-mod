@@ -18,6 +18,11 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
+      - name: Build the quests (FTB Quests files, texts, condition advancements)
+        run: |
+          python3 tools/quests/build_quests.py
+          mkdir -p /tmp/out
+          cd dist/quests && zip -q -r -X /tmp/out/Behemoon-Quetes.zip config kubejs
       - name: Build Paliers
         run: |
           chmod +x ./gradlew

@@ -1,0 +1,899 @@
+# -*- coding: utf-8 -*-
+"""
+Behemoon quest content. Every text is a (French, English) pair; descriptions are two lists of lines
+of the same length ("" = empty line). Colors: §e highlight, §6 tier condition, §7 grey, §c warning, §r reset.
+
+Quest keys are permanent (the ids come from them): rename a key = the quest is new for everybody.
+"""
+
+BOOK_TITLE = ("Behemoon", "Behemoon")
+
+
+def T(fr, en):
+    return (fr, en)
+
+
+def D(fr, en):
+    return (fr, en)
+
+
+def xp(n):
+    return {"type": "xp", "xp": n}
+
+
+def loot(table):
+    return {"type": "loot", "table": table}
+
+
+def check(title=None):
+    t = {"type": "checkmark"}
+    if title:
+        t["title"] = title
+    return t
+
+
+def have(item_id, count=1):
+    return {"type": "item", "item": item_id, "count": count}
+
+
+def adv(advancement, title=None):
+    t = {"type": "advancement", "advancement": advancement}
+    if title:
+        t["title"] = title
+    return t
+
+
+def cond(condition, title):
+    """Quest task ticked by Paliers when the tier condition is met (same check as the P menu)."""
+    return adv("paliers:conditions/" + condition, title)
+
+
+GROUPS = [
+    {"key": "comprendre", "title": T("Comprendre", "Understand")},
+    {"key": "chemin", "title": T("Le chemin de la Lune", "The Path to the Moon")},
+]
+
+TABLES = [
+    {
+        "key": "sac_debutant",
+        "title": T("Sac du Débutant", "Beginner's Bag"),
+        "icon": "minecraft:chest",
+        "color": 0x7FB24A,
+        "loot_size": 2,
+        "rewards": [
+            {"item": "minecraft:bread", "count": 8, "weight": 10},
+            {"item": "minecraft:cooked_beef", "count": 6, "weight": 8},
+            {"item": "minecraft:torch", "count": 24, "weight": 10},
+            {"item": "minecraft:iron_ingot", "count": 6, "weight": 8},
+            {"item": "minecraft:arrow", "count": 16, "weight": 6},
+            {"item": "minecraft:leather", "count": 6, "weight": 6},
+            {"item": "minecraft:emerald", "count": 4, "weight": 6},
+            {"item": "toughasnails:purified_water_bottle", "count": 3, "weight": 6},
+            {"item": "waystones:warp_scroll", "count": 2, "weight": 3},
+            {"item": "minecraft:golden_apple", "count": 1, "weight": 2},
+        ],
+    },
+    {
+        "key": "sac_aventurier",
+        "title": T("Sac de l'Aventurier", "Adventurer's Bag"),
+        "icon": "minecraft:chest",
+        "color": 0x4FA3D9,
+        "loot_size": 3,
+        "rewards": [
+            {"item": "minecraft:diamond", "count": 2, "weight": 6},
+            {"item": "minecraft:ender_pearl", "count": 4, "weight": 6},
+            {"item": "minecraft:emerald", "count": 10, "weight": 8},
+            {"item": "minecraft:golden_carrot", "count": 12, "weight": 8},
+            {"item": "minecraft:experience_bottle", "count": 8, "weight": 6},
+            {"item": "minecraft:obsidian", "count": 10, "weight": 5},
+            {"item": "minecraft:name_tag", "count": 1, "weight": 4},
+            {"item": "minecraft:saddle", "count": 1, "weight": 4},
+            {"item": "waystones:warp_scroll", "count": 4, "weight": 4},
+            {"item": "minecraft:golden_apple", "count": 2, "weight": 3},
+        ],
+    },
+]
+
+# ======================================================================== G1 - Welcome
+
+G1 = [
+    {
+        "key": "g1_bienvenue", "x": 0, "y": 0, "shape": "diamond", "size": 2.0,
+        "icon": "ftbquests:book",
+        "title": T("Bienvenue dans Behemoon !", "Welcome to Behemoon!"),
+        "subtitle": T("Commence ici", "Start here"),
+        "desc": D([
+            "Bienvenue dans Behemoon, un monde où certaines nuits, une lune se lève et change tout.",
+            "",
+            "Ces quêtes sont ton guide. Elles sont rangées en onglets, à gauche :",
+            "§e• Comprendre§r : tout ce qu'il faut savoir, à lire quand tu veux.",
+            "§e• Le chemin de la Lune§r : le fil rouge, un chapitre par palier.",
+            "",
+            "Rien n'est obligatoire et tout se fait dans l'ordre que tu veux. Coche cette quête, récupère ta récompense, puis lis les autres.",
+        ], [
+            "Welcome to Behemoon, a world where, on some nights, a moon rises and changes everything.",
+            "",
+            "These quests are your guide. They are sorted in tabs, on the left:",
+            "§e• Understand§r: everything you need to know, to read whenever you like.",
+            "§e• The Path to the Moon§r: the main thread, one chapter per tier.",
+            "",
+            "Nothing is mandatory and you can do things in any order. Tick this quest, claim your reward, then read the others.",
+        ]),
+        "tasks": [check(T("J'ai lu", "I've read it"))],
+        "rewards": [xp(25), loot("sac_debutant")],
+    },
+    {
+        "key": "g1_quetes", "x": -4.5, "y": -2, "deps": ["g1_bienvenue"],
+        "icon": "minecraft:writable_book",
+        "title": T("Comment marchent les quêtes", "How quests work"),
+        "desc": D([
+            "Clique sur une quête pour l'ouvrir : ses §etâches§r sont à gauche, ses §erécompenses§r à droite.",
+            "",
+            "Une tâche « objet » se valide dès que l'objet est dans ton inventaire. Les autres se valident quand tu fais l'action : tuer, visiter, fabriquer, monter de palier…",
+            "",
+            "Les traits relient les quêtes : une quête verrouillée attend celle d'avant. Clique sur une récompense pour la récupérer.",
+            "",
+            "En multijoueur, les quêtes sont partagées par ton équipe (FTB Teams).",
+        ], [
+            "Click a quest to open it: its §etasks§r are on the left, its §erewards§r on the right.",
+            "",
+            "An \"item\" task completes as soon as the item is in your inventory. The others complete when you do the action: kill, visit, craft, reach a tier…",
+            "",
+            "Lines link quests together: a locked quest waits for the one before it. Click a reward to claim it.",
+            "",
+            "In multiplayer, quests are shared by your team (FTB Teams).",
+        ]),
+        "tasks": [check(T("Compris", "Got it"))],
+        "rewards": [xp(10)],
+    },
+    {
+        "key": "g1_jei", "x": -1.5, "y": -2.5, "deps": ["g1_bienvenue"],
+        "icon": "minecraft:crafting_table",
+        "title": T("Trouver une recette : JEI", "Finding a recipe: JEI"),
+        "desc": D([
+            "La liste d'objets à droite de ton inventaire, c'est §eJEI§r.",
+            "",
+            "Survole un objet et appuie sur §eR§r pour voir comment le fabriquer, sur §eU§r pour voir à quoi il sert.",
+            "La barre de recherche en bas filtre la liste. Astuce : §e@create§r n'affiche que les objets de Create (marche avec chaque mod).",
+            "",
+            "Des onglets en plus t'aident :",
+            "§e• Just Enough Resources§r : à quelle hauteur trouver chaque minerai, ce que lâche chaque créature.",
+            "§e• Just Enough Professions§r : le bloc de travail de chaque métier de villageois.",
+            "§e• Just Enough Breeding§r : la nourriture qui fait se reproduire chaque animal.",
+        ], [
+            "The item list to the right of your inventory is §eJEI§r.",
+            "",
+            "Hover an item and press §eR§r to see how to make it, §eU§r to see what it's used for.",
+            "The search bar at the bottom filters the list. Tip: §e@create§r shows only Create's items (works with every mod).",
+            "",
+            "Extra tabs help you:",
+            "§e• Just Enough Resources§r: at which height each ore is found, what each creature drops.",
+            "§e• Just Enough Professions§r: the workstation of each villager profession.",
+            "§e• Just Enough Breeding§r: the food that makes each animal breed.",
+        ]),
+        "tasks": [check(T("Compris", "Got it"))],
+        "rewards": [xp(10)],
+    },
+    {
+        "key": "g1_jade", "x": 1.5, "y": -2.5, "deps": ["g1_bienvenue"],
+        "icon": "minecraft:spyglass",
+        "title": T("Lire ce que tu regardes : Jade", "Reading what you look at: Jade"),
+        "desc": D([
+            "En haut de l'écran, §eJade§r décrit le bloc ou la créature que tu vises : son nom, le mod qui l'ajoute, sa vie…",
+            "",
+            "Sur les monstres, Behemoon ajoute leur §eniveau§r et leur §erésistance§r (tout est expliqué dans l'onglet « Les paliers »).",
+            "",
+            "Avant d'attaquer quelque chose que tu ne connais pas, regarde-le : Jade te dit à qui tu as affaire.",
+        ], [
+            "At the top of the screen, §eJade§r describes the block or creature you're aiming at: its name, the mod that adds it, its health…",
+            "",
+            "On monsters, Behemoon adds their §elevel§r and their §eresistance§r (everything is explained in the \"The Tiers\" tab).",
+            "",
+            "Before attacking something you don't know, look at it: Jade tells you what you're dealing with.",
+        ]),
+        "tasks": [check(T("Compris", "Got it"))],
+        "rewards": [xp(10)],
+    },
+    {
+        "key": "g1_carte", "x": 4.5, "y": -2, "deps": ["g1_bienvenue"],
+        "icon": "minecraft:filled_map",
+        "title": T("La carte et les repères", "The map and waypoints"),
+        "desc": D([
+            "La minicarte en haut de l'écran vient de §eXaero's Minimap§r.",
+            "",
+            "Appuie sur §eM§r pour ouvrir la carte du monde (§eXaero's World Map§r) : tout ce que tu as exploré y reste.",
+            "Sur la carte, fais un §eclic droit§r pour créer un repère : ta base, un village, l'entrée d'une grotte rare… Les repères s'affichent ensuite dans le monde.",
+            "",
+            "Toutes les touches se changent dans Options > Contrôles.",
+        ], [
+            "The minimap at the top of the screen comes from §eXaero's Minimap§r.",
+            "",
+            "Press §eM§r to open the world map (§eXaero's World Map§r): everything you've explored stays there.",
+            "On the map, §eright-click§r to create a waypoint: your base, a village, the entrance of a rare cave… Waypoints then show up in the world.",
+            "",
+            "Every key can be changed in Options > Controls.",
+        ]),
+        "tasks": [check(T("Compris", "Got it"))],
+        "rewards": [xp(10)],
+    },
+    {
+        "key": "g1_waystones", "x": -4.5, "y": 2, "deps": ["g1_bienvenue"],
+        "icon": "waystones:waystone",
+        "title": T("Voyager : les Waystones", "Travelling: Waystones"),
+        "desc": D([
+            "Les §eWaystones§r sont des pierres de téléportation, souvent au cœur des villages.",
+            "",
+            "Fais un clic droit sur une Waystone pour l'§eactiver§r. Depuis n'importe quelle Waystone, tu peux ensuite te téléporter vers toutes celles que tu as activées.",
+            "Le voyage coûte un peu d'expérience selon la distance. Les §eparchemins de téléportation§r (Warp Scroll) et la §epierre de voyage§r (Warp Stone) permettent de partir de n'importe où.",
+        ], [
+            "§eWaystones§r are teleportation stones, often at the heart of villages.",
+            "",
+            "Right-click a Waystone to §eactivate§r it. From any Waystone, you can then teleport to every one you've activated.",
+            "Travelling costs a little experience depending on the distance. §eWarp Scrolls§r and the §eWarp Stone§r let you leave from anywhere.",
+        ]),
+        "tasks": [check(T("Compris", "Got it"))],
+        "rewards": [xp(10)],
+    },
+    {
+        "key": "g1_tombe", "x": -1.5, "y": 2.5, "deps": ["g1_bienvenue"],
+        "icon": "minecraft:skeleton_skull",
+        "title": T("La mort n'est pas la fin", "Death is not the end"),
+        "desc": D([
+            "Quand tu meurs, une §etombe§r apparaît là où tu es tombé, avec toutes tes affaires (Simple Tomb). Personne d'autre ne peut l'ouvrir.",
+            "",
+            "Tu réapparais avec une §eclé§r qui indique où se trouve ta tombe.",
+            "Pour tout récupérer, retourne à la tombe et §eaccroupis-toi dessus§r.",
+            "",
+            "Pense à créer un repère sur la carte avant d'y retourner.",
+        ], [
+            "When you die, a §etomb§r appears where you fell, holding all your belongings (Simple Tomb). Nobody else can open it.",
+            "",
+            "You respawn with a §ekey§r that shows where your tomb is.",
+            "To get everything back, go back to the tomb and §esneak on it§r.",
+            "",
+            "Remember to create a waypoint on the map before heading back.",
+        ]),
+        "tasks": [check(T("Compris", "Got it"))],
+        "rewards": [xp(10)],
+    },
+    {
+        "key": "g1_livres", "x": 1.5, "y": 2.5, "deps": ["g1_bienvenue"],
+        "icon": "minecraft:book",
+        "title": T("Les guides des mods", "The mods' own guides"),
+        "desc": D([
+            "Beaucoup de mods ont leur propre guide. En cas de doute, c'est la meilleure source :",
+            "",
+            "§e• Create§r : survole une pièce et maintiens §eW§r pour voir une animation qui l'explique (Ponder).",
+            "§e• Applied Energistics 2§r : maintiens §eG§r sur un de ses objets pour ouvrir son guide.",
+            "§e• Les livres§r : Ars Nouveau (Worn Notebook), Occultism (Dictionary of Spirits), Nature's Aura… JEI te montre leur recette.",
+            "",
+            "Et JEI reste ton meilleur ami : §eR§r et §eU§r sur n'importe quel objet.",
+        ], [
+            "Many mods have their own guide. When in doubt, it's the best source:",
+            "",
+            "§e• Create§r: hover a part and hold §eW§r to watch an animation that explains it (Ponder).",
+            "§e• Applied Energistics 2§r: hold §eG§r over one of its items to open its guide.",
+            "§e• Books§r: Ars Nouveau (Worn Notebook), Occultism (Dictionary of Spirits), Nature's Aura… JEI shows you their recipe.",
+            "",
+            "And JEI stays your best friend: §eR§r and §eU§r on any item.",
+        ]),
+        "tasks": [check(T("Compris", "Got it"))],
+        "rewards": [xp(10)],
+    },
+    {
+        "key": "g1_ensuite", "x": 4.5, "y": 2, "deps": ["g1_bienvenue"],
+        "icon": "minecraft:compass",
+        "title": T("Et maintenant ?", "What now?"),
+        "desc": D([
+            "Deux lectures à ne pas rater :",
+            "§e• L'onglet « Les paliers »§r, juste en dessous : il explique comment Behemoon devient plus dur, et ce que tu gagnes en progressant.",
+            "§e• « Premiers pas »§r, dans Le chemin de la Lune : ta route de Débutant à Aventurier.",
+            "",
+            "Bonne chance. Et garde un œil sur le ciel la nuit.",
+        ], [
+            "Two reads you shouldn't miss:",
+            "§e• The \"The Tiers\" tab§r, right below: it explains how Behemoon gets harder, and what you gain by progressing.",
+            "§e• \"First Steps\"§r, in The Path to the Moon: your road from Beginner to Adventurer.",
+            "",
+            "Good luck. And keep an eye on the sky at night.",
+        ]),
+        "tasks": [check(T("C'est parti", "Let's go"))],
+        "rewards": [xp(10)],
+    },
+]
+
+# ======================================================================== G2 - Tiers
+
+G2 = [
+    {
+        "key": "g2_paliers", "x": 0, "y": 0, "shape": "diamond", "size": 2.0,
+        "icon": "minecraft:nether_star",
+        "title": T("Qu'est-ce qu'un palier ?", "What is a tier?"),
+        "subtitle": T("Le cœur de Behemoon", "The heart of Behemoon"),
+        "desc": D([
+            "Dans Behemoon, ta progression se mesure en §epaliers§r : §aDébutant§r, §bAventurier§r, §dExpert§r, §6Maître§r, §cLégende§r… et un sixième, encore caché.",
+            "",
+            "Ton palier décide de la force des monstres autour de toi, de l'équipement que tu peux porter et de jusqu'où tu peux pousser tes compétences.",
+            "",
+            "Tout le monde commence §aDébutant§r. Atteindre §cLégende§r, c'est finir le pack.",
+        ], [
+            "In Behemoon, your progress is measured in §etiers§r: §aBeginner§r, §bAdventurer§r, §dExpert§r, §6Master§r, §cLegend§r… and a sixth one, still hidden.",
+            "",
+            "Your tier decides how strong the monsters around you are, which gear you can wear and how far you can push your skills.",
+            "",
+            "Everybody starts as a §aBeginner§r. Reaching §cLegend§r means finishing the pack.",
+        ]),
+        "tasks": [check(T("Compris", "Got it"))],
+        "rewards": [xp(25)],
+    },
+    {
+        "key": "g2_menu", "x": -3, "y": -2, "deps": ["g2_paliers"],
+        "icon": "minecraft:compass",
+        "title": T("Le menu des paliers : touche P", "The tier menu: P key"),
+        "desc": D([
+            "Appuie sur §eP§r : le menu s'ouvre sur ton palier actuel. Les flèches §e← →§r montrent les autres.",
+            "",
+            "Chaque page liste les §econditions§r à remplir, avec une barre de progression. Le bouton §e?§r donne l'aide détaillée.",
+            "Quand une condition se remplit, un message s'affiche au-dessus de ta barre d'objets.",
+            "",
+            "Quand tout est rempli, c'est §etoi§r qui choisis le moment de monter, depuis ce menu.",
+        ], [
+            "Press §eP§r: the menu opens on your current tier. The §e← →§r arrows show the others.",
+            "",
+            "Each page lists the §econditions§r to meet, with a progress bar. The §e?§r button gives the detailed help.",
+            "When a condition gets met, a message shows above your hotbar.",
+            "",
+            "Once everything is met, §eyou§r choose when to move up, from this menu.",
+        ]),
+        "tasks": [check(T("J'ai ouvert le menu P", "I opened the P menu"))],
+        "rewards": [xp(10)],
+    },
+    {
+        "key": "g2_conditions", "x": -4.5, "y": 0.5, "deps": ["g2_paliers"],
+        "icon": "minecraft:writable_book",
+        "title": T("Les conditions", "The conditions"),
+        "desc": D([
+            "Les conditions se remplissent §edans l'ordre que tu veux§r, et tout compte dès le premier jour : un monstre tué au début compte aussi pour les paliers suivants.",
+            "",
+            "Le chapitre §e« Le chemin de la Lune »§r reprend ces conditions en quêtes, avec des conseils pour chacune : elles se cochent en même temps que dans le menu P.",
+        ], [
+            "Conditions can be met §ein any order§r, and everything counts from day one: a monster killed early on also counts for the next tiers.",
+            "",
+            "The §e\"The Path to the Moon\"§r chapter turns these conditions into quests, with advice for each one: they tick at the same time as in the P menu.",
+        ]),
+        "tasks": [check(T("Compris", "Got it"))],
+        "rewards": [xp(10)],
+    },
+    {
+        "key": "g2_monstres", "x": -3, "y": 3, "deps": ["g2_paliers"],
+        "icon": "minecraft:zombie_head",
+        "title": T("Le niveau des monstres", "Monster levels"),
+        "desc": D([
+            "Chaque monstre reçoit un §eniveau§r selon le palier du joueur le plus proche. Plus il est haut, plus le monstre a de vie, frappe fort… et donne d'expérience (+3 % par niveau).",
+            "",
+            "§aDébutant§7 : niveaux 1 à 5",
+            "§bAventurier§7 : niveaux 6 à 15",
+            "§dExpert§7 : niveaux 16 à 20",
+            "§6Maître§7 : niveaux 21 à 30",
+            "§cLégende§7 : niveaux 31 à 40",
+            "",
+            "Dès Aventurier, les monstres gagnent aussi une §erésistance§r : une part des dégâts qu'ils reçoivent est annulée (jusqu'à 30 % en Légende). Jade affiche les deux, par exemple « Niveau 12 • Résistance 3 % ».",
+        ], [
+            "Every monster gets a §elevel§r based on the tier of the nearest player. The higher it is, the more health the monster has, the harder it hits… and the more experience it gives (+3% per level).",
+            "",
+            "§aBeginner§7: levels 1 to 5",
+            "§bAdventurer§7: levels 6 to 15",
+            "§dExpert§7: levels 16 to 20",
+            "§6Master§7: levels 21 to 30",
+            "§cLegend§7: levels 31 to 40",
+            "",
+            "From Adventurer on, monsters also gain a §eresistance§r: part of the damage they take is cancelled (up to 30% at Legend). Jade shows both, for example \"Level 12 • Resistance 3%\".",
+        ]),
+        "tasks": [check(T("Compris", "Got it"))],
+        "rewards": [xp(10)],
+    },
+    {
+        "key": "g2_boss", "x": 0, "y": 3.5, "deps": ["g2_paliers"],
+        "icon": "minecraft:wither_skeleton_skull",
+        "title": T("Les boss renforcés", "Empowered bosses"),
+        "desc": D([
+            "Les boss (Wither, gardiens de Cataclysm, dragons, Hydre…) n'ont pas de niveau : ils deviennent §eplus forts selon le palier le plus haut§r présent à moins de 128 blocs.",
+            "",
+            "§dExpert§7 : +15 % de vie et de dégâts, 5 % de résistance",
+            "§6Maître§7 : +30 %, 10 % de résistance",
+            "§cLégende§7 : +80 %, 20 % de résistance",
+            "",
+            "À plusieurs, chaque joueur en plus donne §e+25 %§r de vie au boss. Jade l'indique : « Boss renforcé ».",
+        ], [
+            "Bosses (Wither, Cataclysm guardians, dragons, Hydra…) have no level: they get §estronger based on the highest tier§r within 128 blocks.",
+            "",
+            "§dExpert§7: +15% health and damage, 5% resistance",
+            "§6Master§7: +30%, 10% resistance",
+            "§cLegend§7: +80%, 20% resistance",
+            "",
+            "In a group, each extra player gives the boss §e+25%§r health. Jade shows it: \"Empowered boss\".",
+        ]),
+        "tasks": [check(T("Compris", "Got it"))],
+        "rewards": [xp(10)],
+    },
+    {
+        "key": "g2_equipement", "x": 3, "y": 3, "deps": ["g2_paliers"],
+        "icon": "minecraft:iron_chestplate",
+        "title": T("L'équipement réservé", "Restricted gear"),
+        "desc": D([
+            "Une armure ou une arme trop puissante pour ton palier est §everrouillée§r : tu ne peux pas l'équiper, et son info-bulle affiche « Palier requis ».",
+            "",
+            "En gros : §aDébutant§r jusqu'au niveau du fer, §bAventurier§r jusqu'au diamant, §dExpert§r jusqu'à la Netherite, §6Maître§r et §cLégende§r : tout.",
+            "",
+            "Just Leveling ajoute ses propres exigences de compétence : il faut avoir §eles deux§r.",
+            "Bonne nouvelle : un objet demandé par une condition se débloque un palier plus tôt, pour que tu puisses le porter au moment où on te le demande.",
+        ], [
+            "Armor or a weapon too powerful for your tier is §elocked§r: you can't equip it, and its tooltip shows \"Required tier\".",
+            "",
+            "Roughly: §aBeginner§r up to iron level, §bAdventurer§r up to diamond, §dExpert§r up to Netherite, §6Master§r and §cLegend§r: everything.",
+            "",
+            "Just Leveling adds its own skill requirements: you need §eboth§r.",
+            "Good news: an item asked for by a condition unlocks one tier earlier, so you can wear it when it's asked of you.",
+        ]),
+        "tasks": [check(T("Compris", "Got it"))],
+        "rewards": [xp(10)],
+    },
+    {
+        "key": "g2_competences", "x": 4.5, "y": 0.5, "deps": ["g2_paliers"],
+        "icon": "minecraft:experience_bottle",
+        "title": T("Le plafond des compétences", "The skill cap"),
+        "desc": D([
+            "Avec §eJust Leveling§r, tu dépenses ton expérience pour monter des compétences : force, défense, magie…",
+            "",
+            "Ton palier fixe le niveau maximum de chaque compétence : §a8§r en Débutant, §b16§r en Aventurier, §d24§r en Expert, §632§r en Maître et en Légende.",
+            "",
+            "L'expérience sert aussi à enchanter (Apotheosis) : choisis bien où la dépenser.",
+        ], [
+            "With §eJust Leveling§r, you spend your experience to raise skills: strength, defense, magic…",
+            "",
+            "Your tier sets the maximum level of every skill: §a8§r as a Beginner, §b16§r as an Adventurer, §d24§r as an Expert, §632§r as a Master and a Legend.",
+            "",
+            "Experience is also used for enchanting (Apotheosis): choose wisely where to spend it.",
+        ]),
+        "tasks": [check(T("Compris", "Got it"))],
+        "rewards": [xp(10)],
+    },
+    {
+        "key": "g2_logo", "x": 3, "y": -2, "deps": ["g2_paliers"],
+        "icon": "minecraft:name_tag",
+        "title": T("Ton logo de palier", "Your tier badge"),
+        "desc": D([
+            "Un petit logo devant ton pseudo montre ton palier à tout le monde : dans le chat, dans la liste des joueurs (Tab) et au-dessus de ta tête.",
+            "",
+            "§aPousse§r : Débutant. §bÉtoile§r : Aventurier. §dBouclier§r : Expert. §6Couronne§r : Maître. §cLune§r : Légende.",
+            "",
+            "Et chaque montée de palier a sa propre fanfare.",
+        ], [
+            "A small badge in front of your name shows your tier to everyone: in the chat, in the player list (Tab) and above your head.",
+            "",
+            "§aSprout§r: Beginner. §bStar§r: Adventurer. §dShield§r: Expert. §6Crown§r: Master. §cMoon§r: Legend.",
+            "",
+            "And every tier promotion has its own fanfare.",
+        ]),
+        "tasks": [check(T("Compris", "Got it"))],
+        "rewards": [xp(10)],
+    },
+    {
+        "key": "g2_lunes", "x": -1.5, "y": -4, "deps": ["g2_paliers"],
+        "icon": "minecraft:clock",
+        "title": T("Les lunes", "The moons"),
+        "desc": D([
+            "Certaines nuits, la lune change (Enhanced Celestials) : lune de sang, lune bleue, lune des moissons… et la plus redoutable, la §5Lune Béhémoth§r.",
+            "",
+            "Les lunes les plus dangereuses (les « super » lunes et la Lune Béhémoth) ne se lèvent que si un joueur §dExpert§r ou plus est connecté. Même là, elles ne font rien apparaître autour d'un joueur qui n'est pas encore Expert, et leurs sceaux restent bloqués avant Expert.",
+            "",
+            "Survivre à une Lune Béhémoth est une condition de §6Maître§r.",
+        ], [
+            "On some nights, the moon changes (Enhanced Celestials): blood moon, blue moon, harvest moon… and the most fearsome of all, the §5Behemoth Moon§r.",
+            "",
+            "The most dangerous moons (the \"super\" moons and the Behemoth Moon) only rise if an §dExpert§r or higher player is online. Even then, they spawn nothing around a player who isn't Expert yet, and their seals stay locked before Expert.",
+            "",
+            "Surviving a Behemoth Moon is a §6Master§r condition.",
+        ]),
+        "tasks": [check(T("Compris", "Got it"))],
+        "rewards": [xp(10)],
+    },
+    {
+        "key": "g2_end", "x": 1.5, "y": -4, "deps": ["g2_paliers"],
+        "icon": "minecraft:ender_eye",
+        "title": T("La porte de l'End", "The End's door"),
+        "desc": D([
+            "Toutes les dimensions sont ouvertes dès le début, sauf l'§eEnd§r.",
+            "",
+            "Il s'ouvre quand tu as rempli §etoutes les autres conditions de Maître§r. Tuer l'Ender Dragon devient alors la dernière : c'est elle qui te fait passer §6Maître§r.",
+        ], [
+            "Every dimension is open from the start, except §ethe End§r.",
+            "",
+            "It opens once you've met §eall the other Master conditions§r. Killing the Ender Dragon then becomes the last one: it's what makes you a §6Master§r.",
+        ]),
+        "tasks": [check(T("Compris", "Got it"))],
+        "rewards": [xp(10)],
+    },
+    {
+        "key": "g2_plusieurs", "x": -4.5, "y": -3.5, "deps": ["g2_paliers"],
+        "icon": "minecraft:player_head",
+        "title": T("À plusieurs", "Playing together"),
+        "desc": D([
+            "Chaque joueur a §eson propre palier§r. Les monstres sauvages prennent le palier du joueur le plus proche : un Débutant qui suit un Expert affronte des monstres d'Expert.",
+            "",
+            "Les créatures qui t'appartiennent (recrues, animaux apprivoisés) prennent §eton§r palier.",
+            "",
+            "Les quêtes, elles, sont partagées par toute ton équipe FTB Teams.",
+        ], [
+            "Every player has §etheir own tier§r. Wild monsters take the tier of the nearest player: a Beginner following an Expert faces Expert monsters.",
+            "",
+            "Creatures that belong to you (recruits, tamed animals) take §eyour§r tier.",
+            "",
+            "Quests, on the other hand, are shared by your whole FTB Teams team.",
+        ]),
+        "tasks": [check(T("Compris", "Got it"))],
+        "rewards": [xp(10)],
+    },
+    {
+        "key": "g2_mystere", "x": 4.5, "y": -3.5, "deps": ["g2_paliers"], "shape": "hexagon",
+        "icon": "minecraft:dragon_breath",
+        "title": T("???", "???"),
+        "desc": D([
+            "Après Légende, un dernier palier attend, verrouillé.",
+            "",
+            "On raconte qu'il ne s'ouvre que là-haut… sur la Lune elle-même.",
+        ], [
+            "After Legend, one last tier waits, locked.",
+            "",
+            "They say it only opens up there… on the Moon itself.",
+        ]),
+        "tasks": [check(T("Intrigant…", "Intriguing…"))],
+        "rewards": [xp(10)],
+    },
+]
+
+# ======================================================================== P0 - Beginner -> Adventurer
+
+CONDITION_FR = "§6Condition d'Aventurier.§r "
+CONDITION_EN = "§6Adventurer condition.§r "
+
+P0 = [
+    {
+        "key": "p0_depart", "x": -6, "y": 0, "shape": "diamond", "size": 2.0,
+        "icon": "minecraft:oak_sapling",
+        "title": T("Premiers pas", "First steps"),
+        "subtitle": T("De Débutant à Aventurier", "From Beginner to Adventurer"),
+        "desc": D([
+            "Ce chapitre te mène de §aDébutant§r à §bAventurier§r.",
+            "",
+            "Les §egrandes quêtes§r de la colonne de droite sont les conditions du palier : elles se cochent en même temps que dans le menu §eP§r. Les petites, à gauche, sont des conseils pour bien démarrer.",
+            "",
+            "Tout se fait dans l'ordre que tu veux.",
+        ], [
+            "This chapter takes you from §aBeginner§r to §bAdventurer§r.",
+            "",
+            "The §ebig quests§r in the right column are the tier's conditions: they tick at the same time as in the §eP§r menu. The small ones, on the left, are tips to get started.",
+            "",
+            "Do everything in any order you like.",
+        ]),
+        "tasks": [check(T("C'est parti", "Let's go"))],
+        "rewards": [xp(10)],
+    },
+    # ---- getting started (left)
+    {
+        "key": "p0_etabli", "x": -4.5, "y": -1.5, "deps": ["p0_depart"],
+        "icon": "minecraft:crafting_table",
+        "title": T("Le bois et l'établi", "Wood and a crafting table"),
+        "desc": D([
+            "Coupe du bois et fabrique un §eétabli§r.",
+            "",
+            "Tu ne sais pas fabriquer quelque chose ? Survole-le dans JEI et appuie sur §eR§r.",
+        ], [
+            "Chop some wood and craft a §ecrafting table§r.",
+            "",
+            "Don't know how to make something? Hover it in JEI and press §eR§r.",
+        ]),
+        "tasks": [have("minecraft:crafting_table")],
+        "rewards": [xp(10)],
+    },
+    {
+        "key": "p0_pierre", "x": -3, "y": -1.5, "deps": ["p0_etabli"],
+        "icon": "minecraft:stone_pickaxe",
+        "title": T("Des outils de pierre", "Stone tools"),
+        "desc": D([
+            "Une §epioche en pierre§r pour descendre chercher du fer.",
+            "",
+            "Just Enough Resources (onglet de JEI sur un minerai) te dit à quelle hauteur creuser.",
+        ], [
+            "A §estone pickaxe§r to go down and find iron.",
+            "",
+            "Just Enough Resources (a JEI tab on any ore) tells you at which height to dig.",
+        ]),
+        "tasks": [have("minecraft:stone_pickaxe")],
+        "rewards": [xp(10)],
+    },
+    {
+        "key": "p0_fer", "x": -1.5, "y": -1.5, "deps": ["p0_pierre"],
+        "icon": "minecraft:iron_ingot",
+        "title": T("Le fer", "Iron"),
+        "desc": D([
+            "Fais fondre ton premier lingot de §efer§r dans un four.",
+            "",
+            "Le fer ouvre l'armure, les seaux, les rails… et la première condition d'Aventurier, juste à droite.",
+        ], [
+            "Smelt your first §eiron§r ingot in a furnace.",
+            "",
+            "Iron opens up armor, buckets, rails… and the first Adventurer condition, just to the right.",
+        ]),
+        "tasks": [adv("minecraft:story/smelt_iron", T("Faire fondre du fer", "Smelt iron"))],
+        "rewards": [xp(25)],
+    },
+    {
+        "key": "p0_eau", "x": -4.5, "y": 1.5, "deps": ["p0_depart"],
+        "icon": "toughasnails:purified_water_bottle",
+        "title": T("Boire de l'eau propre", "Drinking clean water"),
+        "desc": D([
+            "Avec §eTough As Nails§r, tu as une barre de §esoif§r en plus de la faim, et une §etempérature§r à surveiller.",
+            "",
+            "L'eau de la nature n'est pas sûre : la boire telle quelle peut te donner l'effet §cSoif§r. Purifie-la d'abord : dans JEI, appuie sur §eR§r sur la bouteille d'eau purifiée pour voir comment.",
+            "",
+            "Trop chaud ou trop froid ? Abrite-toi, change de vêtements, approche-toi d'un feu ou éloigne-t'en.",
+        ], [
+            "With §eTough As Nails§r, you have a §ethirst§r bar on top of hunger, and a §etemperature§r to watch.",
+            "",
+            "Water from the wild isn't safe: drinking it as is can give you the §cThirst§r effect. Purify it first: in JEI, press §eR§r on the purified water bottle to see how.",
+            "",
+            "Too hot or too cold? Take shelter, change clothes, move closer to a fire or away from it.",
+        ]),
+        "tasks": [have("toughasnails:purified_water_bottle")],
+        "rewards": [xp(25)],
+    },
+    {
+        "key": "p0_manger", "x": -3, "y": 1.5, "deps": ["p0_eau"],
+        "icon": "farmersdelight:flint_knife",
+        "title": T("Bien manger", "Eating well"),
+        "desc": D([
+            "§eFarmer's Delight§r ajoute la vraie cuisine : couteaux, marmite, planche à découper… Les plats cuisinés nourrissent bien mieux que la viande seule.",
+            "",
+            "Commence par un §ecouteau en silex§r : il récupère la paille des herbes hautes et découpe les aliments sur la planche à découper.",
+            "",
+            "AppleSkin montre sur ta barre de faim ce que chaque aliment rend. Attention aux saisons (Serene Seasons) : toutes les cultures ne poussent pas en hiver.",
+        ], [
+            "§eFarmer's Delight§r adds real cooking: knives, cooking pot, cutting board… Cooked meals feed you far better than meat alone.",
+            "",
+            "Start with a §eflint knife§r: it gets straw from tall grass and cuts food on the cutting board.",
+            "",
+            "AppleSkin shows on your hunger bar what each food restores. Mind the seasons (Serene Seasons): not every crop grows in winter.",
+        ]),
+        "tasks": [have("farmersdelight:flint_knife")],
+        "rewards": [xp(25)],
+    },
+    {
+        "key": "p0_nuit", "x": -1.5, "y": 1.5, "deps": ["p0_manger"],
+        "icon": "minecraft:red_bed",
+        "title": T("Passer la nuit", "Getting through the night"),
+        "desc": D([
+            "La nuit, les monstres sortent, et ici ils sont plus malins : les zombies t'§eentendent§r et suivent l'odeur du sang (Zombie Awareness).",
+            "",
+            "Dors dans un lit pour passer la nuit. Comforts ajoute aussi des §esacs de couchage§r pour l'aventure et des §ehamacs§r pour dormir le jour.",
+        ], [
+            "At night, monsters come out, and here they're smarter: zombies §ehear§r you and follow the smell of blood (Zombie Awareness).",
+            "",
+            "Sleep in a bed to skip the night. Comforts also adds §esleeping bags§r for adventuring and §ehammocks§r to sleep during the day.",
+        ]),
+        "tasks": [adv("minecraft:adventure/sleep_in_bed", T("Dormir dans un lit", "Sleep in a bed"))],
+        "rewards": [xp(25)],
+    },
+    {
+        "key": "p0_villageois", "x": -6, "y": -3, "deps": ["p0_depart"], "optional": True,
+        "icon": "minecraft:emerald",
+        "title": T("Les villageois", "Villagers"),
+        "desc": D([
+            "Les villages sont précieux : Waystones, commerce, et plus tard des recrues.",
+            "",
+            "Le métier d'un villageois dépend du bloc de travail qu'il prend (JEI : onglet Just Enough Professions). Des mods en ajoutent beaucoup.",
+            "",
+            "Conseil pour plus tard : pour devenir §cLégende§r, il faudra avoir commercé avec §echaque métier§r. Chaque nouveau métier compte dès maintenant.",
+        ], [
+            "Villages are precious: Waystones, trading, and later on, recruits.",
+            "",
+            "A villager's profession depends on the workstation it takes (JEI: Just Enough Professions tab). Mods add many of them.",
+            "",
+            "Tip for later: to become a §cLegend§r, you'll need to have traded with §eevery profession§r. Each new profession counts from now on.",
+        ]),
+        "tasks": [check(T("Compris", "Got it"))],
+        "rewards": [xp(10)],
+    },
+    {
+        "key": "p0_waystone", "x": -6, "y": 3, "deps": ["p0_depart"], "optional": True,
+        "icon": "waystones:waystone",
+        "title": T("Une première Waystone", "A first Waystone"),
+        "desc": D([
+            "Trouve une §eWaystone§r (souvent au centre d'un village) et active-la d'un clic droit.",
+            "",
+            "Tu pourras y revenir de n'importe quelle autre Waystone. Pense à en activer une près de ta base.",
+        ], [
+            "Find a §eWaystone§r (often in the middle of a village) and activate it with a right-click.",
+            "",
+            "You'll be able to come back to it from any other Waystone. Remember to activate one near your base.",
+        ]),
+        "tasks": [check(T("J'ai activé une Waystone", "I activated a Waystone"))],
+        "rewards": [xp(10), {"type": "item", "item": "waystones:warp_scroll", "count": 2}],
+    },
+    # ---- the Adventurer conditions (right column)
+    {
+        "key": "p0_armure", "x": 1, "y": -4.5, "deps": ["p0_fer"], "size": 1.5,
+        "icon": "minecraft:iron_chestplate",
+        "title": T("Une armure complète", "A full set of armor"),
+        "desc": D([
+            CONDITION_FR + "Porte une armure complète en §efer§r, ou mieux.",
+            "",
+            "Une armure de mod compte aussi, du moment que chaque pièce protège au moins autant que le fer.",
+        ], [
+            CONDITION_EN + "Wear a full set of §eiron§r armor, or better.",
+            "",
+            "Modded armor counts too, as long as each piece protects at least as much as iron.",
+        ]),
+        "tasks": [cond("aventurier_armure", T("Une armure complète en fer, ou mieux", "A full set of iron armor, or better"))],
+        "rewards": [xp(50)],
+    },
+    {
+        "key": "p0_sac", "x": 1, "y": -3, "size": 1.5,
+        "icon": "sophisticatedbackpacks:backpack",
+        "title": T("Un sac à dos", "A backpack"),
+        "desc": D([
+            CONDITION_FR + "Fabrique un §esac à dos§r (Sophisticated Backpacks).",
+            "",
+            "Porte-le et ouvre-le avec sa touche (§eB§r par défaut), ou fais un clic droit en le tenant.",
+            "Il s'améliore : plus de place, ramassage automatique, tri, repas automatiques… Les améliorations se fabriquent à part (JEI : §e@sophisticated§r).",
+        ], [
+            CONDITION_EN + "Craft a §ebackpack§r (Sophisticated Backpacks).",
+            "",
+            "Wear it and open it with its key (§eB§r by default), or right-click while holding it.",
+            "It can be upgraded: more space, auto-pickup, sorting, auto-feeding… Upgrades are crafted separately (JEI: §e@sophisticated§r).",
+        ]),
+        "tasks": [cond("aventurier_sac", T("Fabriquer un sac à dos", "Craft a backpack"))],
+        "rewards": [xp(50)],
+    },
+    {
+        "key": "p0_monstres", "x": 1, "y": -1.5, "size": 1.5,
+        "icon": "minecraft:iron_sword",
+        "title": T("Chasseur de monstres", "Monster hunter"),
+        "desc": D([
+            CONDITION_FR + "Tue §e100 monstres hostiles§r.",
+            "",
+            "Le menu P tient le compte, et tout ce que tu as tué depuis le début compte.",
+            "Astuce : regarde un monstre avec Jade avant de l'attaquer pour voir son niveau.",
+        ], [
+            CONDITION_EN + "Kill §e100 hostile monsters§r.",
+            "",
+            "The P menu keeps count, and everything you've killed since the start counts.",
+            "Tip: look at a monster with Jade before attacking it to see its level.",
+        ]),
+        "tasks": [cond("aventurier_monstres", T("Tuer 100 monstres hostiles", "Kill 100 hostile monsters"))],
+        "rewards": [xp(50)],
+    },
+    {
+        "key": "p0_recrue", "x": 1, "y": 0, "size": 1.5,
+        "icon": "minecraft:shield",
+        "title": T("Une première recrue", "A first recruit"),
+        "desc": D([
+            CONDITION_FR + "Engage une §erecrue§r (Villager Recruits).",
+            "",
+            "Dans les villages, des soldats villageois (avec leur nom au-dessus de la tête) attendent un employeur. Garde des §eémeraudes§r sur toi, fais un clic droit sur une recrue et §eembauche-la§r.",
+            "",
+            "Une recrue te suit, se bat pour toi, se soigne si elle a de quoi manger, et porte l'équipement que tu lui donnes. Elle prend ton palier.",
+        ], [
+            CONDITION_EN + "Hire a §erecruit§r (Villager Recruits).",
+            "",
+            "In villages, villager soldiers (with their name above their head) are waiting for an employer. Keep some §eemeralds§r on you, right-click a recruit and §ehire§r it.",
+            "",
+            "A recruit follows you, fights for you, heals itself if it has food, and wears the gear you give it. It takes your tier.",
+        ]),
+        "tasks": [cond("aventurier_recrue", T("Avoir une recrue", "Have a recruit"))],
+        "rewards": [xp(50)],
+    },
+    {
+        "key": "p0_boussole", "x": 1, "y": 1.5, "size": 1.5,
+        "icon": "naturescompass:naturescompass",
+        "title": T("La boussole de la nature", "The Nature's Compass"),
+        "desc": D([
+            CONDITION_FR + "Fabrique une §eNature's Compass§r.",
+            "",
+            "Clic droit pour choisir un biome : l'aiguille te guide jusqu'au plus proche. Parfait pour trouver un désert, une jungle ou un biome de Biomes O' Plenty.",
+            "Sa cousine, l'§eExplorer's Compass§r, fait la même chose pour les structures.",
+        ], [
+            CONDITION_EN + "Craft a §eNature's Compass§r.",
+            "",
+            "Right-click to choose a biome: the needle guides you to the nearest one. Perfect to find a desert, a jungle or a Biomes O' Plenty biome.",
+            "Its cousin, the §eExplorer's Compass§r, does the same for structures.",
+        ]),
+        "tasks": [cond("aventurier_boussole", T("Fabriquer une Nature's Compass", "Craft a Nature's Compass"))],
+        "rewards": [xp(50)],
+    },
+    {
+        "key": "p0_grotte", "x": 1, "y": 3, "size": 1.5,
+        "icon": "minecraft:lantern",
+        "title": T("Les grottes d'Alex", "Alex's caves"),
+        "desc": D([
+            CONDITION_FR + "Entre dans un biome d'§eAlex's Caves§r : des grottes immenses et rares, très loin sous l'Overworld.",
+            "",
+            "§cAttention :§r la Nature's Compass ne les trouve pas. Il te faut une §ecarte§r.",
+            "Cherche une §ecabane souterraine§r (Underground Cabin) : les cartographes en vendent parfois la carte, et les coffres des mines abandonnées en cachent. Dans la cabane, tu trouveras des §etablettes de grotte§r.",
+            "Une tablette révèle un §eCodex de grotte§r, et un Codex avec 8 papiers donne une §ecarte de biome de grotte§r qui mène au plus proche (détails dans JEI).",
+            "",
+            "Prévois de quoi creuser, de la lumière et de la nourriture : le voyage est long.",
+        ], [
+            CONDITION_EN + "Enter an §eAlex's Caves§r biome: huge, rare caves, deep below the Overworld.",
+            "",
+            "§cBeware:§r the Nature's Compass can't find them. You need a §emap§r.",
+            "Look for an §eUnderground Cabin§r: cartographers sometimes sell its map, and abandoned mineshaft chests hide some. Inside the cabin, you'll find §ecave tablets§r.",
+            "A tablet reveals a §eCave Codex§r, and a Codex with 8 paper makes a §ecave biome map§r that leads to the nearest one (details in JEI).",
+            "",
+            "Bring tools to dig, light and food: the journey is long.",
+        ]),
+        "tasks": [cond("aventurier_grotte", T("Visiter une grotte d'Alex's Caves", "Visit an Alex's Caves cave"))],
+        "rewards": [xp(100)],
+        "min_width": 340,
+    },
+    {
+        "key": "p0_dimension", "x": 1, "y": 4.5, "size": 1.5,
+        "icon": "minecraft:obsidian",
+        "title": T("Une autre dimension", "Another dimension"),
+        "desc": D([
+            CONDITION_FR + "Franchis ta première §edimension§r, n'importe laquelle.",
+            "",
+            "Le §eNether§r (un portail d'obsidienne), la §eForêt du Crépuscule§r (un bassin d'eau de 2×2 entouré de fleurs, puis un diamant jeté dedans), l'§eAether§r (un cadre de glowstone qu'on allume avec un seau d'eau)… À toi de choisir.",
+            "",
+            "Toutes sont ouvertes sauf l'End, mais toutes ne sont pas faciles : regarde le niveau des monstres avec Jade.",
+        ], [
+            CONDITION_EN + "Cross into your first §edimension§r, any of them.",
+            "",
+            "§eThe Nether§r (an obsidian portal), the §eTwilight Forest§r (a 2×2 water pool surrounded by flowers, then a diamond thrown in), §ethe Aether§r (a glowstone frame lit with a water bucket)… Your choice.",
+            "",
+            "All are open except the End, but not all are easy: check the monsters' level with Jade.",
+        ]),
+        "tasks": [cond("aventurier_dimension", T("Franchir une dimension", "Cross into a dimension"))],
+        "rewards": [xp(100)],
+    },
+    # ---- the tier
+    {
+        "key": "p0_aventurier", "x": 5, "y": 0, "shape": "gear", "size": 2.5,
+        "deps": ["p0_armure", "p0_sac", "p0_monstres", "p0_recrue", "p0_boussole", "p0_grotte", "p0_dimension"],
+        "icon": "minecraft:nether_star",
+        "title": T("Aventurier !", "Adventurer!"),
+        "subtitle": T("Le premier palier", "The first tier"),
+        "desc": D([
+            "Toutes les conditions sont remplies ? Ouvre le menu §eP§r et monte au palier §bAventurier§r.",
+            "",
+            "Ce qui change :",
+            "§7• Les monstres autour de toi passent aux niveaux 6 à 15, avec un peu de résistance.",
+            "§7• Tes compétences Just Leveling montent jusqu'à 16.",
+            "§7• L'équipement jusqu'au diamant se débloque.",
+            "",
+            "Ta prochaine étape : Expert, et les portes des autres mondes.",
+        ], [
+            "All conditions met? Open the §eP§r menu and move up to the §bAdventurer§r tier.",
+            "",
+            "What changes:",
+            "§7• Monsters around you go to levels 6 to 15, with a little resistance.",
+            "§7• Your Just Leveling skills go up to 16.",
+            "§7• Gear up to diamond unlocks.",
+            "",
+            "Your next step: Expert, and the gates to other worlds.",
+        ]),
+        "tasks": [adv("paliers:paliers/aventurier", T("Atteindre le palier Aventurier", "Reach the Adventurer tier"))],
+        "rewards": [xp(150), loot("sac_aventurier")],
+    },
+]
+
+CHAPTERS = [
+    {"key": "g1_bienvenue", "group": "comprendre", "order": 0, "icon": "ftbquests:book",
+     "title": T("Bienvenue", "Welcome"), "subtitle": T("Commence ici", "Start here"), "quests": G1},
+    {"key": "g2_paliers", "group": "comprendre", "order": 1, "icon": "minecraft:nether_star",
+     "title": T("Les paliers", "The Tiers"), "subtitle": T("Comment Behemoon devient plus dur", "How Behemoon gets harder"),
+     "quests": G2},
+    {"key": "p0_premiers_pas", "group": "chemin", "order": 0, "icon": "minecraft:oak_sapling",
+     "title": T("Premiers pas", "First Steps"), "subtitle": T("Débutant → Aventurier", "Beginner → Adventurer"),
+     "quests": P0},
+]
