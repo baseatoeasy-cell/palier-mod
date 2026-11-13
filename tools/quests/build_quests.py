@@ -242,6 +242,8 @@ def base_textures():
     tex.add("eclipse", art.eclipse())
     tex.add("panel", art.panel_tile())
     tex.add("sun_ring", art.sun_ring_icon())
+    tex.add("q_seleniens", art.mystery_icon((79, 224, 198), (220, 255, 245), (20, 70, 64)))
+    tex.add("q_legion", art.mystery_icon((255, 90, 79), (255, 200, 120), (60, 10, 14)))
     import menu3
     tex.add("logo", menu3.tri_logo())
     for name in ("welcome", "tiers", "moon", "first_steps", "default"):
@@ -257,8 +259,10 @@ def shot_line(name, accent, tex):
     for ext in (".png", ".jpg", ".jpeg"):
         path = os.path.join(SHOTS, name + ext)
         if os.path.exists(path):
-            ref = tex.add("shots/" + name, art.framed_shot(path, accent))
-            return ["{image:%s width:224 height:126 align:center}" % ref, ""]
+            img = art.framed_shot(path, accent)
+            ref = tex.add("shots/" + name, img)
+            height = round(224 * img.size[1] / img.size[0])
+            return ["{image:%s width:224 height:%d align:center}" % (ref, height), ""]
     return []
 
 

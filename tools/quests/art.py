@@ -309,10 +309,18 @@ def crescent():
 # ---------------------------------------------------------------- screenshots
 
 def framed_shot(path, accent, out_w=640, out_h=360):
-    """A player screenshot, cropped to 16:9, scaled, with a 3 px border in the chapter's accent color."""
+    """A player screenshot with a 3 px border in the chapter's accent color.
+    Close to 16:9: cropped to 16:9. Otherwise (a menu, a GUI): kept whole, scaled to out_w."""
     img = Image.open(path).convert("RGBA")
     w, h = img.size
     target = 16 / 9
+    if abs(w / h - target) > 0.25:
+        out_h = int(out_w * h / w)
+        img = img.resize((out_w, out_h), Image.LANCZOS)
+        d = ImageDraw.Draw(img)
+        for k in range(3):
+            d.rectangle((k, k, out_w - 1 - k, out_h - 1 - k), outline=accent + (255,))
+        return img
     if w / h > target:
         nw = int(h * target)
         img = img.crop(((w - nw) // 2, 0, (w - nw) // 2 + nw, h))
@@ -582,3 +590,47 @@ def sun_ring_icon():
             elif d < 3.2:
                 px[x, y] = (110, 235, 210, 255)
     return img
+
+
+def mystery_icon(main, light, dark):
+    """A 16x16 question mark in a civilization's colors (placeholder until its own item exists)."""
+    rows = [
+        "................",
+        ".....######.....",
+        "....##LLLL##....",
+        "...##L....M##...",
+        "...##......##...",
+        "...........##...",
+        "..........##....",
+        ".........##.....",
+        "........##......",
+        ".......##.......",
+        ".......##.......",
+        "................",
+        ".......##.......",
+        ".......##.......",
+        "................",
+        "................",
+    ]
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    px = img.load()
+    for y, row in enumerate(rows):
+        for x, ch in enumerate(row):
+            if ch == "#":
+                px[x, y] = main + (255,)
+            elif ch == "L":
+                px[x, y] = light + (255,)
+            elif ch == "M":
+                px[x, y] = dark + (255,)
+    # dark outline
+    out = img.copy()
+    po = out.load()
+    for y in range(16):
+        for x in range(16):
+            if px[x, y][3] == 0:
+                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    xx, yy = x + dx, y + dy
+                    if 0 <= xx < 16 and 0 <= yy < 16 and px[xx, yy][3]:
+                        po[x, y] = dark + (255,)
+                        break
+    return out

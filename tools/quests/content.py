@@ -387,7 +387,7 @@ G1 = [
 def tier_quest(key, x, deps, title, color, fr, en):
     return {
         "key": "g2_t_" + key, "x": x, "y": -3, "size": 1.6, "shape": "rsquare", "color": color,
-        "bold": True, "icon": "tex:tier_" + key, "title": title,
+        "bold": True, "icon": "tex:tier_" + key, "title": title, "shot": "menu_" + key,
         "desc": D(fr, en), "tasks": [check(T("Compris", "Got it"))], "rewards": [xp(10)],
     }
 
@@ -506,7 +506,7 @@ G2 = [
         "rewards": [xp(25)],
     },
     {
-        "key": "g2_menu", "x": -6, "y": 0.5, "shot": "menu_paliers",
+        "key": "g2_menu", "x": -6, "y": 0.5, "shot": "menu_aventurier",
         "icon": "minecraft:compass",
         "title": T("Le menu des paliers : touche P", "The tier menu: P key"),
         "desc": D([
@@ -714,7 +714,7 @@ G2 = [
         "rewards": [xp(10)],
     },
     {
-        "key": "g2_mystere", "x": 6.25, "y": -3, "shape": "hexagon", "size": 1.6, "color": VIOLET,
+        "key": "g2_mystere", "x": 6.25, "y": -3, "shape": "hexagon", "size": 1.6, "color": VIOLET, "shot": "menu_mystere",
         "icon": "tex:tier_mystere",
         "title": T("???", "???"),
         "desc": D([
@@ -775,15 +775,15 @@ LUNE = [
     {
         "key": "lune_aube", "x": -7.5, "y": -4.2, "size": 1.6, "shape": "hexagon", "color": TURQUOISE,
         "icon": "tex:sun_ring",
-        "title": T("La Présence de l'aube", "The Presence of dawn"),
+        "title": T("L'Aube : le Grand Gardien", "The Dawn: the Great Guardian"),
         "desc": D([
-            "Quand le jour se lève, certains disent voir une silhouette immense au bord du ciel : couronnée, un bâton à la main, entourée d'un anneau de lumière.",
+            "Quand le jour se lève, certains disent voir une silhouette immense au bord du ciel : couronnée, un bâton à la main, entourée d'un anneau de lumière. On l'appelle §bl'Aube§r, le §bGrand Gardien§r.",
             "",
             "Elle ne parle pas. Elle §bveille§r.",
             "",
             "Les Séléniens la saluent chaque matin. Ils ne disent pas pourquoi.",
         ], [
-            "When day breaks, some claim to see an immense figure at the edge of the sky: crowned, a staff in hand, circled by a ring of light.",
+            "When day breaks, some claim to see an immense figure at the edge of the sky: crowned, a staff in hand, circled by a ring of light. They call it §bthe Dawn§r, the §bGreat Guardian§r.",
             "",
             "It does not speak. It §bwatches§r.",
             "",
@@ -795,15 +795,15 @@ LUNE = [
     {
         "key": "lune_crepuscule", "x": 7.5, "y": -4.2, "size": 1.6, "shape": "hexagon", "color": SCARLET,
         "icon": "tex:eclipse",
-        "title": T("La Présence du crépuscule", "The Presence of dusk"),
+        "title": T("Le Crépuscule : le Chef des Légions", "The Dusk: the Lord of the Legions"),
         "desc": D([
-            "À l'autre bout du ciel, quand le soleil meurt, une autre silhouette se dresse : cornue, couverte de pointes, le visage noyé dans une §céclipse§r.",
+            "À l'autre bout du ciel, quand le soleil meurt, une autre silhouette se dresse : cornue, couverte de pointes, le visage noyé dans une §céclipse§r. On l'appelle §cle Crépuscule§r, le §cChef des Légions§r.",
             "",
             "Ses yeux ne quittent jamais la Lune.",
             "",
             "La Légion Écarlate jure qu'elle lui répond. Peut-être est-ce l'inverse.",
         ], [
-            "At the other end of the sky, when the sun dies, another figure rises: horned, covered in spikes, its face drowned in an §ceclipse§r.",
+            "At the other end of the sky, when the sun dies, another figure rises: horned, covered in spikes, its face drowned in an §ceclipse§r. They call it §cthe Dusk§r, the §cLord of the Legions§r.",
             "",
             "Its eyes never leave the Moon.",
             "",
@@ -814,7 +814,7 @@ LUNE = [
     },
     {
         "key": "lune_seleniens", "x": -4.5, "y": -0.6, "size": 1.5, "color": TURQUOISE,
-        "icon": "minecraft:prismarine_crystals",
+        "icon": "tex:q_seleniens",
         "title": T("Les Séléniens", "The Selenians"),
         "desc": D([
             "Là où l'eau est calme et la lumière douce vivent les §bSéléniens§r : jardins, temples blancs, bassins clairs.",
@@ -832,7 +832,7 @@ LUNE = [
     },
     {
         "key": "lune_croissant", "x": 0, "y": -0.6, "size": 1.5, "color": VIOLET,
-        "icon": "minecraft:amethyst_shard",
+        "icon": "behemothmoon:behemoth_shard",
         "title": T("Le Peuple du Croissant", "The Crescent People"),
         "desc": D([
             "Entre les deux, sur des terres de pierre violette, campe le §5Peuple du Croissant§r.",
@@ -852,7 +852,7 @@ LUNE = [
     },
     {
         "key": "lune_legion", "x": 4.5, "y": -0.6, "size": 1.5, "color": SCARLET,
-        "icon": "minecraft:blaze_powder",
+        "icon": "tex:q_legion",
         "title": T("La Légion Écarlate", "The Scarlet Legion"),
         "desc": D([
             "Plus loin, là où la terre brûle, se dressent les forteresses de la §cLégion Écarlate§r : cendres, remparts noirs et guerriers qui ne dorment jamais.",
@@ -870,7 +870,7 @@ LUNE = [
     },
     # ---- the almanac and the moons (gold frame)
     {
-        "key": "lune_almanach", "x": -6, "y": 3.2, "size": 1.8, "shape": "rsquare", "bold": True, "color": GOLD,
+        "key": "lune_almanach", "x": -1.6, "y": 3.2, "size": 1.8, "shape": "rsquare", "bold": True, "color": GOLD,
         "icon": "behemothmoon:lunar_almanac",
         "title": T("L'Almanach lunaire", "The Lunar Almanac"),
         "subtitle": T("À garder avec ce livre", "Keep it with this book"),
@@ -884,7 +884,7 @@ LUNE = [
             "§6• Ce soir§r : la lune de cette nuit, et combien de temps elle dure.",
             "§6• Calendrier§r : les lunes à venir et passées, jour par jour.",
             "§6• Codex des lunes§r : ce que fait chaque lune, ses dons et ses malédictions, et à quelle fréquence elle vient.",
-            "§6• Le Jour Heureux§r, §6Sceaux lunaires§r et §6Instruments§r : tout ce qui touche à la Lune Béhémoth.",
+            "§6• Et le reste§r : tout ce qui touche à la Lune Béhémoth.",
             "",
             "Quand la prochaine §5Lune Béhémoth§r approche, c'est là que tu l'apprendras en premier.",
         ], [
@@ -897,7 +897,7 @@ LUNE = [
             "§6• Tonight§r: tonight's moon, and how long it lasts.",
             "§6• Calendar§r: upcoming and past moons, day by day.",
             "§6• Moon Codex§r: what each moon does, its gifts and curses, and how often it comes.",
-            "§6• The Happy Day§r, §6Lunar Seals§r and §6Instruments§r: everything about the Behemoth Moon.",
+            "§6• And the rest§r: everything about the Behemoth Moon.",
             "",
             "When the next §5Behemoth Moon§r draws near, this is where you'll learn it first.",
         ]),
@@ -906,7 +906,7 @@ LUNE = [
         "min_width": 340,
     },
     {
-        "key": "lune_lunes", "x": -3, "y": 3.2, "size": 1.4, "color": GOLD,
+        "key": "lune_lunes", "x": 1.6, "y": 3.2, "size": 1.4, "color": GOLD,
         "icon": "minecraft:clock",
         "title": T("Les lunes", "The moons"),
         "desc": D([
@@ -929,68 +929,6 @@ LUNE = [
             "§5• The Behemoth Moon§r: no sleeping, ordinary monsters vanish… and the colossi come out. At sea, the abyss answers.",
             "",
             "The Almanac's Codex gives the exact details of each.",
-        ]),
-        "tasks": [check(T("Compris", "Got it"))],
-        "rewards": [xp(10)],
-    },
-    {
-        "key": "lune_sablier", "x": 0, "y": 3.2, "size": 1.4, "color": GOLD,
-        "icon": "behemothmoon:lunar_hourglass",
-        "title": T("Le Sablier lunaire", "The Lunar Hourglass"),
-        "desc": D([
-            "Tiens-le en main : son sable lunaire s'écoule tant que dure une lune spéciale ou un Jour Heureux, et il te dit combien de temps il reste.",
-            "",
-            "Utile pour savoir s'il faut tenir encore une heure… ou courir.",
-            "Sa recette est dans JEI.",
-        ], [
-            "Hold it in your hand: its lunar sand flows for as long as a special moon or a Happy Day lasts, and it tells you how much time is left.",
-            "",
-            "Handy to know whether to hold on another hour… or run.",
-            "Its recipe is in JEI.",
-        ]),
-        "tasks": [have("behemothmoon:lunar_hourglass")],
-        "rewards": [xp(25)],
-    },
-    {
-        "key": "lune_jour_heureux", "x": 3, "y": 3.2, "size": 1.4, "color": GOLD,
-        "icon": "minecraft:sunflower",
-        "title": T("Le Jour Heureux", "The Happy Day"),
-        "desc": D([
-            "Quand une Lune Béhémoth s'efface, le ciel a une dette envers ceux qui ont survécu.",
-            "",
-            "À l'aube, les colosses partent en fumée, et toute la journée est bénie : plus d'expérience, des récoltes qui mûrissent plus vite, aucun monstre (même dans les grottes), la vie et la faim rendues à l'aube…",
-            "Et un §6marchand venu de très loin§r passe te voir, avec des marchandises qu'on ne trouve nulle part ailleurs.",
-            "",
-            "Un Jour Heureux suit toujours une Lune Béhémoth.",
-        ], [
-            "When a Behemoth Moon fades, the sky owes a debt to those who survived.",
-            "",
-            "At dawn, the colossi vanish in smoke, and the whole day is blessed: more experience, crops ripening faster, no monsters (even in caves), health and hunger restored at dawn…",
-            "And a §6merchant from very far away§r comes to see you, with goods found nowhere else.",
-            "",
-            "A Happy Day always follows a Behemoth Moon.",
-        ]),
-        "tasks": [check(T("Compris", "Got it"))],
-        "rewards": [xp(10)],
-    },
-    {
-        "key": "lune_sceaux", "x": 6, "y": 3.2, "size": 1.4, "color": GOLD,
-        "icon": "behemothmoon:blank_lunar_seal",
-        "title": T("Les sceaux lunaires", "Lunar seals"),
-        "desc": D([
-            "Il y a longtemps, des invocateurs apprirent à presser le ciel dans la cire et l'améthyste.",
-            "",
-            "Brise un §6sceau§r pendant la journée, et à la tombée de la nuit, la lune choisie répondra. Un seul sceau par nuit.",
-            "Plus la lune est forte, plus son sceau est difficile à fabriquer. Le dernier d'entre eux ne fait pas qu'appeler la Lune Béhémoth…",
-            "",
-            "§7Les sceaux des lunes dangereuses restent bloqués tant que tu n'es pas §dExpert§7.",
-        ], [
-            "Long ago, summoners learned to press the sky into wax and amethyst.",
-            "",
-            "Break a §6seal§r during the day, and at nightfall, the chosen moon will answer. Only one seal per night.",
-            "The stronger the moon, the harder its seal is to make. The last of them doesn't just call the Behemoth Moon…",
-            "",
-            "§7Seals of the dangerous moons stay locked until you are an §dExpert§7.",
         ]),
         "tasks": [check(T("Compris", "Got it"))],
         "rewards": [xp(10)],
@@ -1381,7 +1319,7 @@ CHAPTERS = [
          {"tex": ("line", 6.0, TURQUOISE), "x": -4.0, "y": -4.2, "w": 4.6, "h": 0.28, "order": -1},
          {"tex": ("line", 6.0, SCARLET), "x": 4.0, "y": -4.2, "w": 4.6, "h": 0.28, "order": -1},
          {"tex": ("frame", 13.0, 2.8, VIOLET), "x": 0, "y": -0.6, "w": 13.0, "h": 2.8, "order": -1},
-         {"tex": ("frame", 15.0, 3.0, GOLD), "x": 0, "y": 3.2, "w": 15.0, "h": 3.0, "order": -1},
+         {"tex": ("frame", 6.4, 3.0, GOLD), "x": 0, "y": 3.2, "w": 6.4, "h": 3.0, "order": -1},
          {"tex": ("halo", VIOLET), "x": 0, "y": 6.6, "w": 4.0, "h": 4.0, "order": -1},
      ]},
     {"key": "g2_paliers", "group": "comprendre", "order": 2, "icon": "tex:tier_maitre", "accent": VIOLET, "hl": "§d",
