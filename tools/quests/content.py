@@ -775,15 +775,15 @@ LUNE = [
     {
         "key": "lune_aube", "x": -7.5, "y": -4.2, "size": 1.6, "shape": "hexagon", "color": TURQUOISE,
         "icon": "tex:sun_ring",
-        "title": T("L'Aube : le Grand Gardien", "The Dawn: the Great Guardian"),
+        "title": T("Le Grand Gardien", "The Great Guardian"),
         "desc": D([
-            "Quand le jour se lève, certains disent voir une silhouette immense au bord du ciel : couronnée, un bâton à la main, entourée d'un anneau de lumière. On l'appelle §bl'Aube§r, le §bGrand Gardien§r.",
+            "Quand le jour se lève, certains disent voir une silhouette immense au bord du ciel : couronnée, un bâton à la main, entourée d'un anneau de lumière. On l'appelle le §bGrand Gardien§r.",
             "",
             "Elle ne parle pas. Elle §bveille§r.",
             "",
             "Les Séléniens la saluent chaque matin. Ils ne disent pas pourquoi.",
         ], [
-            "When day breaks, some claim to see an immense figure at the edge of the sky: crowned, a staff in hand, circled by a ring of light. They call it §bthe Dawn§r, the §bGreat Guardian§r.",
+            "When day breaks, some claim to see an immense figure at the edge of the sky: crowned, a staff in hand, circled by a ring of light. They call it the §bGreat Guardian§r.",
             "",
             "It does not speak. It §bwatches§r.",
             "",
@@ -795,15 +795,15 @@ LUNE = [
     {
         "key": "lune_crepuscule", "x": 7.5, "y": -4.2, "size": 1.6, "shape": "hexagon", "color": SCARLET,
         "icon": "tex:eclipse",
-        "title": T("Le Crépuscule : le Chef des Légions", "The Dusk: the Lord of the Legions"),
+        "title": T("Le Chef des Légions", "The Chief of the Legions"),
         "desc": D([
-            "À l'autre bout du ciel, quand le soleil meurt, une autre silhouette se dresse : cornue, couverte de pointes, le visage noyé dans une §céclipse§r. On l'appelle §cle Crépuscule§r, le §cChef des Légions§r.",
+            "À l'autre bout du ciel, quand le soleil meurt, une autre silhouette se dresse : cornue, couverte de pointes, le visage noyé dans une §céclipse§r. On l'appelle le §cChef des Légions§r.",
             "",
             "Ses yeux ne quittent jamais la Lune.",
             "",
             "La Légion Écarlate jure qu'elle lui répond. Peut-être est-ce l'inverse.",
         ], [
-            "At the other end of the sky, when the sun dies, another figure rises: horned, covered in spikes, its face drowned in an §ceclipse§r. They call it §cthe Dusk§r, the §cLord of the Legions§r.",
+            "At the other end of the sky, when the sun dies, another figure rises: horned, covered in spikes, its face drowned in an §ceclipse§r. They call it the §cChief of the Legions§r.",
             "",
             "Its eyes never leave the Moon.",
             "",
