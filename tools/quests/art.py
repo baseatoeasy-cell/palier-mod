@@ -76,7 +76,7 @@ def background(size=128, seed=7):
 
 # ---------------------------------------------------------------- frames and halos
 
-def frame(w_units, h_units, color, fill_alpha=34, border_alpha=210, corner=4):
+def frame(w_units, h_units, color, fill_alpha=150, border_alpha=220, corner=4):
     """A panel with a cut-corner border, to group quests. Drawn at the exact size it is shown."""
     w, h = int(round(w_units * PPU)), int(round(h_units * PPU))
     img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
@@ -95,8 +95,8 @@ def frame(w_units, h_units, color, fill_alpha=34, border_alpha=210, corner=4):
                 px[x, y] = (r, g, b, 70)  # inner glow line
             else:
                 # faint vertical gradient: brighter at the top
-                a = int(fill_alpha * (1.15 - 0.45 * y / h))
-                px[x, y] = (r // 3, g // 3, b // 3, a)
+                a = int(fill_alpha * (1.0 - 0.25 * y / h))
+                px[x, y] = (10 + r // 9, 6 + g // 9, 14 + b // 9, a)
     # small diamond studs in the middle of the top and bottom edges
     for yy in (1, h - 2):
         mx = w // 2
@@ -123,7 +123,7 @@ def halo(color, size=128, strength=0.55):
     return img
 
 
-def divider(w_units, color):
+def divider(w_units, color, diamond=True):
     """Thin horizontal separator with a diamond in the middle."""
     w = int(w_units * PPU)
     h = 9
@@ -135,9 +135,15 @@ def divider(w_units, color):
         fade = 1 - abs(x - m) / m
         a = int(200 * min(1, fade * 1.6))
         px[x, 4] = (r, g, b, a)
-    for d in range(-4, 5):
-        for e in range(-(4 - abs(d)), 5 - abs(d)):
-            px[m + d, 4 + e] = (r, g, b, 255)
+    if diamond:
+        for d in range(-4, 5):
+            for e in range(-(4 - abs(d)), 5 - abs(d)):
+                px[m + d, 4 + e] = (r, g, b, 255)
+    else:
+        for x in range(w):
+            fade = min(1.0, min(x, w - 1 - x) / (w * 0.08))
+            for yy, a in ((3, 90), (4, 220), (5, 90)):
+                px[x, yy] = (r, g, b, int(a * fade))
     return img
 
 
@@ -317,4 +323,262 @@ def framed_shot(path, accent, out_w=640, out_h=360):
     d = ImageDraw.Draw(img)
     for k in range(3):
         d.rectangle((k, k, out_w - 1 - k, out_h - 1 - k), outline=accent + (255,))
+    return img
+
+
+# ---------------------------------------------------------------- wallpapers (FTB Quests theme backgrounds, 480x270)
+
+WW, WH = 480, 270
+BAYER = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]
+
+
+def dim(img, factor=0.55, vignette=0.55):
+    """Darken a wallpaper so quests stay readable, with a soft dithered vignette."""
+    w, h = img.size
+    out = img.convert("RGBA").copy()
+    px = out.load()
+    for y in range(h):
+        for x in range(w):
+            r, g, b, a = px[x, y]
+            dx = (x - w / 2) / (w / 2)
+            dy = (y - h / 2) / (h / 2)
+            v = min(1.0, (dx * dx * 0.7 + dy * dy) ** 0.5)
+            f = factor * (1 - vignette * v ** 2.2)
+            f += (BAYER[y % 4][x % 4] / 16 - 0.5) * 0.03
+            px[x, y] = (int(r * f), int(g * f), int(b * f), 255)
+    return out
+
+
+def sky_gradient(top, bottom, w=WW, h=WH):
+    img = Image.new("RGBA", (w, h))
+    px = img.load()
+    for y in range(h):
+        for x in range(w):
+            t = y / (h - 1) + (BAYER[y % 4][x % 4] / 16 - 0.5) * 0.06
+            t = max(0.0, min(1.0, t))
+            t = round(t * 10) / 10  # banding, pixel-art style
+            px[x, y] = tuple(int(top[i] + (bottom[i] - top[i]) * t) for i in range(3)) + (255,)
+    return img
+
+
+def stars(img, n, seed, colors=((210, 200, 240), (150, 230, 215), (220, 170, 255)), ymax=None):
+    rng = random.Random(seed)
+    px = img.load()
+    w, h = img.size
+    ymax = ymax or h
+    for _ in range(n):
+        x, y = rng.randrange(w), rng.randrange(ymax)
+        c = rng.choice(colors)
+        px[x, y] = c + (255,)
+        if rng.random() < 0.08 and 1 <= x < w - 1 and 1 <= y < h - 1:
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                px[x + dx, y + dy] = tuple(v // 2 for v in c) + (255,)
+
+
+def disc(img, cx, cy, r, color, alpha=255):
+    px = img.load()
+    w, h = img.size
+    for y in range(max(0, int(cy - r - 1)), min(h, int(cy + r + 2))):
+        for x in range(max(0, int(cx - r - 1)), min(w, int(cx + r + 2))):
+            if (x - cx) ** 2 + (y - cy) ** 2 <= r * r:
+                base = px[x, y]
+                a = alpha / 255
+                px[x, y] = tuple(int(base[i] * (1 - a) + color[i] * a) for i in range(3)) + (255,)
+
+
+def glow(img, cx, cy, r, color, strength=0.6):
+    px = img.load()
+    w, h = img.size
+    for y in range(max(0, int(cy - r)), min(h, int(cy + r))):
+        for x in range(max(0, int(cx - r)), min(w, int(cx + r))):
+            d = math.hypot(x - cx, y - cy) / r
+            if d < 1:
+                a = (1 - d) ** 2 * strength
+                a = round((a + (BAYER[y % 4][x % 4] / 16 - 0.5) * 0.12) * 8) / 8
+                a = max(0.0, min(1.0, a))
+                base = px[x, y]
+                px[x, y] = tuple(min(255, int(base[i] + color[i] * a)) for i in range(3)) + (255,)
+
+
+def behemoth_moon(img, cx, cy, r):
+    """The Behemoth Moon: violet disc, scarlet rim, darker 'wound' craters."""
+    glow(img, cx, cy, r * 3.2, (120, 40, 160), 0.55)
+    glow(img, cx, cy, r * 1.8, (200, 60, 90), 0.35)
+    disc(img, cx, cy, r + 1, (255, 90, 79))
+    disc(img, cx, cy, r, (150, 80, 205))
+    rng = random.Random(3)
+    for _ in range(9):
+        a = rng.random() * math.tau
+        d = rng.random() * r * 0.7
+        disc(img, cx + math.cos(a) * d, cy + math.sin(a) * d, rng.uniform(r * 0.05, r * 0.13), (128, 66, 186))
+    # the wound: a scarlet crack across the disc
+    px = img.load()
+    x, y = cx - r * 0.55, cy - r * 0.25
+    rng = random.Random(9)
+    for i in range(int(r * 1.2)):
+        x += 1
+        y += rng.choice((-1, 0, 0, 1)) * 0.6 + 0.25
+        for k in (0, 1):
+            xi, yi = int(x), int(y) + k
+            if (xi - cx) ** 2 + (yi - cy) ** 2 < r * r:
+                px[xi, yi] = (255, 120, 90, 255) if k == 0 else (190, 40, 70, 255)
+
+
+def island(img, cx, top, w, h, stone=(58, 48, 74), grass=None, seed=0):
+    """A small floating rock: flat top, jagged underside."""
+    rng = random.Random(seed)
+    px = img.load()
+    W, H = img.size
+    for x in range(int(cx - w / 2), int(cx + w / 2)):
+        t = abs(x - cx) / (w / 2)
+        depth = int(h * (1 - t ** 1.6) + rng.randint(-1, 1))
+        for y in range(top, top + max(2, depth)):
+            if 0 <= x < W and 0 <= y < H:
+                shade = 1.0 - 0.45 * (y - top) / max(1, h)
+                if x < cx - w / 2 + 2:
+                    shade *= 0.8
+                px[x, y] = tuple(int(c * shade) for c in stone) + (255,)
+        if grass and 0 <= x < W:
+            for y in (top - 1, top):
+                if 0 <= y < H:
+                    px[x, y] = grass + (255,)
+
+
+def crystal(img, cx, base, h, color):
+    px = img.load()
+    for y in range(h):
+        half = int((1 - abs(y - h * 0.6) / (h * 0.6)) * 3) if y < h * 0.6 else int((1 - (y - h * 0.6) / (h * 0.4)) * 3)
+        half = max(0, half)
+        for x in range(-half, half + 1):
+            yy = base - h + y
+            light = x <= 0
+            c = color if light else tuple(int(v * 0.7) for v in color)
+            px[int(cx + x), yy] = c + (255,)
+    glow(img, cx, base - h * 0.5, h * 2.2, color, 0.45)
+
+
+def wall_welcome():
+    pano = panorama(False)
+    crop = pano.crop((20, 0, 500, 270))
+    return dim(crop, 0.62, 0.5)
+
+
+def wall_tiers():
+    """An ascent: five floating platforms in the tier colors climbing toward the Behemoth Moon, a sixth in the haze."""
+    img = sky_gradient((16, 8, 30), (40, 18, 52))
+    stars(img, 260, 21, ymax=200)
+    behemoth_moon(img, 392, 58, 30)
+    # distant mountains
+    px = img.load()
+    rng = random.Random(4)
+    hgt = 210
+    for x in range(WW):
+        hgt += rng.choice((-1, 0, 0, 1))
+        hgt = max(196, min(226, hgt))
+        for y in range(hgt, WH):
+            px[x, y] = (24, 14, 34, 255)
+    steps = [("debutant", GREEN, 50, 222), ("aventurier", (90, 180, 255), 122, 190), ("expert", (224, 112, 255), 194, 158),
+             ("maitre", GOLD, 264, 126), ("legende", SCARLET, 330, 96)]
+    for i, (_, color, x, top) in enumerate(steps):
+        island(img, x, top, 64, 26, grass=tuple(int(c * 0.6) for c in color), seed=i)
+        # two small pillars framing the crystal
+        for dx in (-18, 18):
+            for y in range(top - 9, top):
+                px[x + dx, y] = (86, 72, 104, 255)
+                px[x + dx + 1, y] = (60, 50, 76, 255)
+            px[x + dx, top - 10] = tuple(min(255, c) for c in color) + (255,)
+        crystal(img, x, top - 1, 20, color)
+    # the hidden sixth step, faint, below the moon
+    ghost = Image.new("RGBA", (WW, WH), (0, 0, 0, 0))
+    island(ghost, 392, 104, 44, 16, stone=(80, 60, 110), seed=9)
+    a = ghost.split()[3].point(lambda v: v * 90 // 255)
+    ghost.putalpha(a)
+    img.alpha_composite(ghost)
+    # faint dotted path between steps
+    for (_, _, x1, t1), (_, _, x2, t2) in zip(steps, steps[1:]):
+        for k in range(0, 20):
+            t = k / 20
+            xx = int(x1 + 30 + (x2 - x1 - 60) * t)
+            yy = int(t1 - 8 + (t2 - t1) * t - math.sin(t * math.pi) * 10)
+            if k % 3 == 0:
+                px[xx, yy] = (200, 180, 230, 255)
+    return dim(img, 0.72, 0.45)
+
+
+def wall_moon():
+    """The lore tab: the wounded moon between the two Presences."""
+    import presences
+    img = sky_gradient((10, 6, 20), (34, 12, 40))
+    stars(img, 320, 33)
+    behemoth_moon(img, WW // 2, 62, 36)
+    dawn, dawn_glow, _ = presences.dawn()
+    dusk, dusk_glow, _ = presences.dusk()
+
+    def ghostly(layer, glow_layer, x, y, tint, alpha):
+        g = Image.new("RGBA", (WW, WH), (0, 0, 0, 0))
+        g.alpha_composite(layer, (x, y))
+        g.alpha_composite(glow_layer, (x, y))
+        px = g.load()
+        for yy in range(WH):
+            for xx in range(WW):
+                r, gg, b, a = px[xx, yy]
+                if a:
+                    px[xx, yy] = (int(r * 0.5 + tint[0] * 0.5), int(gg * 0.5 + tint[1] * 0.5), int(b * 0.5 + tint[2] * 0.5),
+                                  int(a * alpha))
+        img.alpha_composite(g)
+
+    glow(img, 70, 110, 120, (255, 220, 140), 0.25)
+    glow(img, 410, 110, 120, (255, 60, 40), 0.25)
+    ghostly(dawn, dawn_glow, -6, 40, TURQUOISE, 0.55)
+    ghostly(dusk, dusk_glow, 330, 34, SCARLET, 0.55)
+    # three lands at the bottom, one color each
+    px = img.load()
+    rng = random.Random(8)
+    hgt = 236
+    for x in range(WW):
+        hgt += rng.choice((-1, 0, 0, 1))
+        hgt = max(226, min(248, hgt))
+        c = TURQUOISE if x < 160 else (VIOLET if x < 320 else SCARLET)
+        for y in range(hgt, WH):
+            k = 0.18 if y > hgt else 0.5
+            px[x, y] = tuple(int(v * k) for v in c) + (255,)
+    return dim(img, 0.7, 0.4)
+
+
+def wall_first_steps():
+    pano = panorama(False)
+    crop = pano.crop((0, 132, 240, 267)).resize((WW, WH), Image.NEAREST)
+    return dim(crop, 0.55, 0.5)
+
+
+def wall_default():
+    img = sky_gradient((14, 8, 24), (28, 14, 40))
+    stars(img, 300, 5)
+    glow(img, 400, 50, 60, (150, 80, 205), 0.4)
+    disc(img, 400, 50, 9, (190, 150, 240))
+    disc(img, 404, 47, 8, (28, 14, 40))  # crescent cut
+    return dim(img, 0.85, 0.35)
+
+
+def panel_tile():
+    """Background of the quest window and menus: plain, very dark, faint dither."""
+    img = Image.new("RGBA", (32, 32))
+    px = img.load()
+    for y in range(32):
+        for x in range(32):
+            v = BAYER[y % 4][x % 4]
+            px[x, y] = ((22, 14, 32) if v < 3 else (19, 12, 28)) + (255,)
+    return img
+
+
+def sun_ring_icon():
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    px = img.load()
+    for y in range(16):
+        for x in range(16):
+            d = math.hypot(x - 7.5, y - 7.5)
+            if 5.2 < d < 7.2:
+                px[x, y] = (255, 215, 110, 255) if (x + y) % 3 else (255, 245, 190, 255)
+            elif d < 3.2:
+                px[x, y] = (110, 235, 210, 255)
     return img

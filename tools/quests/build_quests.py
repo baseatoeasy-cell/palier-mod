@@ -31,6 +31,8 @@ LANG = os.path.join(OUT, "kubejs", "assets", "behemoon", "lang")
 ADV = os.path.join(ROOT, "src", "main", "resources", "data", "paliers", "advancements", "conditions")
 TEX = os.path.join(OUT, "kubejs", "assets", "behemoon", "textures", "quests")
 THEME = os.path.join(OUT, "kubejs", "assets", "ftbquests", "ftb_quests_theme.txt")
+# the resource pack wins over mod resources (KubeJS assets may not), so the theme is written there too
+THEME_PACK = os.path.join(ROOT, "resourcepack", "assets", "ftbquests", "ftb_quests_theme.txt")
 SHOTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "shots")
 
 
@@ -131,6 +133,11 @@ class Textures:
             name = "arrow_%s_%s_%02x%02x%02x" % (str(w).replace(".", "_"), str(h).replace(".", "_"), *rgb)
             if name not in self.images:
                 self.images[name] = art.arrow(w, h, rgb)
+        elif kind == "line":
+            _, w, rgb = spec
+            name = "line_%s_%02x%02x%02x" % (str(w).replace(".", "_"), *rgb)
+            if name not in self.images:
+                self.images[name] = art.divider(w, rgb, diamond=False)
         elif kind == "divider":
             _, w, rgb = spec
             name = "divider_%s_%02x%02x%02x" % (str(w).replace(".", "_"), *rgb)
@@ -171,6 +178,9 @@ class Texts:
         for a, b in zip(fr, en):
             if a == "" and b == "":
                 out.append("")
+                continue
+            if a == b == "{@pagebreak}":
+                out.append(a)
                 continue
             n += 1
             out.append(self.put("%s.%d" % (key, n), a, b))
@@ -230,6 +240,12 @@ def base_textures():
     for name, img in art.tier_icons().items():
         tex.add(name, img)
     tex.add("eclipse", art.eclipse())
+    tex.add("panel", art.panel_tile())
+    tex.add("sun_ring", art.sun_ring_icon())
+    import menu3
+    tex.add("logo", menu3.tri_logo())
+    for name in ("welcome", "tiers", "moon", "first_steps", "default"):
+        tex.add("wall/" + name, getattr(art, "wall_" + name)())
     tex.add("crescent", art.crescent())
     for t in ("seleniens", "croissant", "legion"):
         tex.add("land_" + t, art.fade_edges(art.territory(t)))
@@ -419,8 +435,14 @@ def main():
     os.makedirs(os.path.dirname(THEME), exist_ok=True)
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "theme.txt"), encoding="utf-8") as f:
         theme = f.read()
-    with open(THEME, "w", encoding="utf-8") as f:
-        f.write(theme)
+    theme += "\n// one wallpaper per chapter\n"
+    for ch in content.CHAPTERS:
+        if "wall" in ch:
+            theme += "[%s]\nbackground: %s\n\n" % (hex_id("chapter", ch["key"]), tex.make("wall/" + ch["wall"]))
+    for path in (THEME, THEME_PACK):
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(theme)
 
     # condition advancements (hidden, no display)
     conditions = condition_ids()

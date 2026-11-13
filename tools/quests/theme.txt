@@ -2,7 +2,9 @@
 // Palette: turquoise (Seleniens), violet (Crescent people), scarlet (Scarlet Legion), on a starry night.
 
 [*]
-background:          behemoon:textures/quests/background.png; color=#FFFFFFFF; tile_size=128
+// default wallpaper (each chapter gets its own below, by id); stretched to the screen
+background:          behemoon:textures/quests/wall/default.png
+panel_bg:            behemoon:textures/quests/panel.png; tile_size=32
 selected_chapter_highlight_1: #90B57BFF
 selected_chapter_highlight_2: #404FE0C6
 
@@ -15,7 +17,7 @@ widget_background: #66120A1E
 symbol_in:         #4FE0C6
 symbol_out:        #23806F
 
-context_menu:          hollow_rectangle:{{widget_border}}; round_edges + {{background}}; color=#D8D8D8; padding=1
+context_menu:          hollow_rectangle:{{widget_border}}; round_edges + {{panel_bg}}; padding=1
 
 modpack_icon:         behemoon:textures/quests/icon.png
 pin_icon_on:          ftbquests:textures/gui/pin.png; color=#4FE0C6

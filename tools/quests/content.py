@@ -17,6 +17,9 @@ def D(fr, en):
     return (fr, en)
 
 
+PB = "{@pagebreak}"  # next page in the quest window
+
+
 def xp(n):
     return {"type": "xp", "xp": n}
 
@@ -122,7 +125,7 @@ G1 = [
             "",
             "Ces quêtes sont ton guide. Elles sont rangées en onglets, à gauche :",
             "§e• Comprendre§r : tout ce qu'il faut savoir, à lire quand tu veux.",
-            "§e• Le chemin de la Lune§r : le fil rouge, un chapitre par palier.",
+            "§e• Le chemin de la Lune§r : le fil rouge, un grand voyage en plusieurs actes.",
             "",
             "Rien n'est obligatoire et tout se fait dans l'ordre que tu veux. Coche cette quête, récupère ta récompense, puis lis les autres.",
         ], [
@@ -130,7 +133,7 @@ G1 = [
             "",
             "These quests are your guide. They are sorted in tabs, on the left:",
             "§e• Understand§r: everything you need to know, to read whenever you like.",
-            "§e• The Path to the Moon§r: the main thread, one chapter per tier.",
+            "§e• The Path to the Moon§r: the main thread, a great journey in several acts.",
             "",
             "Nothing is mandatory and you can do things in any order. Tick this quest, claim your reward, then read the others.",
         ]),
@@ -175,6 +178,14 @@ G1 = [
             "§e• Just Enough Resources§r : à quelle hauteur trouver chaque minerai, ce que lâche chaque créature.",
             "§e• Just Enough Professions§r : le bloc de travail de chaque métier de villageois.",
             "§e• Just Enough Breeding§r : la nourriture qui fait se reproduire chaque animal.",
+            PB,
+            "§bEn détail§r",
+            "",
+            "Un clic gauche sur un objet de la liste fait comme §eR§r, un clic droit comme §eU§r.",
+            "Dans une recette, le bouton §e+§r remplit l'établi tout seul avec ce que tu as sur toi.",
+            "Les flèches en haut d'une recette montrent les autres façons d'obtenir l'objet : four, Create, Mekanism, magie…",
+            "",
+            "Appuie sur §eA§r sur un objet pour le mettre en §efavori§r : il reste dans une liste à gauche de l'écran, pratique pour garder sous les yeux ce que tu prépares."
         ], [
             "The item list to the right of your inventory is §eJEI§r.",
             "",
@@ -185,6 +196,14 @@ G1 = [
             "§e• Just Enough Resources§r: at which height each ore is found, what each creature drops.",
             "§e• Just Enough Professions§r: the workstation of each villager profession.",
             "§e• Just Enough Breeding§r: the food that makes each animal breed.",
+            PB,
+            "§bIn detail§r",
+            "",
+            "Left-clicking an item in the list works like §eR§r, right-clicking like §eU§r.",
+            "In a recipe, the §e+§r button fills the crafting grid for you with what you carry.",
+            "The arrows at the top of a recipe show the other ways to get the item: furnace, Create, Mekanism, magic…",
+            "",
+            "Press §eA§r on an item to §ebookmark§r it: it stays in a list on the left of the screen, handy to keep in sight what you're working on."
         ]),
         "tasks": [check(T("Compris", "Got it"))],
         "rewards": [xp(10)],
@@ -199,12 +218,26 @@ G1 = [
             "Sur les monstres, Behemoon ajoute leur §eniveau§r et leur §erésistance§r (tout est expliqué dans l'onglet « Les paliers »).",
             "",
             "Avant d'attaquer quelque chose que tu ne connais pas, regarde-le : Jade te dit à qui tu as affaire.",
+            PB,
+            "§bEn détail§r",
+            "",
+            "Jade ne sert pas qu'aux monstres. Sur un bloc, il indique l'outil qu'il faut pour le casser ; sur une culture, où en est sa pousse ; sur un four, ce qu'il cuit.",
+            "Sur un animal, il montre s'il est adulte ; sur une créature apprivoisée, à qui elle appartient.",
+            "",
+            "Le réflexe à prendre : quand tu ne sais pas ce qu'est une chose, vise-la et lis le haut de l'écran, puis cherche son nom dans JEI."
         ], [
             "At the top of the screen, §eJade§r describes the block or creature you're aiming at: its name, the mod that adds it, its health…",
             "",
             "On monsters, Behemoon adds their §elevel§r and their §eresistance§r (everything is explained in the \"The Tiers\" tab).",
             "",
             "Before attacking something you don't know, look at it: Jade tells you what you're dealing with.",
+            PB,
+            "§bIn detail§r",
+            "",
+            "Jade isn't just for monsters. On a block, it shows which tool breaks it; on a crop, how far it has grown; on a furnace, what it's cooking.",
+            "On an animal, it shows whether it's grown up; on a tamed creature, who owns it.",
+            "",
+            "The habit to pick up: when you don't know what something is, aim at it and read the top of the screen, then look its name up in JEI."
         ]),
         "tasks": [check(T("Compris", "Got it"))],
         "rewards": [xp(10)],
@@ -220,6 +253,13 @@ G1 = [
             "Sur la carte, fais un §eclic droit§r pour créer un repère : ta base, un village, l'entrée d'une grotte rare… Les repères s'affichent ensuite dans le monde.",
             "",
             "Toutes les touches se changent dans Options > Contrôles.",
+            PB,
+            "§bEn détail§r",
+            "",
+            "Sous terre, la minicarte passe toute seule en vue des grottes.",
+            "Les petits points autour de toi sont les créatures et les joueurs proches.",
+            "",
+            "Astuce : avant une longue expédition (une grotte d'Alex's Caves, une structure lointaine), crée un repère sur ta base. Tu retrouveras toujours le chemin."
         ], [
             "The minimap at the top of the screen comes from §eXaero's Minimap§r.",
             "",
@@ -227,6 +267,13 @@ G1 = [
             "On the map, §eright-click§r to create a waypoint: your base, a village, the entrance of a rare cave… Waypoints then show up in the world.",
             "",
             "Every key can be changed in Options > Controls.",
+            PB,
+            "§bIn detail§r",
+            "",
+            "Underground, the minimap switches to a cave view on its own.",
+            "The small dots around you are nearby creatures and players.",
+            "",
+            "Tip: before a long expedition (an Alex's Caves cave, a distant structure), set a waypoint on your base. You'll always find your way back."
         ]),
         "tasks": [check(T("Compris", "Got it"))],
         "rewards": [xp(10)],
@@ -240,11 +287,27 @@ G1 = [
             "",
             "Fais un clic droit sur une Waystone pour l'§eactiver§r. Depuis n'importe quelle Waystone, tu peux ensuite te téléporter vers toutes celles que tu as activées.",
             "Le voyage coûte un peu d'expérience selon la distance. Les §eparchemins de téléportation§r (Warp Scroll) et la §epierre de voyage§r (Warp Stone) permettent de partir de n'importe où.",
+            PB,
+            "§bEn détail§r",
+            "",
+            "Tu peux aussi fabriquer ta propre Waystone et lui donner un nom en la posant : idéal près de ta base.",
+            "Les §eSharestones§r sont des pierres de couleur : toutes celles de la même couleur sont reliées entre elles. Parfait pour un réseau entre amis.",
+            "La §eplaque de téléportation§r (Warp Plate) envoie celui qui marche dessus vers la plaque à laquelle elle est reliée.",
+            "",
+            "Les recettes sont dans JEI : §e@waystones§r."
         ], [
             "§eWaystones§r are teleportation stones, often at the heart of villages.",
             "",
             "Right-click a Waystone to §eactivate§r it. From any Waystone, you can then teleport to every one you've activated.",
             "Travelling costs a little experience depending on the distance. §eWarp Scrolls§r and the §eWarp Stone§r let you leave from anywhere.",
+            PB,
+            "§bIn detail§r",
+            "",
+            "You can also craft your own Waystone and name it when you place it: ideal near your base.",
+            "§eSharestones§r are colored stones: all those of the same color are linked together. Perfect for a network between friends.",
+            "The §eWarp Plate§r sends whoever steps on it to the plate it's linked to.",
+            "",
+            "Recipes are in JEI: §e@waystones§r."
         ]),
         "tasks": [check(T("Compris", "Got it"))],
         "rewards": [xp(10)],
@@ -300,14 +363,16 @@ G1 = [
         "icon": "minecraft:compass",
         "title": T("Et maintenant ?", "What now?"),
         "desc": D([
-            "Deux lectures à ne pas rater :",
-            "§e• L'onglet « Les paliers »§r, juste en dessous : il explique comment Behemoon devient plus dur, et ce que tu gagnes en progressant.",
+            "À lire ensuite :",
+            "§e• « La Lune Béhémoth »§r, juste en dessous : ce monde, ses peuples, ce qui se trouve là-haut… et l'Almanach lunaire, à garder avec ce livre.",
+            "§e• « Les paliers »§r : comment Behemoon devient plus dur, et ce que tu gagnes en progressant.",
             "§e• « Premiers pas »§r, dans Le chemin de la Lune : ta route de Débutant à Aventurier.",
             "",
             "Bonne chance. Et garde un œil sur le ciel la nuit.",
         ], [
-            "Two reads you shouldn't miss:",
-            "§e• The \"The Tiers\" tab§r, right below: it explains how Behemoon gets harder, and what you gain by progressing.",
+            "Read next:",
+            "§e• \"The Behemoth Moon\"§r, right below: this world, its peoples, what lies up there… and the Lunar Almanac, to keep with this book.",
+            "§e• \"The Tiers\"§r: how Behemoon gets harder, and what you gain by progressing.",
             "§e• \"First Steps\"§r, in The Path to the Moon: your road from Beginner to Adventurer.",
             "",
             "Good luck. And keep an eye on the sky at night.",
@@ -321,7 +386,7 @@ G1 = [
 
 def tier_quest(key, x, deps, title, color, fr, en):
     return {
-        "key": "g2_t_" + key, "x": x, "y": -3, "size": 1.6, "shape": "rsquare", "deps": deps, "color": color,
+        "key": "g2_t_" + key, "x": x, "y": -3, "size": 1.6, "shape": "rsquare", "color": color,
         "bold": True, "icon": "tex:tier_" + key, "title": title,
         "desc": D(fr, en), "tasks": [check(T("Compris", "Got it"))], "rewards": [xp(10)],
     }
@@ -649,7 +714,7 @@ G2 = [
         "rewards": [xp(10)],
     },
     {
-        "key": "g2_mystere", "x": 6.25, "y": -3, "shape": "hexagon", "size": 1.6, "deps": ["g2_t_legende"], "color": VIOLET,
+        "key": "g2_mystere", "x": 6.25, "y": -3, "shape": "hexagon", "size": 1.6, "color": VIOLET,
         "icon": "tex:tier_mystere",
         "title": T("???", "???"),
         "desc": D([
@@ -663,6 +728,302 @@ G2 = [
         ]),
         "tasks": [check(T("Intrigant…", "Intriguing…"))],
         "rewards": [xp(10)],
+    },
+]
+
+
+# ======================================================================== LUNE - lore and the final goal (stays vague on purpose)
+
+PB = "{@pagebreak}"
+
+LUNE = [
+    {
+        "key": "lune_blessure", "x": 0, "y": -4.2, "shape": "diamond", "size": 2.4, "bold": True,
+        "icon": "tex:crescent",
+        "title": T("Une blessure dans le ciel", "A wound in the sky"),
+        "subtitle": T("Ce que racontent les anciens", "What the elders tell"),
+        "desc": D([
+            "§oCe monde n'a pas toujours eu peur de la nuit.§r",
+            "",
+            "Les anciens parlent d'un temps où la lune n'était qu'une lune. Puis, une nuit, quelque chose s'est ouvert là-haut, et personne n'a su le refermer.",
+            "",
+            "Depuis, certaines nuits, elle saigne de violet. Ce qui dort sous la terre et au fond des mers remonte alors pour jouer.",
+            "On l'appelle la §5Lune Béhémoth§r.",
+            PB,
+            "Personne ne sait ce qu'elle veut. Ceux qui sont partis la chercher ne sont jamais revenus le dire.",
+            "",
+            "Pourtant, chaque Lune Béhémoth laisse derrière elle des §déclats§r tombés du ciel… et un §eJour Heureux§r, comme si le ciel s'excusait.",
+            "",
+            "§7Lis les quêtes de cet onglet dans l'ordre que tu veux. Rien n'y est obligatoire, mais tout y compte.",
+        ], [
+            "§oThis world was not always afraid of the night.§r",
+            "",
+            "The elders speak of a time when the moon was just a moon. Then, one night, something opened up there, and no one could close it again.",
+            "",
+            "Since then, on some nights, it bleeds violet. Whatever sleeps beneath the earth and at the bottom of the seas then rises to play.",
+            "They call it the §5Behemoth Moon§r.",
+            PB,
+            "No one knows what it wants. Those who went looking for it never came back to tell.",
+            "",
+            "And yet, every Behemoth Moon leaves behind §dshards§r fallen from the sky… and a §eHappy Day§r, as if the sky were apologizing.",
+            "",
+            "§7Read the quests of this tab in any order. Nothing here is mandatory, but everything matters.",
+        ]),
+        "tasks": [check(T("Je lève les yeux", "I look up"))],
+        "rewards": [xp(25)],
+    },
+    {
+        "key": "lune_aube", "x": -7.5, "y": -4.2, "size": 1.6, "shape": "hexagon", "color": TURQUOISE,
+        "icon": "tex:sun_ring",
+        "title": T("La Présence de l'aube", "The Presence of dawn"),
+        "desc": D([
+            "Quand le jour se lève, certains disent voir une silhouette immense au bord du ciel : couronnée, un bâton à la main, entourée d'un anneau de lumière.",
+            "",
+            "Elle ne parle pas. Elle §bveille§r.",
+            "",
+            "Les Séléniens la saluent chaque matin. Ils ne disent pas pourquoi.",
+        ], [
+            "When day breaks, some claim to see an immense figure at the edge of the sky: crowned, a staff in hand, circled by a ring of light.",
+            "",
+            "It does not speak. It §bwatches§r.",
+            "",
+            "The Selenians greet it every morning. They won't say why.",
+        ]),
+        "tasks": [check(T("J'ai compris", "I understand"))],
+        "rewards": [xp(10)],
+    },
+    {
+        "key": "lune_crepuscule", "x": 7.5, "y": -4.2, "size": 1.6, "shape": "hexagon", "color": SCARLET,
+        "icon": "tex:eclipse",
+        "title": T("La Présence du crépuscule", "The Presence of dusk"),
+        "desc": D([
+            "À l'autre bout du ciel, quand le soleil meurt, une autre silhouette se dresse : cornue, couverte de pointes, le visage noyé dans une §céclipse§r.",
+            "",
+            "Ses yeux ne quittent jamais la Lune.",
+            "",
+            "La Légion Écarlate jure qu'elle lui répond. Peut-être est-ce l'inverse.",
+        ], [
+            "At the other end of the sky, when the sun dies, another figure rises: horned, covered in spikes, its face drowned in an §ceclipse§r.",
+            "",
+            "Its eyes never leave the Moon.",
+            "",
+            "The Scarlet Legion swears it answers to them. Perhaps it's the other way around.",
+        ]),
+        "tasks": [check(T("J'ai compris", "I understand"))],
+        "rewards": [xp(10)],
+    },
+    {
+        "key": "lune_seleniens", "x": -4.5, "y": -0.6, "size": 1.5, "color": TURQUOISE,
+        "icon": "minecraft:prismarine_crystals",
+        "title": T("Les Séléniens", "The Selenians"),
+        "desc": D([
+            "Là où l'eau est calme et la lumière douce vivent les §bSéléniens§r : jardins, temples blancs, bassins clairs.",
+            "",
+            "On dit qu'ils sont les plus anciens, et qu'ils se souviennent de la lune d'avant.",
+            "Ils accueillent les voyageurs. Ils posent peu de questions… et répondent à encore moins.",
+        ], [
+            "Where water is calm and light is gentle live the §bSelenians§r: gardens, white temples, clear pools.",
+            "",
+            "They are said to be the oldest, and to remember the moon from before.",
+            "They welcome travellers. They ask few questions… and answer even fewer.",
+        ]),
+        "tasks": [check(T("J'ai compris", "I understand"))],
+        "rewards": [xp(10)],
+    },
+    {
+        "key": "lune_croissant", "x": 0, "y": -0.6, "size": 1.5, "color": VIOLET,
+        "icon": "minecraft:amethyst_shard",
+        "title": T("Le Peuple du Croissant", "The Crescent People"),
+        "desc": D([
+            "Entre les deux, sur des terres de pierre violette, campe le §5Peuple du Croissant§r.",
+            "",
+            "Leurs bannières portent le croissant, et leurs champs sont des champs de bataille. Ici, on se mesure sous la lune, et les tombes sont nombreuses.",
+            "",
+            "Ils ne choisissent aucun camp. Ou ils n'ont pas encore choisi.",
+        ], [
+            "Between the two, on lands of violet stone, camps the §5Crescent People§r.",
+            "",
+            "Their banners bear the crescent, and their fields are battlefields. Here, people test themselves under the moon, and graves are many.",
+            "",
+            "They take no side. Or they haven't chosen yet.",
+        ]),
+        "tasks": [check(T("J'ai compris", "I understand"))],
+        "rewards": [xp(10)],
+    },
+    {
+        "key": "lune_legion", "x": 4.5, "y": -0.6, "size": 1.5, "color": SCARLET,
+        "icon": "minecraft:blaze_powder",
+        "title": T("La Légion Écarlate", "The Scarlet Legion"),
+        "desc": D([
+            "Plus loin, là où la terre brûle, se dressent les forteresses de la §cLégion Écarlate§r : cendres, remparts noirs et guerriers qui ne dorment jamais.",
+            "",
+            "La Légion n'oublie rien et ne pardonne pas davantage.",
+            "Elle dit vouloir la Lune. Elle ne dit pas pour quoi faire.",
+        ], [
+            "Further on, where the earth burns, rise the fortresses of the §cScarlet Legion§r: ashes, black ramparts and warriors who never sleep.",
+            "",
+            "The Legion forgets nothing and forgives even less.",
+            "It says it wants the Moon. It doesn't say what for.",
+        ]),
+        "tasks": [check(T("J'ai compris", "I understand"))],
+        "rewards": [xp(10)],
+    },
+    # ---- the almanac and the moons (gold frame)
+    {
+        "key": "lune_almanach", "x": -6, "y": 3.2, "size": 1.8, "shape": "rsquare", "bold": True, "color": GOLD,
+        "icon": "behemothmoon:lunar_almanac",
+        "title": T("L'Almanach lunaire", "The Lunar Almanac"),
+        "subtitle": T("À garder avec ce livre", "Keep it with this book"),
+        "desc": D([
+            "Ce livre de quêtes est ton §eguide§r : il te dit quoi faire et comment.",
+            "L'§6Almanach lunaire§r est ta §emémoire du ciel§r : il te dit §oquand§r. Garde les deux sur toi.",
+            "",
+            "Il se fabrique dès le début : un livre, une longue-vue, une horloge, deux améthystes, deux poches d'encre lumineuse, et de l'or (ou des plaques de laiton de Create). Le détail est dans JEI.",
+            PB,
+            "Fais un clic droit pour le lire. Ses chapitres :",
+            "§6• Ce soir§r : la lune de cette nuit, et combien de temps elle dure.",
+            "§6• Calendrier§r : les lunes à venir et passées, jour par jour.",
+            "§6• Codex des lunes§r : ce que fait chaque lune, ses dons et ses malédictions, et à quelle fréquence elle vient.",
+            "§6• Le Jour Heureux§r, §6Sceaux lunaires§r et §6Instruments§r : tout ce qui touche à la Lune Béhémoth.",
+            "",
+            "Quand la prochaine §5Lune Béhémoth§r approche, c'est là que tu l'apprendras en premier.",
+        ], [
+            "This quest book is your §eguide§r: it tells you what to do and how.",
+            "The §6Lunar Almanac§r is your §ememory of the sky§r: it tells you §owhen§r. Keep both on you.",
+            "",
+            "It can be crafted from the start: a book, a spyglass, a clock, two amethyst shards, two glow ink sacs, and gold (or Create brass sheets). The details are in JEI.",
+            PB,
+            "Right-click to read it. Its chapters:",
+            "§6• Tonight§r: tonight's moon, and how long it lasts.",
+            "§6• Calendar§r: upcoming and past moons, day by day.",
+            "§6• Moon Codex§r: what each moon does, its gifts and curses, and how often it comes.",
+            "§6• The Happy Day§r, §6Lunar Seals§r and §6Instruments§r: everything about the Behemoth Moon.",
+            "",
+            "When the next §5Behemoth Moon§r draws near, this is where you'll learn it first.",
+        ]),
+        "tasks": [have("behemothmoon:lunar_almanac")],
+        "rewards": [xp(50)],
+        "min_width": 340,
+    },
+    {
+        "key": "lune_lunes", "x": -3, "y": 3.2, "size": 1.4, "color": GOLD,
+        "icon": "minecraft:clock",
+        "title": T("Les lunes", "The moons"),
+        "desc": D([
+            "Chaque nuit, le ciel jette les dés. La plupart des nuits sont ordinaires. Les autres :",
+            "",
+            "§c• Lune de sang§r : bien plus de monstres, qui apparaissent même à la surface, et impossible de dormir.",
+            "§9• Lune bleue§r : la chance. Le butin est meilleur.",
+            "§6• Lune des moissons§r : les cultures poussent plus vite.",
+            "§d• Les super lunes§r : les mêmes, en bien plus fort.",
+            "§5• La Lune Béhémoth§r : impossible de dormir, les monstres ordinaires disparaissent… et les colosses sortent. En mer, les abysses répondent.",
+            "",
+            "Le Codex de l'Almanach donne les détails exacts de chacune.",
+        ], [
+            "Every night, the sky rolls the dice. Most nights are ordinary. The others:",
+            "",
+            "§c• Blood moon§r: far more monsters, spawning even on the surface, and no sleeping.",
+            "§9• Blue moon§r: luck. Loot is better.",
+            "§6• Harvest moon§r: crops grow faster.",
+            "§d• Super moons§r: the same, much stronger.",
+            "§5• The Behemoth Moon§r: no sleeping, ordinary monsters vanish… and the colossi come out. At sea, the abyss answers.",
+            "",
+            "The Almanac's Codex gives the exact details of each.",
+        ]),
+        "tasks": [check(T("Compris", "Got it"))],
+        "rewards": [xp(10)],
+    },
+    {
+        "key": "lune_sablier", "x": 0, "y": 3.2, "size": 1.4, "color": GOLD,
+        "icon": "behemothmoon:lunar_hourglass",
+        "title": T("Le Sablier lunaire", "The Lunar Hourglass"),
+        "desc": D([
+            "Tiens-le en main : son sable lunaire s'écoule tant que dure une lune spéciale ou un Jour Heureux, et il te dit combien de temps il reste.",
+            "",
+            "Utile pour savoir s'il faut tenir encore une heure… ou courir.",
+            "Sa recette est dans JEI.",
+        ], [
+            "Hold it in your hand: its lunar sand flows for as long as a special moon or a Happy Day lasts, and it tells you how much time is left.",
+            "",
+            "Handy to know whether to hold on another hour… or run.",
+            "Its recipe is in JEI.",
+        ]),
+        "tasks": [have("behemothmoon:lunar_hourglass")],
+        "rewards": [xp(25)],
+    },
+    {
+        "key": "lune_jour_heureux", "x": 3, "y": 3.2, "size": 1.4, "color": GOLD,
+        "icon": "minecraft:sunflower",
+        "title": T("Le Jour Heureux", "The Happy Day"),
+        "desc": D([
+            "Quand une Lune Béhémoth s'efface, le ciel a une dette envers ceux qui ont survécu.",
+            "",
+            "À l'aube, les colosses partent en fumée, et toute la journée est bénie : plus d'expérience, des récoltes qui mûrissent plus vite, aucun monstre (même dans les grottes), la vie et la faim rendues à l'aube…",
+            "Et un §6marchand venu de très loin§r passe te voir, avec des marchandises qu'on ne trouve nulle part ailleurs.",
+            "",
+            "Un Jour Heureux suit toujours une Lune Béhémoth.",
+        ], [
+            "When a Behemoth Moon fades, the sky owes a debt to those who survived.",
+            "",
+            "At dawn, the colossi vanish in smoke, and the whole day is blessed: more experience, crops ripening faster, no monsters (even in caves), health and hunger restored at dawn…",
+            "And a §6merchant from very far away§r comes to see you, with goods found nowhere else.",
+            "",
+            "A Happy Day always follows a Behemoth Moon.",
+        ]),
+        "tasks": [check(T("Compris", "Got it"))],
+        "rewards": [xp(10)],
+    },
+    {
+        "key": "lune_sceaux", "x": 6, "y": 3.2, "size": 1.4, "color": GOLD,
+        "icon": "behemothmoon:blank_lunar_seal",
+        "title": T("Les sceaux lunaires", "Lunar seals"),
+        "desc": D([
+            "Il y a longtemps, des invocateurs apprirent à presser le ciel dans la cire et l'améthyste.",
+            "",
+            "Brise un §6sceau§r pendant la journée, et à la tombée de la nuit, la lune choisie répondra. Un seul sceau par nuit.",
+            "Plus la lune est forte, plus son sceau est difficile à fabriquer. Le dernier d'entre eux ne fait pas qu'appeler la Lune Béhémoth…",
+            "",
+            "§7Les sceaux des lunes dangereuses restent bloqués tant que tu n'es pas §dExpert§7.",
+        ], [
+            "Long ago, summoners learned to press the sky into wax and amethyst.",
+            "",
+            "Break a §6seal§r during the day, and at nightfall, the chosen moon will answer. Only one seal per night.",
+            "The stronger the moon, the harder its seal is to make. The last of them doesn't just call the Behemoth Moon…",
+            "",
+            "§7Seals of the dangerous moons stay locked until you are an §dExpert§7.",
+        ]),
+        "tasks": [check(T("Compris", "Got it"))],
+        "rewards": [xp(10)],
+    },
+    # ---- the goal
+    {
+        "key": "lune_but", "x": 0, "y": 6.6, "shape": "hexagon", "size": 2.2, "bold": True, "color": VIOLET,
+        "icon": "tex:tier_mystere",
+        "title": T("Ce qui t'attend là-haut", "What awaits you up there"),
+        "subtitle": T("Le but de Behemoon", "The goal of Behemoon"),
+        "desc": D([
+            "Les éclats de Béhémoth ne tombent pas par hasard. Le §dPhare météore§r, l'armure de Béhémoth, les sceaux… tout ramène là-haut.",
+            "",
+            "On murmure qu'un jour, un passage s'ouvrira vers la §5Lune elle-même§r.",
+            PB,
+            "Pour le franchir, il faudra tout ce que ce monde peut offrir : la magie et la machine, les bêtes et les dieux, l'or des nains et le feu des dragons.",
+            "",
+            "C'est pour ça que chaque mod compte, et que chaque palier te rapproche de la Lune.",
+            "",
+            "§5Le dernier palier, ???, n'existe que là-bas.",
+        ], [
+            "Behemoth shards don't fall by chance. The §dMeteor Beacon§r, Behemoth armor, the seals… everything leads back up there.",
+            "",
+            "Some whisper that one day, a passage will open to the §5Moon itself§r.",
+            PB,
+            "To cross it, you'll need everything this world can offer: magic and machine, beasts and gods, dwarven gold and dragon fire.",
+            "",
+            "That's why every mod matters, and why every tier brings you closer to the Moon.",
+            "",
+            "§5The last tier, ???, exists only up there.",
+        ]),
+        "tasks": [check(T("Un jour…", "One day…"))],
+        "rewards": [xp(25)],
     },
 ]
 
@@ -695,7 +1056,7 @@ P0 = [
     },
     # ---- getting started (left)
     {
-        "key": "p0_etabli", "x": -5.6, "y": -2, "deps": ["p0_depart"],
+        "key": "p0_etabli", "x": -5.6, "y": -2,
         "icon": "minecraft:crafting_table",
         "title": T("Le bois et l'établi", "Wood and a crafting table"),
         "desc": D([
@@ -711,7 +1072,7 @@ P0 = [
         "rewards": [xp(10)],
     },
     {
-        "key": "p0_pierre", "x": -3.6, "y": -2, "deps": ["p0_etabli"],
+        "key": "p0_pierre", "x": -3.6, "y": -2,
         "icon": "minecraft:stone_pickaxe",
         "title": T("Des outils de pierre", "Stone tools"),
         "desc": D([
@@ -727,7 +1088,7 @@ P0 = [
         "rewards": [xp(10)],
     },
     {
-        "key": "p0_fer", "x": -1.6, "y": -2, "deps": ["p0_pierre"],
+        "key": "p0_fer", "x": -1.6, "y": -2,
         "icon": "minecraft:iron_ingot",
         "title": T("Le fer", "Iron"),
         "desc": D([
@@ -743,7 +1104,7 @@ P0 = [
         "rewards": [xp(25)],
     },
     {
-        "key": "p0_eau", "x": -5.6, "y": 0, "deps": ["p0_depart"], "shot": "tan_soif",
+        "key": "p0_eau", "x": -5.6, "y": 0, "shot": "tan_soif",
         "icon": "toughasnails:purified_water_bottle",
         "title": T("Boire de l'eau propre", "Drinking clean water"),
         "desc": D([
@@ -763,7 +1124,7 @@ P0 = [
         "rewards": [xp(25)],
     },
     {
-        "key": "p0_manger", "x": -3.6, "y": 0, "deps": ["p0_eau"], "shot": "cuisine_farmers",
+        "key": "p0_manger", "x": -3.6, "y": 0, "shot": "cuisine_farmers",
         "icon": "farmersdelight:flint_knife",
         "title": T("Bien manger", "Eating well"),
         "desc": D([
@@ -783,7 +1144,7 @@ P0 = [
         "rewards": [xp(25)],
     },
     {
-        "key": "p0_nuit", "x": -1.6, "y": 0, "deps": ["p0_manger"],
+        "key": "p0_nuit", "x": -1.6, "y": 0,
         "icon": "minecraft:red_bed",
         "title": T("Passer la nuit", "Getting through the night"),
         "desc": D([
@@ -799,7 +1160,7 @@ P0 = [
         "rewards": [xp(25)],
     },
     {
-        "key": "p0_villageois", "x": -4.6, "y": 2, "deps": ["p0_depart"], "optional": True, "color": TURQUOISE,
+        "key": "p0_villageois", "x": -4.6, "y": 2, "optional": True, "color": TURQUOISE,
         "icon": "minecraft:emerald",
         "title": T("Les villageois", "Villagers"),
         "desc": D([
@@ -819,7 +1180,7 @@ P0 = [
         "rewards": [xp(10)],
     },
     {
-        "key": "p0_waystone", "x": -2.6, "y": 2, "deps": ["p0_depart"], "optional": True, "color": TURQUOISE,
+        "key": "p0_waystone", "x": -2.6, "y": 2, "optional": True, "color": TURQUOISE,
         "icon": "waystones:waystone",
         "title": T("Une première Waystone", "A first Waystone"),
         "desc": D([
@@ -1003,20 +1364,33 @@ P0 = [
 
 CHAPTERS = [
     {"key": "g1_bienvenue", "group": "comprendre", "order": 0, "icon": "tex:icon", "accent": TURQUOISE, "hl": "§b",
-     "hide_lines": True,
+     "hide_lines": True, "wall": "welcome",
      "title": T("Bienvenue", "Welcome"), "subtitle": T("Commence ici", "Start here"), "quests": G1,
      "images": [
-         {"tex": "banner_welcome", "x": 0, "y": -5.1, "w": 8.0, "h": 4.5},
+         {"tex": "logo", "x": 0, "y": -3.6, "w": 8.4, "h": 1.5},
          {"tex": ("halo", TURQUOISE), "x": 0, "y": -0.6, "w": 3.8, "h": 3.8, "order": -1},
          {"tex": ("frame", 4.8, 4.0, TURQUOISE), "x": -4.4, "y": 3.3, "w": 4.8, "h": 4.0, "order": -1},
          {"tex": ("frame", 4.8, 4.0, VIOLET), "x": 4.4, "y": 3.3, "w": 4.8, "h": 4.0, "order": -1},
      ]},
-    {"key": "g2_paliers", "group": "comprendre", "order": 1, "icon": "tex:tier_maitre", "accent": VIOLET, "hl": "§d",
-     "hide_lines": False,
+    {"key": "lune_lore", "group": "comprendre", "order": 1, "icon": "tex:crescent", "accent": VIOLET, "hl": "§d",
+     "hide_lines": True, "wall": "moon",
+     "title": T("La Lune Béhémoth", "The Behemoth Moon"), "subtitle": T("Ce monde, ses peuples, le but", "This world, its peoples, the goal"),
+     "quests": LUNE,
+     "images": [
+         {"tex": ("halo", VIOLET), "x": 0, "y": -4.2, "w": 4.2, "h": 4.2, "order": -1},
+         {"tex": ("line", 6.0, TURQUOISE), "x": -4.0, "y": -4.2, "w": 4.6, "h": 0.28, "order": -1},
+         {"tex": ("line", 6.0, SCARLET), "x": 4.0, "y": -4.2, "w": 4.6, "h": 0.28, "order": -1},
+         {"tex": ("frame", 13.0, 2.8, VIOLET), "x": 0, "y": -0.6, "w": 13.0, "h": 2.8, "order": -1},
+         {"tex": ("frame", 15.0, 3.0, GOLD), "x": 0, "y": 3.2, "w": 15.0, "h": 3.0, "order": -1},
+         {"tex": ("halo", VIOLET), "x": 0, "y": 6.6, "w": 4.0, "h": 4.0, "order": -1},
+     ]},
+    {"key": "g2_paliers", "group": "comprendre", "order": 2, "icon": "tex:tier_maitre", "accent": VIOLET, "hl": "§d",
+     "hide_lines": True, "wall": "tiers",
      "title": T("Les paliers", "The Tiers"), "subtitle": T("Comment Behemoon devient plus dur", "How Behemoon gets harder"),
      "quests": G2 + G2_TIERS,
      "images": [
          {"tex": ("halo", VIOLET), "x": 0, "y": -6.2, "w": 3.8, "h": 3.8, "order": -1},
+         {"tex": ("line", 12.5, VIOLET), "x": 0, "y": -3, "w": 12.5, "h": 0.28, "order": -2},
      ] + [
          {"tex": ("halo", TIER_COLORS[t]), "x": x, "y": -3, "w": 2.6, "h": 2.6, "order": -1}
          for t, x in (("debutant", -6.25), ("aventurier", -3.75), ("expert", -1.25), ("maitre", 1.25), ("legende", 3.75))
@@ -1026,15 +1400,17 @@ CHAPTERS = [
          {"tex": ("frame", 15.0, 4.6, VIOLET), "x": 0, "y": 1.6, "w": 15.0, "h": 4.6, "order": -1},
      ]},
     {"key": "p0_premiers_pas", "group": "chemin", "order": 0, "icon": "tex:tier_debutant", "accent": GREEN, "hl": "§a",
-     "hide_lines": False,
+     "hide_lines": False, "wall": "first_steps",
      "title": T("Premiers pas", "First Steps"), "subtitle": T("Débutant → Aventurier", "Beginner → Adventurer"),
      "quests": P0,
      "images": [
-         {"tex": "land_seleniens", "x": -3.6, "y": 0.2, "w": 6.0, "h": 4.48, "alpha": 70, "order": -2},
          {"tex": ("frame", 6.4, 6.0, GREEN), "x": -3.6, "y": 0, "w": 6.4, "h": 6.0, "order": -1},
          {"tex": ("frame", 4.8, 7.6, GOLD), "x": 3.4, "y": 0, "w": 4.8, "h": 7.6, "order": -1},
          {"tex": ("halo", GREEN), "x": -8.2, "y": 0, "w": 3.4, "h": 3.4, "order": -1},
          {"tex": ("halo", SKY), "x": 8.6, "y": 0, "w": 4.6, "h": 4.6, "order": -1},
          {"tex": ("arrow", 1.2, 0.8, GOLD), "x": 6.6, "y": 0, "w": 1.2, "h": 0.8},
+     ] + [
+         {"tex": ("arrow", 0.6, 0.4, GREEN), "x": x, "y": y, "w": 0.6, "h": 0.4}
+         for x in (-4.6, -2.6) for y in (-2, 0)
      ]},
 ]
