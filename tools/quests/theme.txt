@@ -1,0 +1,39 @@
+// Behemoon theme for FTB Quests (loaded on top of the default theme, through KubeJS assets).
+// Palette: turquoise (Seleniens), violet (Crescent people), scarlet (Scarlet Legion), on a starry night.
+
+[*]
+background:          behemoon:textures/quests/background.png; color=#FFFFFFFF; tile_size=128
+selected_chapter_highlight_1: #90B57BFF
+selected_chapter_highlight_2: #404FE0C6
+
+text_color:          #EDE6F7
+hover_text_color:    #F4C9FF
+disabled_text_color: #7E6E8E
+
+widget_border:     #4A2D66
+widget_background: #66120A1E
+symbol_in:         #4FE0C6
+symbol_out:        #23806F
+
+context_menu:          hollow_rectangle:{{widget_border}}; round_edges + {{background}}; color=#D8D8D8; padding=1
+
+modpack_icon:         behemoon:textures/quests/icon.png
+pin_icon_on:          ftbquests:textures/gui/pin.png; color=#4FE0C6
+editor_icon_on:       ftbquests:textures/gui/editor.png; color=#B57BFF
+guide_icon:           ftbquests:textures/gui/guide.png; color=#B57BFF
+collect_rewards_icon: ftbquests:textures/gui/collect_rewards.png; color=#FFC94A
+
+tasks_text_color:                   #4FE0C6
+rewards_text_color:                 #FFC94A
+quest_view_title:                   #D7B8FF
+quest_view_border:                  #6A3F8F
+quest_completed_color:              #C84FE0C6
+quest_started_color:                #C8B57BFF
+quest_not_started_color:            #A0FFFFFF
+quest_locked_color:                 #FF6A5A7E
+dependency_line_completed_color:    #4FE0C6
+dependency_line_uncompleted_color:  #B49A80BE
+dependency_line_requires_color:     #E070FF
+dependency_line_required_for_color: #FFC94A
+dependency_line_selected_speed:     1.0
+dependency_line_unselected_speed:   0.15

@@ -23,11 +23,15 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import content  # noqa: E402
+import art  # noqa: E402
 
 OUT = os.path.join(ROOT, "dist", "quests")
 QUESTS = os.path.join(OUT, "config", "ftbquests", "quests")
 LANG = os.path.join(OUT, "kubejs", "assets", "behemoon", "lang")
 ADV = os.path.join(ROOT, "src", "main", "resources", "data", "paliers", "advancements", "conditions")
+TEX = os.path.join(OUT, "kubejs", "assets", "behemoon", "textures", "quests")
+THEME = os.path.join(OUT, "kubejs", "assets", "ftbquests", "ftb_quests_theme.txt")
+SHOTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "shots")
 
 
 # ---------------------------------------------------------------- ids
@@ -80,6 +84,68 @@ class Raw:
 
 def item(id_, count=1):
     return {"Count": Raw("%db" % count), "id": id_}
+
+
+def icon(value):
+    """"tex:name" = one of our textures (FTB Quests custom icon), anything else = an item id."""
+    if value.startswith("tex:"):
+        return {"Count": Raw("1b"), "id": "ftbquests:custom_icon",
+                "tag": {"Icon": "behemoon:textures/quests/%s.png" % value[4:]}}
+    return value
+
+
+def colored(key, color, bold=False):
+    """JSON text: translated key in an exact hex color (FTB Quests reads raw JSON titles)."""
+    j = {"translate": key, "color": color}
+    if bold:
+        j["bold"] = True
+    return json.dumps(j, ensure_ascii=False)
+
+
+class Textures:
+    def __init__(self):
+        self.images = {}
+
+    def add(self, name, img):
+        self.images[name] = img
+        return "behemoon:textures/quests/%s.png" % name
+
+    def make(self, spec):
+        """spec: ("frame", w, h, rgb) | ("halo", rgb) | ("divider", w, rgb) | a name already added."""
+        if isinstance(spec, str):
+            if spec not in self.images:
+                raise SystemExit("unknown texture " + spec)
+            return "behemoon:textures/quests/%s.png" % spec
+        kind = spec[0]
+        if kind == "frame":
+            _, w, h, rgb = spec
+            name = "frame_%s_%s_%02x%02x%02x" % (str(w).replace(".", "_"), str(h).replace(".", "_"), *rgb)
+            if name not in self.images:
+                self.images[name] = art.frame(w, h, rgb)
+        elif kind == "halo":
+            name = "halo_%02x%02x%02x" % spec[1]
+            if name not in self.images:
+                self.images[name] = art.halo(spec[1])
+        elif kind == "arrow":
+            _, w, h, rgb = spec
+            name = "arrow_%s_%s_%02x%02x%02x" % (str(w).replace(".", "_"), str(h).replace(".", "_"), *rgb)
+            if name not in self.images:
+                self.images[name] = art.arrow(w, h, rgb)
+        elif kind == "divider":
+            _, w, rgb = spec
+            name = "divider_%s_%02x%02x%02x" % (str(w).replace(".", "_"), *rgb)
+            if name not in self.images:
+                self.images[name] = art.divider(w, rgb)
+        else:
+            raise SystemExit("unknown texture kind " + kind)
+        return "behemoon:textures/quests/%s.png" % name
+
+    def save(self, folder):
+        os.makedirs(folder, exist_ok=True)
+        for name, img in self.images.items():
+            path = os.path.join(folder, name + ".png")
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            img.save(path)
 
 
 # ---------------------------------------------------------------- texts
@@ -156,15 +222,44 @@ def build_reward(r, qkey, i, tables):
     return reward
 
 
+def base_textures():
+    tex = Textures()
+    tex.add("background", art.background())
+    tex.add("icon", art.menu_icon())
+    tex.add("banner_welcome", art.welcome_banner())
+    for name, img in art.tier_icons().items():
+        tex.add(name, img)
+    tex.add("eclipse", art.eclipse())
+    tex.add("crescent", art.crescent())
+    for t in ("seleniens", "croissant", "legion"):
+        tex.add("land_" + t, art.fade_edges(art.territory(t)))
+    return tex
+
+
+def shot_line(name, accent, tex):
+    """A screenshot line for a description, if tools/quests/shots/<name>.png exists (else nothing)."""
+    for ext in (".png", ".jpg", ".jpeg"):
+        path = os.path.join(SHOTS, name + ext)
+        if os.path.exists(path):
+            ref = tex.add("shots/" + name, art.framed_shot(path, accent))
+            return ["{image:%s width:224 height:126 align:center}" % ref, ""]
+    return []
+
+
 def main():
     texts = Texts()
+    tex = base_textures()
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
     os.makedirs(os.path.join(QUESTS, "chapters"))
     os.makedirs(os.path.join(QUESTS, "reward_tables"))
     os.makedirs(LANG)
 
-    # data.snbt
+    # book title: tri-color, like the logo
+    texts.put("behemoon.quests.title", *content.BOOK_TITLE)
+    title = json.dumps(["", {"text": "Behe", "color": art.hexc(art.TURQUOISE), "bold": True},
+                        {"text": "mo", "color": art.hexc(art.VIOLET), "bold": True},
+                        {"text": "on", "color": art.hexc(art.SCARLET), "bold": True}])
     data = {
         "default_autoclaim_rewards": "disabled",
         "default_consume_items": False,
@@ -176,12 +271,12 @@ def main():
         "drop_loot_crates": False,
         "emergency_items_cooldown": 300,
         "grid_scale": 0.5,
-        "icon": "ftbquests:book",
+        "icon": icon("tex:icon"),
         "lock_message": "",
         "loot_crate_no_drop": {"boss": 0, "monster": 0, "passive": 0},
         "pause_game": False,
         "progression_mode": "flexible",
-        "title": texts.put("behemoon.quests.title", *content.BOOK_TITLE),
+        "title": title,
         "version": 13,
     }
     write(os.path.join(QUESTS, "data.snbt"), data)
@@ -199,10 +294,12 @@ def main():
             if r.get("weight", 1) != 1:
                 entry["weight"] = float(r["weight"])
             rewards.append(entry)
+        key = "behemoon.loot.%s" % t["key"]
+        texts.put(key, *t["title"])
         table = {
             "id": tid,
-            "title": texts.put("behemoon.loot.%s" % t["key"], *t["title"]),
-            "icon": t["icon"],
+            "title": colored(key, art.hexc(t["text_color"]), True),
+            "icon": icon(t["icon"]),
             "loot_size": t.get("loot_size", 1),
             "order_index": t_index,
             "rewards": rewards,
@@ -221,47 +318,80 @@ def main():
     for g in content.GROUPS:
         gid = hex_id("group", g["key"])
         group_ids[g["key"]] = gid
-        groups.append({"id": gid, "title": texts.put("behemoon.group.%s" % g["key"], *g["title"])})
+        key = "behemoon.group.%s" % g["key"]
+        texts.put(key, *g["title"])
+        groups.append({"id": gid, "title": colored(key, art.hexc(g["color"]), True)})
     write(os.path.join(QUESTS, "chapter_groups.snbt"), {"chapter_groups": groups})
 
     # chapters
     quest_ids = {}
     for ch in content.CHAPTERS:
         for q in ch["quests"]:
+            if q["key"] in quest_ids:
+                raise SystemExit("duplicate quest key " + q["key"])
             quest_ids[q["key"]] = hex_id("quest", q["key"])
     count = 0
     for ch in content.CHAPTERS:
         ckey = ch["key"]
+        accent = ch["accent"]
+        hl = ch.get("hl", "§e")
+        texts.put("behemoon.chapter.%s.title" % ckey, *ch["title"])
         chapter = {
-            "default_hide_dependency_lines": False,
+            "default_hide_dependency_lines": ch.get("hide_lines", False),
             "default_quest_shape": "",
             "filename": ckey,
             "group": group_ids[ch["group"]],
-            "icon": ch["icon"],
+            "icon": icon(ch["icon"]),
             "id": hex_id("chapter", ckey),
             "order_index": ch["order"],
             "progression_mode": "flexible",
             "quest_links": [],
-            "title": texts.put("behemoon.chapter.%s.title" % ckey, *ch["title"]),
+            "title": colored("behemoon.chapter.%s.title" % ckey, art.hexc(accent)),
             "subtitle": [texts.put("behemoon.chapter.%s.subtitle" % ckey, *ch["subtitle"])],
         }
+        images = []
+        for im in ch.get("images", []):
+            entry = {
+                "image": tex.make(im["tex"]),
+                "x": float(im["x"]), "y": float(im["y"]),
+                "width": float(im["w"]), "height": float(im["h"]),
+                "rotation": 0.0,
+            }
+            if im.get("alpha", 255) != 255:
+                entry["alpha"] = im["alpha"]
+            if im.get("order"):
+                entry["order"] = im["order"]
+            images.append(entry)
+        if images:
+            chapter["images"] = images
         quests = []
         for q in ch["quests"]:
             qkey = q["key"]
+            color = q.get("color", accent)
+            texts.put("behemoon.quest.%s.title" % qkey, *q["title"])
             quest = {
                 "id": quest_ids[qkey],
                 "x": float(q["x"]),
                 "y": float(q["y"]),
-                "title": texts.put("behemoon.quest.%s.title" % qkey, *q["title"]),
+                "title": colored("behemoon.quest.%s.title" % qkey, art.hexc(color), q.get("bold", False)),
                 "tasks": [build_task(t, qkey, i, texts) for i, t in enumerate(q["tasks"])],
                 "rewards": [build_reward(r, qkey, i, tables) for i, r in enumerate(q.get("rewards", []))],
             }
             if "subtitle" in q:
                 quest["subtitle"] = texts.put("behemoon.quest.%s.subtitle" % qkey, *q["subtitle"])
+            desc = []
+            for line in q.get("images_top", []):
+                desc += ["{image:%s width:%d height:%d align:center}" % (tex.make(line[0]), line[1], line[2]), ""]
+            if "shot" in q:
+                desc += shot_line(q["shot"], color, tex)
             if "desc" in q:
-                quest["description"] = texts.lines("behemoon.quest.%s.desc" % qkey, q["desc"][0], q["desc"][1])
+                fr = [l.replace("§e", hl) for l in q["desc"][0]]
+                en = [l.replace("§e", hl) for l in q["desc"][1]]
+                desc += texts.lines("behemoon.quest.%s.desc" % qkey, fr, en)
+            if desc:
+                quest["description"] = desc
             if "icon" in q:
-                quest["icon"] = q["icon"]
+                quest["icon"] = icon(q["icon"])
             if "shape" in q:
                 quest["shape"] = q["shape"]
             if "size" in q:
@@ -270,6 +400,8 @@ def main():
                 quest["dependencies"] = [quest_ids[d] for d in q["deps"]]
             if q.get("optional"):
                 quest["optional"] = True
+            if q.get("hide_lines"):
+                quest["hide_dependency_lines"] = True
             quest["min_width"] = q.get("min_width", 300)
             quests.append(quest)
             count += 1
@@ -282,6 +414,14 @@ def main():
             json.dump(texts.lang[lang], f, ensure_ascii=False, indent=2, sort_keys=True)
             f.write("\n")
 
+    # textures and theme
+    tex.save(TEX)
+    os.makedirs(os.path.dirname(THEME), exist_ok=True)
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "theme.txt"), encoding="utf-8") as f:
+        theme = f.read()
+    with open(THEME, "w", encoding="utf-8") as f:
+        f.write(theme)
+
     # condition advancements (hidden, no display)
     conditions = condition_ids()
     if os.path.isdir(ADV):
@@ -292,7 +432,6 @@ def main():
             json.dump({"criteria": {"met": {"trigger": "minecraft:impossible"}}}, f, indent=2)
             f.write("\n")
 
-    # check: every paliers:conditions/<id> used by a quest exists
     for ch in content.CHAPTERS:
         for q in ch["quests"]:
             for t in q["tasks"]:
@@ -300,8 +439,8 @@ def main():
                 if adv.startswith("paliers:conditions/") and adv.split("/", 1)[1] not in conditions:
                     raise SystemExit("unknown condition in %s: %s" % (q["key"], adv))
 
-    print("%d chapters, %d quests, %d texts, %d condition advancements -> %s"
-          % (len(content.CHAPTERS), count, len(texts.lang["fr"]), len(conditions), OUT))
+    print("%d chapters, %d quests, %d texts, %d textures, %d condition advancements -> %s"
+          % (len(content.CHAPTERS), count, len(texts.lang["fr"]), len(tex.images), len(conditions), OUT))
 
 
 def condition_ids():

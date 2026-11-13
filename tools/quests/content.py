@@ -48,9 +48,21 @@ def cond(condition, title):
     return adv("paliers:conditions/" + condition, title)
 
 
+TURQUOISE = (79, 224, 198)
+VIOLET = (181, 123, 255)
+SCARLET = (255, 90, 79)
+GOLD = (255, 201, 74)
+GREEN = (127, 211, 90)
+SKY = (90, 180, 255)
+MAGENTA = (224, 112, 255)
+
+# one color per tier, used everywhere (titles, frames, halos)
+TIER_COLORS = {"debutant": GREEN, "aventurier": SKY, "expert": MAGENTA, "maitre": GOLD, "legende": SCARLET,
+               "mystere": VIOLET}
+
 GROUPS = [
-    {"key": "comprendre", "title": T("Comprendre", "Understand")},
-    {"key": "chemin", "title": T("Le chemin de la Lune", "The Path to the Moon")},
+    {"key": "comprendre", "title": T("Comprendre", "Understand"), "color": TURQUOISE},
+    {"key": "chemin", "title": T("Le chemin de la Lune", "The Path to the Moon"), "color": VIOLET},
 ]
 
 TABLES = [
@@ -58,7 +70,8 @@ TABLES = [
         "key": "sac_debutant",
         "title": T("Sac du Débutant", "Beginner's Bag"),
         "icon": "minecraft:chest",
-        "color": 0x7FB24A,
+        "color": 0x7FD35A,
+        "text_color": GREEN,
         "loot_size": 2,
         "rewards": [
             {"item": "minecraft:bread", "count": 8, "weight": 10},
@@ -77,7 +90,8 @@ TABLES = [
         "key": "sac_aventurier",
         "title": T("Sac de l'Aventurier", "Adventurer's Bag"),
         "icon": "minecraft:chest",
-        "color": 0x4FA3D9,
+        "color": 0x5AB4FF,
+        "text_color": SKY,
         "loot_size": 3,
         "rewards": [
             {"item": "minecraft:diamond", "count": 2, "weight": 6},
@@ -98,7 +112,8 @@ TABLES = [
 
 G1 = [
     {
-        "key": "g1_bienvenue", "x": 0, "y": 0, "shape": "diamond", "size": 2.0,
+        "key": "g1_bienvenue", "x": 0, "y": -0.6, "shape": "diamond", "size": 2.2, "bold": True,
+        "images_top": [("banner_welcome", 224, 126)],
         "icon": "ftbquests:book",
         "title": T("Bienvenue dans Behemoon !", "Welcome to Behemoon!"),
         "subtitle": T("Commence ici", "Start here"),
@@ -123,7 +138,7 @@ G1 = [
         "rewards": [xp(25), loot("sac_debutant")],
     },
     {
-        "key": "g1_quetes", "x": -4.5, "y": -2, "deps": ["g1_bienvenue"],
+        "key": "g1_quetes", "x": 3.2, "y": 2.2, "color": VIOLET,
         "icon": "minecraft:writable_book",
         "title": T("Comment marchent les quêtes", "How quests work"),
         "desc": D([
@@ -147,7 +162,7 @@ G1 = [
         "rewards": [xp(10)],
     },
     {
-        "key": "g1_jei", "x": -1.5, "y": -2.5, "deps": ["g1_bienvenue"],
+        "key": "g1_jei", "x": -5.6, "y": 2.2, "shot": "jei_recette",
         "icon": "minecraft:crafting_table",
         "title": T("Trouver une recette : JEI", "Finding a recipe: JEI"),
         "desc": D([
@@ -175,7 +190,7 @@ G1 = [
         "rewards": [xp(10)],
     },
     {
-        "key": "g1_jade", "x": 1.5, "y": -2.5, "deps": ["g1_bienvenue"],
+        "key": "g1_jade", "x": -3.2, "y": 2.2, "shot": "jade_monstre",
         "icon": "minecraft:spyglass",
         "title": T("Lire ce que tu regardes : Jade", "Reading what you look at: Jade"),
         "desc": D([
@@ -195,7 +210,7 @@ G1 = [
         "rewards": [xp(10)],
     },
     {
-        "key": "g1_carte", "x": 4.5, "y": -2, "deps": ["g1_bienvenue"],
+        "key": "g1_carte", "x": -5.6, "y": 4.4, "shot": "carte_monde",
         "icon": "minecraft:filled_map",
         "title": T("La carte et les repères", "The map and waypoints"),
         "desc": D([
@@ -217,7 +232,7 @@ G1 = [
         "rewards": [xp(10)],
     },
     {
-        "key": "g1_waystones", "x": -4.5, "y": 2, "deps": ["g1_bienvenue"],
+        "key": "g1_waystones", "x": 5.6, "y": 2.2, "color": VIOLET, "shot": "waystone_menu",
         "icon": "waystones:waystone",
         "title": T("Voyager : les Waystones", "Travelling: Waystones"),
         "desc": D([
@@ -235,7 +250,7 @@ G1 = [
         "rewards": [xp(10)],
     },
     {
-        "key": "g1_tombe", "x": -1.5, "y": 2.5, "deps": ["g1_bienvenue"],
+        "key": "g1_tombe", "x": 3.2, "y": 4.4, "color": VIOLET, "shot": "tombe",
         "icon": "minecraft:skeleton_skull",
         "title": T("La mort n'est pas la fin", "Death is not the end"),
         "desc": D([
@@ -257,7 +272,7 @@ G1 = [
         "rewards": [xp(10)],
     },
     {
-        "key": "g1_livres", "x": 1.5, "y": 2.5, "deps": ["g1_bienvenue"],
+        "key": "g1_livres", "x": -3.2, "y": 4.4, "shot": "ponder_create",
         "icon": "minecraft:book",
         "title": T("Les guides des mods", "The mods' own guides"),
         "desc": D([
@@ -281,7 +296,7 @@ G1 = [
         "rewards": [xp(10)],
     },
     {
-        "key": "g1_ensuite", "x": 4.5, "y": 2, "deps": ["g1_bienvenue"],
+        "key": "g1_ensuite", "x": 5.6, "y": 4.4, "color": VIOLET,
         "icon": "minecraft:compass",
         "title": T("Et maintenant ?", "What now?"),
         "desc": D([
@@ -304,9 +319,108 @@ G1 = [
 
 # ======================================================================== G2 - Tiers
 
+def tier_quest(key, x, deps, title, color, fr, en):
+    return {
+        "key": "g2_t_" + key, "x": x, "y": -3, "size": 1.6, "shape": "rsquare", "deps": deps, "color": color,
+        "bold": True, "icon": "tex:tier_" + key, "title": title,
+        "desc": D(fr, en), "tasks": [check(T("Compris", "Got it"))], "rewards": [xp(10)],
+    }
+
+
+G2_TIERS = [
+    tier_quest("debutant", -6.25, [], T("Débutant", "Beginner"), GREEN, [
+        "§aTon point de départ.§r Tout le monde commence ici.",
+        "",
+        "§7• Monstres :§r niveaux 1 à 5, sans résistance.",
+        "§7• Équipement :§r jusqu'au niveau du fer.",
+        "§7• Compétences :§r jusqu'à 8.",
+        "§7• Lunes :§r seulement les lunes classiques.",
+        "",
+        "§bPour passer Aventurier :§r 7 conditions. Elles sont toutes dans le chapitre « Premiers pas ».",
+    ], [
+        "§aYour starting point.§r Everybody begins here.",
+        "",
+        "§7• Monsters:§r levels 1 to 5, no resistance.",
+        "§7• Gear:§r up to iron level.",
+        "§7• Skills:§r up to 8.",
+        "§7• Moons:§r classic moons only.",
+        "",
+        "§bTo become an Adventurer:§r 7 conditions. They're all in the \"First Steps\" chapter.",
+    ]),
+    tier_quest("aventurier", -3.75, ["g2_t_debutant"], T("Aventurier", "Adventurer"), SKY, [
+        "§bLe monde s'ouvre.§r",
+        "",
+        "§7• Monstres :§r niveaux 6 à 15, jusqu'à 5 % de résistance.",
+        "§7• Équipement :§r jusqu'au diamant.",
+        "§7• Compétences :§r jusqu'à 16.",
+        "",
+        "§dPour passer Expert :§r 4 dimensions dont le Nether et l'Otherside, une armure en diamant ou mieux, un équipement complet enchanté, un avion, un rottweiler, 50 poissons dans l'Overworld et 10 dans la lave du Nether, 500 monstres, un golem en or, une créature de Hedge's Bestiary apprivoisée.",
+    ], [
+        "§bThe world opens up.§r",
+        "",
+        "§7• Monsters:§r levels 6 to 15, up to 5% resistance.",
+        "§7• Gear:§r up to diamond.",
+        "§7• Skills:§r up to 16.",
+        "",
+        "§dTo become an Expert:§r 4 dimensions including the Nether and the Otherside, diamond armor or better, a fully enchanted set of gear, an aircraft, a rottweiler, 50 fish in the Overworld and 10 in Nether lava, 500 monsters, a gold golem, a tamed Hedge's Bestiary creature.",
+    ]),
+    tier_quest("expert", -1.25, ["g2_t_aventurier"], T("Expert", "Expert"), MAGENTA, [
+        "§dLes lunes se réveillent.§r",
+        "",
+        "§7• Monstres :§r niveaux 16 à 20, 5 à 10 % de résistance.",
+        "§7• Boss :§r +15 % de vie et de dégâts.",
+        "§7• Équipement :§r jusqu'à la Netherite. §7Compétences :§r jusqu'à 24.",
+        "§7• Lunes :§r les super lunes et la §5Lune Béhémoth§r peuvent se lever quand un Expert est connecté.",
+        "",
+        "§6Pour passer Maître :§r armures Netherite et Imperium, un masque Kitsune ou Oni, survivre à une Lune Béhémoth, 1 000 monstres, un villageois Maître, un golem de diamant, un cristal Spirited, 2 abeilles Productive Bees, un raid gagné, une éolienne, un Murk, un échange avec un nain, un Soul Extractor. Puis l'End s'ouvre : l'Ender Dragon est la dernière marche.",
+    ], [
+        "§dThe moons awaken.§r",
+        "",
+        "§7• Monsters:§r levels 16 to 20, 5 to 10% resistance.",
+        "§7• Bosses:§r +15% health and damage.",
+        "§7• Gear:§r up to Netherite. §7Skills:§r up to 24.",
+        "§7• Moons:§r super moons and the §5Behemoth Moon§r can rise when an Expert is online.",
+        "",
+        "§6To become a Master:§r Netherite and Imperium armor, a Kitsune or Oni mask, survive a Behemoth Moon, 1,000 monsters, a Master villager, a diamond golem, a Spirited crystal, 2 Productive Bees, a won raid, a wind turbine, a Murk, a trade with a dwarf, a Soul Extractor. Then the End opens: the Ender Dragon is the last step.",
+    ]),
+    tier_quest("maitre", 1.25, ["g2_t_expert"], T("Maître", "Master"), GOLD, [
+        "§6Plus rien ne t'est interdit.§r",
+        "",
+        "§7• Monstres :§r niveaux 21 à 30, 10 à 20 % de résistance.",
+        "§7• Boss :§r +30 % de vie et de dégâts.",
+        "§7• Équipement :§r tout. §7Compétences :§r jusqu'à 32.",
+        "",
+        "§cPour passer Légende :§r les grands boss (Wither, un boss de Cataclysm, un de BOMD, un dragon d'Ice and Fire, un de Saint's Dragons, l'Hydre), toutes les dimensions, le Phare météore, une pièce d'armure Béhémoth, un golem de Netherite, le Supremium, 2 000 monstres, une caméra SecurityCraft, un set Ars Nouveau, un réseau ME, une armure en Enderite, et commercer avec chaque métier de villageois.",
+    ], [
+        "§6Nothing is off limits anymore.§r",
+        "",
+        "§7• Monsters:§r levels 21 to 30, 10 to 20% resistance.",
+        "§7• Bosses:§r +30% health and damage.",
+        "§7• Gear:§r everything. §7Skills:§r up to 32.",
+        "",
+        "§cTo become a Legend:§r the great bosses (Wither, a Cataclysm boss, a BOMD boss, an Ice and Fire dragon, a Saint's Dragons dragon, the Hydra), every dimension, the Meteor Beacon, a piece of Behemoth armor, a Netherite golem, Supremium, 2,000 monsters, a SecurityCraft camera, an Ars Nouveau set, an ME network, Enderite armor, and trading with every villager profession.",
+    ]),
+    tier_quest("legende", 3.75, ["g2_t_maitre"], T("Légende", "Legend"), SCARLET, [
+        "§cTu as fini Behemoon.§r",
+        "",
+        "§7• Monstres :§r niveaux 31 à 40, 20 à 30 % de résistance.",
+        "§7• Boss :§r +80 % de vie et de dégâts, 20 % de résistance.",
+        "",
+        "Le monde entier te connaît. Mais là-haut, la Lune attend toujours…",
+    ], [
+        "§cYou have finished Behemoon.§r",
+        "",
+        "§7• Monsters:§r levels 31 to 40, 20 to 30% resistance.",
+        "§7• Bosses:§r +80% health and damage, 20% resistance.",
+        "",
+        "The whole world knows your name. But up there, the Moon is still waiting…",
+    ]),
+]
+
+
 G2 = [
     {
-        "key": "g2_paliers", "x": 0, "y": 0, "shape": "diamond", "size": 2.0,
+        "key": "g2_paliers", "x": 0, "y": -6.2, "shape": "diamond", "size": 2.2, "bold": True,
         "icon": "minecraft:nether_star",
         "title": T("Qu'est-ce qu'un palier ?", "What is a tier?"),
         "subtitle": T("Le cœur de Behemoon", "The heart of Behemoon"),
@@ -327,7 +441,7 @@ G2 = [
         "rewards": [xp(25)],
     },
     {
-        "key": "g2_menu", "x": -3, "y": -2, "deps": ["g2_paliers"],
+        "key": "g2_menu", "x": -6, "y": 0.5, "shot": "menu_paliers",
         "icon": "minecraft:compass",
         "title": T("Le menu des paliers : touche P", "The tier menu: P key"),
         "desc": D([
@@ -349,7 +463,7 @@ G2 = [
         "rewards": [xp(10)],
     },
     {
-        "key": "g2_conditions", "x": -4.5, "y": 0.5, "deps": ["g2_paliers"],
+        "key": "g2_conditions", "x": -3, "y": 0.5,
         "icon": "minecraft:writable_book",
         "title": T("Les conditions", "The conditions"),
         "desc": D([
@@ -365,7 +479,7 @@ G2 = [
         "rewards": [xp(10)],
     },
     {
-        "key": "g2_monstres", "x": -3, "y": 3, "deps": ["g2_paliers"],
+        "key": "g2_monstres", "x": -6, "y": 2.7, "color": SCARLET, "shot": "jade_niveau",
         "icon": "minecraft:zombie_head",
         "title": T("Le niveau des monstres", "Monster levels"),
         "desc": D([
@@ -393,7 +507,7 @@ G2 = [
         "rewards": [xp(10)],
     },
     {
-        "key": "g2_boss", "x": 0, "y": 3.5, "deps": ["g2_paliers"],
+        "key": "g2_boss", "x": -3, "y": 2.7, "color": SCARLET,
         "icon": "minecraft:wither_skeleton_skull",
         "title": T("Les boss renforcés", "Empowered bosses"),
         "desc": D([
@@ -417,7 +531,7 @@ G2 = [
         "rewards": [xp(10)],
     },
     {
-        "key": "g2_equipement", "x": 3, "y": 3, "deps": ["g2_paliers"],
+        "key": "g2_equipement", "x": 3, "y": 2.7, "color": TURQUOISE, "shot": "palier_requis",
         "icon": "minecraft:iron_chestplate",
         "title": T("L'équipement réservé", "Restricted gear"),
         "desc": D([
@@ -439,7 +553,7 @@ G2 = [
         "rewards": [xp(10)],
     },
     {
-        "key": "g2_competences", "x": 4.5, "y": 0.5, "deps": ["g2_paliers"],
+        "key": "g2_competences", "x": 6, "y": 2.7, "color": TURQUOISE,
         "icon": "minecraft:experience_bottle",
         "title": T("Le plafond des compétences", "The skill cap"),
         "desc": D([
@@ -459,7 +573,7 @@ G2 = [
         "rewards": [xp(10)],
     },
     {
-        "key": "g2_logo", "x": 3, "y": -2, "deps": ["g2_paliers"],
+        "key": "g2_logo", "x": 0, "y": 0.5, "shot": "logos_tab",
         "icon": "minecraft:name_tag",
         "title": T("Ton logo de palier", "Your tier badge"),
         "desc": D([
@@ -479,7 +593,7 @@ G2 = [
         "rewards": [xp(10)],
     },
     {
-        "key": "g2_lunes", "x": -1.5, "y": -4, "deps": ["g2_paliers"],
+        "key": "g2_lunes", "x": 0, "y": 2.7, "color": SCARLET,
         "icon": "minecraft:clock",
         "title": T("Les lunes", "The moons"),
         "desc": D([
@@ -499,7 +613,7 @@ G2 = [
         "rewards": [xp(10)],
     },
     {
-        "key": "g2_end", "x": 1.5, "y": -4, "deps": ["g2_paliers"],
+        "key": "g2_end", "x": 6, "y": 0.5,
         "icon": "minecraft:ender_eye",
         "title": T("La porte de l'End", "The End's door"),
         "desc": D([
@@ -515,7 +629,7 @@ G2 = [
         "rewards": [xp(10)],
     },
     {
-        "key": "g2_plusieurs", "x": -4.5, "y": -3.5, "deps": ["g2_paliers"],
+        "key": "g2_plusieurs", "x": 3, "y": 0.5,
         "icon": "minecraft:player_head",
         "title": T("À plusieurs", "Playing together"),
         "desc": D([
@@ -535,8 +649,8 @@ G2 = [
         "rewards": [xp(10)],
     },
     {
-        "key": "g2_mystere", "x": 4.5, "y": -3.5, "deps": ["g2_paliers"], "shape": "hexagon",
-        "icon": "minecraft:dragon_breath",
+        "key": "g2_mystere", "x": 6.25, "y": -3, "shape": "hexagon", "size": 1.6, "deps": ["g2_t_legende"], "color": VIOLET,
+        "icon": "tex:tier_mystere",
         "title": T("???", "???"),
         "desc": D([
             "Après Légende, un dernier palier attend, verrouillé.",
@@ -559,20 +673,20 @@ CONDITION_EN = "§6Adventurer condition.§r "
 
 P0 = [
     {
-        "key": "p0_depart", "x": -6, "y": 0, "shape": "diamond", "size": 2.0,
-        "icon": "minecraft:oak_sapling",
+        "key": "p0_depart", "x": -8.2, "y": 0, "shape": "diamond", "size": 2.0, "bold": True,
+        "icon": "tex:tier_debutant",
         "title": T("Premiers pas", "First steps"),
         "subtitle": T("De Débutant à Aventurier", "From Beginner to Adventurer"),
         "desc": D([
             "Ce chapitre te mène de §aDébutant§r à §bAventurier§r.",
             "",
-            "Les §egrandes quêtes§r de la colonne de droite sont les conditions du palier : elles se cochent en même temps que dans le menu §eP§r. Les petites, à gauche, sont des conseils pour bien démarrer.",
+            "Le cadre §6doré§r, à droite, contient les §6conditions du palier§r : elles se cochent en même temps que dans le menu §eP§r. Le cadre vert, à gauche, rassemble des conseils pour bien démarrer.",
             "",
             "Tout se fait dans l'ordre que tu veux.",
         ], [
             "This chapter takes you from §aBeginner§r to §bAdventurer§r.",
             "",
-            "The §ebig quests§r in the right column are the tier's conditions: they tick at the same time as in the §eP§r menu. The small ones, on the left, are tips to get started.",
+            "The §6golden§r frame, on the right, holds the §6tier's conditions§r: they tick at the same time as in the §eP§r menu. The green frame, on the left, gathers tips to get started.",
             "",
             "Do everything in any order you like.",
         ]),
@@ -581,7 +695,7 @@ P0 = [
     },
     # ---- getting started (left)
     {
-        "key": "p0_etabli", "x": -4.5, "y": -1.5, "deps": ["p0_depart"],
+        "key": "p0_etabli", "x": -5.6, "y": -2, "deps": ["p0_depart"],
         "icon": "minecraft:crafting_table",
         "title": T("Le bois et l'établi", "Wood and a crafting table"),
         "desc": D([
@@ -597,7 +711,7 @@ P0 = [
         "rewards": [xp(10)],
     },
     {
-        "key": "p0_pierre", "x": -3, "y": -1.5, "deps": ["p0_etabli"],
+        "key": "p0_pierre", "x": -3.6, "y": -2, "deps": ["p0_etabli"],
         "icon": "minecraft:stone_pickaxe",
         "title": T("Des outils de pierre", "Stone tools"),
         "desc": D([
@@ -613,23 +727,23 @@ P0 = [
         "rewards": [xp(10)],
     },
     {
-        "key": "p0_fer", "x": -1.5, "y": -1.5, "deps": ["p0_pierre"],
+        "key": "p0_fer", "x": -1.6, "y": -2, "deps": ["p0_pierre"],
         "icon": "minecraft:iron_ingot",
         "title": T("Le fer", "Iron"),
         "desc": D([
             "Fais fondre ton premier lingot de §efer§r dans un four.",
             "",
-            "Le fer ouvre l'armure, les seaux, les rails… et la première condition d'Aventurier, juste à droite.",
+            "Le fer ouvre l'armure, les seaux, les rails… et la première condition d'Aventurier, dans le cadre doré.",
         ], [
             "Smelt your first §eiron§r ingot in a furnace.",
             "",
-            "Iron opens up armor, buckets, rails… and the first Adventurer condition, just to the right.",
+            "Iron opens up armor, buckets, rails… and the first Adventurer condition, in the golden frame.",
         ]),
         "tasks": [adv("minecraft:story/smelt_iron", T("Faire fondre du fer", "Smelt iron"))],
         "rewards": [xp(25)],
     },
     {
-        "key": "p0_eau", "x": -4.5, "y": 1.5, "deps": ["p0_depart"],
+        "key": "p0_eau", "x": -5.6, "y": 0, "deps": ["p0_depart"], "shot": "tan_soif",
         "icon": "toughasnails:purified_water_bottle",
         "title": T("Boire de l'eau propre", "Drinking clean water"),
         "desc": D([
@@ -649,7 +763,7 @@ P0 = [
         "rewards": [xp(25)],
     },
     {
-        "key": "p0_manger", "x": -3, "y": 1.5, "deps": ["p0_eau"],
+        "key": "p0_manger", "x": -3.6, "y": 0, "deps": ["p0_eau"], "shot": "cuisine_farmers",
         "icon": "farmersdelight:flint_knife",
         "title": T("Bien manger", "Eating well"),
         "desc": D([
@@ -669,7 +783,7 @@ P0 = [
         "rewards": [xp(25)],
     },
     {
-        "key": "p0_nuit", "x": -1.5, "y": 1.5, "deps": ["p0_manger"],
+        "key": "p0_nuit", "x": -1.6, "y": 0, "deps": ["p0_manger"],
         "icon": "minecraft:red_bed",
         "title": T("Passer la nuit", "Getting through the night"),
         "desc": D([
@@ -685,7 +799,7 @@ P0 = [
         "rewards": [xp(25)],
     },
     {
-        "key": "p0_villageois", "x": -6, "y": -3, "deps": ["p0_depart"], "optional": True,
+        "key": "p0_villageois", "x": -4.6, "y": 2, "deps": ["p0_depart"], "optional": True, "color": TURQUOISE,
         "icon": "minecraft:emerald",
         "title": T("Les villageois", "Villagers"),
         "desc": D([
@@ -705,7 +819,7 @@ P0 = [
         "rewards": [xp(10)],
     },
     {
-        "key": "p0_waystone", "x": -6, "y": 3, "deps": ["p0_depart"], "optional": True,
+        "key": "p0_waystone", "x": -2.6, "y": 2, "deps": ["p0_depart"], "optional": True, "color": TURQUOISE,
         "icon": "waystones:waystone",
         "title": T("Une première Waystone", "A first Waystone"),
         "desc": D([
@@ -722,7 +836,7 @@ P0 = [
     },
     # ---- the Adventurer conditions (right column)
     {
-        "key": "p0_armure", "x": 1, "y": -4.5, "deps": ["p0_fer"], "size": 1.5,
+        "key": "p0_armure", "x": 2.2, "y": -2.7, "size": 1.5, "color": GOLD,
         "icon": "minecraft:iron_chestplate",
         "title": T("Une armure complète", "A full set of armor"),
         "desc": D([
@@ -738,7 +852,7 @@ P0 = [
         "rewards": [xp(50)],
     },
     {
-        "key": "p0_sac", "x": 1, "y": -3, "size": 1.5,
+        "key": "p0_sac", "x": 4.6, "y": -2.7, "size": 1.5, "color": GOLD, "shot": "sac_ouvert",
         "icon": "sophisticatedbackpacks:backpack",
         "title": T("Un sac à dos", "A backpack"),
         "desc": D([
@@ -756,7 +870,7 @@ P0 = [
         "rewards": [xp(50)],
     },
     {
-        "key": "p0_monstres", "x": 1, "y": -1.5, "size": 1.5,
+        "key": "p0_monstres", "x": 2.2, "y": -0.9, "size": 1.5, "color": GOLD,
         "icon": "minecraft:iron_sword",
         "title": T("Chasseur de monstres", "Monster hunter"),
         "desc": D([
@@ -774,7 +888,7 @@ P0 = [
         "rewards": [xp(50)],
     },
     {
-        "key": "p0_recrue", "x": 1, "y": 0, "size": 1.5,
+        "key": "p0_recrue", "x": 4.6, "y": -0.9, "size": 1.5, "color": GOLD, "shot": "recrue_embauche",
         "icon": "minecraft:shield",
         "title": T("Une première recrue", "A first recruit"),
         "desc": D([
@@ -794,7 +908,7 @@ P0 = [
         "rewards": [xp(50)],
     },
     {
-        "key": "p0_boussole", "x": 1, "y": 1.5, "size": 1.5,
+        "key": "p0_boussole", "x": 2.2, "y": 0.9, "size": 1.5, "color": GOLD, "shot": "boussole_menu",
         "icon": "naturescompass:naturescompass",
         "title": T("La boussole de la nature", "The Nature's Compass"),
         "desc": D([
@@ -812,7 +926,7 @@ P0 = [
         "rewards": [xp(50)],
     },
     {
-        "key": "p0_grotte", "x": 1, "y": 3, "size": 1.5,
+        "key": "p0_grotte", "x": 4.6, "y": 0.9, "size": 1.5, "color": GOLD, "shot": "grotte_alex",
         "icon": "minecraft:lantern",
         "title": T("Les grottes d'Alex", "Alex's caves"),
         "desc": D([
@@ -837,7 +951,7 @@ P0 = [
         "min_width": 340,
     },
     {
-        "key": "p0_dimension", "x": 1, "y": 4.5, "size": 1.5,
+        "key": "p0_dimension", "x": 3.4, "y": 2.7, "size": 1.5, "color": GOLD, "shot": "portail_crepuscule",
         "icon": "minecraft:obsidian",
         "title": T("Une autre dimension", "Another dimension"),
         "desc": D([
@@ -858,9 +972,9 @@ P0 = [
     },
     # ---- the tier
     {
-        "key": "p0_aventurier", "x": 5, "y": 0, "shape": "gear", "size": 2.5,
+        "key": "p0_aventurier", "x": 8.6, "y": 0, "shape": "gear", "size": 2.6, "bold": True, "color": SKY, "hide_lines": True,
         "deps": ["p0_armure", "p0_sac", "p0_monstres", "p0_recrue", "p0_boussole", "p0_grotte", "p0_dimension"],
-        "icon": "minecraft:nether_star",
+        "icon": "tex:tier_aventurier",
         "title": T("Aventurier !", "Adventurer!"),
         "subtitle": T("Le premier palier", "The first tier"),
         "desc": D([
@@ -888,12 +1002,39 @@ P0 = [
 ]
 
 CHAPTERS = [
-    {"key": "g1_bienvenue", "group": "comprendre", "order": 0, "icon": "ftbquests:book",
-     "title": T("Bienvenue", "Welcome"), "subtitle": T("Commence ici", "Start here"), "quests": G1},
-    {"key": "g2_paliers", "group": "comprendre", "order": 1, "icon": "minecraft:nether_star",
+    {"key": "g1_bienvenue", "group": "comprendre", "order": 0, "icon": "tex:icon", "accent": TURQUOISE, "hl": "§b",
+     "hide_lines": True,
+     "title": T("Bienvenue", "Welcome"), "subtitle": T("Commence ici", "Start here"), "quests": G1,
+     "images": [
+         {"tex": "banner_welcome", "x": 0, "y": -5.1, "w": 8.0, "h": 4.5},
+         {"tex": ("halo", TURQUOISE), "x": 0, "y": -0.6, "w": 3.8, "h": 3.8, "order": -1},
+         {"tex": ("frame", 4.8, 4.0, TURQUOISE), "x": -4.4, "y": 3.3, "w": 4.8, "h": 4.0, "order": -1},
+         {"tex": ("frame", 4.8, 4.0, VIOLET), "x": 4.4, "y": 3.3, "w": 4.8, "h": 4.0, "order": -1},
+     ]},
+    {"key": "g2_paliers", "group": "comprendre", "order": 1, "icon": "tex:tier_maitre", "accent": VIOLET, "hl": "§d",
+     "hide_lines": False,
      "title": T("Les paliers", "The Tiers"), "subtitle": T("Comment Behemoon devient plus dur", "How Behemoon gets harder"),
-     "quests": G2},
-    {"key": "p0_premiers_pas", "group": "chemin", "order": 0, "icon": "minecraft:oak_sapling",
+     "quests": G2 + G2_TIERS,
+     "images": [
+         {"tex": ("halo", VIOLET), "x": 0, "y": -6.2, "w": 3.8, "h": 3.8, "order": -1},
+     ] + [
+         {"tex": ("halo", TIER_COLORS[t]), "x": x, "y": -3, "w": 2.6, "h": 2.6, "order": -1}
+         for t, x in (("debutant", -6.25), ("aventurier", -3.75), ("expert", -1.25), ("maitre", 1.25), ("legende", 3.75))
+     ] + [
+         {"tex": "eclipse", "x": 6.25, "y": -3, "w": 2.8, "h": 2.8, "alpha": 170, "order": -1},
+         {"tex": ("divider", 14.0, VIOLET), "x": 0, "y": -1.2, "w": 14.0, "h": 0.28},
+         {"tex": ("frame", 15.0, 4.6, VIOLET), "x": 0, "y": 1.6, "w": 15.0, "h": 4.6, "order": -1},
+     ]},
+    {"key": "p0_premiers_pas", "group": "chemin", "order": 0, "icon": "tex:tier_debutant", "accent": GREEN, "hl": "§a",
+     "hide_lines": False,
      "title": T("Premiers pas", "First Steps"), "subtitle": T("Débutant → Aventurier", "Beginner → Adventurer"),
-     "quests": P0},
+     "quests": P0,
+     "images": [
+         {"tex": "land_seleniens", "x": -3.6, "y": 0.2, "w": 6.0, "h": 4.48, "alpha": 70, "order": -2},
+         {"tex": ("frame", 6.4, 6.0, GREEN), "x": -3.6, "y": 0, "w": 6.4, "h": 6.0, "order": -1},
+         {"tex": ("frame", 4.8, 7.6, GOLD), "x": 3.4, "y": 0, "w": 4.8, "h": 7.6, "order": -1},
+         {"tex": ("halo", GREEN), "x": -8.2, "y": 0, "w": 3.4, "h": 3.4, "order": -1},
+         {"tex": ("halo", SKY), "x": 8.6, "y": 0, "w": 4.6, "h": 4.6, "order": -1},
+         {"tex": ("arrow", 1.2, 0.8, GOLD), "x": 6.6, "y": 0, "w": 1.2, "h": 0.8},
+     ]},
 ]
