@@ -1,5 +1,5 @@
 {
-  "config_version": 5,
+  "config_version": 6,
 
   "_info": [
     "Behemoon : Paliers - configuration (config/paliers/paliers.json).",
@@ -59,9 +59,17 @@
       "aquamirae:captain_cornelia",
       "undergarden:forgotten_guardian",
       "eternal_starlight:(the_gatekeeper|starlight_golem|lunar_monstrosity|tangled_hatred)",
-      "goety:(apostle|vizier|hostile_redstone_monstrosity)",
+      "goety:(apostle|vizier|redstone_monstrosity|skull_lord)",
       "alexscaves:(tremorzilla|luxtructosaurus)",
-      ".*:skeleton_dwarf_king"
+      ".*:skeleton_dwarf_king",
+      "born_in_chaos_v1:(lord_pumpkinhead|lord_pumpkinhead_withouta_horse|lord_the_headless)",
+      "cataclysm:(amethyst_crab|aptrgangr|kobolediator|wadjet|clawdian|the_prowler)",
+      "deep_aether:eots_controller",
+      "draconicevolution:(draconic_guardian|guardian_wither)",
+      "illagerinvasion:invoker",
+      "irons_spellbooks:fire_boss",
+      "legendary_monsters:.*",
+      "traveloptics:(enraged_dead_king|fading_mage|fading_mage_fragment_two|the_nightwarden|zaevorath)"
     ]
   },
 
