@@ -279,7 +279,23 @@ public final class PaliersCommand {
         }
         lines.sort(String::compareTo);
         source.sendSuccess(() -> Component.translatable("paliers.cmd.candidates", lines.size()).withStyle(ChatFormatting.GOLD), false);
-        for (String line : lines) {
+        // the whole list goes to a file (too long for the chat)
+        try {
+            java.nio.file.Path file = net.minecraftforge.fml.loading.FMLPaths.CONFIGDIR.get().resolve("paliers").resolve("candidats.txt");
+            java.nio.file.Files.createDirectories(file.getParent());
+            List<String> out = new ArrayList<>();
+            out.add("Mobs de 150 PV ou plus qui ne sont pas traites en boss (" + lines.size() + "). Entre parentheses : PV de base.");
+            out.add("Pour en faire des boss : les ajouter a \"bosses\" > \"entities\" dans paliers.json.");
+            out.add("");
+            out.addAll(lines);
+            java.nio.file.Files.write(file, out, java.nio.charset.StandardCharsets.UTF_8);
+            source.sendSuccess(() -> Component.translatable("paliers.cmd.candidates_file", "config/paliers/candidats.txt")
+                    .withStyle(ChatFormatting.GREEN), false);
+        } catch (Exception e) {
+            source.sendFailure(Component.literal(e.toString()));
+        }
+        for (int i = 0; i < Math.min(15, lines.size()); i++) {
+            String line = lines.get(i);
             source.sendSuccess(() -> Component.literal(" - " + line).withStyle(ChatFormatting.GRAY), false);
         }
         return lines.size();

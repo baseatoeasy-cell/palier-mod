@@ -143,6 +143,7 @@
   "paliers.menu.next_none": "Tu es au sommet... pour l'instant.",
   "paliers.cmd.verify_professions": "Métiers de villageois demandés (%s) : %s",
   "paliers.cmd.verify_professions_none": "Métiers sans échange, laissés de côté : %s",
+  "paliers.cmd.candidates_file": "Liste complète écrite dans %s (les 15 premiers ci-dessous).",
   "paliers.badge.hover": "Palier : %s",
   "paliers.msg.condition_done": "✔ %1$s (%2$s/%3$s pour %4$s)",
   "paliers.adv.debutant.title": "Behemoon",

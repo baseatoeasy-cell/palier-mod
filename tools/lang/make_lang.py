@@ -194,6 +194,7 @@ add("paliers.menu.next_none", "Tu es au sommet... pour l'instant.", "You are at 
 
 add("paliers.cmd.verify_professions", "Métiers de villageois demandés (%s) : %s", "Villager professions asked for (%s): %s")
 add("paliers.cmd.verify_professions_none", "Métiers sans échange, laissés de côté : %s", "Professions without trades, left aside: %s")
+add("paliers.cmd.candidates_file", "Liste complète écrite dans %s (les 15 premiers ci-dessous).", "Full list written to %s (first 15 below).")
 add("paliers.badge.hover", "Palier : %s", "Tier: %s")
 add("paliers.msg.condition_done", "✔ %1$s (%2$s/%3$s pour %4$s)", "✔ %1$s (%2$s/%3$s for %4$s)")
 for tid, fr_t, fr_d, en_t, en_d in [

@@ -143,6 +143,7 @@
   "paliers.menu.next_none": "You are at the top... for now.",
   "paliers.cmd.verify_professions": "Villager professions asked for (%s): %s",
   "paliers.cmd.verify_professions_none": "Professions without trades, left aside: %s",
+  "paliers.cmd.candidates_file": "Full list written to %s (first 15 below).",
   "paliers.badge.hover": "Tier: %s",
   "paliers.msg.condition_done": "✔ %1$s (%2$s/%3$s for %4$s)",
   "paliers.adv.debutant.title": "Behemoon",
