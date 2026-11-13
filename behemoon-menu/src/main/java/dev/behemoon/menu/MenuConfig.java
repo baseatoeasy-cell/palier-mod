@@ -10,6 +10,7 @@ public final class MenuConfig {
     public static final ForgeConfigSpec.ConfigValue<String> PACK_VERSION;
     public static final ForgeConfigSpec.BooleanValue PARALLAX;
     public static final ForgeConfigSpec.BooleanValue PARTICLES;
+    public static final ForgeConfigSpec.BooleanValue THEMED_MENU_LIST;
 
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -21,7 +22,8 @@ public final class MenuConfig {
         PACK_VERSION = b.comment("Version of the modpack, shown at the bottom left.")
                 .define("pack_version", "1.0");
         PARALLAX = b.comment("Layers follow the mouse a little.").define("parallax", true);
-        PARTICLES = b.comment("Embers, fireflies, shooting stars.").define("particles", true);
+        PARTICLES = b.comment("Petals, fireflies, embers, ash, smoke, bolts.").define("particles", true);
+        THEMED_MENU_LIST = b.comment("Cumulus' \"Choose a Main Menu\" screen in the Behemoon style.").define("themed_menu_list", true);
         b.pop();
         SPEC = b.build();
     }

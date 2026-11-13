@@ -38,6 +38,7 @@ public final class BehemoonMenu {
         }
         MinecraftForge.EVENT_BUS.addListener(EventPriority.HIGH, BehemoonMenu::onOpeningHigh);
         MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, BehemoonMenu::onOpeningLowest);
+        MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, BehemoonMenu::onOpeningList);
     }
 
     /** One screen, kept (like Cumulus' menus). */
@@ -52,6 +53,14 @@ public final class BehemoonMenu {
     private static void onOpeningHigh(ScreenEvent.Opening event) {
         if (CumulusCompat.active()) {
             CumulusCompat.prepare(event.getNewScreen());
+        }
+    }
+
+    /** Cumulus' grey "Choose a Main Menu" screen becomes the Behemoon one (same choices, same result). */
+    private static void onOpeningList(ScreenEvent.Opening event) {
+        if (MenuConfig.THEMED_MENU_LIST.get() && CumulusCompat.isMenuList(event.getNewScreen())
+                && !CumulusCompat.menus().isEmpty()) {
+            event.setNewScreen(new MenuChoiceScreen(event.getCurrentScreen() != null ? event.getCurrentScreen() : screen()));
         }
     }
 

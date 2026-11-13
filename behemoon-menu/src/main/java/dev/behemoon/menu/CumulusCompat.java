@@ -39,6 +39,52 @@ final class CumulusCompat {
     private CumulusCompat() {
     }
 
+    /** One menu of Cumulus' list. */
+    record MenuInfo(Object menu, String id, ResourceLocation icon, Component name) {
+    }
+
+    /** Menus of Cumulus' list (empty if Cumulus is missing or changed). */
+    static java.util.List<MenuInfo> menus() {
+        java.util.List<MenuInfo> out = new java.util.ArrayList<>();
+        try {
+            Class<?> menusClass = Class.forName("com.aetherteam.cumulus.api.Menus");
+            Object list = menusClass.getMethod("getMenus").invoke(null);
+            for (Object m : (java.util.List<?>) list) {
+                ResourceLocation icon = (ResourceLocation) m.getClass().getMethod("getIcon").invoke(m);
+                Component name = (Component) m.getClass().getMethod("getName").invoke(m);
+                out.add(new MenuInfo(m, m.toString(), icon, name));
+            }
+        } catch (Throwable t) {
+            BehemoonMenu.LOGGER.warn("[Behemoon Menu] Could not read Cumulus' menus: {}", t.toString());
+        }
+        return out;
+    }
+
+    /** Same as Cumulus' "Launch Menu": remember the choice, then show it (with Cumulus' fade). */
+    static void launch(MenuInfo menu) {
+        net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+        try {
+            if (activeMenuValue == null) {
+                loadConfigValues();
+            }
+            activeMenuValue.getClass().getMethod("set", Object.class).invoke(activeMenuValue, menu.id());
+            activeMenuValue.getClass().getMethod("save").invoke(activeMenuValue);
+            Class<?> client = Class.forName("com.aetherteam.cumulus.client.CumulusClient");
+            Object helper = client.getField("MENU_HELPER").get(null);
+            helper.getClass().getMethod("setShouldFade", boolean.class).invoke(helper, true);
+        } catch (Throwable t) {
+            BehemoonMenu.LOGGER.warn("[Behemoon Menu] Could not choose the menu: {}", t.toString());
+        }
+        // opening a title screen lets Cumulus (and this mod) put the chosen menu in its place
+        mc.setScreen(new TitleScreen(true));
+        mc.getMusicManager().stopPlaying();
+    }
+
+    /** Cumulus' "Choose a Main Menu" screen, replaced by the Behemoon one. */
+    static boolean isMenuList(@javax.annotation.Nullable Screen screen) {
+        return screen != null && screen.getClass().getName().equals("com.aetherteam.cumulus.client.gui.screen.MenuSelectionScreen");
+    }
+
     @SuppressWarnings({"unchecked", "rawtypes"})
     static void register(IEventBus modBus) {
         try {

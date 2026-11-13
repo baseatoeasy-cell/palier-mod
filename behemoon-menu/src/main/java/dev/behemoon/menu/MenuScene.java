@@ -363,6 +363,7 @@ final class MenuScene {
             g.pose().pushPose();
             g.pose().translate(c[0] + par * 2, c[1], 0);
             g.pose().scale(c[4], c[4], 1F);
+            RenderSystem.enableBlend();
             g.blit(CLOUDS, 0, 0, 0, 0F, 26F * (int) c[3], 64, 26, 64, 78);
             g.pose().popPose();
         }
@@ -417,6 +418,7 @@ final class MenuScene {
             g.pose().pushPose();
             g.pose().translate(x + par - 32 * scale, y - 13 * scale, 0);
             g.pose().scale(scale, scale, 1F);
+            RenderSystem.enableBlend();
             g.blit(CLOUDS, 0, 0, 0, 0F, 26F * (int) s[4], 64, 26, 64, 78);
             g.pose().popPose();
         }
@@ -434,6 +436,7 @@ final class MenuScene {
             g.pose().pushPose();
             g.pose().translate(x - 6, y - 19 * flick - 1, 0);
             g.pose().scale(1F, flick, 1F);
+            RenderSystem.enableBlend();
             g.blit(FIRE, 0, 0, 0, 12F * frame, 0F, 12, 20, 48, 20);
             g.pose().popPose();
         }
@@ -615,9 +618,9 @@ final class MenuScene {
     /** Soft coloured veils breathing on the two borders. */
     private void veils(GuiGraphics g, float t) {
         additive(true);
-        g.setColor(0.45F, 0.95F, 0.85F, 0.10F + 0.06F * Mth.sin(t * 0.8F));
+        g.setColor(0.45F, 0.95F, 0.85F, 0.06F + 0.03F * Mth.sin(t * 0.8F));
         blitF(g, VEIL, B1 - 40 + Mth.sin(t * 0.3F) * 8, 0, 80, PH, 64, 64);
-        g.setColor(1F, 0.35F, 0.45F, 0.10F + 0.06F * Mth.sin(t * 0.7F + 2));
+        g.setColor(1F, 0.35F, 0.45F, 0.06F + 0.03F * Mth.sin(t * 0.7F + 2));
         blitF(g, VEIL, B2 - 40 + Mth.sin(t * 0.27F + 1) * 8, 0, 80, PH, 64, 64);
         additive(false);
         g.setColor(1F, 1F, 1F, 1F);
@@ -650,6 +653,7 @@ final class MenuScene {
     }
 
     static void additive(boolean on) {
+        RenderSystem.enableBlend();
         if (on) {
             RenderSystem.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE);
         } else {
@@ -659,6 +663,8 @@ final class MenuScene {
 
     /** Whole texture stretched over a float rectangle (translate + scale, so movement stays smooth). */
     static void blitF(GuiGraphics g, ResourceLocation tex, float x, float y, float w, float h, int texW, int texH) {
+        // plain rectangles (fill) switch blending off when they are drawn: always switch it back on
+        RenderSystem.enableBlend();
         g.pose().pushPose();
         g.pose().translate(x, y, 0);
         g.pose().scale(w / texW, h / texH, 1F);

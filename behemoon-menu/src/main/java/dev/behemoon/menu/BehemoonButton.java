@@ -104,6 +104,7 @@ public class BehemoonButton extends Button {
             float gg = ((textColor >> 8) & 255) / 255F;
             float b = (textColor & 255) / 255F;
             g.setColor(r, gg, b, a);
+            RenderSystem.enableBlend();
             g.blit(ICONS, x + (w - 12) / 2, y + (h - 12) / 2, icon * 12, 0, 12, 12, 24, 12);
             g.setColor(1F, 1F, 1F, 1F);
         } else if (a > 0.03F) { // (an alpha of 0 would be drawn opaque by the font)

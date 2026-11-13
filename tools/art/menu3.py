@@ -627,16 +627,67 @@ def tri_logo():
 
 
 def tri_icon():
-    img = Image.new("RGBA", (16, 16), (12, 6, 20, 255))
+    """Menu List icon (16x16): a crescent moon whose light runs turquoise -> violet -> red, on a dark night disc."""
+    S = 16
+    img = Image.new("RGBA", (S, S), (0, 0, 0, 0))
     p = img.load()
-    for y in range(16):
-        for x in range(16):
-            d = math.hypot(x - 7.5, y - 7.5)
-            if d <= 6.6:
-                c = (90, 230, 200) if x < 6 else ((176, 110, 250) if x < 10 else (240, 70, 40))
-                if d > 5.6:
-                    c = mix(c, (255, 255, 255), 0.35)
-                p[x, y] = c + (255,)
+    c = 7.5
+    stars = {(3, 4), (12, 3), (11, 12)}
+    for y in range(S):
+        for x in range(S):
+            d = math.hypot(x - c, y - c)
+            if d > 7.6:
+                continue
+            col = (16, 8, 28)
+            if d > 6.7:
+                col = (58, 36, 84)  # rim of the disc
+            # crescent: inside a circle, outside a shifted one
+            d1 = math.hypot(x - 7.0, y - 7.5)
+            d2 = math.hypot(x - 10.4, y - 5.6)
+            if d1 <= 5.8 and d2 > 4.6:
+                f = (y + 0.5) / S  # top -> bottom
+                tone = (110, 255, 226) if f < 0.4 else ((214, 170, 255) if f < 0.66 else (255, 104, 70))
+                edge = d1 > 4.5
+                col = mix(tone, (255, 255, 255), 0.35) if not edge else tone
+            elif (x, y) in stars:
+                col = (236, 226, 255)
+            p[x, y] = col + (255,)
+    return img
+
+
+def dark_tile(seed, base, dark, vein, size=16):
+    """Background tile drawn without darkening by the game (lists): must be dark itself."""
+    rng = random.Random(seed)
+    img = Image.new("RGBA", (size, size))
+    p = img.load()
+    n = [PNoise(seed + i, size, c) for i, c in enumerate((8, 4))]
+    for y in range(size):
+        for x in range(size):
+            t = fbm(n, x, y)
+            p[x, y] = ramp([dark, base], t, x, y) + (255,)
+    x = rng.randrange(size)
+    for y in range(size):
+        if rng.random() < 0.7:
+            p[x % size, y] = vein + (255,)
+        x += rng.choice((-1, 0, 0, 1))
+    return img
+
+
+def regular_tile(seed=31, size=16):
+    """Options screens background (the game draws it at 25 %): calm violet stone, faint veins."""
+    rng = random.Random(seed)
+    img = Image.new("RGBA", (size, size))
+    p = img.load()
+    n = [PNoise(seed + i, size, c) for i, c in enumerate((8, 4))]
+    for y in range(size):
+        for x in range(size):
+            t = fbm(n, x, y)
+            p[x, y] = ramp([(92, 66, 116), (112, 82, 138)], t, x, y) + (255,)
+    x = rng.randrange(size)
+    for y in range(size):
+        if rng.random() < 0.6:
+            p[x % size, y] = (150, 104, 170, 255)
+        x += rng.choice((-1, 0, 0, 1))
     return img
 
 
@@ -659,6 +710,8 @@ def main():
     L["glow_white"] = white_glow()
     L["logo"] = tri_logo()
     L["icon"] = tri_icon()
+    L["bg_dark"] = dark_tile(37, (34, 22, 44), (24, 14, 32), (60, 30, 72))
+    L["bg_regular"] = regular_tile()
     for name, img in L.items():
         img.save(os.path.join(out, name + ".png"))
     xs = [x for x, _ in pond]
