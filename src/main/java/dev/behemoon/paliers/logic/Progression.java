@@ -254,7 +254,7 @@ public final class Progression {
     public static boolean readyForMenu(PlayerProgress p) {
         PaliersConfig cfg = PaliersConfig.get();
         int next = p.tier + 1;
-        if (next > Tier.MAX || cfg.isLocked(next) || next == cfg.endTier) {
+        if (next > Tier.MAX || cfg.isLocked(next) || next == cfg.endTier || Tier.isEvent(next)) {
             return false;
         }
         return conditionsMet(p, next, true);
@@ -359,6 +359,8 @@ public final class Progression {
             }
             // no menu here: the fanfare plays in full (the menu stays on the P key)
         }
+        // 1.5.0: a journey event remembered while below its tier (arrival, victory) applies now
+        AstralTiers.tryGrant(player);
     }
 
     /**
@@ -367,7 +369,7 @@ public final class Progression {
      */
     static void noticeConditions(ServerPlayer player, PlayerProgress p, int next) {
         PaliersConfig cfg = PaliersConfig.get();
-        if (next > Tier.MAX || cfg.isLocked(next)) {
+        if (next > Tier.MAX || cfg.isLocked(next) || Tier.isEvent(next)) {
             return;
         }
         List<Cond> conds = cfg.conditions(next);
@@ -405,6 +407,11 @@ public final class Progression {
         PaliersConfig cfg = PaliersConfig.get();
         if (next > Tier.MAX || cfg.isLocked(next)) {
             lines.add(Component.translatable("paliers.info.none"));
+            return lines;
+        }
+        if (Tier.isEvent(next)) {
+            lines.add(Component.translatable("paliers.info.next", Tier.name(next)));
+            lines.add(Component.translatable("paliers.event." + Tier.id(next)).withStyle(ChatFormatting.GRAY));
             return lines;
         }
         lines.add(Component.translatable("paliers.info.next", Tier.name(next)));

@@ -9,7 +9,10 @@ Mod Forge 1.20.1 (Forge 47) du modpack **Behemoon** : la difficulté par paliers
 | 2 | Expert | 16-20 | +15 % |
 | 3 | Maître | 21-30 | +30 % |
 | 4 | Légende | 31-40 | +80 % |
-| 5 | ??? | verrouillé | |
+| 5 | Ascendant | 31-40 (base d'essai) | +80 % |
+| 6 | Héros astral | 31-40 (base d'essai) | +80 % |
+
+**1.5.0 — paliers du voyage.** Ascendant (indice 5, id historique `mystere` conservé pour les sauvegardes et les progrès) se gagne à la première arrivée sur Béhémoon par la lumière d'un autel (progrès `behemothmoon:behemoon`), Héros astral (6) à la première victoire contre Khar'Zuul (progrès `behemothmoon:kharzuul_first_victory`, posé par Behemoth Moon quand le combat existera). Aucune condition à remplir, pas de bouton « Je suis prêt » : l'événement est mémorisé dans le journal du joueur et appliqué dès qu'il est au palier juste en dessous (aucun palier sauté, jamais deux fois). Behemoth Moon 2.16+ exige Légende pour le voyage. Tests : `/paliers set <joueur> 5` ou `6`. Les chiffres des deux paliers reprennent ceux de Légende en attendant un arbitrage.
 
 ## Ce que fait le mod
 

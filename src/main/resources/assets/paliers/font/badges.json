@@ -5,7 +5,9 @@
       "file": "paliers:font/badges.png",
       "height": 9,
       "ascent": 8,
-      "chars": [""]
+      "chars": [
+        "\ue100\ue101\ue102\ue103\ue104\ue105\ue106"
+      ]
     }
   ]
 }

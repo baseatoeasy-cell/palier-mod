@@ -57,7 +57,7 @@ public final class Menus {
             int boss = (int) Math.round(cfg.bossHealth[tier] * 100.0);
             List<MenuPacket.CondView> conds = new ArrayList<>();
             boolean locked = cfg.isLocked(tier);
-            if (!locked) {
+            if (!locked && !Tier.isEvent(tier)) {
                 for (Cond c : cfg.conditions(tier)) {
                     conds.add(Progression.view(p, c));
                 }

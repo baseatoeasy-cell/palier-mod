@@ -31,22 +31,23 @@ public final class PaliersConfig {
 
     // ------------------------------------------------------------------ values
 
-    public final String[] majruszStages = {"normal", "adventurer", "expert", "master", "legend", "legend"};
+    public final String[] majruszStages = {"normal", "adventurer", "expert", "master", "legend", "legend", "legend"};
 
-    public final int[][] bands = {{1, 5}, {6, 15}, {16, 20}, {21, 30}, {31, 40}, {31, 40}};
+    // 1.5.0: Ascendant and Astral Hero start with the Legend values (a test base, not decided)
+    public final int[][] bands = {{1, 5}, {6, 15}, {16, 20}, {21, 30}, {31, 40}, {31, 40}, {31, 40}};
     /** Bonus at the lowest and highest level of each tier's band: [tier][0 = min, 1 = max]. */
-    public final double[][] health = {{0, 0.10}, {0.125, 0.35}, {0.375, 0.475}, {0.50, 0.725}, {0.75, 0.975}, {0.75, 0.975}};
-    public final double[][] damage = {{0, 0.06}, {0.075, 0.21}, {0.225, 0.285}, {0.30, 0.435}, {0.45, 0.585}, {0.45, 0.585}};
-    public final double[][] resistance = {{0, 0}, {0, 0.05}, {0.05, 0.10}, {0.10, 0.20}, {0.20, 0.30}, {0.20, 0.30}};
+    public final double[][] health = {{0, 0.10}, {0.125, 0.35}, {0.375, 0.475}, {0.50, 0.725}, {0.75, 0.975}, {0.75, 0.975}, {0.75, 0.975}};
+    public final double[][] damage = {{0, 0.06}, {0.075, 0.21}, {0.225, 0.285}, {0.30, 0.435}, {0.45, 0.585}, {0.45, 0.585}, {0.45, 0.585}};
+    public final double[][] resistance = {{0, 0}, {0, 0.05}, {0.05, 0.10}, {0.10, 0.20}, {0.20, 0.30}, {0.20, 0.30}, {0.20, 0.30}};
     public double xpPerLevel = 0.03;
     public int playerRadius = 128;
     public PatternList extraEntities = PatternList.EMPTY;
     public PatternList excludedEntities = PatternList.EMPTY;
     public boolean ownedFollowOwner = true;
 
-    public final double[] bossHealth = {0, 0, 0.15, 0.30, 0.80, 0.80};
-    public final double[] bossDamage = {0, 0, 0.15, 0.30, 0.80, 0.80};
-    public final double[] bossResistance = {0, 0, 0.05, 0.10, 0.20, 0.20};
+    public final double[] bossHealth = {0, 0, 0.15, 0.30, 0.80, 0.80, 0.80};
+    public final double[] bossDamage = {0, 0, 0.15, 0.30, 0.80, 0.80, 0.80};
+    public final double[] bossResistance = {0, 0, 0.05, 0.10, 0.20, 0.20, 0.20};
     public double bossPerExtraPlayer = 0.25;
     public int bossRadius = 128;
     public boolean bossUseForgeTag = true;
@@ -62,7 +63,7 @@ public final class PaliersConfig {
     public boolean newDimensionMenu = true;
 
     public boolean jlfEnabled = true;
-    public final int[] jlfCap = {8, 16, 24, 32, 32, 32};
+    public final int[] jlfCap = {8, 16, 24, 32, 32, 32, 32};
     /** Checks / repairs Just Leveling's lock list at every server start. */
     public boolean jlfAutoFix = true;
     /** Most entries left in Just Leveling's lock list (its clients refuse more than 1024). */
@@ -100,6 +101,7 @@ public final class PaliersConfig {
             conditions.add(new ArrayList<>());
         }
         locked[Tier.MYSTERE] = true;
+        locked[Tier.HEROS_ASTRAL] = true;
     }
 
     // ------------------------------------------------------------------ access
@@ -388,7 +390,9 @@ public final class PaliersConfig {
     }
 
     public boolean isLocked(int tier) {
-        return tier > Tier.MAX || locked[Tier.clamp(tier)];
+        // 1.5.0: the astral tiers are always shown (their "locked" flag of older files is ignored); they are reached
+        // by an event of the journey only - see readyForMenu and AstralTiers
+        return tier > Tier.MAX || !Tier.isEvent(tier) && locked[Tier.clamp(tier)];
     }
 
     /** Is this item remembered when carried (used by an ITEMS condition)? */

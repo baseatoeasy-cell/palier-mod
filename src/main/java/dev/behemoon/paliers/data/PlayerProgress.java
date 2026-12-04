@@ -37,6 +37,9 @@ public final class PlayerProgress {
     public int lastFishStat = -1;
     /** Agreed to enter the End (Maitre door). */
     public boolean endConsent = false;
+    /** 1.5.0: arrived on Behemoon through the light of an altar (Ascendant), and first victory over Khar'Zuul (Astral Hero). */
+    public boolean arrivedBehemoon = false;
+    public boolean astralVictory = false;
     /** Game time of the last automatic "you are ready" menu. */
     public long lastReadyPrompt = Long.MIN_VALUE / 2;
     /** Tier for which the "you are ready" message was already sent. */
@@ -82,6 +85,8 @@ public final class PlayerProgress {
         tag.put("professions", strings(professions));
         tag.putInt("lastFishStat", lastFishStat);
         tag.putBoolean("endConsent", endConsent);
+        tag.putBoolean("arrivedBehemoon", arrivedBehemoon);
+        tag.putBoolean("astralVictory", astralVictory);
         tag.putLong("lastReadyPrompt", lastReadyPrompt);
         tag.putInt("readyNotified", readyNotified);
         return tag;
@@ -110,6 +115,8 @@ public final class PlayerProgress {
         readStrings(tag, "professions", p.professions);
         p.lastFishStat = tag.contains("lastFishStat") ? tag.getInt("lastFishStat") : -1;
         p.endConsent = tag.getBoolean("endConsent");
+        p.arrivedBehemoon = tag.getBoolean("arrivedBehemoon");
+        p.astralVictory = tag.getBoolean("astralVictory");
         if (tag.contains("lastReadyPrompt")) {
             p.lastReadyPrompt = tag.getLong("lastReadyPrompt");
         }

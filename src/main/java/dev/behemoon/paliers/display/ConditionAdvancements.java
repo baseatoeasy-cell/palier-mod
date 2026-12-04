@@ -41,7 +41,7 @@ public final class ConditionAdvancements {
                 }
             }
         }
-        if (next <= Tier.MAX && !cfg.isLocked(next)) {
+        if (next <= Tier.MAX && !cfg.isLocked(next) && !Tier.isEvent(next)) {
             for (Cond c : cfg.conditions(next)) {
                 if (Progression.view(p, c).done()) {
                     award(player, c.id);

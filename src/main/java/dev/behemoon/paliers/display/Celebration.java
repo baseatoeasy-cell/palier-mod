@@ -27,7 +27,8 @@ public final class Celebration {
             case Tier.EXPERT -> expert(player);
             case Tier.MAITRE -> master(player);
             case Tier.LEGENDE -> legend(player);
-            case Tier.MYSTERE -> mystery(player);
+            case Tier.ASCENDANT -> ascendant(player);
+            case Tier.HEROS_ASTRAL -> astralHero(player);
             default -> {
             }
         }
@@ -105,13 +106,38 @@ public final class Celebration {
         sound(p, SoundEvents.TOTEM_USE, 46, 0.7F, 0.7F);
     }
 
-    /** Silence and dread (the hidden tier). */
-    private static void mystery(ServerPlayer p) {
-        sound(p, SoundEvents.WARDEN_HEARTBEAT, 0, 1.0F, 0.8F);
-        sound(p, SoundEvents.WARDEN_HEARTBEAT, 16, 1.0F, 0.8F);
-        sound(p, SoundEvents.SCULK_SHRIEKER_SHRIEK, 32, 0.8F, 0.6F);
-        spiral(p, dust(0x6A6A6A, 1.6F), ParticleTypes.SCULK_SOUL, 40, 1.3, 3.0, 2);
-        Scheduler.later(40, () -> ring(p, ParticleTypes.SCULK_SOUL, 0.2, 2.5, 60, 0.05));
+    /** 1.5.0 - Ascendant: the passage to Behemoon, violet and turquoise light rising. */
+    private static void ascendant(ServerPlayer p) {
+        DustParticleOptions violet = dust(Tier.COLORS[Tier.ASCENDANT], 1.6F);
+        DustParticleOptions turquoise = dust(0x5FE8D6, 1.4F);
+        sound(p, SoundEvents.BEACON_ACTIVATE, 0, 0.8F, 1.2F);
+        sound(p, SoundEvents.AMETHYST_BLOCK_RESONATE, 10, 1.0F, 0.9F);
+        spiral(p, violet, ParticleTypes.END_ROD, 40, 1.3, 3.4, 3);
+        Scheduler.later(40, () -> {
+            ring(p, turquoise, 0.2, 1.6, 60, 0.0);
+            ring(p, violet, 0.2, 2.8, 70, 0.02);
+            for (double y = 0; y < 5; y += 0.5) {
+                particles(p, turquoise, 0, y, 0, 0.15, 0.1, 0.15, 0.0, 3);
+            }
+        });
+        sound(p, SoundEvents.AMETHYST_BLOCK_CHIME, 42, 1.0F, 1.4F);
+        sound(p, SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, 44, 0.8F, 1.0F);
+    }
+
+    /** 1.5.0 - Astral Hero: victory and peace, gold and turquoise. */
+    private static void astralHero(ServerPlayer p) {
+        DustParticleOptions gold = dust(Tier.COLORS[Tier.HEROS_ASTRAL], 1.8F);
+        DustParticleOptions turquoise = dust(0x5FE8D6, 1.4F);
+        sound(p, SoundEvents.TOTEM_USE, 0, 0.6F, 1.1F);
+        spiral(p, gold, ParticleTypes.END_ROD, 44, 1.4, 3.6, 4);
+        Scheduler.later(44, () -> {
+            particles(p, ParticleTypes.FLASH, 0, 1.2, 0, 0, 0, 0, 0, 1);
+            ring(p, gold, 0.2, 1.5, 70, 0.0);
+            ring(p, turquoise, 0.2, 2.6, 70, 0.03);
+            ring(p, gold, 0.2, 3.6, 90, 0.0);
+        });
+        sound(p, SoundEvents.BEACON_POWER_SELECT, 44, 1.0F, 1.3F);
+        sound(p, SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, 46, 1.0F, 0.9F);
     }
 
     // ------------------------------------------------------------------ helpers

@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "item": "minecraft:sculk_shrieker"
+      "item": "minecraft:amethyst_cluster"
     },
     "title": {
       "translate": "paliers.adv.mystere.title"
@@ -12,7 +12,7 @@
     "frame": "challenge",
     "show_toast": false,
     "announce_to_chat": false,
-    "hidden": true
+    "hidden": false
   },
   "criteria": {
     "reached": {

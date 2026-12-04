@@ -14,7 +14,8 @@ tiers = {
  "expert": ("Expert", "Expert"),
  "maitre": ("Maître", "Master"),
  "legende": ("Légende", "Legend"),
- "mystere": ("???", "???"),
+ "mystere": ("Ascendant", "Ascendant"),
+ "heros_astral": ("Héros astral", "Astral Hero"),
 }
 for k,(f,e) in tiers.items():
     add("paliers.tier."+k, f, e)
@@ -92,11 +93,23 @@ add("paliers.change.maitre",
     "Le palier se gagne dans l'End : quand toutes les autres conditions sont remplies, l'End s'ouvre. Entre, et tue l'Ender Dragon. Majrusz passe au stade Maître.",
     "This tier is won in the End: once every other condition is met, the End opens. Go in, and kill the Ender Dragon. Majrusz moves to the Master stage.")
 add("paliers.change.legende",
-    "Le sommet. Atteindre Légende, c'est finir Behemoon... et lever le voile sur un dernier palier.",
-    "The summit. Reaching Legend means finishing Behemoon... and lifting the veil on one last tier.")
+    "Le sommet de ton monde. Atteindre Légende, c'est avoir tout affronté ici-bas... et pouvoir enfin rejoindre Béhémoon.",
+    "The summit of your world. Reaching Legend means having faced everything down here... and being able to join Behemoon at last.")
 add("paliers.change.mystere",
-    "Un palier caché attend ceux qui ont tout vu. Il se révélera plus tard, au-delà de la Lune Béhémoth.",
-    "A hidden tier awaits those who have seen everything. It will reveal itself later, beyond the Behemoth Moon.")
+    "Le passage vers Béhémoon. Ce palier ne se remplit pas : il se gagne en posant le pied sur la lune, porté par la lumière d'un autel sélénien.",
+    "The passage to Behemoon. This tier has no conditions to fill: it is earned by setting foot on the moon, carried by the light of a Selenian altar.")
+add("paliers.change.heros_astral",
+    "Le dernier palier. Il attend celui ou celle qui aura changé le cours de la guerre, là-haut.",
+    "The last tier. It awaits the one who will have changed the course of the war, up there.")
+add("paliers.event.mystere",
+    "Pour devenir Ascendant : rejoindre Béhémoon par la lumière d'un autel sélénien (il faut être Légende).",
+    "To become Ascendant: reach Behemoon through the light of a Selenian altar (you must be a Legend).")
+add("paliers.event.heros_astral",
+    "Pour devenir Héros astral : un exploit t'attend sur Béhémoon. Son histoire reste à écrire.",
+    "To become an Astral Hero: a feat awaits you on Behemoon. Its story is yet to be written.")
+add("paliers.event.done",
+    "Palier atteint par ton voyage.",
+    "Tier reached by your journey.")
 
 # conditions
 conds = {
@@ -203,7 +216,8 @@ for tid, fr_t, fr_d, en_t, en_d in [
     ("expert", "Expert", "Atteindre le palier Expert.", "Expert", "Reach the Expert tier."),
     ("maitre", "Maître", "Atteindre le palier Maître.", "Master", "Reach the Master tier."),
     ("legende", "Légende", "Atteindre le palier Légende.", "Legend", "Reach the Legend tier."),
-    ("mystere", "???", "...", "???", "..."),
+    ("mystere", "Ascendant", "Rejoindre Béhémoon par la lumière d'un autel.", "Ascendant", "Reach Behemoon through the light of an altar."),
+    ("heros_astral", "Héros astral", "Changer le cours de la guerre sur Béhémoon.", "Astral Hero", "Change the course of the war on Behemoon."),
 ]:
     add("paliers.adv.%s.title" % tid, fr_t, en_t)
     add("paliers.adv.%s.desc" % tid, fr_d, en_d)
@@ -213,7 +227,7 @@ add("paliers.help.title", "Tout savoir sur les paliers", "Everything about the t
 add("paliers.help.back", "Retour", "Back")
 help_fr = [
  ("Les paliers",
-  "Chaque joueur a son propre palier : Débutant, Aventurier, Expert, Maître, Légende... et un dernier, caché.\n"
+  "Chaque joueur a son propre palier : Débutant, Aventurier, Expert, Maître, Légende, puis les deux paliers du voyage : Ascendant et Héros astral.\n"
   "• Chaque palier a ses conditions. Elles se remplissent dans l'ordre que tu veux, et tout ce que tu fais depuis le premier jour compte déjà.\n"
   "• Quand tout est rempli, le bouton « Je suis prêt » apparaît. Pas de retour en arrière : prends ton temps.\n"
   "• Plus ton palier est haut, plus le monde est dangereux... et plus il rapporte (expérience, butin, compétences).\n"
@@ -260,7 +274,7 @@ help_fr = [
 ]
 help_en = [
  ("The tiers",
-  "Every player has their own tier: Beginner, Adventurer, Expert, Master, Legend... and a last, hidden one.\n"
+  "Every player has their own tier: Beginner, Adventurer, Expert, Master, Legend, then the two tiers of the journey: Ascendant and Astral Hero.\n"
   "• Each tier has its conditions. Meet them in any order: everything you did since day one already counts.\n"
   "• When everything is met, the \"I am ready\" button appears. There is no going back: take your time.\n"
   "• The higher your tier, the more dangerous the world... and the more it pays (experience, loot, skills).\n"

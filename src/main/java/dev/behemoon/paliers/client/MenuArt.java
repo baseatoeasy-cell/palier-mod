@@ -38,10 +38,10 @@ final class MenuArt {
     }
 
     /** Accent color of each tier (titles, highlights). */
-    static final int[] ACCENT = {0xFF9BE07A, 0xFFF0C060, 0xFFC8A0F0, 0xFFFF6060, 0xFFFF4A80, 0xFFB070FF};
+    static final int[] ACCENT = {0xFF9BE07A, 0xFFF0C060, 0xFFC8A0F0, 0xFFFF6060, 0xFFFF4A80, 0xFFB48CFF, 0xFFF5C85A};
     /** Tint of the translucent boxes over the art. */
-    static final int[] BOX = {0xB0141A10, 0xB01C140C, 0xB0140F1C, 0xB80C0A16, 0xC00C0408, 0xC8060309};
-    static final int[] BORDER = {0xFF6B8A4A, 0xFFB7862F, 0xFF7E68A8, 0xFF8A2A2A, 0xFF7A1840, 0xFF5A2A8A};
+    static final int[] BOX = {0xB0141A10, 0xB01C140C, 0xB0140F1C, 0xB80C0A16, 0xC00C0408, 0xC8080614, 0xC80C0812};
+    static final int[] BORDER = {0xFF6B8A4A, 0xFFB7862F, 0xFF7E68A8, 0xFF8A2A2A, 0xFF7A1840, 0xFF6A3AAA, 0xFFB08A30};
     static final int TEXT = 0xFFF0EEEA;
     static final int DIM = 0xFFB4B0B8;
     static final int DONE = 0xFF7CDB6A;

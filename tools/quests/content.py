@@ -716,17 +716,17 @@ G2 = [
     {
         "key": "g2_mystere", "x": 6.25, "y": -3, "shape": "hexagon", "size": 1.6, "color": VIOLET, "shot": "menu_mystere",
         "icon": "tex:tier_mystere",
-        "title": T("???", "???"),
+        "title": T("Ascendant", "Ascendant"),
         "desc": D([
-            "Après Légende, un dernier palier attend, verrouillé.",
+            "Après Légende vient §dAscendant§r. Il n'a pas de conditions : il se gagne en posant le pied sur Béhémoon, porté par la lumière d'un autel sélénien.",
             "",
-            "On raconte qu'il ne s'ouvre que là-haut… sur la Lune elle-même.",
+            "Au-delà, un dernier palier attend : §6Héros astral§r. Son histoire reste à écrire, là-haut.",
         ], [
-            "After Legend, one last tier waits, locked.",
+            "After Legend comes §dAscendant§r. It has no conditions: it is earned by setting foot on Behemoon, carried by the light of a Selenian altar.",
             "",
-            "They say it only opens up there… on the Moon itself.",
+            "Beyond it, one last tier waits: §6Astral Hero§r. Its story is yet to be written, up there.",
         ]),
-        "tasks": [check(T("Intrigant…", "Intriguing…"))],
+        "tasks": [check(T("Compris", "Got it"))],
         "rewards": [xp(10)],
     },
 ]
