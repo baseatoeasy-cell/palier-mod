@@ -34,20 +34,20 @@ public final class PaliersConfig {
     public final String[] majruszStages = {"normal", "adventurer", "expert", "master", "legend", "legend", "legend"};
 
     // 1.5.0: Ascendant and Astral Hero start with the Legend values (a test base, not decided)
-    public final int[][] bands = {{1, 5}, {6, 15}, {16, 20}, {21, 30}, {31, 40}, {31, 40}, {31, 40}};
+    public final int[][] bands = {{1, 5}, {6, 15}, {16, 20}, {21, 30}, {31, 40}, {41, 50}, {51, 70}};
     /** Bonus at the lowest and highest level of each tier's band: [tier][0 = min, 1 = max]. */
-    public final double[][] health = {{0, 0.10}, {0.125, 0.35}, {0.375, 0.475}, {0.50, 0.725}, {0.75, 0.975}, {0.75, 0.975}, {0.75, 0.975}};
-    public final double[][] damage = {{0, 0.06}, {0.075, 0.21}, {0.225, 0.285}, {0.30, 0.435}, {0.45, 0.585}, {0.45, 0.585}, {0.45, 0.585}};
-    public final double[][] resistance = {{0, 0}, {0, 0.05}, {0.05, 0.10}, {0.10, 0.20}, {0.20, 0.30}, {0.20, 0.30}, {0.20, 0.30}};
+    public final double[][] health = {{0, 0.10}, {0.125, 0.35}, {0.375, 0.475}, {0.50, 0.725}, {0.75, 0.975}, {1.00, 1.225}, {1.25, 1.725}};
+    public final double[][] damage = {{0, 0.06}, {0.075, 0.21}, {0.225, 0.285}, {0.30, 0.435}, {0.45, 0.585}, {0.60, 0.735}, {0.75, 1.035}};
+    public final double[][] resistance = {{0, 0}, {0, 0.05}, {0.05, 0.10}, {0.10, 0.20}, {0.20, 0.30}, {0.30, 0.40}, {0.40, 0.55}};
     public double xpPerLevel = 0.03;
     public int playerRadius = 128;
     public PatternList extraEntities = PatternList.EMPTY;
     public PatternList excludedEntities = PatternList.EMPTY;
     public boolean ownedFollowOwner = true;
 
-    public final double[] bossHealth = {0, 0, 0.15, 0.30, 0.80, 0.80, 0.80};
-    public final double[] bossDamage = {0, 0, 0.15, 0.30, 0.80, 0.80, 0.80};
-    public final double[] bossResistance = {0, 0, 0.05, 0.10, 0.20, 0.20, 0.20};
+    public final double[] bossHealth = {0, 0, 0.15, 0.30, 0.80, 1.10, 1.50};
+    public final double[] bossDamage = {0, 0, 0.15, 0.30, 0.80, 1.10, 1.50};
+    public final double[] bossResistance = {0, 0, 0.05, 0.10, 0.20, 0.25, 0.30};
     public double bossPerExtraPlayer = 0.25;
     public int bossRadius = 128;
     public boolean bossUseForgeTag = true;
@@ -222,7 +222,7 @@ public final class PaliersConfig {
         JsonObject levels = obj(json, "levels");
         JsonArray bandArr = Cond.array(levels, "bands");
         if (bandArr != null) {
-            for (int i = 0; i < Math.min(bandArr.size(), bands.length); i++) {
+            for (int i = 0; i < upTo(bandArr, bands.length); i++) {
                 JsonArray b = bandArr.get(i).getAsJsonArray();
                 int min = Math.max(1, b.get(0).getAsInt());
                 int max = Math.max(min, b.get(1).getAsInt());
@@ -231,7 +231,7 @@ public final class PaliersConfig {
         }
         JsonArray stats = Cond.array(levels, "stats");
         if (stats != null) {
-            for (int i = 0; i < Math.min(stats.size(), health.length); i++) {
+            for (int i = 0; i < upTo(stats, health.length); i++) {
                 JsonObject st = stats.get(i).getAsJsonObject();
                 readRange(Cond.array(st, "health"), health[i]);
                 readRange(Cond.array(st, "damage"), damage[i]);
@@ -346,9 +346,18 @@ public final class PaliersConfig {
         if (arr == null) {
             return;
         }
-        for (int i = 0; i < Math.min(arr.size(), into.length); i++) {
+        for (int i = 0; i < upTo(arr, into.length); i++) {
             into[i] = arr.get(i).getAsDouble();
         }
+    }
+
+    /**
+     * 1.5.1: a file written for six tiers (1.4.4 / 1.5.0) gave tier 5 the Legend values: its per-tier lists are read
+     * for the five first tiers only, and the two astral tiers keep their own values (41-50, 51-70, stronger).
+     */
+    private static int upTo(JsonArray arr, int length) {
+        int n = Math.min(arr.size(), length);
+        return arr.size() < Tier.COUNT ? Math.min(n, Tier.ASCENDANT) : n;
     }
 
     // ------------------------------------------------------------------ helpers

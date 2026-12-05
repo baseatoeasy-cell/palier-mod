@@ -13,93 +13,55 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 /**
- * 1.5.0 - the two astral tiers, given by the journey itself, per player, once:
+ * 1.5.1 - the two astral tiers, given by the journey itself, per player, at the moment it happens:
  * <ul>
- *     <li><b>Ascendant</b> (5, id "mystere" kept): the first real arrival on Behemoon, through the light of an altar.
- *     Behemoth Moon grants the advancement {@code behemothmoon:behemoon} at that moment (not for a teleport command).</li>
- *     <li><b>Astral Hero</b> (6): the first narrative victory over Khar'Zuul - the advancement
- *     {@code behemothmoon:kharzuul_first_victory}, which Behemoth Moon will grant when that fight exists.</li>
+ *     <li><b>Ascendant</b> (5, id "mystere" kept): a Legend who has truly set foot on Behemoon - landed by the light of
+ *     an altar, the title gone, walked off the altar onto the ground. Behemoth Moon 2.18+ calls {@link #firstSteps}.</li>
+ *     <li><b>Astral Hero</b> (6): the first narrative victory over Khar'Zuul, for an Ascendant - the advancement
+ *     {@code behemothmoon:kharzuul_first_victory} (or {@link #astralVictory}), when that fight exists.</li>
  * </ul>
- * Each event is remembered in the player's journal (arrivedBehemoon / astralVictory) and applies as soon as the
- * player stands on the tier just below: no tier is skipped, nothing is given twice, a revenge fight gives nothing
- * more. Old worlds: the advancements already earned are read again at login. Tests: /paliers set &lt;player&gt; 5|6.
+ * Nothing is given later or by memory (a /paliers set or a login never promotes); no tier is skipped, nothing is given
+ * twice, a revenge fight gives nothing more. Tests: /paliers set &lt;player&gt; 4, then the altar; or /paliers set 5|6.
  */
 @Mod.EventBusSubscriber(modid = Paliers.MODID)
 public final class AstralTiers {
 
-    public static final ResourceLocation ARRIVAL = new ResourceLocation("behemothmoon", "behemoon");
     public static final ResourceLocation VICTORY = new ResourceLocation("behemothmoon", "kharzuul_first_victory");
-
-    /** setTier calls tryGrant, which may call setTier: one level of re-entry is enough. */
-    private static boolean granting;
 
     private AstralTiers() {
     }
 
+    /** Behemoth Moon: this player stands on Behemoon, off the altar. */
+    public static void firstSteps(ServerPlayer player) {
+        PlayerProgress p = Progression.progress(player);
+        p.arrivedBehemoon = true;
+        Progression.data(player.server).setDirty();
+        if (p.tier == Tier.LEGENDE) {
+            Paliers.LOGGER.info("[Paliers] {} set foot on Behemoon: Ascendant", player.getGameProfile().getName());
+            Progression.setTier(player, Tier.ASCENDANT, true);
+        }
+    }
+
+    /** The first victory over Khar'Zuul. */
+    public static void astralVictory(ServerPlayer player) {
+        PlayerProgress p = Progression.progress(player);
+        p.astralVictory = true;
+        Progression.data(player.server).setDirty();
+        if (p.tier == Tier.ASCENDANT) {
+            Paliers.LOGGER.info("[Paliers] {} defeated Khar'Zuul: Astral Hero", player.getGameProfile().getName());
+            Progression.setTier(player, Tier.HEROS_ASTRAL, true);
+        }
+    }
+
     @SubscribeEvent
     public static void onAdvancement(AdvancementEvent.AdvancementEarnEvent event) {
-        if (event.getEntity() instanceof ServerPlayer player && !(player instanceof FakePlayer)) {
-            ResourceLocation id = event.getAdvancement().getId();
-            if (id.equals(ARRIVAL) || id.equals(VICTORY)) {
-                remember(player);
-                tryGrant(player);
-            }
+        if (event.getEntity() instanceof ServerPlayer player && !(player instanceof FakePlayer)
+                && event.getAdvancement().getId().equals(VICTORY)) {
+            astralVictory(player);
         }
     }
 
-    @SubscribeEvent
-    public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
-        if (event.getEntity() instanceof ServerPlayer player && !(player instanceof FakePlayer)) {
-            remember(player);
-            tryGrant(player);
-        }
-    }
-
-    /** Reads the two advancements into the journal (a world from before 1.5.0 keeps its arrival). */
-    private static void remember(ServerPlayer player) {
-        PlayerProgress p = Progression.progress(player);
-        boolean changed = false;
-        if (!p.arrivedBehemoon && done(player, ARRIVAL)) {
-            p.arrivedBehemoon = true;
-            changed = true;
-        }
-        if (!p.astralVictory && done(player, VICTORY)) {
-            p.astralVictory = true;
-            changed = true;
-        }
-        if (changed) {
-            Progression.data(player.server).setDirty();
-        }
-    }
-
-    private static boolean done(ServerPlayer player, ResourceLocation id) {
-        Advancement adv = player.server.getAdvancements().getAdvancement(id);
-        return adv != null && player.getAdvancements().getOrStartProgress(adv).isDone();
-    }
-
-    /** Gives the astral tier the player has earned, if they stand right below it. */
+    /** Kept for older callers: does nothing now (the tiers come only at the moment of the event). */
     public static void tryGrant(ServerPlayer player) {
-        if (granting || player instanceof FakePlayer) {
-            return;
-        }
-        PlayerProgress p = Progression.progress(player);
-        int target = -1;
-        if (p.tier == Tier.LEGENDE && p.arrivedBehemoon) {
-            target = Tier.ASCENDANT;
-        } else if (p.tier == Tier.ASCENDANT && p.astralVictory) {
-            target = Tier.HEROS_ASTRAL;
-        }
-        if (target < 0) {
-            return;
-        }
-        granting = true;
-        try {
-            Paliers.LOGGER.info("[Paliers] {} reaches the astral tier {}", player.getGameProfile().getName(), Tier.id(target));
-            Progression.setTier(player, target, true);
-        } finally {
-            granting = false;
-        }
-        // an Ascendant who already won (old world, or both events at once) climbs once more
-        tryGrant(player);
     }
 }

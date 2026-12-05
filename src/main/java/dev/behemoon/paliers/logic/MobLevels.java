@@ -1,6 +1,7 @@
 package dev.behemoon.paliers.logic;
 
 import dev.behemoon.paliers.Paliers;
+import dev.behemoon.paliers.Tier;
 import dev.behemoon.paliers.compat.Behemoth;
 import dev.behemoon.paliers.compat.Reflect;
 import dev.behemoon.paliers.config.PaliersConfig;
@@ -95,7 +96,7 @@ public final class MobLevels {
                     UUID owner = Reflect.owner(mob);
                     if (owner != null) {
                         int ownerTier = Progression.tierOf(level.getServer(), owner);
-                        if (ownerTier >= 0 && ownerTier != data.getInt(TAG_TIER)) {
+                        if (ownerTier >= 0 && effectiveTier(level, ownerTier) != data.getInt(TAG_TIER)) {
                             assign(mob, ownerTier, false);
                         }
                     }
@@ -109,7 +110,9 @@ public final class MobLevels {
             }
             UUID owner = cfg.ownedFollowOwner ? Reflect.owner(mob) : null;
             int ownerTier = owner == null ? -1 : Progression.tierOf(level.getServer(), owner);
-            boolean eligible = ownerTier >= 0 || isHostile(mob) || cfg.extraEntities.matches(id);
+            // 1.5.1: every creature of Behemoth Moon, and every mob on Behemoon, gets a level too (not only the hostile ones)
+            boolean eligible = ownerTier >= 0 || isHostile(mob) || cfg.extraEntities.matches(id)
+                    || id.startsWith("behemothmoon:") || onBehemoon(level);
             if (!eligible) {
                 return; // not marked: a wild animal tamed later gets its level then
             }
@@ -154,8 +157,21 @@ public final class MobLevels {
         return nearest instanceof ServerPlayer sp ? Progression.tier(sp) : -1;
     }
 
+    public static boolean onBehemoon(net.minecraft.world.level.Level level) {
+        return level.dimension().location().toString().equals("behemothmoon:behemoon");
+    }
+
+    /**
+     * 1.5.1: the levels of the two astral tiers (41-50, 51-70) are only for what lives on Behemoon; anywhere else an
+     * Ascendant or an Astral Hero meets the Legend band.
+     */
+    static int effectiveTier(net.minecraft.world.level.Level level, int tier) {
+        return tier >= Tier.ASCENDANT && !onBehemoon(level) ? Tier.LEGENDE : tier;
+    }
+
     /** Draws a level in the tier's band and applies it. */
     static void assign(Mob mob, int tier, boolean fresh) {
+        tier = effectiveTier(mob.level(), tier);
         PaliersConfig cfg = PaliersConfig.get();
         int[] band = cfg.band(tier);
         int level = band[0] + mob.getRandom().nextInt(band[1] - band[0] + 1);
@@ -192,6 +208,7 @@ public final class MobLevels {
             highest = nearest;
             players = 1;
         }
+        highest = effectiveTier(level, highest);
         double health = cfg.bossHealth[highest] + cfg.bossPerExtraPlayer * (players - 1);
         double damage = cfg.bossDamage[highest];
         setModifier(mob, Attributes.MAX_HEALTH, BOSS_HEALTH_ID, health);
@@ -257,7 +274,7 @@ public final class MobLevels {
                 continue;
             }
             CompoundTag data = mob.getPersistentData();
-            if (data.getInt(TAG_LEVEL) <= 0 || data.getInt(TAG_TIER) != tier) {
+            if (data.getInt(TAG_LEVEL) <= 0 || data.getInt(TAG_TIER) != effectiveTier(mob.level(), tier)) {
                 assign(mob, tier, false);
             }
         }
@@ -275,7 +292,7 @@ public final class MobLevels {
         for (ServerLevel level : server.getAllLevels()) {
             for (Entity entity : level.getAllEntities()) {
                 if (entity instanceof Mob mob && owner.equals(Reflect.owner(mob))
-                        && mob.getPersistentData().getInt(TAG_TIER) != tier && !isBoss(mob, Ids.of(mob))) {
+                        && mob.getPersistentData().getInt(TAG_TIER) != effectiveTier(mob.level(), tier) && !isBoss(mob, Ids.of(mob))) {
                     assign(mob, tier, false);
                 }
             }

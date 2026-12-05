@@ -359,8 +359,6 @@ public final class Progression {
             }
             // no menu here: the fanfare plays in full (the menu stays on the P key)
         }
-        // 1.5.0: a journey event remembered while below its tier (arrival, victory) applies now
-        AstralTiers.tryGrant(player);
     }
 
     /**
