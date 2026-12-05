@@ -99,6 +99,15 @@ public final class MobLevels {
                         if (ownerTier >= 0 && effectiveTier(level, ownerTier) != data.getInt(TAG_TIER)) {
                             assign(mob, ownerTier, false);
                         }
+                        return;
+                    }
+                }
+                // 1.5.2: a wild creature of Behemoon levelled below the astral bands (an older version, or a player
+                // still Légende when it appeared) or below the nearest player's tier is re-rolled when it loads
+                if (onBehemoon(level) && Reflect.owner(mob) == null) {
+                    int want = effectiveTier(level, Math.max(nearestTier(level, mob), Tier.ASCENDANT));
+                    if (data.getInt(TAG_TIER) < want) {
+                        assign(mob, want, false);
                     }
                 }
                 return;
@@ -117,6 +126,9 @@ public final class MobLevels {
                 return; // not marked: a wild animal tamed later gets its level then
             }
             int tier = ownerTier >= 0 ? ownerTier : nearestTier(level, mob);
+            if (tier < 0 && onBehemoon(level)) {
+                tier = Tier.ASCENDANT; // generated with no one around: Behemoon's own band
+            }
             if (tier < 0) {
                 return; // no player in this dimension: decided when it loads again near someone
             }
@@ -166,7 +178,11 @@ public final class MobLevels {
      * Ascendant or an Astral Hero meets the Legend band.
      */
     static int effectiveTier(net.minecraft.world.level.Level level, int tier) {
-        return tier >= Tier.ASCENDANT && !onBehemoon(level) ? Tier.LEGENDE : tier;
+        if (onBehemoon(level)) {
+            // 1.5.2: on Behemoon everything is at least Ascendant (41-50), Héros astral near a Héros astral (51-70)
+            return Math.max(tier, Tier.ASCENDANT);
+        }
+        return tier >= Tier.ASCENDANT ? Tier.LEGENDE : tier;
     }
 
     /** Draws a level in the tier's band and applies it. */
