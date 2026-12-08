@@ -29,6 +29,7 @@ add("paliers.msg.ready", "Tu peux passer au palier %s ! Ouvre le menu des palier
     "You can move up to the %s tier! Open the tier menu (%s) when you feel ready.")
 add("paliers.msg.door_open", "L'End s'ouvre à toi. Entre dans un portail de l'End pour tenter de devenir %s.",
     "The End opens to you. Step into an End portal to try to become %s.")
+add("paliers.advancement.legendary", "%s a accompli l'exploit légendaire %s", "%s has achieved the legendary feat %s")
 add("paliers.msg.promoted_all", "%s a atteint le palier %s !", "%s reached the %s tier!")
 add("paliers.msg.promoted_subtitle", "Nouveau palier atteint • touche P", "New tier reached • P key")
 add("paliers.msg.end_consent", "C'est décidé. Passe le portail : quand l'Ender Dragon tombera, tu deviendras Maître.",

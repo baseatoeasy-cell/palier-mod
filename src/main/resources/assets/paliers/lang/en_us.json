@@ -12,6 +12,7 @@
   "paliers.msg.welcome": "Welcome to Behemoon! You start at the Beginner tier. Press %s to open the tier menu.",
   "paliers.msg.ready": "You can move up to the %s tier! Open the tier menu (%s) when you feel ready.",
   "paliers.msg.door_open": "The End opens to you. Step into an End portal to try to become %s.",
+  "paliers.advancement.legendary": "%s has achieved the legendary feat %s",
   "paliers.msg.promoted_all": "%s reached the %s tier!",
   "paliers.msg.promoted_subtitle": "New tier reached • P key",
   "paliers.msg.end_consent": "It is decided. Go through the portal: when the Ender Dragon falls, you will become a Master.",

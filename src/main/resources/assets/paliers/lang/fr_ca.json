@@ -12,6 +12,7 @@
   "paliers.msg.welcome": "Bienvenue dans Behemoon ! Tu commences au palier Débutant. Appuie sur %s pour ouvrir le menu des paliers.",
   "paliers.msg.ready": "Tu peux passer au palier %s ! Ouvre le menu des paliers (%s) quand tu te sens prêt.",
   "paliers.msg.door_open": "L'End s'ouvre à toi. Entre dans un portail de l'End pour tenter de devenir %s.",
+  "paliers.advancement.legendary": "%s a accompli l'exploit légendaire %s",
   "paliers.msg.promoted_all": "%s a atteint le palier %s !",
   "paliers.msg.promoted_subtitle": "Nouveau palier atteint • touche P",
   "paliers.msg.end_consent": "C'est décidé. Passe le portail : quand l'Ender Dragon tombera, tu deviendras Maître.",

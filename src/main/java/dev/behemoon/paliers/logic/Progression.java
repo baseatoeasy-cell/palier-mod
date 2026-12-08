@@ -347,8 +347,7 @@ public final class Progression {
         p.noticedTier = -1;
         if (announce && p.tier > old) {
             Component name = Tier.name(p.tier);
-            player.server.getPlayerList().broadcastSystemMessage(
-                    Component.translatable("paliers.msg.promoted_all", player.getDisplayName(), name), false);
+            // 1.5.3: the chat line comes from the tier's advancement (display/TierAnnounce)
             player.connection.send(new ClientboundSetTitlesAnimationPacket(10, 70, 20));
             player.connection.send(new ClientboundSetTitleTextPacket(name.copy().withStyle(ChatFormatting.BOLD)));
             player.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatable("paliers.msg.promoted_subtitle")));
