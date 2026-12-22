@@ -78,7 +78,7 @@ public final class PaliersGameTests {
     @GameTest(template = "platform")
     public static void everyConditionReadsAndCloses(GameTestHelper h) {
         List<Cond> all = PaliersConfig.get().writtenConditions();
-        h.assertTrue(all.size() == 119, "expected 119 conditions, got " + all.size());
+        h.assertTrue(all.size() == 122, "expected 122 conditions, got " + all.size());
         for (Cond c : all) {
             PlayerProgress p = new PlayerProgress();
             h.assertTrue(!Progression.isDone(p, c), c.id + " is met from the start");
@@ -103,6 +103,16 @@ public final class PaliersGameTests {
         h.assertTrue(!Progression.isDone(p, c), "one kind is not enough");
         p.addDistinct(c.id, "minecraft:pig");
         h.assertTrue(Progression.isDone(PlayerProgress.load(p.save()), c), "both kinds met");
+        h.succeed();
+    }
+
+    /** 1.8.0: /paliers quetes reads the quest files the way they are written. */
+    @GameTest(template = "platform")
+    public static void questFilesAreRead(GameTestHelper h) {
+        String snbt = "{\n\ticon: \"minecraft:stone\"\n\timage: \"item:create:cogwheel\"\n\titem: {\n\t\tCount: 1b\n\t\tid: \"ae2:drive\"\n\t}\n"
+                + "\tid: \"0123456789ABCDEF\"\n\tentity: \"minecraft:wither\"\n\ttype: \"item\"\n\tadvancement: \"paliers:paliers/expert\"\n}";
+        var uses = dev.behemoon.paliers.command.QuestCheck.uses(snbt);
+        h.assertTrue(uses.size() == 5, "expected 5 references, got " + uses);
         h.succeed();
     }
 

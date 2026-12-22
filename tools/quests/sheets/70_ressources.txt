@@ -1,0 +1,139 @@
+# ------------------------------------------------------------------ resources
+=== r_mystique | ressources | mysticalagriculture:inferium_essence | mystique | LIME | §a | Cultiver les métaux | Growing metals | Mystical Agriculture, pots et arbres | Mystical Agriculture, pots and trees
+> Pourquoi creuser quand on peut planter ? Fer, diamant, redstone, et jusqu'aux monstres : tout pousse.
+< Why dig when you can plant? Iron, diamond, redstone, even monsters: everything grows.
+--- myst | mysticalagriculture:infusion_altar | LIME | Mystical Agriculture | Mystical Agriculture | chain
+? Armure Imperium pour Maître, Supremium pour Légende et Ascendant. Commence tôt : c'est long.
+! Imperium armor for Master, Supremium for Legend and Ascendant. Start early: it takes time.
+* prosperite | mysticalagriculture:prosperity_shard | La prospérité | Prosperity | item:mysticalagriculture:prosperity_shard*16 | 25
+> Un minerai bleu clair, facile à trouver.
+< A light blue ore, easy to find.
+* inferium | mysticalagriculture:inferium_essence | L'inférium | Inferium | item:mysticalagriculture:inferium_essence*32 | 25
+> Du minerai, ou de n'importe quel *monstre tué*.
+< From ore, or from any *slain monster*.
+* cristal | mysticalagriculture:infusion_crystal | Le cristal d'infusion | The infusion crystal | item:mysticalagriculture:infusion_crystal | 50
+> *Quatre essences* et lui : l'essence du niveau suivant.
+< *Four essences* and this: the essence of the next level.
+* graine | mysticalagriculture:inferium_seeds | Planter l'inférium | Plant inferium | item:mysticalagriculture:inferium_seeds | 50
+> Ta première culture magique.
+< Your first magical crop.
+* autel | mysticalagriculture:infusion_altar | L'autel d'infusion | The infusion altar | item:mysticalagriculture:infusion_altar, item:mysticalagriculture:infusion_pedestal*8 | 100
+> *Huit piédestaux* autour : c'est lui qui crée les graines de ressources.
+< *Eight pedestals* around: it creates resource seeds.
+* fer | mysticalagriculture:iron_seeds | Du fer au potager | Iron in the garden | item:mysticalagriculture:iron_seeds | 100
+> Chaque graine a besoin d'une terre et d'une essence de *son niveau*.
+< Each seed needs soil and essence of *its level*.
+* imperium | mysticalagriculture:imperium_essence | L'Imperium | Imperium | item:mysticalagriculture:imperium_essence*8 | 150
+> Prudentium, Tertium, puis Imperium.
+< Prudentium, Tertium, then Imperium.
+* supremium | mysticalagriculture:supremium_essence | Le Supremium | Supremium | item:mysticalagriculture:supremium_essence*4 | 300
+> 256 essences d'inférium pour une seule. Fais-les pousser.
+< 256 inferium essences for a single one. Grow them.
+* eveil | mysticalagriculture:awakened_supremium_essence | L'éveil | The awakening | item:mysticalagriculture:awakened_supremium_essence | 500, bag:sac_legende | gear
+> L'*autel d'éveil* réunit les quatre éléments. L'armure qui en sort accepte des *augments*.
+< The *awakening altar* unites the four elements. The armor that comes out takes *augments*.
+--- aide | mysticalagriculture:inferium_growth_accelerator | GOLD | Aller plus vite | Going faster
+* arrosoir | mysticalagriculture:inferium_watering_can | L'arrosoir | The watering can | item:mysticalagriculture:inferium_watering_can | 50
+> Accroupi + clic : il arrose *tout seul* devant toi.
+< Sneak + click: it waters *by itself* in front of you.
+* accel | mysticalagriculture:inferium_growth_accelerator | L'accélérateur | The accelerator | item:mysticalagriculture:inferium_growth_accelerator*4 | 75
+> Sous la terre, il fait pousser ce qui est au-dessus. Empile-les.
+< Under the soil, it grows what is above. Stack them.
+* moisson | mysticalagriculture:harvester | La moissonneuse | The harvester | item:mysticalagriculture:harvester | 150
+> Elle récolte sans casser. Ces récoltes-là ne comptent pas pour Ascendant.
+< It harvests without breaking. These crops don't count for Ascendant.
+* insanium | mysticalagradditions:insanium_essence | L'Insanium | Insanium | item:mysticalagradditions:insanium_essence | 500 | gear
+> *Mystical Agradditions* : un sixième niveau, pour faire pousser des étoiles du Nether.
+< *Mystical Agradditions*: a sixth level, to grow nether stars.
+--- pots | botanypots:terracotta_botany_pot | BROWN | Botany Pots | Botany Pots
+? Une ferme dans un placard : parfait pour la base du PC le plus faible.
+! A farm in a cupboard: perfect for the weaker computer's base.
+* pot | botanypots:terracotta_botany_pot | Un pot | A pot | item:botanypots:terracotta_botany_pot*4 | 25
+> Terre et graine dedans : la plante pousse sans prendre de place.
+< Soil and seed inside: the plant grows without taking space.
+* entonnoir | botanypots:terracotta_hopper_botany_pot | Un pot qui récolte | A pot that harvests | item:botanypots:terracotta_hopper_botany_pot*4 | 50
+> Il récolte et *dépose en dessous*. Pose un coffre.
+< It harvests and *drops below*. Place a chest.
+* arbre | minecraft:oak_sapling | Botany Trees | Botany Trees | ok | 10
+> Avec *Botany Trees*, les pousses d'arbres vont aussi en pot : du bois sans hache.
+< With *Botany Trees*, saplings go in pots too: wood without an axe.
+
+=== r_abeilles | ressources | productivebees:advanced_oak_beehive | abeilles | GOLD | §6 | Les abeilles | The bees | Productive Bees | Productive Bees
+> Des dizaines d'abeilles, une par ressource. Elles aiment leur fleur, leur climat, et la patience.
+< Dozens of bees, one per resource. They love their flower, their climate, and patience.
+--- debut | productivebees:oak_wood_nest | GOLD | Premières ruches | First hives | chain
+? Deux naissances sont demandées pour Maître : prépare des friandises au miel.
+! Two births are asked for Master: prepare honey treats.
+* nid | productivebees:nest_locator | Trouver un nid | Find a nest | item:productivebees:nest_locator | 50
+> Le *localisateur* montre les nids d'abeilles solitaires. Une friandise au miel y attire une habitante.
+< The *locator* shows solitary bees' nests. A honey treat lures an inhabitant.
+* cage | productivebees:bee_cage | La cage à abeilles | The bee cage | item:productivebees:bee_cage*4 | 25
+> Attrape, transporte, relâche. La *robuste* sert plusieurs fois.
+< Catch, carry, release. The *sturdy* one is reusable.
+* friandise | productivebees:honey_treat | La friandise | The treat | item:productivebees:honey_treat*4 | 50
+> Elle les fait se reproduire et leur transmet des *gènes*.
+< It makes them breed and passes on *genes*.
+* ruche | productivebees:advanced_oak_beehive | La ruche avancée | The advanced hive | item:productivebees:advanced_oak_beehive | 75
+> Elle produit des *rayons* que tu récoltes sans te faire piquer.
+< It makes *combs* you collect without being stung.
+* centri | productivebees:centrifuge | La centrifugeuse | The centrifuge | item:productivebees:centrifuge | 100 | gear
+> Un rayon entre, du miel et *la ressource* sortent.
+< A comb goes in, honey and *the resource* come out.
+--- loin | productivebees:gene | ORANGE | Plus loin | Further
+* couveuse | productivebees:incubator | La couveuse | The incubator | item:productivebees:incubator | 125
+> Un œuf et des gènes : *l'abeille que tu veux*.
+< An egg and genes: *the bee you want*.
+* repro | productivebees:breeding_chamber | La chambre | The chamber | item:productivebees:breeding_chamber | 150
+> Deux abeilles, leurs fleurs, et une naissance sans surveillance. JEI montre tous les croisements.
+< Two bees, their flowers, and an unattended birth. JEI shows every crossing.
+* puissante | productivebees:powered_centrifuge | À pleine vitesse | Full speed | item:productivebees:powered_centrifuge | 150
+> La même, avec de l'énergie, et beaucoup plus vite.
+< The same, with energy, and much faster.
+* mange | productivebees:feeder | La mangeoire | The feeder | item:productivebees:feeder | 100 | gear
+> Mets-y le *bloc* préféré de l'abeille : il remplace sa fleur.
+< Put the bee's favorite *block* in it: it replaces its flower.
+
+=== r_monstres | ressources | hostilenetworks:deep_learner | donnees | TURQUOISE | §b | Fermes à monstres | Mob farms | Du butin sans risque, ou presque | Loot without risk, or almost
+> Les monstres sont une ressource comme une autre. Deux façons de faire : la lame, ou les données.
+< Monsters are a resource like any other. Two ways to go: the blade, or the data.
+--- hnn | hostilenetworks:data_model | TURQUOISE | Hostile Neural Networks | Hostile Neural Networks | chain
+? Cinq modèles pour Maître, dix prédictions pour Légende.
+! Five models for Master, ten predictions for Legend.
+* apprenant | hostilenetworks:deep_learner | Le Deep Learner | The Deep Learner | item:hostilenetworks:deep_learner | 50
+> Garde-le sur toi avec des modèles dedans : tes *combats* deviennent des données.
+< Keep it on you with models inside: your *fights* become data.
+* vierge | hostilenetworks:blank_data_model | Un modèle vierge | A blank model | item:hostilenetworks:blank_data_model | 50
+> Clic droit sur un monstre : le modèle prend son nom.
+< Right-click a monster: the model takes its name.
+* chambre | hostilenetworks:sim_chamber | La chambre de simulation | The simulation chamber | item:hostilenetworks:sim_chamber | 150
+> Modèle, matrice et énergie : elle *simule* le combat et sort des prédictions.
+< Model, matrix and energy: it *simulates* the fight and outputs predictions.
+* fabric | hostilenetworks:loot_fabricator | Le fabricateur | The fabricator | item:hostilenetworks:loot_fabricator | 200, bag:sac_maitre | gear
+> Une prédiction devient *le butin que tu choisis*.
+< A prediction becomes *the loot you choose*.
+--- mgu | mob_grinding_utils:saw | RED | Mob Grinding Utils | Mob Grinding Utils
+* terre | mob_grinding_utils:dreadful_dirt | Une terre maudite | Cursed soil | item:mob_grinding_utils:dreadful_dirt*4 | 75
+> Les monstres y apparaissent *sans arrêt*, dans le noir. La version délicieuse attire les animaux.
+< Monsters spawn on it *non-stop*, in the dark. The delightful version attracts animals.
+* vent | mob_grinding_utils:fan | Le ventilateur | The fan | item:mob_grinding_utils:fan*2 | 50
+> Il pousse tout le monde vers la scie.
+< It pushes everyone towards the saw.
+* scie | mob_grinding_utils:saw | La scie | The saw | item:mob_grinding_utils:saw | 125
+> Elle tue *comme un joueur* : butin rare et expérience compris.
+< It kills *like a player*: rare loot and experience included.
+* tremie | mob_grinding_utils:absorption_hopper | La trémie d'absorption | The absorption hopper | item:mob_grinding_utils:absorption_hopper | 100
+> Elle avale les objets et l'expérience autour d'elle.
+< It swallows items and experience around it.
+* reservoir | mob_grinding_utils:tank | Le réservoir d'expérience | The experience tank | item:mob_grinding_utils:tank, item:mob_grinding_utils:xp_tap | 75
+> Ouvre le *robinet* quand tu en as besoin.
+< Open the *tap* when you need some.
+* silence | mob_grinding_utils:wither_muffler | Le silence | Silence | item:mob_grinding_utils:wither_muffler | 100 | gear
+> Le Wither n'ennuiera plus les voisins.
+< The Wither won't bother the neighbors any more.
+--- poulets | mob_grinding_utils:nutritious_chicken_feed | GOLD | L'œuf ou la poule | The egg or the chicken
+* prelever | mob_grinding_utils:mob_swab | Le coton-tige | The swab | item:mob_grinding_utils:mob_swab | 25
+> Frotte un monstre, mélange avec du grain, donne-le à une poule. Recule.
+< Swab a monster, mix it with feed, give it to a chicken. Step back.
+* dore | mob_grinding_utils:golden_egg | L'œuf d'or | The golden egg | item:mob_grinding_utils:golden_egg | 100 | gear
+> Il ne vient pas d'une poule ordinaire.
+< It doesn't come from an ordinary chicken.

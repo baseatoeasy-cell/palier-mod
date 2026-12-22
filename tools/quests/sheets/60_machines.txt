@@ -1,0 +1,455 @@
+# ------------------------------------------------------------------ machines
+=== a_create | machines | create:cogwheel | create | BRASS | §6 | Create | Create | Rouages, tapis et trains | Cogs, belts and trains
+> Pas d'écrans ni de barres d'énergie : ici, tout *tourne*, et tout se voit.
+> Appuie sur *W* en survolant un objet de Create : une petite scène animée t'explique la machine.
+< No screens, no energy bars: here everything *spins*, and everything is visible.
+< Hold *W* while hovering a Create item: a small animated scene explains the machine.
+--- andesite | create:andesite_alloy | GREY | L'âge de l'andésite | The andesite age | chain
+? Une arme de Create pour Expert, l'automate mécanique pour Maître : il faut aller jusqu'au laiton.
+! A Create weapon for Expert, the mechanical automaton for Master: you need to reach brass.
+* alliage | create:andesite_alloy | L'alliage d'andésite | Andesite alloy | item:create:andesite_alloy*8 | 25
+> Andésite et pépites de fer ou de zinc : la base de tout.
+< Andesite and iron or zinc nuggets: the base of everything.
+* arbre | create:shaft | Arbres et rouages | Shafts and cogs | item:create:shaft*4, item:create:cogwheel*4 | 25
+> Un *grand rouage* contre un petit double la vitesse.
+< A *large cogwheel* against a small one doubles the speed.
+* roue | create:water_wheel | La roue à eau | The water wheel | item:create:water_wheel | 50
+> Ta première force. Fais couler l'eau dessus et *relie* le reste.
+< Your first power. Let water flow over it and *connect* the rest.
+* lunettes | create:goggles | Les lunettes d'ingénieur | The engineer's goggles | item:create:goggles | 25
+> Elles montrent la *vitesse* et le *stress*. Trop de machines pour une roue, et tout s'arrête.
+< They show *speed* and *stress*. Too many machines for one wheel, and everything stops.
+* presse | create:mechanical_press | La presse | The press | item:create:mechanical_press | 50
+> Des lingots en *plaques*. Au-dessus d'un bassin, elle compacte.
+< Ingots into *sheets*. Above a basin, it compacts.
+* tapis | create:belt_connector | Le tapis roulant | The belt | item:create:belt_connector, item:create:andesite_funnel*2 | 50
+> Relie deux arbres : objets, animaux et toi avancent dessus. L'*entonnoir* charge et décharge.
+< Connect two shafts: items, animals and you move on it. The *funnel* loads and unloads.
+* ventilo | create:encased_fan | Le ventilateur | The fan | item:create:encased_fan | 75
+> Souffle à travers de l'eau pour *laver*, du feu pour *fumer*, de la lave pour *fondre* en masse.
+< Blow through water to *wash*, through fire to *smoke*, through lava to *smelt* in bulk.
+* broyeur | create:crushing_wheel | Les roues de broyage | The crushing wheels | item:create:crushing_wheel*2 | 125 | gear
+> Deux roues face à face doublent presque tes minerais.
+< Two facing wheels almost double your ores.
+--- laiton | create:brass_ingot | BRASS | L'âge du laiton | The brass age | chain
+* mixeur | create:mechanical_mixer | Le mélangeur | The mixer | item:create:mechanical_mixer, item:create:basin | 75
+> Cuivre et zinc, dans un bassin *chauffé*.
+< Copper and zinc, in a *heated* basin.
+* bruleur | create:blaze_burner | Le brûleur à blaze | The blaze burner | item:create:blaze_burner | 75
+> Attrape un *blaze* avec un brûleur vide. Nourris-le, il chauffera le bassin.
+< Catch a *blaze* with an empty burner. Feed it, it will heat the basin.
+* laiton | create:brass_ingot | Le laiton | Brass | item:create:brass_ingot*16 | 75
+> Le métal des machines intelligentes : filtres, bras, trieurs.
+< The metal of smart machines: filters, arms, sorters.
+* deploy | create:deployer | Le déployeur | The deployer | item:create:deployer | 100
+> Une main mécanique : elle fait ce que *tu* ferais avec un clic.
+< A mechanical hand: it does what *you* would do with a click.
+* mecanisme | create:precision_mechanism | Le mécanisme de précision | The precision mechanism | item:create:precision_mechanism | 150
+> Une chaîne d'assemblage en plusieurs étapes. Il en faut un pour la tête de ton automate.
+< An assembly line in several steps. Your automaton's head needs one.
+* bras | create:mechanical_arm | Le bras mécanique | The mechanical arm | item:create:mechanical_arm | 150, bag:sac_expert | gear
+> Il prend ici et pose là, dans l'ordre que tu veux.
+< It takes here and puts there, in the order you want.
+--- grand | create:track_station | GREEN | Voir grand | Think big
+* moulin | create:windmill_bearing | Le moulin | The windmill | item:create:windmill_bearing, item:create:white_sail*8 | 100
+> Des *voiles* collées à une charpente. Plus il y en a, plus il est fort.
+< *Sails* glued to a frame. The more there are, the stronger it gets.
+* vapeur | create:steam_engine | La vapeur | Steam | item:create:steam_engine | 200
+> Un réservoir d'eau, du feu dessous, des moteurs dessus.
+< A water tank, fire below, engines above.
+* contrapt | create:mechanical_drill | Des machines qui avancent | Machines that move | item:create:mechanical_drill, item:create:super_glue | 100
+> Colle des *foreuses* à un chariot assemblé : il creuse, moissonne ou construit tout seul.
+< Glue *drills* to an assembled cart: it digs, harvests or builds by itself.
+* schema | create:schematicannon | Le schémacanon | The schematicannon | item:create:schematicannon | 150
+> Il construit un plan entier avec tes blocs. Une base en une nuit.
+< It builds a whole blueprint with your blocks. A base in one night.
+* train | create:track_station | Le train | The train | item:create:track_station, item:create:track*32 | 250, bag:sac_expert | gear
+> Des rails, une gare, un conducteur, des horaires. Toi, tu regardes passer les wagons.
+< Tracks, a station, a conductor, schedules. You just watch the wagons go by.
+--- addons | createaddition:alternator | SKY | Les extensions | The add-ons
+? Le lien entre Create et le reste : ses rouages alimentent Mekanism, Powah ou AE2.
+! The bridge between Create and the rest: its cogs power Mekanism, Powah or AE2.
+* alterna | createaddition:alternator | De l'électricité | Electricity | item:createaddition:alternator | 125
+> L'*alternateur* transforme la rotation en énergie. Le moteur électrique fait l'inverse.
+< The *alternator* turns rotation into energy. The electric motor does the opposite.
+* tesla | createaddition:tesla_coil | La bobine Tesla | The Tesla coil | item:createaddition:tesla_coil | 125
+> Elle recharge tes outils. Et tout ce qui s'approche.
+< It charges your tools. And anything that comes close.
+* enchant | create_enchantment_industry:blaze_enchanter | Enchanter à la chaîne | Enchanting on a line | item:create_enchantment_industry:disenchanter, item:create_enchantment_industry:printer | 200 | gear
+> Expérience liquide, livres copiés, enchantements retirés : une usine à magie.
+< Liquid experience, copied books, removed enchantments: a magic factory.
+
+=== a_mek | machines | mekanism:steel_casing | mekanism | AQUA | §b | Mekanism | Mekanism | De l'acier à la fusion | From steel to fusion
+> La grande industrie : tripler, quadrupler, quintupler tes minerais, voler, et finir avec une étoile en bouteille.
+< Heavy industry: triple, quadruple, quintuple your ores, fly, and end with a star in a bottle.
+--- base | mekanism:metallurgic_infuser | AQUA | Premières machines | First machines | chain
+? Éolienne et Digital Miner pour Maître, usine avancée et robot technologique pour Légende.
+! Wind generator and Digital Miner for Master, advanced factory and technological robot for Legend.
+* osmium | mekanism:ingot_osmium | L'osmium | Osmium | item:mekanism:ingot_osmium*16 | 25
+> Un métal bleu pâle, vers le milieu des grottes.
+< A pale blue metal, around the middle of the caves.
+* infuseur | mekanism:metallurgic_infuser | L'infuseur | The infuser | item:mekanism:metallurgic_infuser | 50
+> Redstone, charbon ou diamant dans un métal : tout commence par lui.
+< Redstone, coal or diamond into a metal: it all starts here.
+* energie | mekanismgenerators:heat_generator | Du courant | Power | item:mekanismgenerators:heat_generator, item:mekanism:basic_universal_cable*8 | 50
+> Le générateur thermique vit de charbon ou de *lave*.
+< The heat generator lives on coal or *lava*.
+* acier | mekanism:ingot_steel | L'acier | Steel | item:mekanism:ingot_steel*8 | 75
+> Fer, charbon, encore du charbon. Et un *boîtier* pour chaque machine.
+< Iron, coal, more coal. And a *casing* for every machine.
+* double | mekanism:enrichment_chamber | Doubler | Double | item:mekanism:enrichment_chamber, item:mekanism:energized_smelter | 75
+> Chambre d'enrichissement, puis four : *deux lingots* par minerai.
+< Enrichment chamber, then smelter: *two ingots* per ore.
+* config | mekanism:configurator | Le configurateur | The configurator | item:mekanism:configurator | 25
+> Il règle les côtés des machines et des tuyaux. *Ne pars jamais sans lui.*
+< It sets the sides of machines and pipes. *Never leave without it.*
+* triple | mekanism:purification_chamber | Tripler | Triple | item:mekanism:purification_chamber, item:mekanism:crusher | 125
+> Avec de l'*oxygène*, venu d'un séparateur électrolytique.
+< With *oxygen*, from an electrolytic separator.
+* usine | mekanism:advanced_crushing_factory | Les usines | Factories | item:mekanism:basic_tier_installer, item:mekanism:advanced_crushing_factory | 150, bag:sac_expert | gear
+> Un *installateur de niveau* transforme une machine en plusieurs, sans la casser.
+< A *tier installer* turns one machine into several, without breaking it.
+--- outils | mekanism:digital_miner | GOLD | Outils et confort | Tools and comfort
+* eolienne | mekanismgenerators:wind_generator | L'éolienne | The wind generator | item:mekanismgenerators:wind_generator | 100
+> Pose-la *haut*. Très haut.
+< Place it *high*. Very high.
+* mineur | mekanism:digital_miner | Le Digital Miner | The Digital Miner | item:mekanism:digital_miner | 250
+> Choisis des minerais dans son écran, donne-lui un coffre et de l'énergie, et rentre dormir.
+< Pick ores on its screen, give it a chest and power, and go to sleep.
+* desassembleur | mekanism:atomic_disassembler | Le désassembleur | The disassembler | item:mekanism:atomic_disassembler | 150
+> Tous les outils en un. Sa vitesse se règle.
+< Every tool in one. Its speed can be set.
+* teleport | mekanism:teleporter | Le téléporteur | The teleporter | item:mekanism:teleporter | 200
+> Un cadre, une fréquence, deux endroits du monde.
+< A frame, a frequency, two places in the world.
+* cube | mekanism:elite_energy_cube | Des réserves | Reserves | item:mekanism:elite_energy_cube | 100
+> Un cube par ligne de machines évite bien des coupures.
+< One cube per line of machines avoids many blackouts.
+* robot | behemoon_robotics:technological_head | Le robot technologique | The technological robot | adv:behemoon_robotics:robotics/assemble_technological | 300 | gear
+> Bloc d'acier, boîtier en acier, tête technologique. Il est demandé pour Légende.
+< Steel block, steel casing, technological head. It is asked for Legend.
+--- fin | mekanism:mekasuit_bodyarmor | VIOLET | La fin du tunnel | The end of the tunnel | chain
+* atomique | mekanism:ultimate_control_circuit | Le circuit ultime | The ultimate circuit | item:mekanism:ultimate_control_circuit*4 | 150
+> Alliage atomique : obsidienne raffinée et patience.
+< Atomic alloy: refined obsidian and patience.
+* fission | mekanismgenerators:fission_reactor_casing | La fission | Fission | item:mekanismgenerators:fission_reactor_casing*16 | 300
+> Un réacteur chauffe, une *turbine* produit. !!Garde le refroidissement plein!! ou dis adieu à ta base.
+< A reactor heats, a *turbine* produces. !!Keep the coolant full!! or say goodbye to your base.
+* meka | mekanism:mekasuit_bodyarmor | La MekaSuit | The MekaSuit | item:mekanism:mekasuit_bodyarmor | 500
+> Une armure qui boit de l'énergie au lieu de s'user. Des modules la rendent presque magique.
+< Armor that drinks energy instead of wearing out. Modules make it almost magical.
+* fusion | mekanismgenerators:fusion_reactor_controller | La fusion | Fusion | item:mekanismgenerators:fusion_reactor_controller | 800, bag:sac_legende | gear
+> Deutérium, tritium et un laser géant. L'énergie n'est plus un problème.
+< Deuterium, tritium and a giant laser. Energy is no longer a problem.
+
+=== a_energie | machines | powah:crystal_niotic | energie | SKY | §b | Énergie | Energy | Powah et ce qui en dépend | Powah and all that relies on it
+> Produire, stocker, transporter. Une seule règle : toujours produire *un peu plus* que tu ne dépenses.
+< Produce, store, carry. One rule: always produce *a little more* than you spend.
+--- powah | powah:energizing_orb | SKY | Powah | Powah | chain
+? Le cristal Spirited est demandé pour Maître, et compte encore pour Ascendant.
+! The Spirited crystal is asked for Master, and still counts for Ascendant.
+* pate | powah:dielectric_paste | La pâte diélectrique | Dielectric paste | item:powah:dielectric_paste*8 | 25
+> Charbon, argile et *lave* : l'isolant de tout le mod.
+< Coal, clay and *lava*: the insulation of the whole mod.
+* fournaise | powah:furnator_starter | Le premier générateur | The first generator | item:powah:furnator_starter | 50
+> Il brûle du charbon. Il a sept grands frères.
+< It burns coal. It has seven big brothers.
+* orbe | powah:energizing_orb | L'orbe énergisante | The energizing orb | item:powah:energizing_orb, item:powah:energizing_rod_starter | 100
+> Pose les objets dans l'orbe, et des *tiges* alimentées autour.
+< Put items in the orb, and powered *rods* around it.
+* acier | powah:energised_steel | L'acier énergisé | Energized steel | item:powah:energised_steel*4 | 75
+> Fer et or, plus une bonne décharge.
+< Iron and gold, plus a good jolt.
+* blaze | powah:crystal_blazing | Le cristal Blazing | The Blazing crystal | item:powah:crystal_blazing*2 | 75
+> Un bâton de blaze qui a vu la foudre.
+< A blaze rod that has seen lightning.
+* nio | powah:crystal_niotic | Le cristal Niotic | The Niotic crystal | item:powah:crystal_niotic*2 | 100
+> Un diamant, en mieux.
+< A diamond, but better.
+* spirit | powah:crystal_spirited | Le cristal Spirited | The Spirited crystal | item:powah:crystal_spirited | 150
+> Une émeraude et un million d'unités d'énergie.
+< An emerald and a million units of energy.
+* nitro | powah:crystal_nitro | Le cristal Nitro | The Nitro crystal | item:powah:crystal_nitro | 400, bag:sac_maitre | gear
+> Il demande une *étoile du Nether*. Il en vaut la peine.
+< It needs a *nether star*. It is worth it.
+--- produire | powah:reactor_starter | ORANGE | Produire | Produce
+* thermo | powah:thermo_generator_basic | Le générateur thermique | The thermo generator | item:powah:thermo_generator_basic | 100
+> De la lave ou du magma dessous, de l'eau dedans : il ne s'arrête jamais.
+< Lava or magma below, water inside: it never stops.
+* solaire | powah:solar_panel_basic | Le panneau solaire | The solar panel | item:powah:solar_panel_basic | 75
+> Discret, gratuit, inutile la nuit.
+< Discreet, free, useless at night.
+* reacteur | powah:reactor_starter | Le réacteur | The reactor | item:powah:reactor_starter*36, item:powah:uraninite*8 | 300 | gear
+> *36 blocs*, posés d'un seul clic si tu as la place. Uraninite dedans, froid autour.
+< *36 blocks*, placed in one click if there is room. Uraninite inside, cold around.
+--- partager | powah:ender_cell_basic | VIOLET | Partager | Share
+* cellule | powah:energy_cell_basic | Stocker | Store | item:powah:energy_cell_basic | 75
+> Une réserve entre la production et les machines.
+< A reserve between production and machines.
+* ender | powah:ender_cell_basic | Sans câble | Without cables | item:powah:ender_cell_basic, item:powah:ender_gate_basic | 150
+> Le *réseau de l'Ender* envoie l'énergie n'importe où, même dans une autre dimension.
+< The *Ender network* sends energy anywhere, even to another dimension.
+* joueur | powah:player_transmitter_basic | Recharger ce que tu portes | Charge what you wear | item:powah:player_transmitter_basic | 150 | gear
+> Le *transmetteur de joueur* remplit tes outils et ton armure à distance.
+< The *player transmitter* fills your tools and armor from afar.
+
+=== a_draco | machines | draconicevolution:awakened_core | draconique | ORANGE | §6 | Draconic Evolution | Draconic Evolution | La puissance des dragons | The power of dragons
+> Le mod le plus puissant du pack, et le plus dangereux. Il commence là où l'Ender Dragon finit.
+< The most powerful mod of the pack, and the most dangerous. It starts where the Ender Dragon ends.
+--- draco | draconicevolution:draconium_ingot | ORANGE | Vers l'éveil | Towards the awakening | chain
+? Un cœur, un stabilisateur et un injecteur de réacteur sont demandés pour Légende.
+! A reactor core, stabilizer and injector are asked for Legend.
+* draconium | draconicevolution:draconium_ingot | Le draconium | Draconium | item:draconicevolution:draconium_ingot*8 | 75
+> Un minerai violet, surtout dans l'*End*. Le dragon en laisse aussi.
+< A purple ore, mostly in the *End*. The dragon drops some too.
+* coeur | draconicevolution:draconium_core | Le premier cœur | The first core | item:draconicevolution:draconium_core*4 | 100
+> Chaque objet du mod en contient.
+< Every item of the mod contains some.
+* wyvern | draconicevolution:wyvern_core | Le cœur wyverne | The wyvern core | item:draconicevolution:wyvern_core | 200
+> Il demande une *étoile du Nether*.
+< It needs a *nether star*.
+* fusion | draconicevolution:crafting_core | La fusion | Fusion crafting | item:draconicevolution:crafting_core, item:draconicevolution:basic_crafting_injector*6 | 200
+> Un cœur au centre, des *injecteurs* tournés vers lui, beaucoup d'énergie.
+< A core in the middle, *injectors* facing it, a lot of energy.
+* tenue | draconicevolution:wyvern_chestpiece | L'armure modulaire | The modular armor | item:draconicevolution:wyvern_chestpiece | 300
+> Une pièce qui remplace toute une armure. Sa grille reçoit des *modules* : bouclier, vol, vitesse…
+< One piece replaces a whole armor. Its grid takes *modules*: shield, flight, speed…
+* eveil | draconicevolution:awakened_draconium_ingot | Le draconium éveillé | Awakened draconium | item:draconicevolution:awakened_draconium_ingot*4 | 400
+> Des *cœurs de dragon* et une charge énorme.
+< *Dragon hearts* and a huge charge.
+* coeur2 | draconicevolution:awakened_core | Le cœur éveillé | The awakened core | item:draconicevolution:awakened_core | 500, bag:sac_legende | gear
+> Il ne reste qu'un niveau au-dessus. Il faut le prendre à quelqu'un.
+< Only one level is left above. You must take it from someone.
+--- energie | draconicevolution:energy_core | SCARLET | L'extrême | The extreme
+* noyau | draconicevolution:energy_core | Le noyau d'énergie | The energy core | item:draconicevolution:energy_core, item:draconicevolution:energy_core_stabilizer*4 | 300
+> Une sphère géante qui stocke plus que tu ne sauras dépenser.
+< A giant sphere storing more than you can ever spend.
+* reacteur | draconicevolution:reactor_core | Le réacteur | The reactor | item:draconicevolution:reactor_core | 500
+> !!Surveille le champ de confinement.!! S'il tombe à zéro, il n'y aura plus de base, ni de colline.
+< !!Watch the containment field.!! If it hits zero, there will be no more base, nor hill.
+* chaos | draconicevolution:chaos_shard | Le Gardien du chaos | The Chaos Guardian | item:draconicevolution:chaos_shard | 1500, bag:sac_legende | gear
+> À *10 000 blocs* du centre de l'End, une île que personne ne visite deux fois.
+< *10,000 blocks* from the center of the End, an island no one visits twice.
+
+=== a_robots | machines | behemoon_robotics:robot_controller | robots | STEEL | §b | Robots et tourelles | Robots and turrets | Ils travaillent, tu décides | They work, you decide
+> Des robots qui minent, cultivent, soignent et montent la garde, et des tourelles pour les nuits de lune.
+< Robots that mine, farm, heal and stand guard, and turrets for moon nights.
+--- robots | behemoon_robotics:mechanical_head | BRASS | AutonomRobotic | AutonomRobotic
+? L'automate mécanique est demandé pour Maître ; l'arcanique et le technologique pour Légende.
+! The mechanical automaton is asked for Master; the arcane and technological ones for Legend.
+* telecommande | behemoon_robotics:robot_controller | La télécommande | The controller | item:behemoon_robotics:robot_controller | 50
+> Clic sur un robot pour l'associer, *accroupi + clic droit* dans le vide pour changer de sélection.
+< Click a robot to bind it, *sneak + right-click* in the air to change selection.
+* mecanique | behemoon_robotics:mechanical_head | Premier déclic | First click | adv:behemoon_robotics:robotics/assemble_mechanical | 200
+> *Create* : carter en andésite, carter en laiton, tête mécanique.
+< *Create*: andesite casing, brass casing, mechanical head.
+* recolte | minecraft:iron_hoe | Champ d'essai | Test field | adv:behemoon_robotics:robotics/first_harvest | 100
+> Donne-lui *deux coins* d'un champ et un coffre : il récolte et replante.
+< Give it *two corners* of a field and a chest: it harvests and replants.
+* minerai | minecraft:iron_pickaxe | Une veine à suivre | A vein to follow | adv:behemoon_robotics:robotics/first_ore | 100
+> Une pioche, un échantillon de minerai, un coffre. Il cherche à 32 blocs autour de lui.
+< A pickaxe, an ore sample, a chest. It searches 32 blocks around.
+* arcanique | behemoon_robotics:arcane_head | Cœur arcanique | Arcane heart | adv:behemoon_robotics:robotics/assemble_arcane | 250
+> *Ars Nouveau* : pierre de Source, bloc de gemme de Source, tête arcanique. Il soigne ou affaiblit, et il vole.
+< *Ars Nouveau*: sourcestone, source gem block, arcane head. It heals or weakens, and it flies.
+* techno | behemoon_robotics:technological_head | Mise sous tension | Powering up | adv:behemoon_robotics:robotics/assemble_technological | 300
+> *Mekanism* : bloc d'acier, boîtier en acier, tête technologique. Il patrouille, armé.
+< *Mekanism*: steel block, steel casing, technological head. It patrols, armed.
+* station | behemoon_robotics:charging_station | La station de recharge | The charging station | item:behemoon_robotics:charging_station | 100
+> Robots et fusils s'y rechargent.
+< Robots and rifles recharge there.
+* equipe | behemoon_robotics:energy_weapon | Équipe au complet | Full team | adv:behemoon_robotics:robotics/complete_team | 500, bag:sac_legende | gear
+> Les trois robots, assemblés de ta main.
+< All three robots, assembled by your own hand.
+--- laser | behemoon_robotics:heavy_laser_turret | RED | Tourelles laser | Laser turrets
+* siege | behemoon_robotics:dual_laser_turret | Aux commandes | At the controls | adv:behemoon_robotics:robotics/take_the_seat | 150
+> Installe-toi, vise avec la vue, maintiens *Attaquer*.
+< Take the seat, aim with your view, hold *Attack*.
+* essai | behemoon_robotics:heavy_laser_turret | Baptême laser | Laser trials | adv:behemoon_robotics:robotics/laser_trials | 250
+> Blesse un monstre avec *chacun des deux modèles*. Ton robot technologique sait les piloter.
+< Hurt a monster with *each of the two models*. Your technological robot can man them.
+* loin | minecraft:spyglass | Tir de précision | Long shot | adv:behemoon_robotics:robotics/long_shot | 400 | gear
+> Une cible à *128 blocs*, à la tourelle lourde, à la main.
+< A target *128 blocks* away, with the heavy turret, by hand.
+--- sent | sentinelles:turret_frame | GOLD | Sentinelles | Sentinelles | chain
+? Une tourelle est demandée pour Aventurier. Quatre ou cinq rendent une Lune Béhémoth supportable.
+! One turret is asked for Adventurer. Four or five make a Behemoth Moon bearable.
+* chassis | sentinelles:turret_frame | Le châssis | The frame | item:sentinelles:turret_frame | 25
+> La base des dix tourelles.
+< The base of all ten turrets.
+* arbalete | sentinelles:crossbow_turret | Première ligne | First line | adv:sentinelles:crossbow_turret | 50
+> Des flèches dedans, et elle tire sur tout ce qui te veut du mal.
+< Put arrows inside, and it shoots everything that means you harm.
+* sang | sentinelles:bullets | Premier sang | First blood | adv:sentinelles:first_blood | 75
+> Laisse-la travailler une nuit.
+< Let it work for a night.
+* gatling | sentinelles:gatling_turret | Pluie de plomb | Rain of lead | adv:sentinelles:gatling_turret | 125
+> Beaucoup de balles, très vite.
+< Many bullets, very fast.
+* modules | sentinelles:damage_module | Quatre modules | Four modules | adv:sentinelles:all_modules | 150
+> Dégâts, portée, cadence, efficacité.
+< Damage, range, speed, efficiency.
+* tesla | sentinelles:tesla_turret | Haute tension | High voltage | adv:sentinelles:tesla_turret | 200
+> L'éclair saute d'un ennemi à l'autre.
+< The arc jumps from one enemy to the next.
+* geant | minecraft:nether_star | Chasseur de géants | Giant hunter | adv:sentinelles:giant_hunter | 400
+> Une tourelle porte le *coup fatal à un boss*.
+< A turret lands the *killing blow on a boss*.
+* arsenal | sentinelles:sculk_turret | Arsenal complet | Full arsenal | adv:sentinelles:arsenal | 500, bag:sac_maitre | gear
+> Les *dix tourelles*.
+< All *ten turrets*.
+
+=== a_logi | machines | pipez:item_pipe | logistique | ORANGE | §6 | Logistique et sécurité | Logistics and security | Déplacer, trier, protéger | Move, sort, protect
+> Une bonne usine n'est pas la plus grande : c'est celle où rien ne traîne.
+< A good factory isn't the biggest one: it is the one where nothing lies around.
+--- pipez | pipez:universal_pipe | SKY | Pipez | Pipez
+? Le plus simple pour relier des machines de mods différents.
+! The simplest way to link machines from different mods.
+* objets | pipez:item_pipe | Le tuyau à objets | The item pipe | item:pipez:item_pipe*8 | 25
+> Clic avec la *clé* : le côté *extrait*. Tout le reste reçoit.
+< Click with the *wrench*: that side *extracts*. Everything else receives.
+* universel | pipez:universal_pipe | Le tuyau universel | The universal pipe | item:pipez:universal_pipe*8 | 75
+> Objets, fluides, gaz et énergie dans un seul tuyau.
+< Items, fluids, gases and energy in a single pipe.
+* vite | pipez:ultimate_upgrade | Plus vite | Faster | item:pipez:ultimate_upgrade | 150
+> Les améliorations ajoutent aussi des *filtres*.
+< Upgrades also add *filters*.
+--- routeurs | modularrouters:modular_router | RED | Modular Routers | Modular Routers
+* routeur | modularrouters:modular_router | Le routeur | The router | item:modularrouters:modular_router, item:modularrouters:blank_module | 75
+> Un bloc, neuf modules : aspirer, envoyer, casser, poser, lancer…
+< One block, nine modules: vacuum, send, break, place, fling…
+* envoi | modularrouters:sender_module_1 | Envoyer | Send | item:modularrouters:sender_module_1, item:modularrouters:vacuum_module | 100
+> Aspire les objets tombés et envoie-les dans un coffre *en ligne de mire*.
+< Vacuum dropped items and send them to a chest *in line of sight*.
+* loin | modularrouters:sender_module_3 | D'une dimension à l'autre | Across dimensions | item:modularrouters:sender_module_3 | 200 | gear
+> Le module d'envoi de troisième niveau n'a plus de limite.
+< The third-tier sender has no limit any more.
+--- paquets | packagedauto:packager | GOLD | PackagedAuto | PackagedAuto
+* encodeur | packagedauto:encoder | Encoder une recette | Encode a recipe | item:packagedauto:encoder, item:packagedauto:recipe_holder | 75
+> Pour les recettes que ton système de stockage ne sait pas faire seul.
+< For recipes your storage system can't do alone.
+* emballeur | packagedauto:packager | L'emballeur | The packager | item:packagedauto:packager, item:packagedauto:unpackager | 125
+> Les ingrédients voyagent *ensemble* et arrivent au bon endroit.
+< Ingredients travel *together* and arrive in the right place.
+* draconique | packageddraconic:fusion_crafter | La fusion automatique | Automatic fusion | item:packageddraconic:fusion_crafter | 300 | gear
+> *PackagedDraconic* : les recettes de fusion, sans rester devant.
+< *PackagedDraconic*: fusion recipes, without standing there.
+--- secu | securitycraft:security_camera | SCARLET | SecurityCraft | SecurityCraft
+? Une caméra est demandée pour Légende. En multijoueur, un lecteur de carte évite bien des disputes.
+! A camera is asked for Legend. In multiplayer, a keycard reader avoids many arguments.
+* clavier | securitycraft:keypad | Le digicode | The keypad | item:securitycraft:keypad | 50
+> Un code, une porte. Les blocs *renforcés* ne se cassent pas à la pioche.
+< A code, a door. *Reinforced* blocks can't be broken with a pickaxe.
+* carte | securitycraft:keycard_reader | Cartes d'accès | Keycards | item:securitycraft:keycard_reader, item:securitycraft:keycard_lv1 | 75
+> Cinq niveaux de cartes pour trier tes visiteurs.
+< Five levels of cards to sort your visitors.
+* camera | securitycraft:security_camera | Surveiller | Watch | item:securitycraft:security_camera, item:securitycraft:camera_monitor | 100
+> Relie jusqu'à trente caméras à un moniteur.
+< Link up to thirty cameras to a monitor.
+* piege | securitycraft:laser_block | Le laser | The laser | item:securitycraft:laser_block*2 | 100 | gear
+> Deux blocs face à face, un rayon, une alarme ou pire.
+< Two facing blocks, a beam, an alarm or worse.
+--- redstone | redstonepen:pen | RED | Redstone Pen | Redstone Pen
+* stylo | redstonepen:quill | Dessiner la redstone | Draw redstone | item:redstonepen:quill | 50
+> Trace des *lignes de redstone* sur les sols, les murs et les plafonds.
+< Draw *redstone lines* on floors, walls and ceilings.
+* relais | redstonepen:relay | Les relais | Relays | item:redstonepen:relay, item:redstonepen:inverted_relay | 50
+> Des portes logiques d'un seul bloc.
+< Logic gates in a single block.
+* boite | redstonepen:control_box | La boîte de contrôle | The control box | item:redstonepen:control_box | 125 | gear
+> Six côtés et un peu de *code* : l'automate industriel de ta base.
+< Six sides and a little *code*: your base's industrial controller.
+
+=== a_ae2 | machines | ae2:controller | ae2 | VIOLET | §d | Applied Energistics 2 | Applied Energistics 2 | Tout, partout, d'un seul écran | Everything, everywhere, from one screen
+> Transforme tes objets en données, range-les sur des disques, et demande au réseau de fabriquer le reste.
+> Le guide du mod (*G* en survolant un objet) montre chaque machine en 3D.
+< Turn your items into data, store them on drives, and ask the network to craft the rest.
+< The mod's guide (*G* while hovering an item) shows every machine in 3D.
+--- debut | ae2:certus_quartz_crystal | SKY | Les premiers cristaux | First crystals | chain
+? Lecteur, terminal et accepteur d'énergie posés : c'est une condition de Légende.
+! Drive, terminal and energy acceptor placed: it is a Legend condition.
+* certus | ae2:certus_quartz_crystal | Le quartz certus | Certus quartz | item:ae2:certus_quartz_crystal*8 | 25
+> Il pousse sur le *quartz bourgeonnant* des météorites.
+< It grows on the *budding quartz* of meteorites.
+* boussole | ae2:meteorite_compass | La boussole à météorites | The meteorite compass | item:ae2:meteorite_compass | 50
+> Elle pointe vers la météorite la plus proche. Creuse : un *cube mystérieux* t'attend au centre.
+< It points to the nearest meteorite. Dig: a *mysterious cube* awaits in the center.
+* chargeur | ae2:charger | Le chargeur | The charger | item:ae2:charger, item:ae2:charged_certus_quartz_crystal | 50
+> Certus chargé + redstone + quartz, dans l'eau : du *fluix*.
+< Charged certus + redstone + quartz, in water: *fluix*.
+* presses | ae2:inscriber | L'inscripteur | The inscriber | item:ae2:inscriber, item:ae2:logic_processor*4 | 100
+> Les *quatre presses* viennent des météorites. Copie-les avec des blocs de fer.
+< The *four presses* come from meteorites. Copy them with iron blocks.
+* reseau | ae2:drive | Le réseau | The network | item:ae2:energy_acceptor, item:ae2:drive, item:ae2:terminal | 150
+> Énergie, lecteur, terminal, reliés par un câble. Bienvenue dans ton stockage.
+< Power, drive, terminal, joined by a cable. Welcome to your storage.
+* cellule | ae2:item_storage_cell_4k | Des cellules | Cells | item:ae2:item_storage_cell_4k | 75, bag:sac_expert | gear
+> Une cellule garde *63 sortes d'objets*. Mieux vaut plusieurs petites qu'une grande.
+< A cell holds *63 kinds of items*. Several small ones beat one big one.
+--- auto | ae2:molecular_assembler | GOLD | Fabrication automatique | Autocrafting | chain
+* controleur | ae2:controller | Le contrôleur | The controller | item:ae2:controller | 100
+> Au-delà de *8 appareils*, il devient obligatoire : chaque face offre 32 canaux.
+< Beyond *8 devices*, it becomes necessary: each face offers 32 channels.
+* patron | ae2:pattern_encoding_terminal | Écrire un patron | Write a pattern | item:ae2:pattern_encoding_terminal, item:ae2:blank_pattern*8 | 100
+> Une recette sur un *patron vierge*. JEI les remplit d'un clic.
+< One recipe on a *blank pattern*. JEI fills them in one click.
+* assembleur | ae2:molecular_assembler | L'assembleur | The assembler | item:ae2:molecular_assembler, item:ae2:pattern_provider | 125
+> Colle un *fournisseur de patrons* à un assembleur : il sait fabriquer.
+< Put a *pattern provider* next to an assembler: it can craft.
+* cpu | ae2:crafting_unit | Le processeur | The CPU | item:ae2:crafting_unit, item:ae2:1k_crafting_storage | 100
+> Un pavé de blocs de calcul. Un processeur, une commande à la fois.
+< A box of crafting blocks. One CPU, one order at a time.
+* p2p | ae2:me_p2p_tunnel | Les tunnels P2P | P2P tunnels | item:ae2:me_p2p_tunnel*2 | 200, bag:sac_maitre | gear
+> 32 canaux dans un seul câble. Le moment où AE2 devient élégant.
+< 32 channels in a single cable. The moment AE2 becomes elegant.
+--- loin | ae2wtlib:wireless_universal_terminal | TURQUOISE | Aller plus loin | Going further
+* sansfil | ae2:wireless_crafting_terminal | Sans fil | Wireless | item:ae2:wireless_access_point, item:ae2:wireless_crafting_terminal | 150
+> Tout ton stockage dans la main. Une carte de *pont quantique* enlève la limite de distance.
+< Your whole storage in your hand. A *quantum bridge card* removes the range limit.
+* etendu | expatternprovider:ex_drive | Extended AE | Extended AE | item:expatternprovider:ex_drive | 150
+> Des versions plus grandes de presque tout.
+< Bigger versions of almost everything.
+* produits | appmek:chemical_storage_cell_1k | Applied Mekanistics | Applied Mekanistics | item:appmek:chemical_storage_cell_1k | 150 | gear
+> Les gaz et produits chimiques de *Mekanism* dans le réseau.
+< *Mekanism*'s gases and chemicals in the network.
+
+=== a_rs | machines | refinedstorage:controller | rs | SKY | §b | Refined Storage | Refined Storage | Le stockage simple et rapide | Simple, fast storage
+> Le même rêve qu'AE2, sans canaux ni météorites : idéal pour un premier réseau, dès Expert.
+< The same dream as AE2, without channels or meteorites: ideal for a first network, from Expert.
+--- debut | refinedstorage:disk_drive | SKY | Un premier réseau | A first network | chain
+? Contrôleur, lecteur et grille posés : c'est une condition d'Expert.
+! Controller, drive and grid placed: it is an Expert condition.
+* fer | refinedstorage:quartz_enriched_iron | Le fer enrichi | Enriched iron | item:refinedstorage:quartz_enriched_iron*16 | 25
+> Trois lingots de fer, un quartz.
+< Three iron ingots, one quartz.
+* silicium | refinedstorage:silicon | Le silicium | Silicon | item:refinedstorage:silicon*8 | 25
+> Du quartz au four.
+< Quartz in the furnace.
+* processeur | refinedstorage:advanced_processor | Les processeurs | Processors | item:refinedstorage:basic_processor, item:refinedstorage:advanced_processor | 50
+> Assemble-les *crus*, puis cuis-les.
+< Assemble them *raw*, then cook them.
+* controleur | refinedstorage:controller | Le contrôleur | The controller | item:refinedstorage:controller | 75
+> Le cœur : il lui faut de l'énergie, tout le temps.
+< The heart: it needs power, all the time.
+* disque | refinedstorage:4k_storage_disk | Des disques | Disks | item:refinedstorage:disk_drive, item:refinedstorage:4k_storage_disk | 75
+> Un disque compte les *objets*, pas les sortes : jette ce qui déborde.
+< A disk counts *items*, not kinds: throw away the overflow.
+* grille | refinedstorage:crafting_grid | La grille d'artisanat | The crafting grid | item:refinedstorage:crafting_grid | 100, bag:sac_expert | gear
+> Cherche, prends, fabrique, au même endroit.
+< Search, take, craft, in the same place.
+--- auto | refinedstorage:crafter | GOLD | Fabriquer et relier | Craft and connect
+* crafter | refinedstorage:crafter | Le crafteur | The crafter | item:refinedstorage:crafter, item:refinedstorage:pattern_grid | 125
+> Écris les patrons sur la *grille de patrons*, mets-les dans un crafteur. Contre une machine, il l'utilise.
+< Write patterns on the *pattern grid*, put them in a crafter. Against a machine, it uses it.
+* bus | refinedstorage:importer | Importer, exporter | Import, export | item:refinedstorage:importer, item:refinedstorage:exporter | 75
+> L'un vide un coffre, l'autre le remplit.
+< One empties a chest, the other fills it.
+* externe | refinedstorage:external_storage | Stockage externe | External storage | item:refinedstorage:external_storage | 75
+> Tes coffres *Sophisticated* entrent dans le réseau, sans rien déplacer.
+< Your *Sophisticated* chests join the network, without moving anything.
+* sansfil | refinedstorage:wireless_grid | Sans fil | Wireless | item:refinedstorage:wireless_transmitter, item:refinedstorage:wireless_grid | 150
+> Avec un *émetteur* et quelques améliorations de portée.
+< With a *transmitter* and a few range upgrades.
+* gros | refinedstorage:64k_storage_disk | Le gros disque | The big disk | item:refinedstorage:64k_storage_disk | 200, bag:sac_maitre | gear
+> 64 000 objets. *Extra Storage* va encore plus loin.
+< 64,000 items. *Extra Storage* goes even further.

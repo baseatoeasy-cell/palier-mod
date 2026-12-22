@@ -1,0 +1,490 @@
+# ------------------------------------------------------------------ the road to the moon: one page per tier
+=== t2_expert | chemin | tex:tier_expert | expert | MAGENTA | §d | Vers Expert | Towards Expert | Aventurier → Expert | Adventurer → Expert
+> Chaque quête de cette page est une *condition du palier Expert*. Elle se coche en même temps que dans le menu *P*.
+> ~
+> Fais-les dans l'ordre que tu veux. Tout ce que tu as déjà fait depuis le premier jour compte.
+> !!Attention!! : à partir d'Expert, les lunes spéciales et les vengeances de pirates commencent.
+< Every quest on this page is a *condition of the Expert tier*. It ticks at the same time as in the *P* menu.
+< ~
+< Do them in any order. Everything you did since day one already counts.
+< !!Beware!!: from Expert on, the special moons and the pirates' revenge begin.
+--- combat | minecraft:diamond_sword | SCARLET | Combat | Combat | plain
+* expert_armure | minecraft:diamond_chestplate | Une armure de diamant | Diamond armor | cond:expert_armure | 75
+> Porte une armure complète en *diamant*, ou mieux.
+> Une armure de mod compte, du moment que chaque pièce protège autant que le diamant.
+< Wear a full set of *diamond* armor, or better.
+< Modded armor counts, as long as each piece protects as much as diamond.
+* expert_enchante | minecraft:enchanting_table | Tout enchanter | Enchant everything | cond:expert_enchante | 75
+> Il te faut six objets enchantés : *casque, plastron, jambières, bottes, épée et pioche*. N'importe quel enchantement suffit.
+> Apotheosis change la table d'enchantement : regarde le chapitre Équipement pour monter plus haut que le niveau 30.
+< You need six enchanted items: *helmet, chestplate, leggings, boots, sword and pickaxe*. Any enchantment will do.
+< Apotheosis changes the enchanting table: see the Gear chapter to go above level 30.
+* expert_monstres | minecraft:zombie_head | 500 monstres | 500 monsters | cond:expert_monstres | 100
+> Tue *500 monstres hostiles*, tous mods confondus.
+> Une ferme à monstres compte si c'est *toi* qui portes le coup.
+< Kill *500 hostile mobs*, from any mod.
+< A mob farm counts if *you* land the blow.
+* expert_illageurs | minecraft:crossbow | La guerre des illageois | The illager war | cond:expert_illageurs | 100
+> Tue *50 illageois* : pillards, vindicateurs, évocateurs, et tous ceux qu'ajoute Illager Invasion.
+> Le plus rapide : un avant-poste, un manoir, ou un raid de village.
+< Kill *50 illagers*: pillagers, vindicators, evokers, and all those added by Illager Invasion.
+< The fastest way: an outpost, a mansion, or a village raid.
+* expert_mutant | mutantmonsters:hulk_hammer | Un mutant | A mutant | cond:expert_mutant | 100
+> Un zombie, un squelette, un creeper ou un enderman *mutant*. Ils sont rares, énormes, et chacun a sa façon de tuer.
+> Le zombie mutant se relève : achève-le par le feu quand il est au sol.
+< A *mutant* zombie, skeleton, creeper or enderman. They are rare, huge, and each has its own way to kill.
+< The mutant zombie gets back up: finish it with fire while it is down.
+* expert_capitaine | thieves_tides:captain_saber | Le capitaine pirate | The pirate captain | cond:expert_capitaine | 100
+> Bats un *capitaine pirate* ou un Grand Corsaire. Tu les trouves sur leurs navires et dans les îles pirates.
+> Frapper des pirates fait monter leur *rancune*. À partir d'Expert, elle se paie.
+< Beat a *pirate captain* or a Grand Corsair. You find them on their ships and on pirate islands.
+< Hitting pirates raises their *grudge*. From Expert on, it comes with a price.
+--- exploration | naturescompass:naturescompass | GREEN | Exploration | Exploration | plain
+* expert_dimensions | minecraft:obsidian | Quatre mondes | Four worlds | cond:expert_dimensions | 100
+> Visite *4 dimensions*, dont le *Nether*. Les trois autres sont au choix.
+> Les plus simples : la Forêt du Crépuscule, l'Undergarden, l'Aether et la Bumblezone. Le chapitre Dimensions explique chaque portail.
+< Visit *4 dimensions*, including the *Nether*. The other three are up to you.
+< The easiest: the Twilight Forest, the Undergarden, the Aether and the Bumblezone. The Dimensions chapter explains every portal.
+* expert_avion | immersive_aircraft:biplane | Prendre l'air | Take to the air | cond:expert_avion | 100
+> Fabrique un *avion* (Immersive Aircraft ou Man of Many Planes).
+> Il faut une coque, un moteur et des hélices, et du combustible pour voler. Le dirigeable est le plus facile à piloter.
+< Build an *aircraft* (Immersive Aircraft or Man of Many Planes).
+< You need a hull, an engine and propellers, and fuel to fly. The airship is the easiest to steer.
+* expert_ocean | minecraft:heart_of_the_sea | Ruines englouties | Sunken ruins | cond:expert_ocean | 100
+> Découvre *5 structures océaniques* différentes : ruines, épaves et monuments comptent.
+> Une potion de respiration ou une armure de plongée t'aidera beaucoup.
+< Discover *5 different ocean structures*: ruins, shipwrecks and monuments count.
+< A water breathing potion or diving gear will help a lot.
+* expert_nid | iceandfire:dragonegg_red | Le nid du dragon | The dragon's nest | cond:expert_nid | 100
+> Trouve un *nid de dragon* d'Ice and Fire : la terre est brûlée (ou gelée) et des tas de pièces y brillent.
+> !!Ne reste pas!! : son propriétaire n'est jamais loin. S'approcher suffit pour valider.
+< Find a *dragon's nest* from Ice and Fire: the ground is charred (or frozen) and piles of coins shine there.
+< !!Don't linger!!: its owner is never far. Getting close is enough.
+* expert_navire_pirate | thieves_tides:ship_wheel | À la barre | At the helm | cond:expert_navire_pirate | 125
+> Aborde un navire pirate, bats tout son équipage, puis prends la *barre*.
+> Un navire capturé reste en place : cabines, cale et coffres sont à toi.
+< Board a pirate ship, beat its whole crew, then take the *helm*.
+< A captured ship stays where it is: cabins, hold and chests are yours.
+* expert_peche | minecraft:fishing_rod | Pêcheur de deux mondes | Fisher of two worlds | cond:expert_peche | 100
+> Pêche *50 poissons* dans l'Overworld et *10 dans la lave du Nether*.
+> Pour la lave, il faut la *canne à lave* de Nether Depths Upgrade.
+< Catch *50 fish* in the Overworld and *10 in the Nether's lava*.
+< For lava, you need the *lava fishing rod* from Nether Depths Upgrade.
+--- compagnons | rottweilercompanions:rottweiler_collar | GOLD | Compagnons | Companions | plain
+* expert_rottweiler | rottweilercompanions:rottweiler_kennel | Un rottweiler | A rottweiler | cond:expert_rottweiler | 100
+> Pose une *niche*, puis fais un clic droit dessus avec un *Sceau de lignée* : un chiot arrive.
+> Il grandit, gagne des niveaux et se bat avec toi. Garde son collier : il permet de le ramener.
+< Place a *kennel*, then right-click it with a *Lineage Seal*: a puppy arrives.
+< It grows, levels up and fights beside you. Keep its collar: it can bring it back.
+* expert_golem | golems:golem_head | Un golem en or | A gold golem | cond:expert_golem | 75
+> Pose *4 blocs d'or en T*, comme un golem de fer, puis une *tête de golem* (Extra Golems) au sommet.
+< Place *4 gold blocks in a T*, like an iron golem, then a *golem head* (Extra Golems) on top.
+* expert_bestiaire | hedges_bestiary:plain_treat | Une bête étrange | A strange beast | cond:expert_bestiaire | 100
+> Apprivoise une créature de *Hedge's Bestiary*. Chacune a sa friandise ou sa façon d'être approchée.
+> JEI montre comment fabriquer les friandises : cherche *@hedges*.
+< Tame a creature from *Hedge's Bestiary*. Each has its own treat or its own way to be approached.
+< JEI shows how to make the treats: search *@hedges*.
+--- savoir | ars_nouveau:novice_spell_book | VIOLET | Magie et machines | Magic and machines | plain
+* expert_grimoire | ars_nouveau:novice_spell_book | Un premier grimoire | A first spell book | cond:expert_grimoire | 75
+> Fabrique un *grimoire* d'Ars Nouveau. C'est lui qui te laisse composer tes propres sorts.
+< Craft an Ars Nouveau *spell book*. It lets you compose your own spells.
+* expert_rituel | occultism:book_of_binding_foliot | Un rituel occulte | An occult ritual | cond:expert_rituel | 100
+> Réussis un *rituel* d'Occultism : un pentacle à la craie, des bougies, un livre de liaison et une offrande.
+> Le Dictionnaire des esprits (le livre du mod) montre chaque pentacle bloc par bloc.
+< Complete an Occultism *ritual*: a chalk pentacle, candles, a book of binding and an offering.
+< The Dictionary of Spirits (the mod's book) shows every pentacle block by block.
+* expert_arme_create | create:potato_cannon | Une arme de Create | A Create weapon | cond:expert_arme_create | 50
+> Un *canon à patates* ou une *épée en carton*. Oui, vraiment.
+< A *potato cannon* or a *cardboard sword*. Yes, really.
+* expert_rs | refinedstorage:controller | Un vrai stockage | Real storage | cond:expert_rs | 100
+> Pose un *contrôleur*, un *lecteur de disques* et une *grille* de Refined Storage : tous tes objets dans un seul écran.
+< Place a Refined Storage *controller*, a *disk drive* and a *grid*: all your items on one screen.
+
+=== t3_maitre | chemin | tex:tier_maitre | maitre | GOLD | §6 | Vers Maître | Towards Master | Expert → Maître | Expert → Master
+> Chaque quête de cette page est une *condition du palier Maître*, sauf la dernière étape : l'*End*.
+> ~
+> L'End reste scellé tant que tout le reste n'est pas rempli. Quand il s'ouvre, tue l'Ender Dragon : c'est lui qui te donne le palier.
+< Every quest on this page is a *condition of the Master tier*, except for the last step: the *End*.
+< ~
+< The End stays sealed until everything else is met. When it opens, kill the Ender Dragon: it gives you the tier.
+--- combat | minecraft:netherite_sword | SCARLET | Combat | Combat | plain
+* maitre_monstres | minecraft:skeleton_skull | 1 000 monstres | 1,000 monsters | cond:maitre_monstres | 150
+> Tue *1 000 monstres hostiles* en tout. Les 500 d'Expert comptent.
+< Kill *1,000 hostile mobs* in total. The 500 from Expert count.
+* maitre_warden | minecraft:sculk_shrieker | Le Warden | The Warden | cond:maitre_warden | 250
+> Il est aveugle mais entend tout. Affronte-le de loin, au-dessus du vide ou avec une armure prête.
+> Son onde sonique traverse les murs et les armures.
+< It is blind but hears everything. Fight it from afar, over a drop, or with armor that is ready.
+< Its sonic boom goes through walls and armor.
+* maitre_mutant_creeper | mutantmonsters:creeper_shard | Le creeper mutant | The mutant creeper | cond:maitre_mutant_creeper | 150
+> Quand il s'effondre, !!éloigne-toi!! : il explose une dernière fois. Ramasse son éclat, il commande la foudre.
+< When it collapses, !!run!!: it blows up one last time. Pick up its shard, it commands lightning.
+* maitre_lune | behemothmoon:lunar_almanac | Survivre à la lune | Survive the moon | cond:maitre_lune | 250
+> Tiens jusqu'à l'aube sous une *Lune Béhémoth*. On ne peut pas dormir, et ses monstres te cherchent.
+> L'*almanach lunaire* t'annonce les lunes à venir. À l'aube, le Jour Heureux te récompense.
+< Hold until dawn under a *Behemoth Moon*. You cannot sleep, and its monsters are looking for you.
+< The *lunar almanac* announces the coming moons. At dawn, the Happy Day rewards you.
+* maitre_raid | minecraft:emerald_block | Héros du village | Hero of the village | cond:maitre_raid | 150
+> Gagne un *raid de village*. Tue un capitaine pillard, entre dans un village avec le mauvais présage, et tiens toutes les vagues.
+< Win a *village raid*. Kill a pillager captain, enter a village with Bad Omen, and hold every wave.
+* maitre_raid_pirate | thieves_tides:great_saber | La colère des pirates | The pirates' wrath | cond:maitre_raid_pirate | 300
+> Survis au *raid pirate le plus fort* : celui d'une rancune au maximum, mené par un Grand Corsaire.
+> Ou repousse la Colère des Grands Corsaires sur un fort de la Marine.
+< Survive the *strongest pirate raid*: the one of a maximum grudge, led by a Grand Corsair.
+< Or repel the Wrath of the Grand Corsairs at a Navy fort.
+--- equipement | minecraft:netherite_ingot | ORANGE | Équipement | Gear | plain
+* maitre_netherite | minecraft:netherite_chestplate | Netherite complète | Full netherite | cond:maitre_netherite | 200
+> Les quatre pièces en *Netherite*. Il faut 16 débris antiques et 4 modèles d'amélioration (les bastions en ont).
+< All four *netherite* pieces. You need 16 ancient debris and 4 upgrade templates (bastions have them).
+* maitre_imperium | mysticalagriculture:imperium_chestplate | L'armure Imperium | Imperium armor | cond:maitre_imperium | 200
+> Les quatre pièces en *Imperium* (Mystical Agriculture). Fais pousser de l'inférium, puis monte les essences une par une.
+< All four *Imperium* pieces (Mystical Agriculture). Grow inferium, then climb the essences one by one.
+* maitre_masque | samurai_dynasty:oni_mask | Le masque | The mask | cond:maitre_masque | 100
+> Un masque *Kitsune* ou *Oni* (Samurai Dynasty). Les esprits du Japon le laissent parfois derrière eux.
+< A *Kitsune* or *Oni* mask (Samurai Dynasty). The spirits of Japan sometimes leave it behind.
+* maitre_planeur | minecraft:phantom_membrane | Un planeur | A glider | cond:maitre_planeur | 100
+> Fabrique un *planeur*. JEI : cherche *glider* ou *planeur*.
+< Craft a *glider*. JEI: search *glider*.
+* maitre_boussole | explorerscompass:explorerscompass | La boussole d'explorateur | The Explorer's Compass | cond:maitre_boussole | 75
+> Elle trouve n'importe quelle *structure* du monde. Clic droit, choisis, et suis l'aiguille.
+< It finds any *structure* in the world. Right-click, choose, and follow the needle.
+* maitre_grottes | alexscaves:cave_tablet | Trois grottes | Three caves | cond:maitre_grottes | 150
+> Visite *3 grottes différentes* d'Alex's Caves. Une tablette de grotte étudiée te donne une carte vers l'une d'elles.
+< Visit *3 different caves* from Alex's Caves. A studied cave tablet gives you a map to one of them.
+--- machines | create:precision_mechanism | BRASS | Machines | Machines | plain
+* maitre_robot | behemoon_robotics:mechanical_head | L'automate mécanique | The mechanical automaton | cond:maitre_robot | 200
+> Assemble le robot de *Create*, de bas en haut :
+> _•_ un *carter en andésite*
+> _•_ un *carter en laiton*
+> _•_ la *tête mécanique*, posée en dernier
+> Il mine, cultive et sert tes canons. Commande-le avec la télécommande robotique.
+< Assemble the *Create* robot, from bottom to top:
+< _•_ an *andesite casing*
+< _•_ a *brass casing*
+< _•_ the *mechanical head*, placed last
+< It mines, farms and mans your cannons. Command it with the robot controller.
+* maitre_eolienne | mekanismgenerators:wind_generator | Une éolienne | A wind generator | cond:maitre_eolienne | 100
+> L'*éolienne* de Mekanism produit sans combustible. Plus elle est haute, plus elle donne.
+< Mekanism's *wind generator* needs no fuel. The higher it stands, the more it gives.
+* maitre_mineur | mekanism:digital_miner | Le Digital Miner | The Digital Miner | cond:maitre_mineur | 200
+> Il extrait tout seul les minerais que tu choisis, sans abîmer le terrain. Il lui faut beaucoup d'énergie et un coffre.
+< It digs the ores you choose on its own, without wrecking the land. It needs a lot of power and a chest.
+* maitre_cristal | powah:crystal_spirited | Le cristal Spirited | The Spirited crystal | cond:maitre_cristal | 150
+> Le cristal vert de *Powah*, né dans l'orbe énergisante à partir d'une émeraude et de beaucoup d'énergie.
+< The green crystal of *Powah*, born in the energizing orb from an emerald and a lot of energy.
+* maitre_neurones | hostilenetworks:data_model | Cinq modèles | Five models | cond:maitre_neurones | 150
+> Obtiens *5 modèles de données différents* (Hostile Neural Networks). Fais un clic droit avec un modèle vierge sur un monstre.
+< Get *5 different data models* (Hostile Neural Networks). Right-click a mob with a blank model.
+--- vivant | productivebees:advanced_oak_beehive | GREEN | Le monde vivant | The living world | plain
+* maitre_abeilles | productivebees:honey_treat | Deux abeilles nées | Two bees born | cond:maitre_abeilles | 125
+> Fais naître *2 abeilles* de Productive Bees, avec leurs fleurs ou une chambre de reproduction.
+< Breed *2 bees* from Productive Bees, with their flowers or in a breeding chamber.
+* maitre_golem | minecraft:diamond_block | Un golem de diamant | A diamond golem | cond:maitre_golem | 150
+> Comme celui en or, avec *4 blocs de diamant* et une tête de golem.
+< Like the gold one, with *4 diamond blocks* and a golem head.
+* maitre_murk | hedges_bestiary:murk_egg | Un Murk | A Murk | cond:maitre_murk | 150
+> Apprivoise un *Murk* (Hedge's Bestiary). Il aime le noir et n'aime pas les visiteurs.
+< Tame a *Murk* (Hedge's Bestiary). It likes the dark and dislikes visitors.
+* maitre_villageois | minecraft:emerald | Un maître artisan | A master craftsman | cond:maitre_villageois | 100
+> Commerce avec un villageois jusqu'au *rang de Maître* (badge en diamant).
+< Trade with a villager up to the *Master rank* (diamond badge).
+* maitre_nain | dwarfs_tyranny:mythril_ingot | Le marché des nains | The dwarves' market | cond:maitre_nain | 125
+> Achète quelque chose à un *marchand nain* dans une cité souterraine. !!N'y vole rien!! : les gardes ont bonne mémoire.
+< Buy something from a *dwarf merchant* in an underground city. !!Steal nothing there!!: the guards have a good memory.
+* maitre_extracteur | forbidden_arcanus:soul_extractor | L'extracteur d'âme | The Soul Extractor | cond:maitre_extracteur | 100
+> Fabrique le *Soul Extractor* de Forbidden and Arcanus. Il tire des âmes du sable des âmes.
+< Craft the *Soul Extractor* from Forbidden and Arcanus. It draws souls out of soul sand.
+--- fin | minecraft:dragon_egg | VIOLET | L'End | The End | plain
+* maitre_dragon | minecraft:ender_eye | La porte de l'End | The End's door | cond:maitre_dragon | 500 | big
+> Tout le reste est rempli ? L'*End* s'ouvre. Passe le portail et *tue l'Ender Dragon*.
+> Si l'un de vous est déjà Maître, le dragon peut être rappelé avec quatre cristaux de l'End.
+< Everything else done? The *End* opens. Go through the portal and *kill the Ender Dragon*.
+< If one of you is already a Master, the dragon can be called back with four end crystals.
+
+=== t4_legende | chemin | tex:tier_legende | legende | SCARLET | §c | Vers Légende | Towards Legend | Maître → Légende | Master → Legend
+> Chaque quête de cette page est une *condition du palier Légende* : le sommet de ton monde.
+> ~
+> Une Légende peut enfin suivre la lumière d'un autel sélénien, et poser le pied sur *Béhémoon*.
+< Every quest on this page is a *condition of the Legend tier*: the summit of your world.
+< ~
+< A Legend can finally follow the light of a Selenian altar, and set foot on *Behemoon*.
+--- boss | minecraft:nether_star | SCARLET | Boss | Boss | plain
+* legende_wither | minecraft:wither_skeleton_skull | Le Wither | The Wither | cond:legende_wither | 300
+> Trois crânes de Wither squelette sur du sable des âmes, en T. Invoque-le !!loin de ta base!!.
+< Three wither skeleton skulls on soul sand, in a T. Summon it !!far from your base!!.
+* legende_golden_warden | goldenwarden:ancient_golden_heart | Le Golden Warden | The Golden Warden | cond:legende_golden_warden | 500
+> Le gardien de l'ancienne cité dorée. Son *sceau* ne répond qu'à partir du palier Maître.
+< The guardian of the ancient golden city. Its *seal* only answers from the Master tier on.
+* legende_cataclysm | cataclysm:ignitium_helmet | Trois Cataclysmes | Three Cataclysms | cond:legende_cataclysm | 500
+> Bats *3 boss* de L'Ender's Cataclysm. Chacun garde sa structure : la boussole d'explorateur les trouve toutes.
+< Beat *3 bosses* from L'Ender's Cataclysm. Each guards its structure: the Explorer's Compass finds them all.
+* legende_bomd | bosses_of_mass_destruction:ancient_anima | Destruction massive | Mass destruction | cond:legende_bomd | 300
+> Un boss de Bosses of Mass Destruction, au choix : la *Liche de la nuit*, l'*Obsidilithe*, le *Gantelet* ou la *Fleur du vide*.
+< One boss from Bosses of Mass Destruction: the *Night Lich*, the *Obsidilith*, the *Gauntlet* or the *Void Blossom*.
+* legende_hydre | twilightforest:hydra_trophy | L'Hydre | The Hydra | cond:legende_hydre | 300
+> Au cœur du marais de feu de la Forêt du Crépuscule. Vise les *gueules ouvertes*.
+< In the heart of the Twilight Forest's fire swamp. Aim for the *open mouths*.
+* legende_goety | goety:dark_wand | Deux maîtres de Goety | Two masters of Goety | cond:legende_goety | 400
+> Bats *2 boss* de Goety : l'Apôtre, le Vizir, le Seigneur des crânes…
+< Beat *2 bosses* from Goety: the Apostle, the Vizier, the Skull Lord…
+* legende_monstruosite | minecraft:redstone_block | La Monstruosité | The Monstrosity | cond:legende_monstruosite | 300
+> La *Monstruosité de redstone* de Goety : lente, énorme, et ses coups font trembler le sol.
+< Goety's *Redstone Monstrosity*: slow, huge, and its blows shake the ground.
+* legende_monstres | minecraft:wither_rose | 2 000 monstres | 2,000 monsters | cond:legende_monstres | 250
+> Tue *2 000 monstres hostiles* en tout.
+< Kill *2,000 hostile mobs* in total.
+--- dragons | iceandfire:dragon_skull_fire | ORANGE | Dragons | Dragons | plain
+* legende_dragon_iaf | iceandfire:dragonbone | Un dragon d'Ice and Fire | An Ice and Fire dragon | cond:legende_dragon_iaf | 300
+> Feu, glace ou foudre. Son sang, ses os et ses écailles donnent le meilleur équipement du mod.
+< Fire, ice or lightning. Its blood, bones and scales make the best gear of the mod.
+* legende_dragon_saint | saintsdragons:raevyx_scale | Un dragon de Saint | A Saint's dragon | cond:legende_dragon_saint | 300
+> Tue un *grand dragon* de Saint's Dragons : Ignivorus, Raevyx, Nulljaw, Cindervane ou Volitans.
+< Kill a *great dragon* from Saint's Dragons: Ignivorus, Raevyx, Nulljaw, Cindervane or Volitans.
+* legende_varasuchus | saintsdragons:dragon_brush | Un Varasuchus | A Varasuchus | cond:legende_varasuchus | 250
+> *Adopte* un Varasuchus. Le Codex draconique dit ce qu'il aime.
+< *Tame* a Varasuchus. The Draconic Codex tells you what it likes.
+--- mondes | minecraft:end_portal_frame | VIOLET | Mondes et peuples | Worlds and peoples | plain
+* legende_dimensions | minecraft:ender_eye | Tous les mondes | Every world | cond:legende_dimensions | 400
+> Visite *toutes les dimensions* du pack. Le menu *P* montre lesquelles il te manque.
+< Visit *every dimension* of the pack. The *P* menu shows which ones you still miss.
+* legende_metiers | minecraft:lectern | Tous les métiers | Every trade | cond:legende_metiers | 300
+> Commerce une fois avec un villageois de *chaque métier*. More Villagers et les autres mods en ajoutent.
+> Easy Villagers permet d'en garder un de chaque dans des blocs.
+< Trade once with a villager of *every profession*. More Villagers and other mods add some.
+< Easy Villagers lets you keep one of each in blocks.
+* legende_rottweiler | rottweilercompanions:rage_biscuit | Le chien de guerre | The war dog | cond:legende_rottweiler | 250
+> Ton *rottweiler* doit avoir abattu *100 ennemis*. Équipe-le d'une armure et mets-le en mode Garde.
+< Your *rottweiler* must have slain *100 enemies*. Give it armor and set it to Guard mode.
+* legende_serviteurs | goety:skull_focus | Trois serviteurs | Three servants | cond:legende_serviteurs | 200
+> Aie *3 serviteurs* de Goety près de toi en même temps. Un focus d'invocation et assez d'âmes suffisent.
+< Have *3 servants* from Goety near you at the same time. A summoning focus and enough souls will do.
+* legende_golem | minecraft:netherite_block | Un golem de netherite | A netherite golem | cond:legende_golem | 400
+> *4 blocs de netherite* et une tête de golem. C'est cher. Il le vaut.
+< *4 netherite blocks* and a golem head. It is expensive. It is worth it.
+--- arsenal | behemothmoon:behemoth_chestplate | GOLD | Arsenal | Arsenal | plain
+* legende_behemoth | behemothmoon:behemoth_ingot | Un morceau de Béhémoth | A piece of Behemoth | cond:legende_behemoth | 300
+> Forge une *pièce d'armure de Béhémoth*. Les éclats tombent des monstres de la lune.
+< Forge a *piece of Behemoth armor*. The shards drop from the moon's monsters.
+* legende_phare | behemothmoon:meteor_beacon | Le Phare météore | The Meteor Beacon | cond:legende_phare | 300
+> Il s'éveille sur une pyramide, comme une balise, et protège bien plus fort.
+< It wakes on a pyramid, like a beacon, and protects far better.
+* legende_enderite | enderite:enderite_chestplate | L'armure d'Enderite | Enderite armor | cond:legende_enderite | 300
+> Les quatre pièces en *Enderite* : un minerai de l'End, plus solide que la Netherite.
+< All four *Enderite* pieces: an ore of the End, tougher than netherite.
+* legende_samurai | samurai_dynasty:diamond_samurai_helmet | La voie du samouraï | The way of the samurai | cond:legende_samurai | 200
+> Une *armure de samouraï complète*. Les matériaux peuvent être mélangés.
+< A *full set of samurai armor*. Materials can be mixed.
+* legende_ars | ars_nouveau:arcanist_robes | Les habits du mage | The mage's robes | cond:legende_ars | 200
+> Un *ensemble complet* d'Ars Nouveau : sorcier, arcaniste ou mage de bataille.
+< A *full set* from Ars Nouveau: sorcerer, arcanist or battlemage.
+--- machines | mekanism:ultimate_control_circuit | AQUA | Machines | Machines | plain
+* legende_robot_arcanique | behemoon_robotics:arcane_head | L'automate arcanique | The arcane automaton | cond:legende_robot_arcanique | 250
+> Assemble le robot d'*Ars Nouveau*, de bas en haut :
+> _•_ de la *pierre de Source*
+> _•_ un *bloc de gemme de Source*
+> _•_ la *tête arcanique*, posée en dernier
+> Il soigne les alliés, affaiblit les ennemis et vole.
+< Assemble the *Ars Nouveau* robot, from bottom to top:
+< _•_ *sourcestone*
+< _•_ a *source gem block*
+< _•_ the *arcane head*, placed last
+< It heals allies, weakens enemies and flies.
+* legende_robot_technologique | behemoon_robotics:technological_head | Le robot technologique | The technological robot | cond:legende_robot_technologique | 300
+> Assemble le robot de *Mekanism*, de bas en haut :
+> _•_ un *bloc d'acier*
+> _•_ un *boîtier en acier*
+> _•_ la *tête technologique*, posée en dernier
+> Il patrouille, tire au fusil énergétique et pilote les tourelles laser.
+< Assemble the *Mekanism* robot, from bottom to top:
+< _•_ a *steel block*
+< _•_ a *steel casing*
+< _•_ the *technological head*, placed last
+< It patrols, fires the energy rifle and mans the laser turrets.
+* legende_me | ae2:drive | Un réseau ME | An ME network | cond:legende_me | 200
+> Pose un *lecteur ME*, un *terminal* et un *accepteur d'énergie* (Applied Energistics 2).
+< Place an *ME drive*, a *terminal* and an *energy acceptor* (Applied Energistics 2).
+* legende_concasseur | mekanism:advanced_crushing_factory | L'usine avancée | The advanced factory | cond:legende_concasseur | 150
+> Une *Advanced Crushing Factory* de Mekanism : plusieurs broyeurs dans une seule machine.
+< Mekanism's *Advanced Crushing Factory*: several crushers in a single machine.
+* legende_camera | securitycraft:security_camera | L'œil sur tout | An eye on everything | cond:legende_camera | 75
+> Une *caméra de sécurité* (SecurityCraft). Relie-la à un moniteur pour surveiller ta base de loin.
+< A *security camera* (SecurityCraft). Link it to a monitor to watch your base from afar.
+* legende_reacteur | draconicevolution:reactor_core | Le réacteur draconique | The draconic reactor | cond:legende_reacteur | 500
+> Le *cœur*, un *stabilisateur* et un *injecteur*. Avoir les pièces suffit.
+> !!Ne l'allume pas sans te renseigner!! : un réacteur mal réglé efface ta base.
+< The *core*, a *stabilizer* and an *injector*. Having the parts is enough.
+< !!Don't light it unprepared!!: a badly tuned reactor erases your base.
+* legende_supremium | mysticalagriculture:supremium_essence | Le Supremium | Supremium | cond:legende_supremium | 200
+> Une essence ou un lingot de *Supremium*, la plus haute essence avant l'éveil.
+< A *Supremium* essence or ingot, the highest essence before awakening.
+* legende_predictions | hostilenetworks:prediction | Dix prédictions | Ten predictions | cond:legende_predictions | 200
+> *10 prédictions de créatures différentes*, sorties de la chambre de simulation.
+< *10 predictions of different creatures*, out of the simulation chamber.
+
+=== t5_ascendant | chemin | tex:tier_mystere | ascendant | VIOLET | §d | Vers Ascendant | Towards Ascendant | Légende → Ascendant | Legend → Ascendant
+> Les plus grandes épreuves de ton monde, et *tes premiers pas sur Béhémoon*.
+> ~
+> Il n'y a pas de bouton pour ce palier : il vient tout seul, dès que tout est rempli.
+> Tu peux partir avant d'avoir fini : le voyage est ouvert à toutes les Légendes.
+< The greatest trials of your world, and *your first steps on Behemoon*.
+< ~
+< There is no button for this tier: it comes by itself, as soon as everything is met.
+< You can leave before you are done: the journey is open to every Legend.
+--- boss | cataclysm:ignitium_chestplate | SCARLET | Boss | Boss | plain
+* ascendant_ignivorus | saintsdragons:ignivorus_heart | Ignivorus | Ignivorus | cond:ascendant_ignivorus | 600
+> Le dragon de feu de Saint's Dragons. Prépare de la résistance au feu et ne reste jamais face à lui.
+< The fire dragon of Saint's Dragons. Bring fire resistance and never stand in front of it.
+* ascendant_cataclysm | cataclysm:ignitium_chestplate | Cinq Cataclysmes | Five Cataclysms | cond:ascendant_cataclysm | 600
+> *5 boss* de Cataclysm en tout. Ceux de Légende comptent.
+< *5 Cataclysm bosses* in total. Those from Legend count.
+* ascendant_goety | goety:nameless_staff | Cinq maîtres de Goety | Five masters of Goety | cond:ascendant_goety | 600
+> *5 boss* de Goety en tout. Ceux de Légende comptent.
+< *5 Goety bosses* in total. Those from Legend count.
+* ascendant_abomination | legendary_monsters:withered_ribcage | L'Abomination | The Abomination | cond:ascendant_abomination | 500
+> La *Withered Abomination* de Legendary Monsters.
+< The *Withered Abomination* from Legendary Monsters.
+* ascendant_mimic | legendary_monsters:shulker_shield | Le Shulker Mimic | The Shulker Mimic | cond:ascendant_mimic | 500
+> Un shulker qui n'en est pas un. Méfie-toi de la lévitation au bord du vide.
+< A shulker that isn't one. Mind the levitation near the void.
+--- batailles | minecraft:netherite_axe | ORANGE | Batailles | Battles | plain
+* ascendant_monstres | minecraft:totem_of_undying | 5 000 monstres | 5,000 monsters | cond:ascendant_monstres | 500
+> Tue *5 000 monstres hostiles* en tout.
+< Kill *5,000 hostile mobs* in total.
+* ascendant_raids | minecraft:bell | Dix raids gagnés | Ten raids won | cond:ascendant_raids | 400
+> Gagne *10 raids de village*.
+< Win *10 village raids*.
+* ascendant_corsaires | thieves_tides:captain_medallion | Dix Grands Corsaires | Ten Grand Corsairs | cond:ascendant_corsaires | 500
+> *10 Grands Corsaires*. Une rancune haute les fait venir à toi.
+< *10 Grand Corsairs*. A high grudge brings them to you.
+* ascendant_rottweiler | rottweilercompanions:rottweiler_armor_netherite | Le vieux compagnon | The old companion | cond:ascendant_rottweiler | 300
+> Ton rottweiler a abattu *200 ennemis*.
+< Your rottweiler has slain *200 enemies*.
+--- dragons | iceandfire:dragon_skull_ice | SKY | Dragons | Dragons | plain
+* ascendant_dragon_tue | iceandfire:dragonsteel_fire_ingot | Un dragon ancien | An ancient dragon | cond:ascendant_dragon_tue | 600
+> Tue un dragon d'Ice and Fire de *stade 5* : les plus vieux, qui dorment sous terre sur des montagnes d'or.
+< Kill a *stage 5* dragon from Ice and Fire: the oldest, sleeping underground on mountains of gold.
+* ascendant_dragon_monte | iceandfire:dragon_horn | Ton propre dragon | Your own dragon | cond:ascendant_dragon_monte | 800
+> Élève un dragon depuis l'œuf jusqu'au *stade 5*, puis chevauche-le. Nourris-le de viande de dragon pour qu'il grandisse plus vite.
+< Raise a dragon from the egg to *stage 5*, then ride it. Feed it dragon meal to make it grow faster.
+* ascendant_skeletosaurus | legendary_monsters:dinosaur_bone_club | Un Skeletosaurus | A Skeletosaurus | cond:ascendant_skeletosaurus | 400
+> Adopte ou monte un *Skeletosaurus* (Legendary Monsters).
+< Tame or ride a *Skeletosaurus* (Legendary Monsters).
+--- recoltes | bhc:soul_heart_canister | GREEN | Patience | Patience | plain
+* ascendant_behemoth | behemothmoon:behemoth_warhammer | Tout l'arsenal de Béhémoth | The whole Behemoth arsenal | cond:ascendant_behemoth | 500
+> L'*armure complète*, l'*épée* et le *marteau de guerre* de Béhémoth.
+< The *full armor*, the *sword* and the *warhammer* of Behemoth.
+* ascendant_canister | bhc:soul_heart_canister | Le cœur d'âme | The soul heart | cond:ascendant_canister | 400
+> Un *Soul Heart Canister* : des points de vie en plus, portés comme un bijou.
+< A *Soul Heart Canister*: extra health, worn like jewelry.
+* ascendant_peche | netherdepthsupgrade:lava_fishing_rod | Le vieux pêcheur | The old fisher | cond:ascendant_peche | 300
+> *100 poissons* de l'Overworld et *25* de la lave du Nether.
+< *100 fish* from the Overworld and *25* from the Nether's lava.
+* ascendant_recoltes | minecraft:hay_block | 10 000 récoltes | 10,000 crops | cond:ascendant_recoltes | 500
+> Récolte *10 000 cultures mûres*, tous mods confondus. Seules celles que *tu* récoltes comptent, pas celles des machines.
+< Harvest *10,000 ripe crops*, from any mod. Only those *you* harvest count, not the machines'.
+* ascendant_cristal | powah:crystal_spirited | Cristal Spirited | Spirited crystal | cond:ascendant_cristal | 50
+> Tu l'as déjà eu pour Maître : cette case est sûrement cochée.
+< You already had it for Master: this box is surely ticked.
+* ascendant_supremium | mysticalagriculture:supremium_essence | Essence de Supremium | Supremium essence | cond:ascendant_supremium | 50
+> Tu l'as sûrement eue pour Légende.
+< You surely had it for Legend.
+--- voyage | behemothmoon:chronicles_of_behemoon | VIOLET | Le voyage | The journey | plain
+* emissaire | behemothmoon:chronicles_of_behemoon | L'Émissaire | The Emissary | adv:behemothmoon:selenian_emissary | 300
+> Après *vingt-cinq Lunes Béhémoth* combattues, quelqu'un descend jusqu'à toi. Écoute-le bien.
+< After *twenty-five Behemoth Moons* fought, someone comes down to you. Listen carefully.
+* autel | behemothmoon:selenite_block | L'autel sélénien | The Selenian altar | adv:behemothmoon:selenian_altar | 400
+> Bâtis et éveille l'*autel sélénien*. Les Chroniques de Béhémoon montrent sa forme et ce qu'il demande.
+< Build and wake the *Selenian altar*. The Chronicles of Behemoon show its shape and what it asks for.
+* ascendant_voyage | behemothmoon:meteor_beacon | Premiers pas là-haut | First steps up there | cond:ascendant_voyage | 1000 | big
+> Entre dans la lumière de l'autel. Elle n'emporte que les *Légendes*.
+< Step into the altar's light. It only carries *Legends*.
+
+=== t6_heros | chemin | tex:tier_heros | behemoon | WHITE | §b | Béhémoon | Behemoon | Ascendant → Héros astral | Ascendant → Astral Hero
+> Un autre monde, trois peuples et une guerre plus vieille que toi.
+> ~
+> Vis sur Béhémoon, connais ses habitants, puis mets fin au règne de *Khar'Zuul, le Cœur Noir*.
+> Le palier *Héros astral* vient tout seul quand tout est rempli. On peut s'y préparer dans n'importe quel ordre, mais on ne le finit !!jamais sans avoir vaincu Khar'Zuul!!.
+> _Cette région du monde s'agrandit encore : certaines épreuves attendent leur heure._
+< Another world, three peoples and a war older than you.
+< ~
+< Live on Behemoon, know its inhabitants, then end the reign of *Khar'Zuul, the Black Heart*.
+< The *Astral Hero* tier comes by itself when everything is met. You can prepare in any order, but you !!never finish it without defeating Khar'Zuul!!.
+< _This part of the world is still growing: some trials await their hour._
+--- decouvrir | behemothmoon:crescent_crystal | TURQUOISE | Découvrir | Discover | plain
+? Connaître les quatre régions avant de t'éloigner évite bien des morts : le Val est paisible, les Terres écarlates non.
+! Knowing the four regions before wandering far saves many deaths: the Vale is peaceful, the Scarlet Wastes are not.
+* heros_voyage | behemothmoon:chronicles_of_behemoon | Les quatre régions | The four regions | cond:heros_voyage | 300
+> Foule le *Val sélénien*, les *Mers de Régolithe*, les *Terres écarlates* et la *Mer écarlate*.
+< Set foot in the *Selenian Vale*, the *Regolith Seas*, the *Scarlet Wastes* and the *Scarlet Sea*.
+* minerai | behemothmoon:selenite | Les minerais de la lune | The moon's ores | adv:behemothmoon:minerai_selenite, adv:behemothmoon:minerai_argent | 150
+> La *sélénite* et l'*argent lunaire* d'abord. La sanguinite et l'héliorite attendent plus loin, et plus bas.
+< *Selenite* and *lunar silver* first. Sanguinite and heliorite wait farther, and deeper.
+* enclume | behemothmoon:enclume_selenite | Une enclume régionale | A regional anvil | adv:behemothmoon:enclume_regionale | 150
+> Chaque région a son *enclume*. C'est là que l'on trempe et que l'on dépasse les limites des enchantements.
+< Each region has its *anvil*. That is where you temper gear and go beyond the limits of enchantments.
+* heros_peche | behemothmoon:canne_du_val | Quatorze poissons | Fourteen fish | cond:heros_peche | 400
+> *5 poissons* au Val, *5* dans les Mers de Régolithe, *4* dans la Mer écarlate. Chaque région a sa canne ; les poissons écarlates vivent dans la lave.
+< *5 fish* in the Vale, *5* in the Regolith Seas, *4* in the Scarlet Sea. Each region has its rod; the scarlet fish live in lava.
+* heros_faune | behemothmoon:criniere_valcorne | Le grand bestiaire | The great bestiary | cond:heros_faune | 600
+> Vaincs une fois *chaque créature sauvage* de Béhémoon. Le menu *P* en tient la liste, espèce par espèce.
+< Defeat *every wild creature* of Behemoon once. The *P* menu keeps the list, species by species.
+--- vivre | behemothmoon:comptoir_auberge | GOLD | Vivre là-haut | Living up there | plain
+? Les Séléniens vendent ce qu'on ne trouve nulle part ailleurs, et leurs plats sont meilleurs que ceux de l'Overworld.
+! The Selenians sell what is found nowhere else, and their dishes are better than the Overworld's.
+* val_comptoir | behemothmoon:jade_bell | Le marché du Val | The Vale's market | adv:behemothmoon:val_comptoir | 100
+> Commerce avec un *Sélénien*. Ici, pas d'émeraudes : on échange des biens contre des biens.
+< Trade with a *Selenian*. No emeralds here: goods are traded for goods.
+* heros_metiers | behemothmoon:enclume_argent_lunaire | Quatorze maîtres | Fourteen masters | cond:heros_metiers | 800
+> Mène *chacun des 14 métiers du Val* au rang de maître, en commerçant avec eux.
+< Bring *each of the Vale's 14 trades* to master rank, by trading with them.
+* heros_cultures | behemothmoon:orge_ilun | Le grenier lunaire | The lunar granary | cond:heros_cultures | 300
+> Récolte les *7 cultures* de Béhémoon : quatre au Val, trois dans les Mers de Régolithe.
+< Harvest the *7 crops* of Behemoon: four in the Vale, three in the Regolith Seas.
+* heros_regime | behemothmoon:pain_ilun | Vingt plats | Twenty dishes | cond:heros_regime | 300
+> Goûte *20 plats* de Béhémoon.
+< Taste *20 dishes* of Behemoon.
+* heros_auberge | behemothmoon:fourneau_auberge | Une auberge complète | A complete inn | cond:heros_auberge | 250
+> Pose le *comptoir*, le *billot*, le *fourneau*, la *tireuse* et la *table* : un aubergiste s'installera.
+< Place the *counter*, the *chopping block*, the *stove*, the *tap* and the *table*: an innkeeper will settle in.
+* heros_loup | behemothmoon:friandise_du_loup | Le loup des îles | The island wolf | cond:heros_loup | 200
+> Offre du *poisson cru* à un loup des îles qui ne t'attaque pas. Il refuse parfois.
+< Offer *raw fish* to an island wolf that isn't attacking you. It sometimes refuses.
+* heros_eleveur | behemothmoon:fourrage_val | Trois naissances | Three births | cond:heros_eleveur | 300
+> Fais naître un *Valcorne*, un *Sautefaille* et un *Tusker*. Chacun a son fourrage ; le Tusker se calme avec une ration de siège.
+< Breed a *Valcorne*, a *Sautefaille* and a *Tusker*. Each has its fodder; the Tusker is calmed with a siege ration.
+--- forger | behemothmoon:heliorite_sword | ORANGE | Forger | Forge | plain
+? L'équipement de Béhémoon dépasse la Netherite et même le Béhémoth. Sans lui, les bras de la Légion ne plieront pas.
+! Behemoon's gear beats netherite and even Behemoth. Without it, the arms of the Legion will not yield.
+* heros_golem | behemothmoon:selenite_block | Le golem de sélénite | The selenite golem | cond:heros_golem | 250
+> *4 blocs de sélénite en T*, puis une *citrouille sculptée* au sommet. Il protège le Val.
+< *4 selenite blocks in a T*, then a *carved pumpkin* on top. It protects the Vale.
+* heros_armure | behemothmoon:heliorite_chestplate | L'armure d'héliorite | Heliorite armor | cond:heros_armure | 500
+> Les quatre pièces en *héliorite*, à la table de forge, avec un gabarit d'amélioration.
+< All four *heliorite* pieces, at the smithing table, with an upgrade template.
+* heros_vesh | behemothmoon:vesh_chestplate | L'armure de Vesh | Vesh armor | cond:heros_vesh | 500
+> Vaincs le *Drake de Vesh* pour ses écailles et ses cristaux, puis forge les quatre pièces.
+< Defeat the *Drake of Vesh* for its scales and crystals, then forge the four pieces.
+* heros_trempe | behemothmoon:enclume_heliorite | La trempe solaire | Solar tempering | cond:heros_trempe | 400
+> Porte une pièce au *rang IV*. Presse des plaques de trempe et travaille à une enclume régionale.
+< Bring a piece to *rank IV*. Press tempering plates and work at a regional anvil.
+* heros_sac | behemoon_backpacks:heliorite_backpack | Le dernier sac | The last backpack | cond:heros_sac | 300
+> Le *sac à dos en héliorite* : 240 cases et 10 améliorations.
+< The *heliorite backpack*: 240 slots and 10 upgrades.
+--- guerre | behemothmoon:legion_banniere_chef | SCARLET | La Légion Écarlate | The Scarlet Legion | plain
+? C'est la fin du voyage. Ne t'y risque qu'avec une armure complète de Béhémoon, trempée, et des alliés.
+! This is the end of the journey. Only risk it with a full set of tempered Behemoon armor, and allies.
+* heros_legion | behemothmoon:legion_gong | Toute la Légion | The whole Legion | cond:heros_legion | 500
+> Vaincs une fois *chacun de ses neuf soldats*, du Légionnaire de ligne au Titan de Korvath.
+< Defeat *each of its nine soldiers* once, from the Line Legionary to the Titan of Korvath.
+* heros_varkhun | behemothmoon:ecaille_draconique | Varkhûn | Varkhûn | cond:heros_varkhun | 800
+> Le *Fléau des Terres écarlates*. Il rôde, bondit et enchaîne : garde toujours de quoi te mettre à couvert.
+< The *Scourge of the Scarlet Wastes*. It prowls, pounces and chains its blows: always keep cover close.
+* heros_korvath | behemothmoon:legion_banniere_korvath | Korvath | Korvath | cond:heros_korvath | 1000
+> Le *Bourreau Écarlate*, premier bras de la Légion. Trois phases, des Titans, et un marteau qui juge.
+< The *Scarlet Executioner*, first arm of the Legion. Three phases, Titans, and a hammer that judges.
+* heros_ysmera | behemothmoon:legion_banniere_ysmera | Ysmera | Ysmera | cond:heros_ysmera | 1000
+> La *Tisseuse de Sang*, second bras de la Légion. Ses chaînes et ses spectres ne te lâchent pas.
+< The *Blood Weaver*, second arm of the Legion. Her chains and her wraiths won't let you go.
+* heros_kharzuul | behemothmoon:legion_banniere_chef | Khar'Zuul, le Cœur Noir | Khar'Zuul, the Black Heart | cond:heros_kharzuul | 2500 | gear
+> Celui pour qui la Légion se bat. *Sans cette victoire, personne ne devient Héros astral.*
+< The one the Legion fights for. *Without this victory, no one becomes an Astral Hero.*

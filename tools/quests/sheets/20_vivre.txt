@@ -1,0 +1,363 @@
+# ------------------------------------------------------------------ living
+=== v_table | vivre | farmersdelight:cooking_pot | cuisine | GREEN | §a | Soif, saisons et cuisine | Thirst, seasons and cooking | Survivre au quotidien | Surviving day to day
+> Ici, on a *soif*, on a *froid*, et les cultures ont leur *saison*. Bien manger devient une force.
+< Here you get *thirsty*, you get *cold*, and crops have their *season*. Eating well becomes a strength.
+--- tan | toughasnails:thermometer | SKY | Tough As Nails | Tough As Nails | chain
+? À lire dès le premier jour : la soif et la température tuent plus de Débutants que les monstres.
+! Read this on day one: thirst and temperature kill more Beginners than monsters do.
+* eau | toughasnails:purified_water_bottle | De l'eau propre | Clean water | item:toughasnails:purified_water_bottle | 25
+> L'eau de rivière peut te rendre malade. *Fais-la cuire* dans un four, ou passe-la au purificateur.
+< River water can make you sick. *Cook it* in a furnace, or run it through a purifier.
+* gourde | toughasnails:empty_leather_canteen | Une gourde | A canteen | item:toughasnails:empty_leather_canteen | 25
+> Elle contient plusieurs gorgées. Il en existe en cuivre, en fer, en or, en diamant et en netherite.
+< It holds several drinks. There are copper, iron, gold, diamond and netherite ones.
+* pluie | toughasnails:rain_collector | La pluie est propre | Rain is clean | item:toughasnails:rain_collector | 50
+> Le *collecteur de pluie* se remplit tout seul d'eau pure.
+< The *rain collector* fills by itself with pure water.
+* purif | toughasnails:water_purifier | Le purificateur | The purifier | item:toughasnails:water_purifier | 75
+> Il nettoie l'eau et les gourdes entières. Il consomme un filtre (sable, gravier, charbon…).
+< It cleans water and whole canteens. It uses up a filter (sand, gravel, charcoal…).
+* thermo | toughasnails:thermometer | Chaud ou froid ? | Hot or cold? | item:toughasnails:thermometer | 50
+> Le thermomètre affiche ta température. Un feu réchauffe, l'eau et l'ombre rafraîchissent, l'armure compte aussi.
+< The thermometer shows your temperature. A fire warms, water and shade cool, armor counts too.
+* laine | toughasnails:wool_chestplate | S'habiller pour la saison | Dress for the season | item:toughasnails:wool_chestplate, item:toughasnails:leaf_chestplate | 50
+> La *laine* tient chaud, les *feuilles* gardent au frais. Garde les deux tenues près de ton lit.
+< *Wool* keeps you warm, *leaves* keep you cool. Keep both outfits near your bed.
+* regul | toughasnails:thermoregulator | Une maison tempérée | A temperate home | item:toughasnails:thermoregulator | 100
+> Le *thermorégulateur* garde une pièce fermée à bonne température, été comme hiver.
+< The *thermoregulator* keeps a closed room at the right temperature, summer and winter.
+--- saisons | sereneseasons:calendar | ORANGE | Serene Seasons | Serene Seasons
+? Planter hors saison fait perdre des jours. Un calendrier évite bien des surprises avant l'hiver.
+! Planting out of season wastes days. A calendar saves you many surprises before winter.
+* cal | sereneseasons:calendar | Quel jour sommes-nous ? | What day is it? | item:sereneseasons:calendar | 25
+> Il indique la *saison* et le temps qu'il reste avant la suivante.
+< It shows the *season* and how long is left before the next one.
+* capteur | sereneseasons:season_sensor | Le capteur | The sensor | item:sereneseasons:season_sensor | 50
+> Il émet un signal de redstone selon la saison : pratique pour ouvrir une serre toute seule.
+< It gives a redstone signal according to the season: handy to open a greenhouse on its own.
+* serre | minecraft:glass | Une serre | A greenhouse | item:minecraft:glass*32, item:minecraft:sea_lantern | 50
+> Sous un *toit de verre*, avec de la lumière, les cultures poussent en toute saison.
+> Le nom des saisons fertiles s'affiche en survolant les graines.
+< Under a *glass roof*, with light, crops grow in any season.
+< Hover the seeds to see their fertile seasons.
+--- farmers | farmersdelight:cooking_pot | GREEN | Farmer's Delight | Farmer's Delight
+? Un vrai plat nourrit longtemps et donne des effets. Avant un boss, c'est l'avantage le moins cher du pack.
+! A real dish feeds you for long and gives effects. Before a boss, it is the cheapest edge in the pack.
+* couteau | farmersdelight:flint_knife | Le couteau | The knife | item:farmersdelight:flint_knife | 25
+> Il coupe la paille dans l'herbe et découpe mieux la viande des animaux.
+< It cuts straw from grass and gets better cuts from animals.
+* planche | farmersdelight:cutting_board | La planche à découper | The cutting board | item:farmersdelight:cutting_board | 25
+> Pose un aliment dessus, puis frappe avec le couteau. Une hache y écorce les bûches.
+< Put food on it, then hit it with the knife. An axe strips logs on it.
+* sauvage | farmersdelight:tomato | Cultures sauvages | Wild crops | item:farmersdelight:tomato, item:farmersdelight:cabbage, item:farmersdelight:onion, item:farmersdelight:rice | 75
+> *Tomates, choux, oignons et riz* poussent à l'état sauvage, chacun dans son climat. Le riz se plante dans l'eau.
+< *Tomatoes, cabbages, onions and rice* grow wild, each in its climate. Rice is planted in water.
+* feu | farmersdelight:stove | La cuisinière | The stove | item:farmersdelight:stove | 50
+> Elle chauffe la marmite et la poêle posées dessus, et grille six aliments à la fois.
+< It heats the pot and skillet placed on top, and grills six foods at once.
+* marmite | farmersdelight:cooking_pot | La marmite | The cooking pot | item:farmersdelight:cooking_pot | 50
+> Elle prépare les vrais plats. Pose-la sur un feu, remplis-la, et garde des *bols*.
+< It makes real dishes. Place it over a fire, fill it, and keep *bowls* at hand.
+* ragout | farmersdelight:beef_stew | Un vrai repas | A real meal | item:farmersdelight:beef_stew | 50
+> Les plats mijotés donnent *Nourrissant* : ta barre de faim ne descend plus.
+< Stews give *Nourishment*: your hunger bar stops going down.
+* sol | farmersdelight:rich_soil | La terre fertile | Rich soil | item:farmersdelight:rich_soil | 75
+> Laisse du *compost organique* mûrir. La terre riche fait pousser les plantes toute seule.
+< Let *organic compost* mature. Rich soil makes plants grow on its own.
+* festin | farmersdelight:roast_chicken_block | Un festin | A feast | item:farmersdelight:roast_chicken_block | 100 | gear
+> Un plat à *partager* : posé sur une table, chacun se sert.
+< A dish to *share*: placed on a table, everyone helps themselves.
+--- marche | farmingforblockheads:market | GOLD | Farming for Blockheads | Farming for Blockheads
+? Toutes les graines pour quelques émeraudes : un gros gain de temps pour les 10 000 récoltes d'Ascendant.
+! Every seed for a few emeralds: a big time saver for the 10,000 crops of Ascendant.
+* market | farmingforblockheads:market | Le marché | The market | item:farmingforblockheads:market | 50
+> Des *graines* et des *pousses* contre des émeraudes.
+< *Seeds* and *saplings* for emeralds.
+* engrais | farmingforblockheads:green_fertilizer | Les engrais | Fertilizers | item:farmingforblockheads:green_fertilizer, item:farmingforblockheads:red_fertilizer, item:farmingforblockheads:yellow_fertilizer | 75
+> _Vert_ : la récolte peut doubler. _Rouge_ : tout pousse plus vite. _Jaune_ : la terre ne se tasse plus.
+< _Green_: the harvest may double. _Red_: everything grows faster. _Yellow_: the soil can't be trampled.
+* mangeoire | farmingforblockheads:feeding_trough | La mangeoire | The feeding trough | item:farmingforblockheads:feeding_trough | 50
+> Elle nourrit les animaux et les fait se reproduire toute seule.
+< It feeds the animals and breeds them on its own.
+
+=== v_maison | vivre | minecraft:lantern | maison | GOLD | §6 | Ta base | Your base | Ranger, meubler, décorer | Store, furnish, decorate
+> Un endroit sûr, bien rangé, qui te ressemble. Tout ce qu'il faut pour en faire plus qu'une cabane.
+< A safe, tidy place that looks like you. Everything to make it more than a hut.
+--- sstorage | sophisticatedstorage:diamond_barrel | BROWN | Sophisticated Storage | Sophisticated Storage
+? Ses coffres gardent leur contenu quand on les casse, et se branchent plus tard sur AE2 ou Refined Storage.
+! Its chests keep their content when broken, and plug into AE2 or Refined Storage later.
+* tonneau | sophisticatedstorage:barrel | Coffres et tonneaux | Chests and barrels | item:sophisticatedstorage:barrel | 25
+> Ils s'améliorent *sans être vidés*, du bois à la netherite.
+< They upgrade *without being emptied*, from wood to netherite.
+* niveau | sophisticatedstorage:basic_to_iron_tier_upgrade | Monter de niveau | Tier up | item:sophisticatedstorage:basic_to_iron_tier_upgrade | 50
+> Fais un clic droit sur le coffre avec l'amélioration de niveau.
+< Right-click the chest with the tier upgrade.
+* ameliore | sophisticatedstorage:upgrade_base | Des coffres malins | Smart chests | item:sophisticatedstorage:upgrade_base | 50
+> Aimant, compactage, filtre, four, établi : chaque coffre a ses emplacements d'amélioration.
+< Magnet, compacting, filter, furnace, crafting: each chest has upgrade slots.
+* controleur | sophisticatedstorage:controller | Le contrôleur | The controller | item:sophisticatedstorage:controller | 100 | gear
+> Il relie les coffres proches : vide ton sac dedans, tout se range *au bon endroit*.
+< It links nearby chests: empty your bag into it and everything goes *where it belongs*.
+--- sac | sophisticatedbackpacks:backpack | ORANGE | Sophisticated Backpacks | Sophisticated Backpacks
+? Un sac est demandé pour Aventurier. Le tout dernier, en héliorite, l'est pour Héros astral.
+! A backpack is asked for Adventurer. The very last one, in heliorite, for Astral Hero.
+* sac1 | sophisticatedbackpacks:iron_backpack | Un sac en fer | An iron backpack | item:sophisticatedbackpacks:iron_backpack | 50
+> Chaque matériau ajoute des cases et des améliorations. Le contenu est gardé.
+< Each material adds slots and upgrades. The content is kept.
+* aimant | sophisticatedbackpacks:magnet_upgrade | L'aimant | The magnet | item:sophisticatedbackpacks:magnet_upgrade | 50
+> Les objets au sol viennent à toi.
+< Items on the ground come to you.
+* repas | sophisticatedbackpacks:feeding_upgrade | Le repas tout seul | Hands-free meals | item:sophisticatedbackpacks:feeding_upgrade | 50
+> Le sac te nourrit dès que tu as faim, avec ce qu'il contient.
+< The backpack feeds you as soon as you are hungry, with what it holds.
+* sac2 | sophisticatedbackpacks:netherite_backpack | En netherite | In netherite | item:sophisticatedbackpacks:netherite_backpack | 150
+> Le plus grand sac du mod d'origine. Behemoon va plus loin…
+< The biggest backpack of the original mod. Behemoon goes further…
+* sac3 | behemoon_backpacks:behemoth_backpack | Au-delà | Beyond | item:behemoon_backpacks:behemoth_backpack | 300 | gear
+> *Enderite*, *Béhémoth*, puis les quatre métaux de Béhémoon : jusqu'à 240 cases.
+< *Enderite*, *Behemoth*, then the four metals of Behemoon: up to 240 slots.
+--- atelier | linkedcrafting:linked_crafting_table | TURQUOISE | Atelier | Workshop
+? Fabriquer directement depuis tes coffres change tout dès que tu as plus de dix coffres.
+! Crafting straight from your chests changes everything once you own more than ten of them.
+* relie | linkedcrafting:linked_crafting_table | L'établi relié | The linked table | item:linkedcrafting:linked_crafting_table | 50
+> Il fabrique avec le contenu des *coffres collés* à lui, et des coffres collés à ceux-là. Le *+* de JEI marche dessus.
+< It crafts with the content of the *chests touching* it, and of the chests touching those. JEI's *+* works on it.
+* fours | ironfurnaces:iron_furnace | Des fours rapides | Fast furnaces | item:ironfurnaces:iron_furnace, item:ironfurnaces:diamond_furnace | 75
+> *Iron Furnaces* : chaque four est plus rapide que le précédent. Les augments en font un fumoir, un haut fourneau ou un générateur.
+< *Iron Furnaces*: each furnace is faster than the last. Augments turn it into a smoker, a blast furnace or a generator.
+* coffres | ironchest:crystal_chest | Iron Chests | Iron Chests | item:ironchest:crystal_chest | 50
+> Des coffres plus grands. Celui en *cristal* montre ce qu'il contient.
+< Bigger chests. The *crystal* one shows what is inside.
+* dimstorage | dimstorage:dimensional_chest | Un coffre partout à la fois | A chest everywhere at once | item:dimstorage:dimensional_chest | 150
+> Deux coffres de *même fréquence* partagent leur contenu, même d'un monde à l'autre.
+< Two chests on the *same frequency* share their content, even across worlds.
+* hamac | comforts:hammock_white | Dormir ailleurs | Sleep elsewhere | item:comforts:sleeping_bag_white, item:comforts:hammock_white | 50
+> Le *sac de couchage* passe la nuit sans changer ton point de réapparition. Le *hamac* fait passer la journée.
+< The *sleeping bag* skips the night without changing your spawn point. The *hammock* skips the day.
+--- meubles | cfm:oak_chair | BROWN | MrCrayfish's Furniture | MrCrayfish's Furniture
+* chaise | cfm:oak_chair | S'asseoir | Take a seat | item:cfm:oak_chair, item:cfm:oak_table | 25
+> Une table, une chaise, et la cabane devient une maison.
+< A table, a chair, and the hut becomes a house.
+* cuisine | cfm:fridge_light | Une cuisine | A kitchen | item:cfm:oak_kitchen_counter, item:cfm:fridge_light | 50
+> Plans de travail, évier, réfrigérateur : ils rangent vraiment.
+< Counters, sink, fridge: they really store things.
+* canape | cfm:rainbow_sofa | Le canapé | The sofa | item:cfm:red_sofa | 25
+> Il existe en toutes les couleurs. Celui en arc-en-ciel se mérite.
+< It comes in every color. The rainbow one must be earned.
+* courrier | cfm:oak_mail_box | Le courrier | The mail | item:cfm:oak_mail_box | 50
+> Une *boîte aux lettres* : les autres joueurs peuvent t'envoyer des objets.
+< A *mail box*: other players can send you items.
+--- blocs | chipped:carpenters_table | SKY | Chipped | Chipped
+* menuisier | chipped:carpenters_table | La table du menuisier | The carpenter's table | item:chipped:carpenters_table | 25
+> Une planche, vingt motifs. Il existe une table par matière : pierre, verre, laine, plantes…
+< One plank, twenty patterns. There is a table for each material: stone, glass, wool, plants…
+* macon | chipped:mason_table | La table du maçon | The mason's table | item:chipped:mason_table | 25
+> Pour toutes les pierres et les briques.
+< For every stone and brick.
+* ciseau | rechiseled:chisel | Le ciseau de Rechiseled | The Rechiseled chisel | item:rechiseled:chisel | 25
+> Clic droit : choisis un motif et transforme toute la pile. Certains motifs se relient entre eux.
+< Right-click: choose a pattern and convert the whole stack. Some patterns connect to each other.
+--- suppl | supplementaries:globe | MAGENTA | Supplementaries | Supplementaries
+* globe | supplementaries:globe | Le globe | The globe | item:supplementaries:globe | 25
+> Il tourne quand on le touche. Le marchand ambulant en vend parfois.
+< It spins when you touch it. The wandering trader sometimes sells one.
+* pot | supplementaries:jar | Des bocaux | Jars | item:supplementaries:jar | 25
+> Pour les biscuits, les potions… ou un petit animal.
+< For cookies, potions… or a small animal.
+* poulie | supplementaries:pulley_block | La poulie | The pulley | item:supplementaries:pulley_block | 50
+> Elle monte et descend des cordes ou des chaînes, à la main ou à la redstone.
+< It raises and lowers ropes or chains, by hand or with redstone.
+* coffrefort | supplementaries:safe | Le coffre-fort | The safe | item:supplementaries:safe | 75
+> Il garde son contenu quand on le casse, et seul son propriétaire l'ouvre.
+< It keeps its content when broken, and only its owner opens it.
+* sac_sable | supplementaries:cannon | Le canon | The cannon | item:supplementaries:cannon | 100 | gear
+> Vrai canon, vrais boulets. Ton automate mécanique sait s'en servir.
+< A real cannon with real cannonballs. Your mechanical automaton knows how to use it.
+
+=== v_compagnons | vivre | rottweilercompanions:rottweiler_collar | faune | ORANGE | §6 | Faune et compagnons | Wildlife and companions | Tous ceux qui t'accompagnent | All those who come with you
+> Du chien fidèle au dinosaure : ce monde est plein de bêtes à observer, à élever ou à craindre.
+< From the faithful dog to the dinosaur: this world is full of beasts to watch, to raise or to fear.
+--- rott | rottweilercompanions:rottweiler_kennel | GOLD | Rottweiler Companions | Rottweiler Companions | chain
+? Il est demandé pour Expert, puis 100 victimes pour Légende et 200 pour Ascendant : adopte-le tôt.
+! It is asked for Expert, then 100 kills for Legend and 200 for Ascendant: adopt it early.
+* niche | rottweilercompanions:rottweiler_kennel | La niche | The kennel | adv:rottweilercompanions:first_puppy | 50
+> Pose une niche, puis utilise un *Sceau de lignée* dessus.
+< Place a kennel, then use a *Lineage Seal* on it.
+* grandir | rottweilercompanions:dog_biscuit | Il grandit | Growing up | adv:rottweilercompanions:grown_up | 75
+> Nourris-le jusqu'à l'âge adulte. Les *biscuits* lui donnent de l'expérience de dressage.
+< Feed it until it is an adult. *Biscuits* give it training experience.
+* niv10 | minecraft:bone | Bon chien | Good dog | adv:rottweilercompanions:level_10 | 100
+> Niveau 10. À chaque niveau, choisis quelle qualité améliorer.
+< Level 10. At each level, choose which quality to improve.
+* armure | rottweilercompanions:rottweiler_armor_iron | Cuirassé | Armored | adv:rottweilercompanions:armored | 100
+> Fer, diamant ou netherite : clic droit sur lui pour l'équiper.
+< Iron, diamond or netherite: right-click it to equip.
+* garde | minecraft:shield | La garde | On guard | adv:rottweilercompanions:guard_kill | 100
+> En mode *Garde*, il défend un endroit même sans toi à côté.
+< In *Guard* mode, it defends a place even without you nearby.
+* collier | rottweilercompanions:rottweiler_collar | Le collier | The collar | adv:rottweilercompanions:revived | 100
+> S'il tombe, son collier et une niche le ramènent, avec ses niveaux.
+< If it falls, its collar and a kennel bring it back, with its levels.
+* max | rottweilercompanions:rottweiler_armor_netherite | Légende canine | Canine legend | adv:rottweilercompanions:level_max | 400, bag:sac_maitre | gear
+> Niveau 75. Peu de joueurs iront jusque-là.
+< Level 75. Few players will get there.
+--- hedge | hedges_bestiary:gurk_egg | GREEN | Hedge's Bestiary | Hedge's Bestiary
+? Une créature pour Expert, le Murk pour Maître. Ses friandises se préparent à l'avance.
+! One creature for Expert, the Murk for Master. Its treats are best prepared ahead.
+* friandise | hedges_bestiary:plain_treat | Une friandise | A treat | item:hedges_bestiary:plain_treat | 25
+> Quatre qualités, de la simple à la délicieuse. Les bêtes difficiles demandent les meilleures.
+< Four qualities, from plain to luscious. Fussy beasts want the best ones.
+* luxe | hedges_bestiary:luscious_treat | La meilleure | The best one | item:hedges_bestiary:luscious_treat | 75
+> Pour gagner la confiance des plus méfiantes.
+< To win the trust of the wariest.
+* lait | hedges_bestiary:rich_milk_bottle | Un lait riche | Rich milk | item:hedges_bestiary:rich_milk_bottle | 50
+> Certaines de ces bêtes ont de quoi nourrir toute une base.
+< Some of these beasts can feed a whole base.
+--- golems | golems:golem_head | STEEL | Extra Golems | Extra Golems
+? Or pour Expert, diamant pour Maître, netherite pour Légende : garde tes blocs.
+! Gold for Expert, diamond for Master, netherite for Legend: save your blocks.
+* tete | golems:golem_head | La tête de golem | The golem head | item:golems:golem_head | 50
+> Presque *n'importe quel bloc* en T, avec cette tête, devient un golem.
+< Almost *any block* in a T, with this head, becomes a golem.
+* livre | golems:guide_book | Le livre des golems | The golem book | item:golems:guide_book | 25
+> Il liste tous les golems, leurs forces et leurs pouvoirs.
+< It lists every golem, its strengths and powers.
+* sort | golems:golem_spell | Le sort | The spell | item:golems:golem_spell | 25
+> Le papier enchanté qui donne vie à la tête.
+< The enchanted paper that gives life to the head.
+--- prehist | minecraft:bone_block | BROWN | Prehistoric Fauna | Prehistoric Fauna
+? Trois dimensions du passé comptent pour « Tous les mondes » de Légende.
+! Three dimensions of the past count for Legend's "Every world".
+* trias | minecraft:podzol | Le Trias | The Triassic | dim:prehistoricfauna:triassic | 150
+> Les premiers dinosaures, dans un monde aride. Cherche *@prehistoric* dans JEI pour le chemin.
+< The first dinosaurs, in an arid world. Search *@prehistoric* in JEI for the way in.
+* jura | minecraft:large_fern | Le Jurassique | The Jurassic | dim:prehistoricfauna:jurassic | 150
+> Des forêts de fougères et des géants à long cou.
+< Forests of ferns and long-necked giants.
+* cretace | minecraft:magma_block | Le Crétacé | The Cretaceous | dim:prehistoricfauna:cretaceous | 150
+> Les plus grands prédateurs. Reste sous les arbres.
+< The greatest predators. Stay under the trees.
+
+=== v_village | vivre | minecraft:emerald | village | LIME | §a | Villageois et alliés | Villagers and allies | Commercer, recruter, négocier | Trade, recruit, bargain
+> Les villages sont tes premiers alliés. Plus tard, tu auras une armée, et peut-être des amis sous la montagne.
+< Villages are your first allies. Later you will have an army, and perhaps friends under the mountain.
+--- villageois | minecraft:bell | GREEN | Villageois | Villagers
+? Un échange avec chaque métier est demandé pour Légende, et un villageois Maître pour le palier Maître.
+! A trade with every profession is asked for Legend, and a Master villager for the Master tier.
+* echange | minecraft:emerald | Premier échange | First trade | adv:minecraft:adventure/trade | 25
+> Donne un métier à un villageois en posant son *poste de travail* près de lui.
+< Give a villager a trade by placing its *job site* near it.
+* metiers | morevillagers:oceanography_table | Des métiers en plus | More trades | item:morevillagers:oceanography_table, item:morevillagers:woodworking_table | 50
+> *More Villagers* ajoute l'océanographe, le menuisier, le chasseur, l'ingénieur…
+< *More Villagers* adds the oceanographer, the woodworker, the hunter, the engineer…
+* marchand | easy_villagers:trader | Un marchand en bloc | A merchant in a block | item:easy_villagers:trader | 75
+> *Accroupi + clic droit* sur un villageois : il tient dans ta poche. Pose-le ici, avec son poste.
+< *Sneak + right-click* a villager: it fits in your pocket. Place it here, with its job site.
+* eleveur | easy_villagers:breeder | Agrandir le village | Grow the village | item:easy_villagers:breeder | 75
+> Deux villageois et de la nourriture : des enfants, sans construire de maisons.
+< Two villagers and some food: children, without building houses.
+* fer | easy_villagers:iron_farm | Du fer sans fin | Endless iron | item:easy_villagers:iron_farm | 150 | gear
+> Un villageois effrayé, un golem, du fer. Tout tient dans un bloc.
+< A scared villager, a golem, some iron. It all fits in one block.
+--- recrues | minecraft:iron_helmet | SCARLET | Recruits | Recruits
+? Une recrue suffit pour Aventurier. Une vraie troupe change les raids et les Lunes Béhémoth.
+! One recruit is enough for Adventurer. A real troop changes raids and Behemoth Moons.
+* soldat | minecraft:iron_sword | Une première troupe | A first troop | ok | 25
+> Engage des *recrues* contre des émeraudes : fantassins, boucliers, archers, arbalétriers, cavaliers.
+> Leur touche de commande ouvre la carte des ordres : suivre, tenir, se mettre en ligne, attaquer.
+< Hire *recruits* for emeralds: footmen, shieldmen, archers, crossbowmen, horsemen.
+< Their command key opens the orders: follow, hold, form a line, attack.
+* equipe | minecraft:iron_chestplate | Bien équipés | Well equipped | item:minecraft:iron_chestplate*3, item:minecraft:shield*3 | 75
+> Donne-leur armures, armes et *nourriture* : une recrue affamée perd le moral et s'en va.
+< Give them armor, weapons and *food*: a hungry recruit loses morale and leaves.
+* village2 | minecraft:white_banner | Tenir une place | Hold a place | item:minecraft:white_banner, item:minecraft:bell | 50
+> Un village défendu par tes hommes ne craint presque plus les raids.
+< A village defended by your men hardly fears raids any more.
+--- nains | dwarfs_tyranny:mythril_ingot | GOLD | Dwarf's Tyranny | Dwarf's Tyranny
+? Acheter à un nain est demandé pour Maître. Avec une bonne réputation, leur mythril et leurs machines sont à toi.
+! Buying from a dwarf is asked for Master. With a good reputation, their mythril and machines are yours.
+* cite | dwarfs_tyranny:lumite | La cité sous la pierre | The city beneath the stone | adv:dwarfs_tyranny:progression/down_where_the_stone_sings | 100
+> Trouve une *cité naine*, loin sous la surface.
+< Find a *dwarf city*, far below the surface.
+* repute | minecraft:gold_ingot | Se faire accepter | Get accepted | adv:dwarfs_tyranny:progression/mind_your_reputation | 75
+> Remplis leurs demandes. !!Voler ou casser!! chez eux fait tomber ta réputation, et sonner l'alarme.
+< Fulfil their requests. !!Stealing or breaking!! in their home drops your reputation, and rings the alarm.
+* contrat | dwarfs_tyranny:geode | Du travail pour moi ? | Got a job for me? | adv:dwarfs_tyranny:progression/got_a_job_for_me | 75
+> Le *chef des nains* confie des quêtes, de facile à épique.
+< The *dwarf chief* hands out quests, from easy to epic.
+* gemme | dwarfs_tyranny:geode_sensor | Ouvrir une géode | Crack a geode | adv:dwarfs_tyranny:progression/crack_it_open | 75
+> Le capteur de géodes les repère. Leurs gemmes valent cher chez les nains.
+< The geode sensor finds them. Their gems are worth a lot to the dwarves.
+* mythril | dwarfs_tyranny:mythril_armor_chestplate | Vêtu de mythril | Clad in mythril | adv:dwarfs_tyranny:progression/clad_in_mythril | 250, bag:sac_expert | gear
+> L'armure de *mythril* : légère, solide, et respectée sous la montagne.
+< *Mythril* armor: light, tough, and respected under the mountain.
+--- gobelins | minecraft:gold_nugget | ORANGE | Goblin Traders | Goblin Traders
+* gobelin | minecraft:carrot | Le marchand gobelin | The goblin merchant | ok | 25
+> Un petit marchand sous terre, et un autre dans le Nether. Leurs prix changent souvent, leurs trouvailles aussi.
+< A small merchant underground, and another in the Nether. Their prices often change, and so do their finds.
+
+=== v_mers | vivre | thieves_tides:ship_wheel | mers | AQUA | §b | Mers et pirates | Seas and pirates | Ce qui flotte et ce qui coule | What floats and what sinks
+> La mer a ses propres lois : celles des pirates, de la Marine, et de ce qui attend en dessous.
+< The sea has its own laws: the pirates', the Navy's, and those of what waits below.
+--- tides | thieves_tides:captain_saber | SCARLET | Thieves of the Tides | Thieves of the Tides
+? Quatre paliers demandent quelque chose en mer. Choisis ton camp avant que la rancune ne choisisse pour toi.
+! Four tiers ask for something at sea. Choose your side before the grudge chooses for you.
+* ile | thieves_tides:tortuga_map | Terre en vue ! | Land ho! | adv:thieves_tides:land_ho | 75
+> Pose le pied sur une *île pirate*. Tant que tu ne frappes personne, on te laisse passer.
+< Set foot on a *pirate island*. As long as you hit no one, they let you through.
+* doublon | thieves_tides:doubloon | Pièces de huit | Pieces of eight | adv:thieves_tides:pieces_of_eight | 50
+> Le *doublon* : la seule monnaie que les pirates respectent.
+< The *doubloon*: the only money pirates respect.
+* poudre | thieves_tides:flintlock_pistol | Poudre et plomb | Powder and lead | adv:thieves_tides:first_shot | 75
+> *Pistolet* de près, *mousquet* de loin. Les deux se rechargent : vise bien.
+< *Pistol* up close, *musket* from afar. Both must be reloaded: aim well.
+* fort | thieves_tides:navy_contract | Au nom de la Couronne | In the Crown's name | adv:thieves_tides:navy_fort | 75
+> Trouve un *fort de la Marine*. Son officier donne des contrats bien payés.
+< Find a *Navy fort*. Its officer gives well-paid contracts.
+* contrat | thieves_tides:wanted_poster | Un contrat | A contract | adv:thieves_tides:contract | 100
+> Garde le contrat sur toi, remplis-le, puis rapporte-le.
+< Keep the contract on you, fulfil it, then bring it back.
+* prise | thieves_tides:ship_wheel | Prise de guerre | Prize of war | adv:thieves_tides:capture_ship | 200
+> Aborde un navire pirate et bats *tout* son équipage : il est à toi.
+< Board a pirate ship and beat its *whole* crew: it is yours.
+* defense | thieves_tides:pirate_cannon | Tenez la ligne ! | Hold the line! | adv:thieves_tides:fort_defended | 200
+> Repousse un raid contre un fort. Prends-en la charge et il deviendra une forteresse.
+< Repel a raid against a fort. Take charge of it and it will become a fortress.
+* tortuga | thieves_tides:rum | Tortuga | Tortuga | adv:thieves_tides:tortuga | 200
+> Le repaire des *Frères de la Côte*. Ses marchands ne servent pas les amis de la Marine.
+< The lair of the *Brethren of the Coast*. Its traders don't serve friends of the Navy.
+* amiral | thieves_tides:admiral_desk | Le Roc de l'Amiral | The Admiral's Rock | adv:thieves_tides:navy_base | 250
+> Une forteresse seule en pleine mer. L'*Amiral* y donne ses ordres, et y garde ses prisonniers.
+< A fortress alone on the high seas. The *Admiral* gives his orders there, and keeps his prisoners.
+* seigneur | thieves_tides:lord_hat | Le Seigneur des Mers | The Lord of the Seas | adv:thieves_tides:lord_slain | 1000, bag:sac_legende | gear
+> Tue son bras droit et il viendra te chercher. Seuls les fous vont le trouver.
+< Kill his right-hand man and he will come for you. Only fools go looking for him.
+--- aqua | aquamirae:three_bolt_helmet | AQUA | Aquamirae | Aquamirae
+? La tenue de scaphandrier rend faciles les cinq structures océaniques d'Expert.
+! The diving suit makes Expert's five ocean structures easy.
+* scaph | aquamirae:three_bolt_suit | Le scaphandre | The diving suit | item:aquamirae:three_bolt_helmet, item:aquamirae:three_bolt_suit | 100
+> Le *Three-Bolt* te laisse respirer longtemps sous l'eau.
+< The *Three-Bolt* suit lets you breathe underwater for a long time.
+* glace | aquamirae:frozen_key | Le labyrinthe de glace | The ice maze | item:aquamirae:frozen_key | 100
+> Au nord, des *épaves prises dans la glace*. Une clé gelée ouvre les coffres qu'elles cachent.
+< Far north, *wrecks caught in the ice*. A frozen key opens the chests they hide.
+* cornelia | aquamirae:shell_horn | Capitaine Cornelia | Captain Cornelia | kill:aquamirae:captain_cornelia | 400, bag:sac_expert | gear
+> Souffle dans la *corne-coquillage* au bon endroit, et la capitaine maudite se lèvera.
+< Blow the *shell horn* in the right place, and the cursed captain will rise.
+--- peche | fishofthieves:splashtail | SKY | Fish of Thieves | Fish of Thieves
+* dix | fishofthieves:splashtail | Poissons de pirates | Pirate fish | item:fishofthieves:splashtail, item:fishofthieves:pondie, item:fishofthieves:islehopper | 75
+> *Dix espèces*, chacune avec ses variantes selon le lieu, l'heure et la météo.
+< *Ten species*, each with variants depending on place, time and weather.
+* rare | fishofthieves:stormfish | Le poisson de tempête | The stormfish | item:fishofthieves:stormfish | 100
+> Il ne mord que sous l'*orage*.
+< It only bites during a *thunderstorm*.
+* repas | fishofthieves:cooked_ancientscale | Bien cuit | Well cooked | item:fishofthieves:cooked_ancientscale | 50
+> Les vieux loups de mer ne le mangent que bien doré.
+< Old sea dogs only eat it golden brown.
+--- faune | upgrade_aquatic:cooked_pike | GREEN | Upgrade Aquatic | Upgrade Aquatic
+* perche | upgrade_aquatic:perch | Eaux douces | Fresh waters | item:upgrade_aquatic:perch, item:upgrade_aquatic:pike | 50
+> *Perches et brochets* des rivières et des marais.
+< *Perch and pike* from rivers and swamps.
+* meduse | upgrade_aquatic:blue_jelly_torch | La torche-méduse | The jelly torch | item:upgrade_aquatic:blue_jelly_torch | 50
+> Elle éclaire *sous l'eau*. Attention aux tentacules de ses donneuses.
+< It gives light *underwater*. Mind the tentacles of those who provide it.

@@ -24,6 +24,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import content  # noqa: E402
 import art  # noqa: E402
+import sheet  # noqa: E402
+import walls  # noqa: E402
 
 OUT = os.path.join(ROOT, "dist", "quests")
 QUESTS = os.path.join(OUT, "config", "ftbquests", "quests")
@@ -77,6 +79,10 @@ def snbt(value, indent=0):
             lines.append(tab * (indent + 1) + k + ": " + snbt(value[k], indent + 1))
         return "{\n" + "\n".join(lines) + "\n" + tab * indent + "}"
     raise TypeError(type(value))
+
+
+class Lines(list):
+    """A list of strings, one per line."""
 
 
 class Raw:
@@ -143,9 +149,21 @@ class Textures:
             name = "divider_%s_%02x%02x%02x" % (str(w).replace(".", "_"), *rgb)
             if name not in self.images:
                 self.images[name] = art.divider(w, rgb)
+        elif kind == "label":
+            _, text, rgb = spec
+            name = "label/" + "".join(c if c.isalnum() else "_" for c in text.lower()) + "_%02x%02x%02x" % rgb
+            if name not in self.images:
+                self.images[name] = art.label(text, rgb)
+        elif kind == "hint":
+            name = "hint_%02x%02x%02x" % spec[1]
+            if name not in self.images:
+                self.images[name] = art.hint(spec[1])
         else:
             raise SystemExit("unknown texture kind " + kind)
         return "behemoon:textures/quests/%s.png" % name
+
+    def size(self, ref):
+        return self.images[ref[len("behemoon:textures/quests/"):-4]].size
 
     def save(self, folder):
         os.makedirs(folder, exist_ok=True)
@@ -168,6 +186,10 @@ class Texts:
         self.lang["fr"][key] = fr.replace("%", "%%")
         self.lang["en"][key] = en.replace("%", "%%")
         return "{" + key + "}"
+
+    def once(self, key, fr, en):
+        """The same line used by many quests."""
+        return "{" + key + "}" if key in self.lang["fr"] else self.put(key, fr, en)
 
     def lines(self, key, fr, en):
         """Description lines: one key per line, "" stays an empty line (not translated)."""
@@ -248,6 +270,9 @@ def base_textures():
     tex.add("logo", menu3.tri_logo())
     for name in ("welcome", "tiers", "moon", "first_steps", "default"):
         tex.add("wall/" + name, getattr(art, "wall_" + name)())
+    for name in walls.SCENES:
+        tex.add("wall/" + name, walls.make(name))
+        tex.add("banner/" + name, walls.banner(name))
     tex.add("crescent", art.crescent())
     for t in ("seleniens", "croissant", "legion"):
         tex.add("land_" + t, art.fade_edges(art.territory(t)))
@@ -301,6 +326,9 @@ def main():
     }
     write(os.path.join(QUESTS, "data.snbt"), data)
 
+    chapters = content.all_chapters(sheet)
+    chapter_ids = {ch["key"]: hex_id("chapter", ch["key"]) for ch in chapters}
+
     # reward tables
     tables = {}
     for t_index, t in enumerate(content.TABLES):
@@ -345,13 +373,13 @@ def main():
 
     # chapters
     quest_ids = {}
-    for ch in content.CHAPTERS:
+    for ch in chapters:
         for q in ch["quests"]:
             if q["key"] in quest_ids:
                 raise SystemExit("duplicate quest key " + q["key"])
             quest_ids[q["key"]] = hex_id("quest", q["key"])
     count = 0
-    for ch in content.CHAPTERS:
+    for ch in chapters:
         ckey = ch["key"]
         accent = ch["accent"]
         hl = ch.get("hl", "§e")
@@ -370,13 +398,24 @@ def main():
             "subtitle": [texts.put("behemoon.chapter.%s.subtitle" % ckey, *ch["subtitle"])],
         }
         images = []
-        for im in ch.get("images", []):
+        for n_im, im in enumerate(ch.get("images", [])):
+            ref = "item:" + im["icon"] if "icon" in im and not im["icon"].startswith("tex:") else tex.make(im["icon"][4:] if "icon" in im else im["tex"])
+            if "w" not in im:       # the width follows the drawing
+                tw, th = tex.size(ref)
+                im["w"] = min(round(im["h"] * tw / th, 3), 5.0)
+                im["h"] = round(im["w"] * th / tw, 3)
+            if im.get("left"):
+                im["x"] = im["x"] + im["w"] / 2
             entry = {
-                "image": tex.make(im["tex"]),
+                "image": ref,
                 "x": float(im["x"]), "y": float(im["y"]),
                 "width": float(im["w"]), "height": float(im["h"]),
                 "rotation": 0.0,
             }
+            if im.get("hover"):
+                entry["hover"] = Lines([texts.put("behemoon.hover.%s.%d.%d" % (ckey, n_im, k), *t)[1:-1] for k, t in enumerate(im["hover"])])
+            if im.get("click"):
+                entry["click"] = "#" + chapter_ids[im["click"]]
             if im.get("alpha", 255) != 255:
                 entry["alpha"] = im["alpha"]
             if im.get("order"):
@@ -404,6 +443,14 @@ def main():
                 desc += ["{image:%s width:%d height:%d align:center}" % (tex.make(line[0]), line[1], line[2]), ""]
             if "shot" in q:
                 desc += shot_line(q["shot"], color, tex)
+            if q.get("banner"):
+                desc += ["{image:%s width:240 height:84 align:center}" % tex.make("banner/" + q["banner"]), ""]
+            elif q.get("deco") and not q["deco"].startswith("tex:"):
+                desc += ["{image:item:%s width:40 height:40 align:center}" % q["deco"], ""]
+            tier = next((t["advancement"].split("/")[1].split("_")[0] for t in q["tasks"]
+                         if t.get("advancement", "").startswith("paliers:conditions/")), None)
+            if tier and "deco" in q:
+                desc += [texts.once("behemoon.condition." + tier, *content.CONDITION_OF[tier]), ""]
             if "desc" in q:
                 fr = [l.replace("§e", hl) for l in q["desc"][0]]
                 en = [l.replace("§e", hl) for l in q["desc"][1]]
@@ -440,7 +487,7 @@ def main():
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "theme.txt"), encoding="utf-8") as f:
         theme = f.read()
     theme += "\n// one wallpaper per chapter\n"
-    for ch in content.CHAPTERS:
+    for ch in chapters:
         if "wall" in ch:
             theme += "[%s]\nbackground: %s\n\n" % (hex_id("chapter", ch["key"]), tex.make("wall/" + ch["wall"]))
     for path in (THEME, THEME_PACK):
@@ -458,7 +505,7 @@ def main():
             json.dump({"criteria": {"met": {"trigger": "minecraft:impossible"}}}, f, indent=2)
             f.write("\n")
 
-    for ch in content.CHAPTERS:
+    for ch in chapters:
         for q in ch["quests"]:
             for t in q["tasks"]:
                 adv = t.get("advancement", "")
@@ -466,7 +513,7 @@ def main():
                     raise SystemExit("unknown condition in %s: %s" % (q["key"], adv))
 
     print("%d chapters, %d quests, %d texts, %d textures, %d condition advancements -> %s"
-          % (len(content.CHAPTERS), count, len(texts.lang["fr"]), len(tex.images), len(conditions), OUT))
+          % (len(chapters), count, len(texts.lang["fr"]), len(tex.images), len(conditions), OUT))
 
 
 def condition_ids():

@@ -1,0 +1,340 @@
+# ------------------------------------------------------------------ fighting
+=== c_combat | combattre | minecraft:iron_sword | combat | SCARLET | §c | Savoir se battre | Learning to fight | Deux styles, cent armes | Two styles, a hundred weapons
+> Deux systèmes de combat vivent ensemble ici. Tu peux passer de l'un à l'autre à tout moment.
+< Two combat systems live side by side here. You can switch from one to the other at any time.
+--- epic | epicfight:uchigatana | SCARLET | Epic Fight | Epic Fight
+? Esquive et garde sauvent la vie contre les boss : entraîne-toi avant le palier Expert.
+! Dodging and guarding save your life against bosses: train before the Expert tier.
+* mode | epicfight:iron_longsword | Le mode combat | Battle mode | ok | 25
+> Une touche (*R* par défaut) bascule entre le *mode combat* et le mode minage.
+> _En mode combat_ : enchaînements, esquive, garde et visée. _En mode minage_ : le jeu normal, et les animations de Better Combat.
+> Si la touche ne répond pas, un autre mod l'utilise : change-la dans Options → Contrôles.
+< One key (*R* by default) switches between *battle mode* and mining mode.
+< _In battle mode_: combos, dodge, guard and lock-on. _In mining mode_: the normal game, with Better Combat's animations.
+< If the key doesn't answer, another mod uses it: change it in Options → Controls.
+* armes | epicfight:uchigatana | À chacun son arme | To each their weapon | item:epicfight:uchigatana, item:epicfight:iron_greatsword, item:epicfight:iron_spear | 100
+> *Uchigatana, grande épée, lance, dagues, tachi* : chacune a ses coups et son attaque spéciale.
+< *Uchigatana, greatsword, spear, daggers, tachi*: each has its moves and its special attack.
+* livre | epicfight:skillbook | Un livre de technique | A skill book | item:epicfight:skillbook | 75
+> Lis-le pour apprendre une *esquive*, une *garde* ou une passivité. Les monstres en laissent parfois.
+< Read it to learn a *dodge*, a *guard* or a passive. Monsters sometimes drop one.
+* rares | wom:agony | Weapons of Minecraft | Weapons of Minecraft | item:wom:agony | 200 | gear
+> Des armes aux techniques uniques, comme la lance *Agony*. À réserver aux bons combattants.
+< Weapons with unique techniques, like the *Agony* spear. For good fighters only.
+--- better | minecraft:diamond_axe | ORANGE | Better Combat | Better Combat
+* mouvement | minecraft:iron_axe | Frapper large | Swing wide | ok | 10
+> Hors du mode combat, chaque arme a sa *portée* et son *arc*. Un coup peut toucher plusieurs ennemis : place-toi bien.
+< Outside battle mode, each weapon has its *reach* and *arc*. One swing can hit several enemies: position yourself.
+* simples | simple_weapons:iron_katana | Simple Weapons | Simple Weapons | item:simple_weapons:iron_katana, item:simple_weapons:iron_scythe | 50
+> Katanas, faux, cimeterres, dagues… dans presque tous les métaux du pack.
+< Katanas, scythes, scimitars, daggers… in almost every metal of the pack.
+* mannequin | dummmmmmy:target_dummy | S'entraîner | Practice | item:dummmmmmy:target_dummy | 25
+> Le *mannequin* affiche les dégâts de chaque coup.
+< The *dummy* shows the damage of each hit.
+--- jlf | minecraft:experience_bottle | GREEN | Just Leveling | Just Leveling
+? Sans les bonnes compétences, une meilleure armure reste dans le coffre. Ton palier fixe leur plafond.
+! Without the right skills, better armor stays in the chest. Your tier sets their cap.
+* page | minecraft:book | Tes compétences | Your skills | ok | 25
+> Dans l'inventaire, un onglet montre tes *compétences* : force, constitution, dextérité, défense, intelligence, construction, magie et chance.
+> Elles montent contre de l'*expérience*.
+< In the inventory, a tab shows your *skills*: strength, constitution, dexterity, defense, intelligence, building, magic and luck.
+< They go up for *experience*.
+* exiger | minecraft:iron_chestplate | Ce que demande un objet | What an item asks for | ok | 10
+> Survole une arme ou une armure : elle dit quel *niveau* et quel *palier* il lui faut.
+< Hover a weapon or armor: it tells which *level* and *tier* it needs.
+* bouteilles | minecraft:experience_bottle | De l'expérience en réserve | Experience in reserve | item:minecraft:experience_bottle*16 | 50
+> Avant de mourir bêtement, dépense ton expérience ou mets-la de côté.
+< Before you die foolishly, spend your experience or store it.
+--- samourai | samurai_dynasty:diamond_samurai_chestplate | RED | Samurai Dynasty | Samurai Dynasty
+? Un masque pour Maître, une armure complète pour Légende.
+! A mask for Master, a full armor for Legend.
+* armure | samurai_dynasty:gold_samurai_chestplate | La voie du guerrier | The warrior's way | item:samurai_dynasty:gold_samurai_chestplate | 75
+> Une armure de *samouraï* se teint et se décline du fer à la netherite.
+< *Samurai* armor can be dyed and exists from iron to netherite.
+* esprit | samurai_dynasty:oni_mask | Les esprits | The spirits | kill:samurai_dynasty:enenra*3 | 100
+> L'*Enenra* naît de la fumée. D'autres yokai rôdent la nuit.
+< The *Enenra* is born of smoke. Other yokai prowl at night.
+* masque | samurai_dynasty:kitsune_mask | Le masque du renard | The fox mask | item:samurai_dynasty:kitsune_mask | 150 | gear
+> Le *Kitsune* se souvient de ceux qui le respectent.
+< The *Kitsune* remembers those who respect it.
+
+=== c_equip | combattre | apotheosis:gem_dust | equipement | GOLD | §6 | Équipement et reliques | Gear and relics | Enchanter, sertir, porter | Enchant, socket, wear
+> Une épée est un début. Avec des affixes, des gemmes et des reliques, elle devient *la tienne*.
+< A sword is a start. With affixes, gems and relics, it becomes *yours*.
+--- apo | apotheosis:gem_cutting_table | VIOLET | Apotheosis | Apotheosis | chain
+? L'ajout le plus fort du pack avant la magie : un bon affixe vaut un matériau de plus.
+! The strongest boost in the pack before magic: a good affix is worth one more material.
+* affixe | apotheosis:common_material | Des objets nommés | Named items | item:apotheosis:common_material | 50
+> Les coffres et les *mini-boss* donnent des objets à affixes, du commun au mythique.
+< Chests and *mini-bosses* give items with affixes, from common to mythic.
+* recycler | apotheosis:salvaging_table | Recycler | Salvage | item:apotheosis:salvaging_table | 50
+> La table de recyclage transforme les mauvais objets en *matériaux de rareté*.
+< The salvaging table turns bad items into *rarity materials*.
+* reforger | apotheosis:reforging_table | Reforger | Reforge | item:apotheosis:reforging_table | 100
+> Relance les affixes d'un objet contre des matériaux et des niveaux.
+< Reroll an item's affixes for materials and levels.
+* gemme | apotheosis:gem_dust | Des gemmes | Gems | item:apotheosis:gem_dust*8 | 50
+> Une *gemme* se place dans un emplacement d'objet. Un sceau d'emplacement en ajoute un.
+< A *gem* goes into an item's socket. A sigil of socketing adds one.
+* tailler | apotheosis:gem_cutting_table | Tailler | Cutting | item:apotheosis:gem_cutting_table | 100
+> Deux gemmes identiques et de la poudre : une gemme plus pure.
+< Two identical gems and some dust: a purer gem.
+* etagere | apotheosis:hellshelf | Au-delà du niveau 30 | Beyond level 30 | item:apotheosis:hellshelf, item:apotheosis:seashelf | 100
+> De nouvelles *étagères* montent la table jusqu'au niveau 100. Le survol explique Eterna, Quanta et Arcana.
+< New *shelves* take the table up to level 100. Hovering explains Eterna, Quanta and Arcana.
+* biblio | apotheosis:library | La bibliothèque | The library | item:apotheosis:library | 200, bag:sac_expert | gear
+> Elle avale tes livres enchantés et te rend *l'enchantement que tu veux*.
+< It swallows your enchanted books and gives back *the enchantment you want*.
+--- artefacts | artifacts:crystal_heart | ORANGE | Artifacts | Artifacts
+* trouver | artifacts:umbrella | Un artefact | An artifact | item:artifacts:umbrella | 75
+> Dans les *campements souterrains* et sur certains mimics. Celui-ci plane, et arrête les flèches.
+< In *underground campsites* and on some mimics. This one glides, and stops arrows.
+* nuage | artifacts:cloud_in_a_bottle | Double saut | Double jump | item:artifacts:cloud_in_a_bottle | 100
+> Un nuage en bouteille, porté à la ceinture.
+< A cloud in a bottle, worn on the belt.
+* coeur | artifacts:crystal_heart | Le cœur de cristal | The crystal heart | item:artifacts:crystal_heart | 150
+> Cinq cœurs de plus, tout simplement.
+< Five more hearts, simply.
+--- reliques | relics:researching_table | SKY | Relics | Relics
+? Une relique est demandée pour Aventurier. Elle grandit avec toi : garde celle que tu aimes.
+! A relic is asked for Adventurer. It grows with you: keep the one you like.
+* table | relics:researching_table | La table d'étude | The researching table | item:relics:researching_table | 50
+> Pose une relique dessus : tu verras ses pouvoirs et comment la faire progresser.
+< Put a relic on it: you will see its powers and how to level it.
+* miroir | relics:magic_mirror | Le miroir magique | The magic mirror | item:relics:magic_mirror | 100
+> Il te ramène chez toi.
+< It takes you back home.
+* gant | relics:rage_glove | Le gant de rage | The rage glove | item:relics:rage_glove | 100
+> Plus tu frappes, plus tu frappes fort.
+< The more you hit, the harder you hit.
+--- enigma | enigmaticlegacy:enigmatic_amulet | MAGENTA | Enigmatic Legacy | Enigmatic Legacy
+? L'anneau maudit rend tout plus dur, pour toujours, contre des objets introuvables autrement. À toi de voir.
+! The cursed ring makes everything harder, forever, for items found nowhere else. It is up to you.
+* amulette | enigmaticlegacy:enigmatic_amulet | L'amulette | The amulet | item:enigmaticlegacy:enigmatic_amulet | 25
+> Un cadeau du premier jour : sa couleur décide de son pouvoir.
+< A gift from day one: its color decides its power.
+* aimant | enigmaticlegacy:magnet_ring | L'anneau aimanté | The magnet ring | item:enigmaticlegacy:magnet_ring | 50
+> Tout ce qui traîne vient à toi.
+< Whatever lies around comes to you.
+* anneau | enigmaticlegacy:cursed_ring | L'anneau des sept malédictions | The Ring of Seven Curses | ok | 50 | opt
+> !!On ne le retire plus.!! Les monstres frappent plus fort, le feu ne s'éteint pas, le sommeil te fuit.
+> En échange, certains objets ne s'ouvrent qu'à ceux qui le portent.
+< !!It cannot be taken off.!! Monsters hit harder, fire doesn't go out, sleep flees you.
+< In return, some items only open to those who wear it.
+* etherium | enigmaticlegacy:etherium_ingot | L'éthérium | Etherium | item:enigmaticlegacy:etherium_ingot | 200 | gear
+> Un métal de l'End aux outils immenses.
+< A metal of the End with huge tools.
+--- reliquaire | reliquary:hero_medallion | RED | Reliquary | Reliquary
+* fiole | reliquary:void_tear | La larme du vide | The void tear | item:reliquary:void_tear | 100
+> Elle garde des milliers d'exemplaires d'un même objet, et te les rend quand il en faut.
+< It holds thousands of the same item, and hands them back when needed.
+* torche | reliquary:interdiction_torch | La torche d'interdiction | The interdiction torch | item:reliquary:interdiction_torch | 75
+> Elle repousse les monstres.
+< It pushes monsters away.
+* phenix | reliquary:phoenix_down | Le duvet de phénix | The phoenix down | item:reliquary:phoenix_down | 200 | gear
+> Une seconde chance, et un départ en flammes.
+< A second chance, and a fiery exit.
+--- plus | bhc:red_heart_canister | PINK | Aller plus loin | Going further
+? Le Soul Heart Canister est demandé pour Ascendant. Le Renforceur double ta meilleure pièce.
+! The Soul Heart Canister is asked for Ascendant. The Reinforcer doubles your best piece.
+* coeurs | bhc:red_heart_canister | Des cœurs en bijou | Hearts as jewelry | item:bhc:red_heart_canister | 100
+> *Baubley Heart Canisters* : les monstres et les boss laissent des cœurs. Assemble-les.
+< *Baubley Heart Canisters*: monsters and bosses drop hearts. Put them together.
+* desenchanter | minecraft:grindstone | Récupérer un enchantement | Recover an enchantment | ok | 10
+> La *Dis-Enchanting Table* retire un enchantement d'un objet et le met dans un livre.
+< The *Dis-Enchanting Table* takes an enchantment off an item and puts it in a book.
+* renforceur | renforceur:reinforcer | Le Renforceur | The Reinforcer | item:renforceur:reinforcer | 300 | gear
+> Il double *une seule fois* toutes les statistiques d'une arme ou d'une armure. Choisis bien.
+< It doubles all the stats of a weapon or armor, *only once*. Choose well.
+
+=== c_boss | combattre | minecraft:wither_skeleton_skull | boss | RED | §c | Boss et légendes | Bosses and legends | Ceux dont on raconte l'histoire | Those whose story is told
+> Un boss s'adapte au *palier le plus haut* présent et au nombre de joueurs. Prépare plats, potions et un point de retour.
+< A boss adapts to the *highest tier* around and to the number of players. Prepare food, potions and a way back.
+--- cata | cataclysm:ignitium_helmet | ORANGE | L'Ender's Cataclysm | L'Ender's Cataclysm
+? Trois pour Légende, cinq pour Ascendant. Chacun donne une arme qui aide contre le suivant.
+! Three for Legend, five for Ascendant. Each gives a weapon that helps against the next.
+* gardien | minecraft:end_stone_bricks | Le Gardien de l'Ender | The Ender Guardian | kill:cataclysm:ender_guardian | 400
+> Dans la citadelle en ruine de l'End. Brise son casque.
+< In the ruined citadel of the End. Break its helmet.
+* monstruosite | minecraft:netherite_scrap | La Monstruosité de netherite | The Netherite Monstrosity | kill:cataclysm:netherite_monstrosity | 400
+> Sous le Nether, dans sa forge. Reste mobile, la lave la soigne.
+< Below the Nether, in its forge. Keep moving, lava heals it.
+* ignis | cataclysm:ignitium_chestplate | Ignis | Ignis | kill:cataclysm:ignis | 500
+> Dans l'arène ardente. Son bouclier tombe quand il s'énerve.
+< In the burning arena. Its shield falls when it gets angry.
+* harbinger | minecraft:redstone_lamp | Le Harbinger | The Harbinger | kill:cataclysm:the_harbinger | 500
+> Une machine de l'ancienne usine. Mets-toi à couvert de ses lasers.
+< A machine of the ancient factory. Take cover from its lasers.
+* leviathan | minecraft:prismarine_shard | Le Léviathan | The Leviathan | kill:cataclysm:the_leviathan | 600
+> Dans la cité engloutie. Respirer est la première difficulté.
+< In the sunken city. Breathing is the first problem.
+* remnant | minecraft:chiseled_sandstone | Le Vestige ancien | The Ancient Remnant | kill:cataclysm:ancient_remnant | 600, bag:sac_legende | gear
+> Sous le désert, dans la pyramide maudite.
+< Under the desert, in the cursed pyramid.
+--- iaf | iceandfire:bestiary | SKY | Ice and Fire | Ice and Fire
+? Ne réveille pas un dragon avant le diamant. Un œuf volé est un allié pour toute la partie.
+! Don't wake a dragon before diamond. A stolen egg is an ally for the whole game.
+* bestiaire | iceandfire:bestiary | Le bestiaire | The bestiary | item:iceandfire:bestiary | 50
+> Un livre qui se complète avec des *pages de manuscrit*, trouvées dans les nids et sur les monstres.
+< A book completed with *manuscript pages*, found in nests and on monsters.
+* os | iceandfire:dragonbone | Os et écailles | Bone and scales | item:iceandfire:dragonbone*4 | 200
+> L'armure d'écailles protège du souffle de sa propre espèce.
+< Scale armor protects from the breath of its own kind.
+* oeuf | iceandfire:dragonegg_red | Un œuf de dragon | A dragon egg | item:iceandfire:dragonegg_red | 250
+> Laisse-le dans un *feu* pour un dragon de feu, dans la *glace* pour un dragon de glace, sous la *pluie* pour un dragon de foudre.
+< Leave it in a *fire* for a fire dragon, in *ice* for an ice dragon, in the *rain* for a lightning dragon.
+* gorgone | minecraft:cracked_stone_bricks | La Gorgone | The Gorgon | kill:iceandfire:gorgon | 250
+> Porte un *bandeau*. Ne la regarde jamais.
+< Wear a *blindfold*. Never look at her.
+* cyclope | iceandfire:cyclops_eye | Le Cyclope | The Cyclops | kill:iceandfire:cyclops | 200
+> Un œil, un point faible.
+< One eye, one weak spot.
+* acier | iceandfire:dragonsteel_ice_ingot | L'acier de dragon | Dragonsteel | item:iceandfire:dragonsteel_fire_ingot | 500, bag:sac_legende | gear
+> Une forge, le souffle d'un dragon adulte, et du sang. Le meilleur métal du mod.
+< A forge, the breath of an adult dragon, and blood. The best metal of the mod.
+--- saint | saintsdragons:draconic_codex | GOLD | Saint's Dragons | Saint's Dragons
+? Un dragon pour Légende, Ignivorus pour Ascendant : ce sont les plus grands du pack.
+! One dragon for Legend, Ignivorus for Ascendant: they are the biggest of the pack.
+* codex | saintsdragons:draconic_codex | Le Codex draconique | The Draconic Codex | item:saintsdragons:draconic_codex | 50
+> Il décrit chaque dragon : où il vit, ce qu'il aime, comment l'approcher.
+< It describes each dragon: where it lives, what it likes, how to approach it.
+* raevyx | saintsdragons:raevyx_scale | Raevyx | Raevyx | item:saintsdragons:raevyx_scale | 250
+> Il porte l'orage. Ses écailles aussi.
+< It carries the storm. So do its scales.
+* lien | saintsdragons:raevyx_binder | Un lien | A bond | item:saintsdragons:dragon_binder_core | 200 | gear
+> Le *lieur* garde un dragon apprivoisé avec toi, où que tu ailles.
+< The *binder* keeps a tamed dragon with you, wherever you go.
+--- mowzie | mowziesmobs:sol_visage | LIME | Mowzie's Mobs | Mowzie's Mobs
+* wrought | mowziesmobs:wrought_helmet | Le Wroughtnaut | The Wroughtnaut | kill:mowziesmobs:ferrous_wroughtnaut | 200
+> Sous la montagne, il attend. Frappe-le *dans le dos*, quand sa hache est plantée.
+< It waits under the mountain. Hit it *in the back*, when its axe is stuck.
+* frost | mowziesmobs:ice_crystal | Frostmaw | Frostmaw | kill:mowziesmobs:frostmaw | 250
+> Il dort dans la neige avec un cristal. Tu peux le voler… vite.
+< It sleeps in the snow with a crystal. You can steal it… quickly.
+* umvuthi | mowziesmobs:grant_suns_blessing | Umvuthi | Umvuthi | kill:mowziesmobs:umvuthi | 250
+> L'oiseau du soleil. Vaincs-le, ou fais-lui une offrande d'or.
+< The sun bird. Defeat it, or offer it gold.
+--- bomd | bosses_of_mass_destruction:obsidian_heart | VIOLET | Bosses of Mass Destruction | Bosses of Mass Destruction
+* liche | bosses_of_mass_destruction:ancient_anima | La Liche de la nuit | The Night Lich | kill:bosses_of_mass_destruction:lich | 350
+> Dans les terres gelées, au sommet de sa tour. Une *étoile des âmes* t'y mène.
+< In the frozen lands, atop its tower. A *soul star* leads you there.
+* gantelet | bosses_of_mass_destruction:blazing_eye | Le Gantelet | The Gauntlet | kill:bosses_of_mass_destruction:gauntlet | 350
+> Frappe l'œil, et seulement *l'œil*.
+< Hit the eye, and only *the eye*.
+* fleur | bosses_of_mass_destruction:void_thorn | La Fleur du vide | The Void Blossom | kill:bosses_of_mass_destruction:void_blossom | 350
+> Au fond des grottes, sous la roche-mère presque.
+< Deep in the caves, almost at bedrock.
+* obsidilithe | bosses_of_mass_destruction:obsidian_heart | L'Obsidilithe | The Obsidilith | kill:bosses_of_mass_destruction:obsidilith | 400 | gear
+> Sur une île de l'End, un monolithe s'éveille.
+< On an island of the End, a monolith wakes.
+--- autres | legendary_monsters:frostbitten_shield | GREY | Legendary Monsters | Legendary Monsters
+? L'Abomination, le Shulker Mimic et le Skeletosaurus sont trois conditions d'Ascendant.
+! The Abomination, the Shulker Mimic and the Skeletosaurus are three Ascendant conditions.
+* gel | legendary_monsters:frostbitten_shield | Le golem de givre | The Frostbitten Golem | kill:legendary_monsters:frostbitten_golem | 250
+> Une ruine glacée, un gardien qui l'est autant.
+< A frozen ruin, and a guardian just as frozen.
+* mousse | legendary_monsters:mossy_hammer | Le colosse envahi | The Overgrown Colossus | kill:legendary_monsters:overgrown_colossus | 300
+> La jungle a poussé sur lui. Il n'aime pas qu'on le taille.
+< The jungle grew over it. It dislikes being trimmed.
+* paladin | legendary_monsters:knights_sword | Le paladin possédé | The Possessed Paladin | kill:legendary_monsters:posessed_paladin | 300 | gear
+> Un chevalier dont l'armure se bat encore.
+< A knight whose armor still fights.
+--- chaos | born_in_chaos_v1:nightmare_scythe | PINK | Born in Chaos | Born in Chaos
+* citrouille | born_in_chaos_v1:lord_pumpkinheads_hat_helmet | Lord Pumpkinhead | Lord Pumpkinhead | kill:born_in_chaos_v1:lord_pumpkinhead | 300
+> Cavalier, citrouille, et mauvais perdant : il a *plusieurs vies*.
+< Horseman, pumpkin, and a sore loser: he has *several lives*.
+* nuit | born_in_chaos_v1:nightmare_scythe | La nuit prend vie | The night comes alive | kill:born_in_chaos_v1:decaying_zombie*10, kill:born_in_chaos_v1:door_knight*3 | 100
+> Zombies pourrissants, chevaliers à porte, chiens de l'effroi : la surface a de nouveaux habitants.
+< Decaying zombies, door knights, dread hounds: the surface has new residents.
+* mutants | mutantmonsters:endersoul_hand | Les mutants | The mutants | kill:mutantmonsters:mutant_zombie, kill:mutantmonsters:mutant_skeleton | 200
+> *Mutant Monsters* : leurs restes deviennent des armes.
+< *Mutant Monsters*: their remains become weapons.
+--- gold | goldenwarden:ancient_golden_heart | GOLD | Golden Warden | Golden Warden | chain
+? Le seul boss demandé par son nom pour Légende. Son sceau reste muet avant Maître.
+! The only boss asked by name for Legend. Its seal stays silent before Master.
+* or | goldenwarden:ancient_raw_gold_ingot | L'or oublié | Forgotten gold | item:goldenwarden:ancient_raw_gold_ingot | 100
+> Dans une *cité dorée*, plus profonde que les cités anciennes.
+< In a *golden city*, deeper than the ancient cities.
+* sceau | goldenwarden:sanctuary_seal | Le sceau | The seal | item:goldenwarden:sanctuary_seal | 200
+> Il réveille le gardien. Ne le brise pas seul.
+< It wakes the guardian. Don't break it alone.
+* warden | goldenwarden:ancient_golden_heart | Le silence de la cité | The city's silence | kill:goldenwarden:golden_warden | 600
+> Il entend l'or tinter.
+< It hears gold clinking.
+* chevalier | goldenwarden:golden_knight_totem | Le serment du chevalier | The knight's oath | kill:goldenwarden:golden_knight | 800
+> Pose sa statue sur un socle de *neuf blocs d'or ancien*.
+< Place his statue on a base of *nine ancient gold blocks*.
+* ascendant | goldenwarden:ascendant_chestplate | Le manteau du souverain | The sovereign's mantle | item:goldenwarden:ascendant_chestplate | 1000, bag:sac_legende | gear
+> Son *plastron* porte une cape. Et la cape vole.
+< Its *chestplate* bears a cape. And the cape flies.
+
+=== c_lunes | combattre | behemothmoon:lunar_almanac | lunes | MAGENTA | §d | Lunes et invasions | Moons and invasions | Les nuits où il faut tenir | The nights you must hold
+> Certaines nuits ne sont pas comme les autres. L'*almanach lunaire* te les annonce : garde-le toujours sur toi.
+> Les lunes avancées ne se lèvent que si un joueur *Expert* ou plus est connecté.
+< Some nights are not like the others. The *lunar almanac* announces them: always keep it with you.
+< Advanced moons only rise if an *Expert* player or higher is online.
+--- alma | behemothmoon:lunar_almanac | VIOLET | Lire le ciel | Read the sky
+? L'almanach est ton guide jusqu'à la fin : lunes, sceaux, Présences, et plus tard le chemin de Béhémoon.
+! The almanac is your guide until the end: moons, seals, Presences, and later the way to Behemoon.
+* almanach | behemothmoon:lunar_almanac | L'almanach | The almanac | adv:behemothmoon:lunar_almanac | 50
+> Quelle lune ce soir ? Laquelle ensuite ? Tout y est, page par page.
+< Which moon tonight? Which one next? It is all there, page by page.
+* sablier | behemothmoon:lunar_hourglass | Le sablier lunaire | The lunar hourglass | adv:behemothmoon:lunar_hourglass | 100
+> Il fait avancer le temps jusqu'à la prochaine lune.
+< It moves time forward to the next moon.
+* sceau | behemothmoon:blank_lunar_seal | Un sceau lunaire | A lunar seal | adv:behemothmoon:seal_used | 150
+> Brise-le de jour : la lune gravée dessus se lèvera la nuit suivante.
+< Break it during the day: the moon engraved on it will rise the next night.
+* recolte | minecraft:golden_carrot | De bonnes lunes | Good moons | ok | 25
+> Toutes ne sont pas mauvaises : la *Lune des moissons* fait pousser les cultures, la *Lune bleue* porte chance.
+< Not all are bad: the *Harvest Moon* grows crops, the *Blue Moon* brings luck.
+--- behe | behemothmoon:behemoth_shard | SCARLET | La Lune Béhémoth | The Behemoth Moon | chain
+? Survivre une fois pour Maître, son armure pour Légende, tout son arsenal pour Ascendant.
+! Survive once for Master, its armor for Legend, its whole arsenal for Ascendant.
+* vue | minecraft:amethyst_cluster | Elle se lève | It rises | adv:behemothmoon:behemoth_moon_seen | 100
+> Violette et écarlate. !!On ne dort pas!!, et sous terre non plus tu n'es pas à l'abri.
+< Violet and scarlet. !!No sleeping!!, and you are not safe underground either.
+* eclat | behemothmoon:behemoth_shard | Un éclat | A shard | adv:behemothmoon:behemoth_shard | 150
+> Ses monstres laissent des morceaux du ciel blessé.
+< Its monsters leave pieces of the wounded sky.
+* survivre | minecraft:sunflower | Le Jour Heureux | The Happy Day | adv:behemothmoon:survived_behemoth_moon | 300
+> Tiens jusqu'à l'aube : bénédictions, récoltes rapides, aucun monstre, et un marchand pas comme les autres.
+< Hold until dawn: blessings, fast crops, no monsters, and an unusual merchant.
+* chasseur | behemothmoon:behemoth_sword | Chasseur de Béhémoth | Behemoth hunter | adv:behemothmoon:behemoth_hunter | 300
+> 25 monstres de la lune.
+< 25 monsters of the moon.
+* arsenal | behemothmoon:behemoth_warhammer | Le marteau de guerre | The warhammer | adv:behemothmoon:behemoth_warhammer | 400, bag:sac_legende | gear
+> Son onde de choc balaie tout autour de toi.
+< Its shockwave sweeps everything around you.
+--- raids | minecraft:crossbow | ORANGE | Illager Invasion | Illager Invasion
+? Cinquante illageois pour Expert, un raid gagné pour Maître, dix pour Ascendant.
+! Fifty illagers for Expert, one raid won for Master, ten for Ascendant.
+* invocateur | illagerinvasion:primal_essence | L'Invocateur | The Invoker | kill:illagerinvasion:invoker | 300
+> Le vrai chef des raids. Il vole, et son bouclier tombe quand ses esprits tombent.
+< The true leader of raids. It flies, and its shield falls when its spirits fall.
+* platine | illagerinvasion:platinum_infused_hatchet | Le platine | Platinum | item:illagerinvasion:platinum_infused_hatchet | 100
+> La hachette de platine se lance et revient.
+< The platinum hatchet can be thrown.
+* table | illagerinvasion:imbuing_table | La table d'imprégnation | The imbuing table | item:illagerinvasion:imbuing_table | 200 | gear
+> Elle pousse un enchantement *un niveau plus loin* que la normale.
+< It pushes an enchantment *one level further* than normal.
+--- morts | majruszsdifficulty:undead_battle_standard | GREY | Armée des morts | Army of the dead
+* armee | majruszsdifficulty:undead_army_treasure_bag | L'armée des morts-vivants | The undead army | item:majruszsdifficulty:undead_army_treasure_bag | 300 | gear
+> Tue assez de morts-vivants et ils reviennent *tous ensemble*, avec le froid. Repousse-les pour leur trésor.
+< Kill enough undead and they come back *all together*, with the cold. Repel them for their treasure.
+* sacs | majruszsdifficulty:warden_treasure_bag | Les sacs de trésor | Treasure bags | ok | 10
+> Chaque *vrai boss* laisse un sac de trésor à tous ceux qui l'ont combattu.
+< Every *true boss* leaves a treasure bag to all who fought it.
+* bandage | majruszsdifficulty:bandage | Un bandage | A bandage | item:majruszsdifficulty:bandage*3 | 25
+> Certaines blessures *saignent*. Garde de quoi les fermer.
+< Some wounds *bleed*. Keep something to close them.
+--- meteores | behemothmoon:meteor_beacon | GOLD | Ce qui tombe du ciel | What falls from the sky
+* meteore | minecraft:magma_block | Un météore | A meteor | ok | 25
+> Une traînée, un grondement, un cratère. *Pretty Meteors* : va voir avant les autres joueurs.
+< A trail, a rumble, a crater. *Pretty Meteors*: go look before the other players.
+* phare | behemothmoon:meteor_beacon | Le Phare météore | The Meteor Beacon | adv:behemothmoon:meteor_beacon | 400
+> Il change une nuit de lune en nuit presque calme.
+< It turns a moon night into an almost quiet one.
+* entier | minecraft:netherite_block | À pleine puissance | At full power | adv:behemothmoon:meteor_beacon_full | 500 | gear
+> Une pyramide complète de *quatre étages*. On dit que quelqu'un, là-haut, voit sa lumière.
+< A full *four-tier* pyramid. They say someone, up there, can see its light.

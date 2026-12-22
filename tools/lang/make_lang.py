@@ -164,6 +164,7 @@ conds = {
  "maitre_abeilles": ("Faire naître %s abeilles de Productive Bees", "Breed %s Productive Bees bees"),
  "maitre_raid": ("Gagner un raid de village", "Win a village raid"),
  "maitre_eolienne": ("Fabriquer une éolienne (Mekanism Generators)", "Build a wind generator (Mekanism Generators)"),
+ "maitre_robot": ("Assembler un automate mécanique (robot Create)", "Assemble a mechanical automaton (Create robot)"),
  "maitre_dragon": ("entrer dans l'End et tuer l'Ender Dragon", "enter the End and kill the Ender Dragon"),
  "legende_wither": ("Tuer le Wither", "Kill the Wither"),
  "legende_cataclysm": ("Vaincre %s boss de L'Ender's Cataclysm", "Defeat %s L'Ender's Cataclysm bosses"),
@@ -216,6 +217,8 @@ conds.update({
  "legende_concasseur": ("Fabriquer une usine de broyage avancée (Mekanism)", "Craft an Advanced Crushing Factory (Mekanism)"),
  "legende_samurai": ("Une armure complète de Samurai Dynasty", "A full Samurai Dynasty armor set"),
  "legende_predictions": ("Obtenir les données de simulation de %s monstres différents (Hostile Neural Networks)", "Get the simulation data of %s different mobs (Hostile Neural Networks)"),
+ "legende_robot_arcanique": ("Assembler un automate arcanique (robot Ars Nouveau)", "Assemble an arcane automaton (Ars Nouveau robot)"),
+ "legende_robot_technologique": ("Assembler un robot technologique (robot Mekanism)", "Assemble a technological robot (Mekanism robot)"),
  "legende_reacteur": ("Fabriquer un réacteur draconique (Draconic Evolution)", "Craft a Draconic Reactor (Draconic Evolution)"),
  "ascendant_ignivorus": ("Tuer Ignivorus (Saint's Dragons)", "Kill Ignivorus (Saint's Dragons)"),
  "ascendant_monstres": ("Tuer %s monstres hostiles", "Kill %s hostile mobs"),
@@ -305,6 +308,10 @@ add("paliers.menu.next_none", "Tu es au sommet... pour l'instant.", "You are at 
 add("paliers.cmd.verify_professions", "Métiers de villageois demandés (%s) : %s", "Villager professions asked for (%s): %s")
 add("paliers.cmd.verify_professions_none", "Métiers sans échange, laissés de côté : %s", "Professions without trades, left aside: %s")
 add("paliers.cmd.candidates_file", "Liste complète écrite dans %s (les 15 premiers ci-dessous).", "Full list written to %s (first 15 below).")
+add("paliers.cmd.quests_none", "Aucun fichier de quêtes dans %s.", "No quest file in %s.")
+add("paliers.cmd.quests_ok", "Quêtes : les %s références existent toutes dans le jeu.", "Quests: all %s references exist in the game.")
+add("paliers.cmd.quests_bad", "Quêtes : sur %s références, %s introuvables.", "Quests: out of %s references, %s not found.")
+add("paliers.cmd.quests_files", "Détail dans %s, et liste des objets du pack dans %s.", "Details in %s, and the pack's object list in %s.")
 add("paliers.badge.hover", "Palier : %s", "Tier: %s")
 add("paliers.msg.condition_done", "✔ %1$s (%2$s/%3$s pour %4$s)", "✔ %1$s (%2$s/%3$s for %4$s)")
 for tid, fr_t, fr_d, en_t, en_d in [

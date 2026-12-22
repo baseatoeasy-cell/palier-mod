@@ -75,6 +75,7 @@ public final class PaliersCommand {
                                 .then(Commands.argument("condition", com.mojang.brigadier.arguments.StringArgumentType.word())
                                         .suggests(PaliersCommand::suggestConditions).executes(ctx -> force(ctx, false)))))
                 .then(Commands.literal("verifier").requires(s -> s.hasPermission(2)).executes(ctx -> verify(ctx.getSource())))
+                .then(Commands.literal("quetes").requires(s -> s.hasPermission(2)).executes(ctx -> QuestCheck.run(ctx.getSource())))
                 .then(Commands.literal("candidats").requires(s -> s.hasPermission(2)).executes(ctx -> candidates(ctx.getSource())))
                 .then(Commands.literal("jlf").requires(s -> s.hasPermission(2)).executes(ctx -> jlf(ctx.getSource())))
                 .then(Commands.literal("reload").requires(s -> s.hasPermission(2)).executes(ctx -> {

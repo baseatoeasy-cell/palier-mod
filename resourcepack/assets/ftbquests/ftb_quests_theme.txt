@@ -41,6 +41,9 @@ dependency_line_selected_speed:     1.0
 dependency_line_unselected_speed:   0.15
 
 // one wallpaper per chapter
+[7655F76DB2545DFC]
+background: behemoon:textures/quests/wall/dimensions.png
+
 [28F16DAFF6CCC06C]
 background: behemoon:textures/quests/wall/welcome.png
 
@@ -52,4 +55,109 @@ background: behemoon:textures/quests/wall/tiers.png
 
 [4E548767C4BB1B1D]
 background: behemoon:textures/quests/wall/first_steps.png
+
+[21F44CED67019BDA]
+background: behemoon:textures/quests/wall/expert.png
+
+[321ACF6CFAB6D991]
+background: behemoon:textures/quests/wall/maitre.png
+
+[5E1690CAB48CF790]
+background: behemoon:textures/quests/wall/legende.png
+
+[0A85A39FB19B9497]
+background: behemoon:textures/quests/wall/ascendant.png
+
+[126EFF0E9C204B1E]
+background: behemoon:textures/quests/wall/behemoon.png
+
+[1559CAECECA0FB2A]
+background: behemoon:textures/quests/wall/cuisine.png
+
+[4BAEF5ADD1F791C6]
+background: behemoon:textures/quests/wall/maison.png
+
+[765238BB2729E687]
+background: behemoon:textures/quests/wall/faune.png
+
+[535A8DA98A23905C]
+background: behemoon:textures/quests/wall/village.png
+
+[21666BD60CC9D8F6]
+background: behemoon:textures/quests/wall/mers.png
+
+[14B7851FBBE5731A]
+background: behemoon:textures/quests/wall/exploration.png
+
+[2F66A3A9BB8F737D]
+background: behemoon:textures/quests/wall/nether.png
+
+[7E25E54E2146A4F1]
+background: behemoon:textures/quests/wall/dimensions.png
+
+[51AA96620A4D21F0]
+background: behemoon:textures/quests/wall/cavernes.png
+
+[272764286D6896E5]
+background: behemoon:textures/quests/wall/end.png
+
+[3BCB741BD94877AA]
+background: behemoon:textures/quests/wall/combat.png
+
+[0F8B6F801B516FB1]
+background: behemoon:textures/quests/wall/equipement.png
+
+[2F852652E1E004FA]
+background: behemoon:textures/quests/wall/boss.png
+
+[6CAD8139316F4532]
+background: behemoon:textures/quests/wall/lunes.png
+
+[4218F988598DBC56]
+background: behemoon:textures/quests/wall/ars.png
+
+[5931C0A922A20798]
+background: behemoon:textures/quests/wall/sorts.png
+
+[4CC83E1D1244B1F5]
+background: behemoon:textures/quests/wall/occulte.png
+
+[3A834019AE32563F]
+background: behemoon:textures/quests/wall/nature.png
+
+[69DDA820E1C8C7E3]
+background: behemoon:textures/quests/wall/necro.png
+
+[430C894F8F7B8F01]
+background: behemoon:textures/quests/wall/create.png
+
+[140C34E92A487B5D]
+background: behemoon:textures/quests/wall/mekanism.png
+
+[0C09976C5C0AF3E6]
+background: behemoon:textures/quests/wall/energie.png
+
+[2BBDE23464F1C3CA]
+background: behemoon:textures/quests/wall/draconique.png
+
+[22D78924475AE2EB]
+background: behemoon:textures/quests/wall/robots.png
+
+[1B5FD68E4EA19D87]
+background: behemoon:textures/quests/wall/logistique.png
+
+[1020F96DB0094D2D]
+background: behemoon:textures/quests/wall/ae2.png
+
+[18C1C46229FDCF57]
+background: behemoon:textures/quests/wall/rs.png
+
+[7FA80410810DFAA8]
+background: behemoon:textures/quests/wall/mystique.png
+
+[467895A46A5E6194]
+background: behemoon:textures/quests/wall/abeilles.png
+
+[0DB373FBF7408A40]
+background: behemoon:textures/quests/wall/donnees.png
 

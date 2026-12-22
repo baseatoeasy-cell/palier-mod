@@ -1,5 +1,5 @@
 {
-  "config_version": 8,
+  "config_version": 9,
 
   "_info": [
     "Behemoon : Paliers - configuration (config/paliers/paliers.json).",
@@ -226,6 +226,7 @@
         { "id": "maitre_neurones", "type": "variants", "patterns": ["hostilenetworks:data_model"], "nbt": "data_model.id", "count": 5 },
         { "id": "maitre_mutant_creeper", "type": "kill", "patterns": ["mutantmonsters:mutant_creeper"], "count": 1, "radius": 64 },
         { "id": "maitre_mineur", "type": "items", "sets": [["mekanism:digital_miner"]] },
+        { "id": "maitre_robot", "type": "advancement", "advancement": "behemoon_robotics:robotics/assemble_mechanical" },
         { "id": "maitre_dragon", "type": "kill", "patterns": ["minecraft:ender_dragon"], "count": 1, "final": true }
       ]
     },
@@ -266,7 +267,9 @@
         { "id": "legende_concasseur", "type": "items", "sets": [["mekanism:advanced_crushing_factory"]] },
         { "id": "legende_samurai", "type": "items", "sets": [["samurai_dynasty:.*_(samurai|ninja)_helmet.*", "samurai_dynasty:.*_(samurai|ninja)_chestplate.*", "samurai_dynasty:(.*_samurai|ninja)_leggings.*", "samurai_dynasty:.*_(samurai|ninja)_boots.*"]], "names": ["paliers.slot.head", "paliers.slot.chest", "paliers.slot.legs", "paliers.slot.feet"] },
         { "id": "legende_predictions", "type": "variants", "patterns": ["hostilenetworks:prediction"], "nbt": "data_model.id", "count": 10 },
-        { "id": "legende_reacteur", "type": "items", "sets": [["draconicevolution:reactor_core", "draconicevolution:reactor_stabilizer", "draconicevolution:reactor_injector"]] }
+        { "id": "legende_reacteur", "type": "items", "sets": [["draconicevolution:reactor_core", "draconicevolution:reactor_stabilizer", "draconicevolution:reactor_injector"]] },
+        { "id": "legende_robot_arcanique", "type": "advancement", "advancement": "behemoon_robotics:robotics/assemble_arcane" },
+        { "id": "legende_robot_technologique", "type": "advancement", "advancement": "behemoon_robotics:robotics/assemble_technological" }
       ]
     },
     {

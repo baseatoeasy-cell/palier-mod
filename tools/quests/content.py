@@ -66,6 +66,12 @@ TIER_COLORS = {"debutant": GREEN, "aventurier": SKY, "expert": MAGENTA, "maitre"
 GROUPS = [
     {"key": "comprendre", "title": T("Comprendre", "Understand"), "color": TURQUOISE},
     {"key": "chemin", "title": T("Le chemin de la Lune", "The Path to the Moon"), "color": VIOLET},
+    {"key": "vivre", "title": T("Vivre", "Living"), "color": GREEN},
+    {"key": "explorer", "title": T("Explorer", "Exploring"), "color": SKY},
+    {"key": "combattre", "title": T("Combattre", "Fighting"), "color": SCARLET},
+    {"key": "magie", "title": T("Magie", "Magic"), "color": MAGENTA},
+    {"key": "machines", "title": T("Machines", "Machines"), "color": (222, 172, 96)},
+    {"key": "ressources", "title": T("Ressources", "Resources"), "color": GOLD},
 ]
 
 TABLES = [
@@ -107,6 +113,72 @@ TABLES = [
             {"item": "minecraft:saddle", "count": 1, "weight": 4},
             {"item": "waystones:warp_scroll", "count": 4, "weight": 4},
             {"item": "minecraft:golden_apple", "count": 2, "weight": 3},
+        ],
+    },
+    {
+        "key": "sac_expert",
+        "title": T("Sac de l'Expert", "Expert's Bag"),
+        "icon": "minecraft:chest",
+        "color": 0xE070FF,
+        "text_color": MAGENTA,
+        "loot_size": 3,
+        "rewards": [
+            {"item": "minecraft:diamond", "count": 4, "weight": 8},
+            {"item": "minecraft:ender_pearl", "count": 8, "weight": 6},
+            {"item": "minecraft:quartz", "count": 32, "weight": 8},
+            {"item": "minecraft:blaze_rod", "count": 4, "weight": 6},
+            {"item": "minecraft:experience_bottle", "count": 16, "weight": 8},
+            {"item": "minecraft:golden_apple", "count": 3, "weight": 6},
+            {"item": "waystones:return_scroll", "count": 3, "weight": 6},
+            {"item": "minecraft:lapis_lazuli", "count": 32, "weight": 6},
+            {"item": "minecraft:emerald", "count": 20, "weight": 7},
+            {"item": "mekanism:ingot_osmium", "count": 24, "weight": 5},
+            {"item": "create:brass_ingot", "count": 12, "weight": 5},
+            {"item": "ars_nouveau:source_gem", "count": 12, "weight": 5},
+            {"item": "minecraft:enchanted_golden_apple", "count": 1, "weight": 1},
+        ],
+    },
+    {
+        "key": "sac_maitre",
+        "title": T("Sac du Maître", "Master's Bag"),
+        "icon": "minecraft:chest",
+        "color": 0xFFC94A,
+        "text_color": GOLD,
+        "loot_size": 3,
+        "rewards": [
+            {"item": "minecraft:diamond_block", "count": 1, "weight": 6},
+            {"item": "minecraft:netherite_scrap", "count": 2, "weight": 5},
+            {"item": "minecraft:experience_bottle", "count": 32, "weight": 8},
+            {"item": "minecraft:golden_apple", "count": 6, "weight": 7},
+            {"item": "minecraft:totem_of_undying", "count": 1, "weight": 3},
+            {"item": "minecraft:shulker_shell", "count": 2, "weight": 5},
+            {"item": "minecraft:emerald_block", "count": 4, "weight": 6},
+            {"item": "mekanism:alloy_reinforced", "count": 8, "weight": 5},
+            {"item": "powah:crystal_niotic", "count": 4, "weight": 4},
+            {"item": "mysticalagriculture:tertium_essence", "count": 16, "weight": 5},
+            {"item": "apotheosis:gem_dust", "count": 16, "weight": 6},
+            {"item": "minecraft:enchanted_golden_apple", "count": 1, "weight": 3},
+        ],
+    },
+    {
+        "key": "sac_legende",
+        "title": T("Sac de la Légende", "Legend's Bag"),
+        "icon": "minecraft:chest",
+        "color": 0xFF5A4F,
+        "text_color": SCARLET,
+        "loot_size": 4,
+        "rewards": [
+            {"item": "minecraft:netherite_ingot", "count": 1, "weight": 6},
+            {"item": "minecraft:nether_star", "count": 1, "weight": 2},
+            {"item": "minecraft:diamond_block", "count": 3, "weight": 7},
+            {"item": "minecraft:experience_bottle", "count": 64, "weight": 8},
+            {"item": "minecraft:enchanted_golden_apple", "count": 2, "weight": 6},
+            {"item": "minecraft:totem_of_undying", "count": 2, "weight": 5},
+            {"item": "mysticalagriculture:supremium_essence", "count": 1, "weight": 4},
+            {"item": "mekanism:alloy_atomic", "count": 8, "weight": 5},
+            {"item": "behemothmoon:behemoth_shard", "count": 2, "weight": 4},
+            {"item": "draconicevolution:draconium_ingot", "count": 8, "weight": 4},
+            {"item": "minecraft:shulker_box", "count": 1, "weight": 4},
         ],
     },
 ]
@@ -1399,7 +1471,7 @@ CHAPTERS = [
          {"tex": ("frame", 4.8, 4.0, TURQUOISE), "x": -4.4, "y": 3.3, "w": 4.8, "h": 4.0, "order": -1},
          {"tex": ("frame", 4.8, 4.0, VIOLET), "x": 4.4, "y": 3.3, "w": 4.8, "h": 4.0, "order": -1},
      ]},
-    {"key": "lune_lore", "group": "comprendre", "order": 1, "icon": "tex:crescent", "accent": VIOLET, "hl": "§d",
+    {"key": "lune_lore", "group": "comprendre", "order": 2, "icon": "tex:crescent", "accent": VIOLET, "hl": "§d",
      "hide_lines": True, "wall": "moon",
      "title": T("La Lune Béhémoth", "The Behemoth Moon"), "subtitle": T("Ce monde, ses peuples, le but", "This world, its peoples, the goal"),
      "quests": LUNE,
@@ -1411,7 +1483,7 @@ CHAPTERS = [
          {"tex": ("frame", 6.4, 3.0, GOLD), "x": 0, "y": 3.2, "w": 6.4, "h": 3.0, "order": -1},
          {"tex": ("halo", VIOLET), "x": 0, "y": 6.6, "w": 4.0, "h": 4.0, "order": -1},
      ]},
-    {"key": "g2_paliers", "group": "comprendre", "order": 2, "icon": "tex:tier_maitre", "accent": VIOLET, "hl": "§d",
+    {"key": "g2_paliers", "group": "comprendre", "order": 3, "icon": "tex:tier_maitre", "accent": VIOLET, "hl": "§d",
      "hide_lines": True, "wall": "tiers",
      "title": T("Les paliers", "The Tiers"), "subtitle": T("Comment Behemoon devient plus dur", "How Behemoon gets harder"),
      "quests": G2 + G2_TIERS,
@@ -1441,3 +1513,116 @@ CHAPTERS = [
          for x in (-4.6, -2.6) for y in (-2, 0)
      ]},
 ]
+
+
+# ======================================================================== the sheets (tools/quests/sheets) and the map
+
+CONDITION_OF = {
+    "aventurier": T("§6★ Condition du palier Aventurier§r", "§6★ Condition of the Adventurer tier§r"),
+    "expert": T("§6★ Condition du palier Expert§r", "§6★ Condition of the Expert tier§r"),
+    "maitre": T("§6★ Condition du palier Maître§r", "§6★ Condition of the Master tier§r"),
+    "legende": T("§6★ Condition du palier Légende§r", "§6★ Condition of the Legend tier§r"),
+    "ascendant": T("§6★ Condition du palier Ascendant§r", "§6★ Condition of the Ascendant tier§r"),
+    "heros": T("§6★ Condition du palier Héros astral§r", "§6★ Condition of the Astral Hero tier§r"),
+}
+
+
+def goal(key, tier, icon, color, title, subtitle, desc, xp_points, bag):
+    rewards = [xp(xp_points)] + ([loot(bag)] if bag else [])
+    return {"key": key, "shape": "gear", "size": 2.6, "bold": True, "color": color, "icon": icon, "title": title, "subtitle": subtitle, "desc": desc,
+            "tasks": [adv("paliers:paliers/" + tier, title)], "rewards": rewards}
+
+
+GOALS = {
+    "t2_expert": goal("t2_expert.fin", "expert", "tex:tier_expert", MAGENTA, T("Expert !", "Expert!"), T("Le deuxième palier", "The second tier"), D([
+        "Ouvre le menu §eP§r et monte au palier §dExpert§r.", "",
+        "Ce qui change :",
+        "§7• Monstres de niveau 16 à 20, boss renforcés.",
+        "§7• Compétences Just Leveling jusqu'à 24, équipement jusqu'à la Netherite.",
+        "§7• Les lunes avancées se lèvent, et les pirates se vengent.",
+    ], [
+        "Open the §eP§r menu and move up to the §dExpert§r tier.", "",
+        "What changes:",
+        "§7• Monsters of level 16 to 20, empowered bosses.",
+        "§7• Just Leveling skills up to 24, gear up to netherite.",
+        "§7• Advanced moons rise, and pirates take their revenge.",
+    ]), 400, "sac_expert"),
+    "t3_maitre": goal("t3_maitre.fin", "maitre", "tex:tier_maitre", GOLD, T("Maître !", "Master!"), T("Le troisième palier", "The third tier"), D([
+        "L'Ender Dragon est tombé : tu es §6Maître§r.", "",
+        "Ce qui change :",
+        "§7• Monstres de niveau 21 à 30, boss encore plus solides.",
+        "§7• Toutes les compétences, tout l'équipement.",
+        "§7• Le sceau du Golden Warden te répond.",
+    ], [
+        "The Ender Dragon has fallen: you are a §6Master§r.", "",
+        "What changes:",
+        "§7• Monsters of level 21 to 30, even tougher bosses.",
+        "§7• Every skill, every gear.",
+        "§7• The Golden Warden's seal answers you.",
+    ]), 800, "sac_maitre"),
+    "t4_legende": goal("t4_legende.fin", "legende", "tex:tier_legende", SCARLET, T("Légende !", "Legend!"), T("Le sommet de ton monde", "The summit of your world"), D([
+        "Ouvre le menu §eP§r et deviens §cLégende§r.", "",
+        "Il ne reste plus rien au-dessus de toi, ici-bas.",
+        "Lève les yeux : la lumière de l'autel sélénien emporte désormais les tiens.",
+    ], [
+        "Open the §eP§r menu and become a §cLegend§r.", "",
+        "Nothing is left above you, down here.",
+        "Look up: the light of the Selenian altar now carries your kind.",
+    ]), 1500, "sac_legende"),
+    "t5_ascendant": goal("t5_ascendant.fin", "mystere", "tex:tier_mystere", VIOLET, T("Ascendant !", "Ascendant!"), T("Entre deux mondes", "Between two worlds"), D([
+        "Toutes les épreuves réussies, et la poussière d'un autre monde sous tes pieds.", "",
+        "Là-haut, les monstres sont de niveau 41 à 50. Et quelqu'un sait déjà que tu es arrivé.",
+    ], [
+        "Every trial passed, and the dust of another world beneath your feet.", "",
+        "Up there, monsters are level 41 to 50. And someone already knows you have arrived.",
+    ]), 3000, "sac_legende"),
+    "t6_heros": goal("t6_heros.fin", "heros_astral", "tex:tier_heros", (225, 228, 240), T("Héros astral", "Astral Hero"), T("La fin du voyage", "The end of the journey"), D([
+        "Le Cœur Noir ne bat plus.", "",
+        "Il n'y a pas de palier au-dessus. Il n'y a que ce que l'on racontera de toi.",
+    ], [
+        "The Black Heart beats no more.", "",
+        "There is no tier above. There is only what they will tell of you.",
+    ]), 10000, "sac_legende"),
+}
+
+
+def summary(chapters):
+    """The map of the book: every chapter as a big clickable object, one frame per group."""
+    images, y = [], 0.6
+    for g in GROUPS:
+        chs = [c for c in chapters if c["group"] == g["key"]]
+        w = 15.4
+        images.append({"tex": ("frame", w, 2.1, g["color"]), "x": 0, "y": y + 1.05, "w": w, "h": 2.1, "order": -5})
+        step = 1.72
+        x = -(len(chs) - 1) * step / 2
+        for c in chs:
+            images.append({"tex": ("halo", c["accent"]), "x": x, "y": y + 1.05, "w": 2.0, "h": 2.0, "order": -4, "alpha": 170})
+            images.append({"icon": c["icon"], "x": x, "y": y + 1.05, "w": 1.15, "h": 1.15, "order": 2, "click": c["key"],
+                           "hover": [c["title"], c["subtitle"], T("Clique pour ouvrir ce chapitre", "Click to open this chapter")]})
+            x += step
+        y += 2.45
+    images.append({"tex": ("halo", TURQUOISE), "x": 0, "y": -1.4, "w": 4.0, "h": 4.0, "order": -3})
+    q = {"key": "sommaire.intro", "x": 0, "y": -1.4, "shape": "diamond", "size": 2.2, "bold": True, "icon": "minecraft:compass", "color": TURQUOISE,
+         "title": T("Le sommaire", "The contents"), "desc": D([
+             "Chaque objet de cette page ouvre un chapitre : §eclique dessus§r. Passe la souris pour lire son nom.", "",
+             "§6Le chemin de la Lune§r est le fil principal : une page par palier, avec ses conditions.",
+             "Les autres pages expliquent les mods, un cadre par mod. Va où tu veux, dans l'ordre que tu veux.", "",
+             "§d?§r dans un cadre : ce mod est conseillé. Passe la souris dessus pour savoir pourquoi.",
+             "§eHexagone§r : par où commencer. §eEngrenage§r : la maîtrise, avec une meilleure récompense.",
+             "Une ligne entre deux quêtes : fais la première d'abord.",
+         ], [
+             "Every object on this page opens a chapter: §eclick it§r. Hover it to read its name.", "",
+             "§6The Path to the Moon§r is the main thread: one page per tier, with its conditions.",
+             "The other pages explain the mods, one frame per mod. Go where you want, in any order.", "",
+             "§d?§r in a frame: this mod is advised. Hover it to know why.",
+             "§eHexagon§r: where to start. §eGear§r: mastery, with a better reward.",
+             "A line between two quests: do the first one first.",
+         ]), "tasks": [check(T("Compris", "Got it"))], "rewards": [xp(10)]}
+    return {"key": "sommaire", "group": "comprendre", "order": 1, "icon": "minecraft:compass", "accent": TURQUOISE, "hl": "§b", "hide_lines": True,
+            "wall": "dimensions", "title": T("Sommaire", "Contents"), "subtitle": T("Tout le livre en une page", "The whole book on one page"), "quests": [q],
+            "images": images}
+
+
+def all_chapters(sheet):
+    chapters = CHAPTERS + sheet.load(GOALS)
+    return [summary(chapters)] + chapters

@@ -1,0 +1,268 @@
+# ------------------------------------------------------------------ magic
+=== m_ars | magie | ars_nouveau:archmage_spell_book | ars | VIOLET | §d | Ars Nouveau | Ars Nouveau | Compose tes propres sorts | Compose your own spells
+> Ici, un sort s'écrit : une *forme*, un *effet*, des *augmentations*. Commence simple, puis combine.
+> Le *carnet usé* du mod explique chaque machine et chaque glyphe.
+< Here, a spell is written: a *form*, an *effect*, *augments*. Start simple, then combine.
+< The mod's *worn notebook* explains every machine and glyph.
+--- debut | ars_nouveau:novice_spell_book | VIOLET | Premiers sorts | First spells | chain
+? Un grimoire suffit pour Expert, une tenue complète pour Légende.
+! A spell book is enough for Expert, a full outfit for Legend.
+* carnet | ars_nouveau:worn_notebook | Le carnet usé | The worn notebook | item:ars_nouveau:worn_notebook | 25
+> Un livre et du lapis : le guide du mod.
+< A book and lapis: the mod's guide.
+* livre | ars_nouveau:novice_spell_book | Le grimoire | The spell book | item:ars_nouveau:novice_spell_book | 50
+> Ouvre-le (*C* par défaut) et écris : _Projectile_ + _Dégâts_.
+< Open it (*C* by default) and write: _Projectile_ + _Harm_.
+* gemme | ars_nouveau:source_gem | La gemme de Source | The source gem | item:ars_nouveau:source_gem*4 | 50
+> Lapis ou améthyste dans une *chambre d'imprégnation*. La Source accélère le tout.
+< Lapis or amethyst in an *imbuement chamber*. Source speeds it up.
+* scribe | ars_nouveau:scribes_table | La table du scribe | The scribe's table | item:ars_nouveau:scribes_table | 75
+> Elle écrit de nouveaux *glyphes* : de nouveaux mots pour tes sorts.
+< It writes new *glyphs*: new words for your spells.
+* livre2 | ars_nouveau:apprentice_spell_book | Apprenti | Apprentice | item:ars_nouveau:apprentice_spell_book | 150 | gear
+> Plus de place, des glyphes plus puissants.
+< More room, stronger glyphs.
+--- source | ars_nouveau:source_jar | SKY | La Source | Source | chain
+* bocal | ars_nouveau:source_jar | Le bocal | The jar | item:ars_nouveau:source_jar | 50
+> Il stocke la *Source*, l'énergie de toute magie.
+< It stores *Source*, the energy of all magic.
+* lien | ars_nouveau:agronomic_sourcelink | Un Sourcelink | A sourcelink | item:ars_nouveau:agronomic_sourcelink | 75
+> L'*agronome* tire la Source des plantes qui poussent. D'autres la tirent du feu, des potions, des morts ou des champignons.
+< The *agronomic* one draws Source from growing plants. Others draw it from fire, potions, death or mushrooms.
+* appareil | ars_nouveau:enchanting_apparatus | L'appareil d'enchantement | The enchanting apparatus | item:ars_nouveau:enchanting_apparatus, item:ars_nouveau:arcane_core | 125
+> Pose-le sur un *cœur arcanique*, des piédestaux autour : c'est là que naissent les objets du mod.
+< Place it on an *arcane core*, with pedestals around: that is where the mod's items are born.
+* parchemin | ars_nouveau:warp_scroll | Le parchemin de voyage | The warp scroll | item:ars_nouveau:warp_scroll | 100 | gear
+> Il retient un endroit et t'y ramène. Avec un cadre de pierre de Source et de la Source, il ouvre un *vrai portail*.
+< It remembers a place and takes you back. With a sourcestone frame and Source, it opens a *real portal*.
+--- amis | ars_nouveau:starbuncle_charm | GOLD | De petits amis | Little friends
+? Ils font tourner ta base sans une seule machine : Starbuncles et Wixies remplacent tuyaux et fours.
+! They run your base without a single machine: Starbuncles and Wixies replace pipes and furnaces.
+* starbuncle | ars_nouveau:starbuncle_charm | Le Starbuncle | The Starbuncle | item:ars_nouveau:starbuncle_charm | 100
+> Donne-lui une *pépite d'or*. Il portera tes objets d'un coffre à l'autre.
+< Give it a *gold nugget*. It will carry your items from chest to chest.
+* wixie | ars_nouveau:wixie_charm | La Wixie | The Wixie | item:ars_nouveau:wixie_charm | 125
+> Elle prépare des potions et fabrique des objets dans un chaudron.
+< She brews potions and crafts items in a cauldron.
+* drygmy | ars_nouveau:drygmy_charm | Le Drygmy | The Drygmy | item:ars_nouveau:drygmy_charm | 125
+> Il récolte le butin des animaux *sans les tuer*.
+< It harvests loot from animals *without killing them*.
+* whirli | ars_nouveau:whirlisprig_charm | Le Whirlisprig | The Whirlisprig | item:ars_nouveau:whirlisprig_charm | 125
+> Offre-lui une belle forêt, il t'offrira ses fruits.
+< Offer it a beautiful forest, it will offer you its fruits.
+--- loin | ars_nouveau:wilden_tribute | SCARLET | Plus loin | Further
+* tenue | ars_nouveau:sorcerer_robes | Une tenue de mage | A mage's outfit | item:ars_nouveau:sorcerer_robes | 150
+> *Sorcier* pour le mana, *mage de bataille* pour la défense, *arcaniste* entre les deux.
+< *Sorcerer* for mana, *battlemage* for defense, *arcanist* in between.
+* chimere | ars_nouveau:wilden_tribute | La Chimère | The Chimera | item:ars_nouveau:wilden_tribute | 400
+> Un rituel l'appelle. Elle change de forme pendant le combat.
+< A ritual calls it. It changes shape during the fight.
+* archi | ars_nouveau:archmage_spell_book | Archimage | Archmage | item:ars_nouveau:archmage_spell_book | 500, bag:sac_maitre | gear
+> Dix glyphes par sort. Il n'y a plus de limites, sauf ton mana.
+< Ten glyphs per spell. There are no more limits, except your mana.
+* robot | behemoon_robotics:arcane_head | L'automate arcanique | The arcane automaton | adv:behemoon_robotics:robotics/assemble_arcane | 250
+> Pierre de Source, bloc de gemme de Source, tête arcanique. Il est demandé pour Légende.
+< Sourcestone, source gem block, arcane head. It is asked for Legend.
+--- elements | ars_elemental:fire_focus | ORANGE | Ars Elemental | Ars Elemental
+* focus | ars_elemental:lesser_fire_focus | Choisir un élément | Choose an element | item:ars_elemental:lesser_fire_focus | 100
+> Feu, eau, air ou terre : un *focus* renforce une école et affaiblit les autres.
+< Fire, water, air or earth: a *focus* strengthens one school and weakens the others.
+* anima | ars_elemental:anima_essence | L'essence d'anima | Anima essence | item:ars_elemental:anima_essence | 100
+> La magie de la vie et de la mort.
+< The magic of life and death.
+
+=== m_sorts | magie | irons_spellbooks:gold_spell_book | sorts | BLUE | §9 | Iron's Spells | Iron's Spells | Des sorts prêts à lancer | Spells ready to cast
+> Pas de sorts à composer ici : des parchemins à trouver, à graver et à améliorer. Neuf écoles, du feu au sang.
+< No spells to compose here: scrolls to find, inscribe and upgrade. Nine schools, from fire to blood.
+--- debut | irons_spellbooks:inscription_table | BLUE | Lancer un sort | Cast a spell | chain
+? La magie la plus simple à prendre en main : idéale dès Aventurier pour frapper de loin.
+! The easiest magic to pick up: ideal from Adventurer on to strike from afar.
+* livre | irons_spellbooks:iron_spell_book | Un livre de sorts | A spell book | item:irons_spellbooks:iron_spell_book | 50
+> Porte-le comme un bijou. Son matériau décide du nombre d'emplacements.
+< Wear it like jewelry. Its material decides how many slots it has.
+* table | irons_spellbooks:inscription_table | La table d'inscription | The inscription table | item:irons_spellbooks:inscription_table | 50
+> Grave un *parchemin* dans ton livre. Les parchemins viennent des coffres et des mages ennemis.
+< Inscribe a *scroll* into your book. Scrolls come from chests and enemy mages.
+* encre | irons_spellbooks:common_ink | L'encre | Ink | item:irons_spellbooks:common_ink | 50
+> Fais fondre un parchemin dans le *chaudron d'alchimiste* pour la récupérer.
+< Melt a scroll in the *alchemist cauldron* to get some.
+* forge | irons_spellbooks:scroll_forge | La forge à parchemins | The scroll forge | item:irons_spellbooks:scroll_forge | 100
+> Encre, papier et un objet de l'école voulue : choisis enfin *ton* sort.
+< Ink, paper and an item of the school you want: finally choose *your* spell.
+* enclume | irons_spellbooks:arcane_anvil | L'enclume arcanique | The arcane anvil | item:irons_spellbooks:arcane_anvil | 150 | gear
+> Améliore les sorts et les pose *sur une arme*.
+< Upgrade spells and put them *on a weapon*.
+--- robes | irons_spellbooks:pyromancer_chestplate | ORANGE | Les écoles | The schools
+* pyro | irons_spellbooks:pyromancer_chestplate | Pyromancien | Pyromancer | item:irons_spellbooks:pyromancer_chestplate | 100
+> Le *feu* : beaucoup de dégâts, rien à cacher.
+< *Fire*: lots of damage, nothing to hide.
+* cryo | irons_spellbooks:cryomancer_chestplate | Cryomancien | Cryomancer | item:irons_spellbooks:cryomancer_chestplate | 100
+> La *glace* : ralentir, immobiliser, briser.
+< *Ice*: slow, freeze, shatter.
+* pretre | irons_spellbooks:priest_chestplate | Prêtre | Priest | item:irons_spellbooks:priest_chestplate | 100
+> Le *sacré* : soigner. Le meilleur ami de ton équipe.
+< *Holy*: healing. Your team's best friend.
+* culte | irons_spellbooks:cultist_chestplate | Cultiste | Cultist | item:irons_spellbooks:cultist_chestplate | 100
+> Le *sang* : ta vie contre la leur.
+< *Blood*: your life for theirs.
+--- objets | irons_spellbooks:upgrade_orb | MAGENTA | Se renforcer | Grow stronger
+* rune | irons_spellbooks:blank_rune | Les runes | Runes | item:irons_spellbooks:blank_rune | 75
+> Une rune et un *orbe d'amélioration* : ton armure renforce une école.
+< A rune and an *upgrade orb*: your armor strengthens a school.
+* anneau | irons_spellbooks:mana_ring | L'anneau de mana | The mana ring | item:irons_spellbooks:mana_ring | 75
+> Plus de mana, tout le temps.
+< More mana, all the time.
+* roi | irons_spellbooks:blood_staff | Le Roi mort | The Dead King | kill:irons_spellbooks:dead_king | 500, bag:sac_maitre | gear
+> Il dort au fond des *catacombes*. Son bâton est au bout du combat.
+< He sleeps at the bottom of the *catacombs*. His staff awaits at the end of the fight.
+
+=== m_occulte | magie | occultism:dictionary_of_spirits | occulte | MAGENTA | §d | Rituels et sang | Rituals and blood | Occultism, EvilCraft | Occultism, EvilCraft
+> La craie, les bougies, et ce qui répond de l'autre côté. Plus loin, une magie qui se paie en sang.
+< Chalk, candles, and what answers from the other side. Further on, a magic paid in blood.
+--- occ | occultism:book_of_binding_foliot | MAGENTA | Occultism | Occultism | chain
+? Un rituel réussi est demandé pour Expert. Le stockage dimensionnel et les mineurs servent toute la partie.
+! One successful ritual is asked for Expert. Dimensional storage and miners serve the whole game.
+* graine | occultism:datura_seeds | Le rêve du démon | The demon's dream | item:occultism:datura_seeds | 25
+> Casse des herbes pour trouver ces graines. Manger le fruit te montre *l'autre monde*.
+< Break grass to find these seeds. Eating the fruit shows you *the other world*.
+* dico | occultism:dictionary_of_spirits | Le Dictionnaire des esprits | The Dictionary of Spirits | item:occultism:dictionary_of_spirits | 25
+> Tout est dedans : pentacles, offrandes, esprits.
+< Everything is in it: pentacles, offerings, spirits.
+* feu | occultism:spirit_attuned_gem | Le feu des esprits | Spirit fire | item:occultism:spirit_attuned_gem | 75
+> Jette le *fruit* dans un feu : il devient mauve. Jette-y ensuite un diamant.
+< Throw the *fruit* into a fire: it turns purple. Then throw a diamond in.
+* craie | occultism:chalk_white | La craie | Chalk | item:occultism:chalk_white, item:occultism:sacrificial_bowl*4 | 75
+> Craie blanche, bougies et *bols sacrificiels* : de quoi tracer ton premier pentacle.
+< White chalk, candles and *sacrificial bowls*: enough to draw your first pentacle.
+* foliot | occultism:book_of_binding_bound_foliot | Le Foliot | The Foliot | item:occultism:book_of_binding_bound_foliot | 100
+> *Nomme-le* dans son livre de liaison, puis appelle-le. Le broyeur double tes minerais.
+< *Name it* in its book of binding, then call it. The crusher doubles your ores.
+* stockage | occultism:storage_controller | Le stockage dimensionnel | Dimensional storage | item:occultism:storage_controller | 200
+> Des milliers d'objets dans un seul bloc, agrandi par des stabilisateurs.
+< Thousands of items in a single block, extended by stabilizers.
+* mineur | occultism:dimensional_mineshaft | Le puits dimensionnel | The dimensional mineshaft | item:occultism:dimensional_mineshaft | 200
+> Un esprit mineur y travaille pour toi, dans *une autre dimension*.
+< A miner spirit works there for you, in *another dimension*.
+* iesnium | occultism:iesnium_ingot | L'iesnium | Iesnium | item:occultism:iesnium_ingot | 150, bag:sac_expert | gear
+> Un minerai qu'on ne voit qu'avec les yeux de l'autre monde.
+< An ore seen only through the eyes of the other world.
+--- evil | evilcraft:blood_orb | SCARLET | EvilCraft | EvilCraft | chain
+* gemme | evilcraft:dark_gem | La gemme sombre | The dark gem | item:evilcraft:dark_gem | 50
+> Un minerai noir, partout sous terre.
+< A black ore, everywhere underground.
+* livre | evilcraft:origins_of_darkness | Origines des ténèbres | Origins of Darkness | item:evilcraft:origins_of_darkness | 25
+> Une gemme sombre et un livre : JEI connaît le chemin.
+< A dark gem and a book: JEI knows the way.
+* extracteur | evilcraft:blood_extractor | Récolter le sang | Collecting blood | item:evilcraft:blood_extractor | 75
+> Garde-le sur toi en te battant, ou fais un clic droit sur les *taches de sang*.
+< Keep it on you while fighting, or right-click *blood stains*.
+* infuseur | evilcraft:blood_infuser | L'infuseur | The infuser | item:evilcraft:blood_infuser | 100
+> Du sang et un objet : une autre chose en sort.
+< Blood and an item: something else comes out.
+* balai | evilcraft:broom | Le balai | The broom | item:evilcraft:broom | 200 | gear
+> Il vole au *sang*. Chaque pièce change sa vitesse et son caractère.
+< It flies on *blood*. Each part changes its speed and temper.
+--- plus | evilcraft:box_of_eternal_closure | VIOLET | Pour les curieux | For the curious
+* boite | evilcraft:box_of_eternal_closure | La boîte | The box | item:evilcraft:box_of_eternal_closure | 150
+> Elle enferme un *esprit vengeur*. Que faire de lui ensuite ? Un four.
+< It locks up a *vengeance spirit*. What to do with it next? A furnace.
+* four | evilcraft:spirit_furnace | Le four à esprits | The spirit furnace | item:evilcraft:spirit_furnace | 200
+> Il cuit un esprit et te rend le butin de la créature.
+< It cooks a spirit and gives you the creature's loot.
+* occeng | occultengineering:mechanical_chamber | Occult Engineering | Occult Engineering | item:occultengineering:mechanical_chamber | 200 | gear
+> Des rituels automatisés par les rouages de *Create*.
+< Rituals automated by *Create*'s cogs.
+
+=== m_nature | magie | naturesaura:book | nature | GREEN | §a | Aura et arcanes | Aura and arcana | Nature's Aura, Forbidden and Arcanus | Nature's Aura, Forbidden and Arcanus
+> L'une demande de respecter la nature, l'autre de marchander avec les âmes. Rien n'interdit d'apprendre les deux.
+< One asks you to respect nature, the other to bargain with souls. Nothing forbids learning both.
+--- aura | naturesaura:nature_altar | GREEN | Nature's Aura | Nature's Aura | chain
+? L'aura fait pousser et renaître. Utile avant les 10 000 récoltes d'Ascendant.
+! Aura makes things grow and be reborn. Useful before the 10,000 crops of Ascendant.
+* fibre | naturesaura:gold_fiber | La fibre brillante | Brilliant fiber | item:naturesaura:gold_fiber | 25
+> Utilise-la sur les *feuilles* d'un arbre : elles deviennent dorées, lentement.
+< Use it on a tree's *leaves*: they slowly turn golden.
+* poudre | naturesaura:gold_powder | La poudre d'or | Gold powder | item:naturesaura:gold_powder*8, item:naturesaura:wood_stand*4 | 75
+> Autour d'une *pousse*, avec des supports en bois : le rituel de la forêt.
+< Around a *sapling*, with wooden stands: the ritual of the forest.
+* oeil | naturesaura:eye | L'œil de l'environnement | The environmental eye | item:naturesaura:eye | 75
+> Il montre l'*aura* autour de toi. Si elle s'épuise, la terre meurt : replante.
+< It shows the *aura* around you. If it runs out, the land dies: replant.
+* autel | naturesaura:nature_altar | L'autel naturel | The natural altar | item:naturesaura:nature_altar | 100
+> Il infuse les métaux avec l'aura.
+< It infuses metals with aura.
+* fer | naturesaura:infused_iron | Le fer infusé | Infused iron | item:naturesaura:infused_iron*4 | 75
+> Ses outils ont chacun un petit talent.
+< Each of its tools has a small talent.
+* ciel | naturesaura:sky_ingot | Le lingot du ciel | The sky ingot | item:naturesaura:sky_ingot | 250, bag:sac_expert | gear
+> Une offrande sur la bonne table, et la réponse vient d'en haut.
+< An offering on the right table, and the answer comes from above.
+--- forb | forbidden_arcanus:hephaestus_forge | MAGENTA | Forbidden and Arcanus | Forbidden and Arcanus | chain
+? Le Soul Extractor est une condition de Maître.
+! The Soul Extractor is a Master condition.
+* cristal | forbidden_arcanus:arcane_crystal | Le cristal arcanique | The arcane crystal | item:forbidden_arcanus:arcane_crystal*4 | 50
+> Un minerai rose des profondeurs.
+< A pink ore from the depths.
+* poussiere | forbidden_arcanus:mundabitur_dust | La poudre de Mundabitur | Mundabitur dust | item:forbidden_arcanus:mundabitur_dust | 50
+> Elle éveille les machines du mod.
+< It wakes the mod's machines.
+* extracteur | forbidden_arcanus:soul_extractor | L'extracteur d'âme | The soul extractor | item:forbidden_arcanus:soul_extractor | 100
+> Vise du *sable des âmes*. L'âme sort ; le sable, lui, ne crie plus.
+< Aim at *soul sand*. The soul comes out; the sand stops screaming.
+* deorum | forbidden_arcanus:deorum_ingot | Le déorum | Deorum | item:forbidden_arcanus:deorum_ingot*4 | 100
+> L'or des dieux, sorti du *Clibano*.
+< The gold of the gods, out of the *Clibano*.
+* forge | forbidden_arcanus:hephaestus_forge | La forge d'Héphaïstos | The Hephaestus forge | item:forbidden_arcanus:hephaestus_forge | 250
+> Aureal, âmes, sang et expérience : quatre jauges, et des rituels de plus en plus grands.
+< Aureal, souls, blood and experience: four gauges, and ever bigger rituals.
+* stella | forbidden_arcanus:eternal_stella | L'Eternal Stella | The Eternal Stella | item:forbidden_arcanus:eternal_stella | 400, bag:sac_maitre | gear
+> Elle rend un objet *incassable*. Garde-la pour ta meilleure pièce.
+< It makes an item *unbreakable*. Keep it for your best piece.
+
+=== m_goety | magie | goety:dark_wand | necro | LIME | §a | Goety | Goety | L'autre côté de la magie | The other side of magic
+> Les âmes sont une monnaie. Des serviteurs, un trône, une armée… et des ennemis qui faisaient ce métier bien avant toi.
+< Souls are a currency. Servants, a throne, an army… and enemies who did this job long before you.
+--- debut | goety:dark_wand | LIME | L'apprenti | The apprentice | chain
+? Trois serviteurs et deux boss de Goety pour Légende, cinq pour Ascendant.
+! Three servants and two Goety bosses for Legend, five for Ascendant.
+* livre | goety:black_book | Le livre noir | The black book | item:goety:black_book | 25
+> Le guide du mod. Lis-le la nuit, pour l'ambiance.
+< The mod's guide. Read it at night, for the mood.
+* ectoplasme | goety:ectoplasm | L'ectoplasme | Ectoplasm | item:goety:ectoplasm*4 | 50
+> Les *spectres* des cimetières en laissent. Ils n'aiment pas la lumière.
+< The *wraiths* of graveyards drop some. They dislike light.
+* totem | goety:totem_of_souls | Le totem des âmes | The totem of souls | item:goety:totem_of_souls | 75
+> Chaque créature que tu tues le remplit. Garde-le sur toi.
+< Every creature you kill fills it. Keep it on you.
+* baguette | goety:dark_wand | La baguette sombre | The dark wand | item:goety:dark_wand | 100
+> Elle lance le *focus* que tu y glisses, contre des âmes.
+< It casts the *focus* you slip into it, for souls.
+* focus | goety:vexing_focus | Un premier focus | A first focus | item:goety:empty_focus | 75
+> Le focus vide devient n'importe quel sort : invocation, projectile, protection.
+< The empty focus becomes any spell: summoning, projectile, protection.
+* autel | goety:dark_altar | L'autel sombre | The dark altar | item:goety:dark_altar, item:goety:cursed_cage | 150, bag:sac_expert | gear
+> Une *cage maudite* pleine d'âmes dessous, des piédestaux autour : les vrais rituels commencent.
+< A *cursed cage* full of souls beneath, pedestals around: the real rituals begin.
+--- servir | goety:skull_focus | GREY | Se faire obéir | To be obeyed
+* cage | goety:cursed_cage | La cage maudite | The cursed cage | item:goety:cursed_cage | 75
+> Glisses-y un totem plein : l'autel se servira.
+< Slip a full totem inside: the altar will help itself.
+* robe | goety:dark_robe | La robe | The robe | item:goety:dark_robe | 100
+> Elle réduit le coût de tes sorts en âmes.
+< It lowers the soul cost of your spells.
+* couronne | goety:necro_crown | La couronne du nécromancien | The necromancer's crown | item:goety:necro_crown | 200
+> Tes morts-vivants se battent mieux sous ton regard.
+< Your undead fight better under your gaze.
+* baton | goety:necro_staff | Le bâton | The staff | item:goety:necro_staff | 250 | gear
+> Il renforce toute une école de sorts.
+< It strengthens a whole school of spells.
+--- maitres | goety:nameless_crown | SCARLET | Les anciens maîtres | The old masters
+* vizir | minecraft:emerald_block | Le Vizir | The Vizier | kill:goety:vizier | 400
+> Le chef des illageois sombres : vif, moqueur, et jamais seul.
+< The leader of the dark illagers: quick, mocking, and never alone.
+* seigneur | minecraft:skeleton_skull | Le Seigneur des crânes | The Skull Lord | kill:goety:skull_lord | 350
+> Il est lié à son squelette d'os. Brise le lien.
+< It is bound to its bone golem. Break the bond.
+* apotre | goety:nether_staff | L'Apôtre | The Apostle | kill:goety:apostle | 600, bag:sac_legende | gear
+> Le plus redouté. Chez lui, dans le *Nether*, il est encore plus fort.
+< The most feared. At home, in the *Nether*, he is stronger still.

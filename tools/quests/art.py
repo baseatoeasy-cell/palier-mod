@@ -107,6 +107,47 @@ def frame(w_units, h_units, color, fill_alpha=150, border_alpha=220, corner=4):
     return img
 
 
+def label(text, color):
+    """A mod's name in chunky pixel letters (same in every language), with a dark outline."""
+    from PIL import ImageFont
+    try:
+        font = ImageFont.load_default(size=13)
+    except TypeError:                       # old Pillow
+        font = ImageFont.load_default()
+    x0, y0, x1, y1 = font.getbbox(text)
+    w, h = x1 - x0 + 5, y1 - y0 + 4
+    mask = Image.new("L", (w, h), 0)
+    d = ImageDraw.Draw(mask)
+    d.fontmode = "1"
+    d.text((2 - x0, 2 - y0), text, font=font, fill=255)
+    d.text((3 - x0, 2 - y0), text, font=font, fill=255)   # bold
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    m, px = mask.load(), img.load()
+    for y in range(h):
+        for x in range(w):
+            if m[x, y] > 127:
+                t = 1 - y / h
+                px[x, y] = tuple(min(255, int(c + (255 - c) * (0.15 + 0.45 * t))) for c in color) + (255,)
+            elif any(0 <= x + i < w and 0 <= y + j < h and m[x + i, y + j] > 127 for i in (-1, 0, 1) for j in (-1, 0, 1)):
+                px[x, y] = (12, 7, 18, 230)
+    return img.resize((w * 3, h * 3), Image.NEAREST)
+
+
+def hint(color):
+    """The "?" badge: hover it to read why this mod is advised."""
+    pat = ["..####..", ".#oooo#.", "#oo##oo#", "#o#..#o#", ".#..#oo#", "...#oo#.", "...#o#..", "....#...", "...#o#..", "....#..."]
+    img = Image.new("RGBA", (18, 18), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.ellipse((0, 0, 17, 17), fill=(16, 9, 24, 235), outline=color + (255,))
+    for y, row in enumerate(pat):
+        for x, c in enumerate(row):
+            if c == "o":
+                img.putpixel((x + 5, y + 4), (255, 255, 255, 255))
+            elif c == "#":
+                img.putpixel((x + 5, y + 4), tuple(v // 2 for v in color) + (255,))
+    return img.resize((72, 72), Image.NEAREST)
+
+
 def halo(color, size=128, strength=0.55):
     img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     px = img.load()
@@ -285,7 +326,7 @@ def fade_edges(img, top=0.35, sides=0.12):
 def tier_icons():
     """The six tier badges of the Paliers font, one 16x16 icon each."""
     sheet = Image.open(os.path.join(ROOT, "src", "main", "resources", "assets", "paliers", "textures", "font", "badges.png")).convert("RGBA")
-    names = ["debutant", "aventurier", "expert", "maitre", "legende", "mystere"]
+    names = ["debutant", "aventurier", "expert", "maitre", "legende", "mystere", "heros"]
     out = {}
     for i, n in enumerate(names):
         out["tier_" + n] = sheet.crop((i * 16, 0, i * 16 + 16, 16))

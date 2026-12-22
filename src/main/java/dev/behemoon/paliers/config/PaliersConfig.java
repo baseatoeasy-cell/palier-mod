@@ -26,7 +26,7 @@ public final class PaliersConfig {
 
     private static final String DEFAULT_RESOURCE = "/paliers/default_config.json";
     /** Bumped when the defaults change in a way old files must follow (the old file is backed up). */
-    private static final int CONFIG_VERSION = 8;
+    private static final int CONFIG_VERSION = 9;
     private static volatile PaliersConfig current = null;
 
     // ------------------------------------------------------------------ values
