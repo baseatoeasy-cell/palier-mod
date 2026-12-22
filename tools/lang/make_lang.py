@@ -308,6 +308,31 @@ add("paliers.menu.next_none", "Tu es au sommet... pour l'instant.", "You are at 
 add("paliers.cmd.verify_professions", "Métiers de villageois demandés (%s) : %s", "Villager professions asked for (%s): %s")
 add("paliers.cmd.verify_professions_none", "Métiers sans échange, laissés de côté : %s", "Professions without trades, left aside: %s")
 add("paliers.cmd.candidates_file", "Liste complète écrite dans %s (les 15 premiers ci-dessous).", "Full list written to %s (first 15 below).")
+add("paliers.jei.assembly", "Assemblage d'un robot", "Robot assembly")
+add("paliers.jei.assembly.head", "3. Tête, posée en dernier", "3. Head, placed last")
+add("paliers.jei.assembly.torso", "2. Au milieu", "2. In the middle")
+add("paliers.jei.assembly.base", "1. Tout en bas", "1. At the bottom")
+add("paliers.jei.assembly.how", "Empile les trois blocs dans le monde : le robot s'éveille quand tu poses la tête.",
+    "Stack the three blocks in the world: the robot wakes up when you place the head.")
+for _k, _fr, _en in [
+    ("mechanical_head", "Pose un carter en andésite, un carter en laiton dessus, puis cette tête : l'automate mécanique s'éveille. Il mine un minerai donné en échantillon, cultive une parcelle de 32 x 32 au plus et sert les canons proches. Il lui faut une pioche, un coffre et la télécommande.",
+     "Place an andesite casing, a brass casing on top, then this head: the mechanical automaton wakes up. It mines an ore given as a sample, farms a plot of up to 32 x 32 and mans nearby cannons. It needs a pickaxe, a chest and the controller."),
+    ("arcane_head", "Pose de la pierre de Source, un bloc de gemme de Source dessus, puis cette tête : l'automate arcanique s'éveille. Il soigne (100 de Source pour 2 coeurs) ou affaiblit les ennemis (80 de Source), récolte, et alimente une chambre d'imprégnation. Il se recharge sur un bocal de Source.",
+     "Place sourcestone, a source gem block on top, then this head: the arcane automaton wakes up. It heals (100 Source for 2 hearts) or weakens enemies (80 Source), harvests, and feeds an imbuement chamber. It recharges on a source jar."),
+    ("technological_head", "Pose un bloc d'acier, un boîtier en acier dessus, puis cette tête : le robot technologique s'éveille. Il patrouille sur 8 points au plus, tire au fusil énergétique et pilote les tourelles laser. Il se recharge sur une station.",
+     "Place a steel block, a steel casing on top, then this head: the technological robot wakes up. It patrols up to 8 points, fires the energy rifle and mans the laser turrets. It recharges on a station."),
+    ("robot_controller", "Clique sur un robot pour l'associer. Accroupi + clic droit dans le vide : change ce que tu vas choisir (coffre, zone, minerai, canon, recharge, atelier, tourelle, point). Clique ensuite sur le bloc voulu.",
+     "Click a robot to bind it. Sneak + right-click in the air: changes what you are about to choose (chest, area, ore, cannon, charger, workshop, turret, point). Then click the block you want."),
+    ("charging_station", "Donne-lui de l'énergie (Forge Energy) : les robots technologiques et les fusils énergétiques s'y rechargent.",
+     "Give it power (Forge Energy): technological robots and energy rifles recharge on it."),
+    ("energy_weapon", "Maintiens Utiliser pour viser, Attaquer pour tirer une rafale de 3 tirs. Chaque tir coûte 500 FE. Recharge-le sur une station.",
+     "Hold Use to aim, Attack to fire a 3-shot burst. Each shot costs 500 FE. Recharge it on a station."),
+    ("heavy_laser_turret", "Un seul tir très puissant, avec une explosion, à très longue portée. Assieds-toi dessus pour viser et maintiens Attaquer, ou confie-la au robot technologique.",
+     "A single, very powerful shot with a blast, at very long range. Sit on it to aim and hold Attack, or leave it to the technological robot."),
+    ("dual_laser_turret", "Deux canons qui tirent l'un après l'autre, plus vite que la tourelle lourde. Même pilotage : à la main, ou par le robot technologique.",
+     "Two cannons firing one after the other, faster than the heavy turret. Same controls: by hand, or by the technological robot."),
+]:
+    add("paliers.jei.robot." + _k, _fr, _en)
 add("paliers.cmd.quests_none", "Aucun fichier de quêtes dans %s.", "No quest file in %s.")
 add("paliers.cmd.quests_ok", "Quêtes : les %s références existent toutes dans le jeu.", "Quests: all %s references exist in the game.")
 add("paliers.cmd.quests_bad", "Quêtes : sur %s références, %s introuvables.", "Quests: out of %s references, %s not found.")

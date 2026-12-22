@@ -6,6 +6,11 @@
   "mixins": [
     "MoonSchedulerMixin"
   ],
+  "client": [
+    "QuestChapterLineMixin",
+    "QuestGroupLineMixin",
+    "QuestPageMixin"
+  ],
   "injectors": {
     "defaultRequire": 0
   }
