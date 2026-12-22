@@ -78,7 +78,7 @@ public final class PaliersGameTests {
     @GameTest(template = "platform")
     public static void everyConditionReadsAndCloses(GameTestHelper h) {
         List<Cond> all = PaliersConfig.get().writtenConditions();
-        h.assertTrue(all.size() == 99, "expected 99 conditions, got " + all.size());
+        h.assertTrue(all.size() == 118, "expected 118 conditions, got " + all.size());
         for (Cond c : all) {
             PlayerProgress p = new PlayerProgress();
             h.assertTrue(!Progression.isDone(p, c), c.id + " is met from the start");
@@ -89,6 +89,43 @@ public final class PaliersGameTests {
             PlayerProgress again = PlayerProgress.load(p.save());
             h.assertTrue(Progression.isDone(again, c), c.id + " cannot be validated");
         }
+        h.succeed();
+    }
+
+    /** 1.7.0: one mob of every kind; the kinds whose mod is absent are not counted; radius credits companions. */
+    @GameTest(template = "platform")
+    public static void killEachKind(GameTestHelper h) {
+        Cond c = custom("{\"id\":\"test_each\",\"type\":\"kill_each\",\"groups\":[[\"minecraft:cow\",\"minecraft:mooshroom\"],"
+                + "[\"minecraft:pig\"],[\"absent:mob\"]]}");
+        PlayerProgress p = new PlayerProgress();
+        h.assertTrue(Progression.view(p, c).target() == 2, "two kinds exist here, got " + Progression.view(p, c).target());
+        p.addDistinct(c.id, "minecraft:cow");
+        h.assertTrue(!Progression.isDone(p, c), "one kind is not enough");
+        p.addDistinct(c.id, "minecraft:pig");
+        h.assertTrue(Progression.isDone(PlayerProgress.load(p.save()), c), "both kinds met");
+        h.succeed();
+    }
+
+    /** 1.7.0: a master of every listed profession. */
+    @GameTest(template = "platform")
+    public static void mastersOfEveryTrade(GameTestHelper h) {
+        Cond c = custom("{\"id\":\"test_masters\",\"type\":\"masters\",\"patterns\":[\"minecraft:(farmer|fisherman)\"]}");
+        PlayerProgress p = new PlayerProgress();
+        h.assertTrue(Progression.view(p, c).target() == 2, "two trades asked, got " + Progression.view(p, c).target());
+        p.addDistinct(c.id, "minecraft:farmer");
+        h.assertTrue(!Progression.isDone(p, c), "one trade is not enough");
+        p.addDistinct(c.id, "minecraft:fisherman");
+        h.assertTrue(Progression.isDone(p, c), "both trades mastered");
+        h.succeed();
+    }
+
+    /** 1.7.0: Astral Hero needs every condition, then comes by itself; never without Khar'Zuul. */
+    @GameTest(template = "platform")
+    public static void astralHeroNeedsEverything(GameTestHelper h) {
+        ServerPlayer player = player(h, new BlockPos(1, 2, 1));
+        PlayerProgress p = Progression.progress(player);
+        p.tier = Tier.ASCENDANT;
+        h.assertTrue(!AstralTiers.tryHero(player, p) && p.tier == Tier.ASCENDANT, "Astral Hero without the victory");
         h.succeed();
     }
 

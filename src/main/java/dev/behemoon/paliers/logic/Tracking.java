@@ -222,6 +222,18 @@ public final class Tracking {
                         }
                     }
                 }
+                case KILL_EACH -> {
+                    // the ones killed before the condition existed
+                    if (slow) {
+                        for (Prey prey : preys(c)) {
+                            for (net.minecraft.world.entity.EntityType<?> type : prey.types()) {
+                                if (player.getStats().getValue(Stats.ENTITY_KILLED.get(type)) > 0) {
+                                    changed |= p.addDistinct(c.id, prey.key());
+                                }
+                            }
+                        }
+                    }
+                }
                 case STAT -> {
                     int value = c.stat == null || !net.minecraft.core.registries.BuiltInRegistries.CUSTOM_STAT.containsKey(c.stat) ? 0
                             : player.getStats().getValue(Stats.CUSTOM.get(net.minecraft.core.registries.BuiltInRegistries.CUSTOM_STAT.get(c.stat)));
@@ -404,6 +416,17 @@ public final class Tracking {
         }
         String id = Ids.of(victim);
         for (Cond c : cfg.allConditions()) {
+            if (c.type == Cond.Type.KILL_EACH) {
+                for (Prey prey : preys(c)) {
+                    if (prey.types().contains(victim.getType())) {
+                        for (ServerPlayer player : creditedPlayers(level, victim, killer, c.radius)) {
+                            data.of(player.getUUID()).addDistinct(c.id, prey.key());
+                            data.setDirty();
+                        }
+                    }
+                }
+                continue;
+            }
             if (c.type != Cond.Type.KILL || !(c.patterns.matches(id) || c.illagers && isWildIllager(victim))) {
                 continue;
             }
@@ -495,6 +518,13 @@ public final class Tracking {
             if (c.type == Cond.Type.VILLAGER_MASTER) {
                 data.of(player).atLeast(c.id, 1);
                 data.setDirty();
+            } else if (c.type == Cond.Type.MASTERS) {
+                net.minecraft.resources.ResourceLocation prof = net.minecraftforge.registries.ForgeRegistries.VILLAGER_PROFESSIONS
+                        .getKey(villager.getVillagerData().getProfession());
+                if (prof != null && c.patterns.matches(prof)) {
+                    data.of(player).addDistinct(c.id, prof.toString());
+                    data.setDirty();
+                }
             }
         }
         return true;
@@ -642,7 +672,38 @@ public final class Tracking {
         });
     }
 
+    /** One line of a KILL_EACH condition: the mobs that tick it (male, female...), and its name. */
+    record Prey(String key, java.util.Set<net.minecraft.world.entity.EntityType<?>> types, String nameKey) {
+    }
+
+    private static final java.util.Map<String, java.util.List<Prey>> PREYS = new java.util.concurrent.ConcurrentHashMap<>();
+
+    static java.util.List<Prey> preys(Cond c) {
+        return PREYS.computeIfAbsent(c.id, k -> {
+            java.util.List<Prey> list = new java.util.ArrayList<>();
+            for (dev.behemoon.paliers.config.PatternList group : c.groups) {
+                java.util.Set<net.minecraft.world.entity.EntityType<?>> types = new java.util.LinkedHashSet<>();
+                String name = null;
+                for (net.minecraft.world.entity.EntityType<?> type : net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getValues()) {
+                    String id = Ids.of(type);
+                    if (group.matches(id)) {
+                        types.add(type);
+                        // the plain name when the group starts with it ("Valcorne", not "Valcorne femelle")
+                        if (name == null || id.equals(group.sources().get(0))) {
+                            name = type.getDescriptionId();
+                        }
+                    }
+                }
+                if (!types.isEmpty()) {
+                    list.add(new Prey(group.sources().get(0), types, name));
+                }
+            }
+            return list;
+        });
+    }
+
     public static void clear() {
+        PREYS.clear();
         VILLAGERS.clear();
         CRAFTED_ITEMS.clear();
         KILL_TYPES.clear();

@@ -18,8 +18,9 @@ import net.minecraftforge.fml.common.Mod;
  *     <li><b>Ascendant</b> (5, id "mystere" kept): a Legend who has truly set foot on Behemoon - landed by the light of
  *     an altar, the title gone, walked off the altar onto the ground (Behemoth Moon 2.18+ calls {@link #firstSteps}),
  *     and who has met every condition of the tier, before or after the journey (1.6.0).</li>
- *     <li><b>Astral Hero</b> (6): the first narrative victory over Khar'Zuul, for an Ascendant - the advancement
- *     {@code behemothmoon:kharzuul_first_victory} (or {@link #astralVictory}), when that fight exists.</li>
+ *     <li><b>Astral Hero</b> (6): the first victory over Khar'Zuul - the advancement
+ *     {@code behemothmoon:kharzuul_first_victory} (or {@link #astralVictory}) - and, since 1.7.0, everything else the
+ *     tier asks on Behemoon, in any order.</li>
  * </ul>
  * A /paliers set below Ascendant forgets the journey (see command/PaliersCommand); no tier is skipped, nothing is given
  * twice, a revenge fight gives nothing more. Tests: /paliers set &lt;player&gt; 4, /paliers valider &lt;player&gt; tout, then the altar.
@@ -65,10 +66,40 @@ public final class AstralTiers {
         PlayerProgress p = Progression.progress(player);
         p.astralVictory = true;
         Progression.data(player.server).setDirty();
-        if (p.tier == Tier.ASCENDANT) {
-            Paliers.LOGGER.info("[Paliers] {} defeated Khar'Zuul: Astral Hero", player.getGameProfile().getName());
-            Progression.setTier(player, Tier.HEROS_ASTRAL, true);
+        int met = 0;
+        java.util.List<dev.behemoon.paliers.config.Cond> conds = dev.behemoon.paliers.config.PaliersConfig.get().conditions(Tier.HEROS_ASTRAL);
+        for (dev.behemoon.paliers.config.Cond c : conds) {
+            if (c.advancements.contains(VICTORY)) {
+                p.atLeast(c.id, 1);
+            }
+            if (Progression.isDone(p, c)) {
+                met++;
+            }
         }
+        if (p.tier == Tier.ASCENDANT && !tryHero(player, p)) {
+            player.sendSystemMessage(net.minecraft.network.chat.Component.translatable("paliers.msg.hero_waits", Tier.name(Tier.HEROS_ASTRAL),
+                    met, conds.size(), net.minecraft.network.chat.Component.keybind("key.paliers.open").withStyle(net.minecraft.ChatFormatting.YELLOW)));
+        }
+    }
+
+    /** 1.7.0: an Ascendant who defeated Khar'Zuul becomes an Astral Hero as soon as every condition of the tier is met. */
+    static boolean tryHero(ServerPlayer player, PlayerProgress p) {
+        if (p.tier != Tier.ASCENDANT) {
+            return false;
+        }
+        boolean victory = false;
+        for (dev.behemoon.paliers.config.Cond c : dev.behemoon.paliers.config.PaliersConfig.get().conditions(Tier.HEROS_ASTRAL)) {
+            if (!Progression.isDone(p, c)) {
+                return false;
+            }
+            victory |= c.advancements.contains(VICTORY);
+        }
+        if (!victory && !p.astralVictory) {
+            return false; // a pack without Behemoth Moon, or an emptied list: never by default
+        }
+        Paliers.LOGGER.info("[Paliers] {} defeated Khar'Zuul with every condition met: Astral Hero", player.getGameProfile().getName());
+        Progression.setTier(player, Tier.HEROS_ASTRAL, true);
+        return true;
     }
 
     @SubscribeEvent

@@ -72,6 +72,8 @@ public final class Availability {
                 }
                 yield all;
             }
+            case KILL_EACH -> !Tracking.preys(c).isEmpty();
+            case MASTERS -> !Trades.listedProfessions(c).isEmpty();
             case NEARBY_BLOCKS -> !Places.groups(c).isEmpty();
             case BIOME -> {
                 int n = 0;

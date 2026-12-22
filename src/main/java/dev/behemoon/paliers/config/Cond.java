@@ -66,7 +66,12 @@ public final class Cond {
         /** Ripe crops harvested, all mods together. */
         HARVESTED,
         /** Set foot on Behemoon through the light of an altar. */
-        ARRIVAL
+        ARRIVAL,
+        // ---- 1.7.0
+        /** One mob of every group killed ("groups"); groups whose mod is absent are left aside. */
+        KILL_EACH,
+        /** A villager of every listed profession ("patterns") brought to the master level by trading. */
+        MASTERS
     }
 
     public final String id;

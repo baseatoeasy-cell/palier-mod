@@ -135,6 +135,35 @@ public final class Progression {
                 target = Math.max(1, asked.size());
                 done = !asked.isEmpty() && cur >= asked.size();
             }
+            case MASTERS -> {
+                List<String> asked = Trades.listedProfessions(c);
+                java.util.Set<String> met = p.distinct.getOrDefault(c.id, java.util.Set.of());
+                cur = 0;
+                for (String prof : asked) {
+                    boolean ok = met.contains(prof);
+                    if (ok) {
+                        cur++;
+                    }
+                    details.add(new MenuPacket.Detail(Trades.professionKey(prof), prof.substring(prof.indexOf(':') + 1), 0, 0, ok, ""));
+                }
+                target = Math.max(1, asked.size());
+                done = !asked.isEmpty() && cur >= asked.size();
+            }
+            case KILL_EACH -> {
+                java.util.Set<String> met = p.distinct.getOrDefault(c.id, java.util.Set.of());
+                cur = 0;
+                target = 0;
+                for (Tracking.Prey prey : Tracking.preys(c)) {
+                    boolean ok = met.contains(prey.key());
+                    if (ok) {
+                        cur++;
+                    }
+                    target++;
+                    details.add(new MenuPacket.Detail(prey.nameKey(), prey.key(), 0, 0, ok, ""));
+                }
+                done = target > 0 && cur >= target;
+                target = Math.max(1, target);
+            }
             case ADVANCEMENT, VILLAGER_MASTER, BIOME, NEARBY_BLOCKS, RIDDEN -> {
                 boolean several = c.type == Cond.Type.BIOME && c.count > 1;
                 target = several ? c.count : 1;
@@ -343,7 +372,7 @@ public final class Progression {
         PlayerProgress p = progress(player);
         int next = p.tier + 1;
         noticeConditions(player, p, next);
-        if (AstralTiers.tryAscend(player, p)) {
+        if (AstralTiers.tryAscend(player, p) || AstralTiers.tryHero(player, p)) {
             return;
         }
         if (p.readyNotified == next) {

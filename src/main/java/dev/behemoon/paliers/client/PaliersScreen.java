@@ -268,7 +268,7 @@ public final class PaliersScreen extends Screen {
         }
         addWrapped(Component.translatable(data.ready ? "paliers.menu.next_ready" : "paliers.menu.next_hint",
                 Tier.name(slide + 1), done, next.conds().size()), accent(), textWidth);
-        addBar(done, next.conds().size());
+        // 1.7.0: no bar here - this page asks for nothing, the bar is on the page of the next tier
     }
 
     /** Progress bar row: conditions met / total. */

@@ -171,6 +171,17 @@ public final class Trades {
         return out;
     }
 
+    /** MASTERS: the professions with trades that the condition lists. */
+    public static List<String> listedProfessions(Cond c) {
+        List<String> out = new ArrayList<>();
+        for (String id : requiredProfessions(c)) {
+            if (c.patterns.matches(id)) {
+                out.add(id);
+            }
+        }
+        return out;
+    }
+
     /** Professions left aside because nobody can trade with them (for /paliers verifier). */
     public static List<String> professionsWithoutTrades() {
         return NO_TRADES;

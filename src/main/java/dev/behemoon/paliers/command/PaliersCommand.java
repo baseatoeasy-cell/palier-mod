@@ -103,6 +103,12 @@ public final class PaliersCommand {
             // the journey can be made again: a Legend with every condition met would become Ascendant at once otherwise
             Progression.progress(player).arrivedBehemoon = false;
         }
+        // conditions validated by hand for the tiers above are taken back: the climb can be tested again
+        for (int above = tier + 1; above <= Tier.MAX; above++) {
+            for (Cond c : PaliersConfig.get().conditions(above)) {
+                Progression.progress(player).forced.remove(c.id);
+            }
+        }
         Progression.setTier(player, tier, true);
         ctx.getSource().sendSuccess(() -> Component.translatable("paliers.cmd.set", player.getDisplayName(), Tier.name(tier)), true);
         return 1;
@@ -237,6 +243,16 @@ public final class PaliersCommand {
                         Set<String> both = new java.util.HashSet<>(items);
                         both.addAll(blocks);
                         check(problems, c.id, "item", group, both);
+                    }
+                }
+                case KILL_EACH -> {
+                    for (PatternList group : c.groups) {
+                        check(problems, c.id, "entity", group, entities);
+                    }
+                }
+                case MASTERS -> {
+                    if (dev.behemoon.paliers.logic.Trades.listedProfessions(c).isEmpty()) {
+                        problems.add(problem(c.id, "profession", String.join(", ", c.patterns.sources())));
                     }
                 }
                 case NEARBY_BLOCKS -> {
