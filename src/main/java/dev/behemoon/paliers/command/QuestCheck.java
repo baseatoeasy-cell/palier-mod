@@ -140,7 +140,9 @@ public final class QuestCheck {
     }
 
     /** Every (id, kind) named in a quest file. */
-    public static List<Map.Entry<String, String>> uses(String snbt) {
+    public static List<Map.Entry<String, String>> uses(String text) {
+        // the data of an object (which mob a data model holds...) names something else than an object
+        String snbt = text.replaceAll("data_model: \\{\\s*id: \"[^\"]*\"\\s*\\}", "");
         List<Map.Entry<String, String>> out = new ArrayList<>();
         USES.forEach((kind, pattern) -> {
             Matcher m = pattern.matcher(snbt);
