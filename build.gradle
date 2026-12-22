@@ -38,6 +38,11 @@ minecraft {
         server {
             args '--nogui'
         }
+
+        // ./gradlew runGameTestServer : boots a real server, runs the tests of logic/PaliersGameTests and exits.
+        gameTestServer {
+            property 'forge.enabledGameTestNamespaces', mod_id
+        }
     }
 }
 

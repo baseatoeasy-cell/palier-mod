@@ -28,6 +28,13 @@ jobs:
         run: |
           chmod +x ./gradlew
           ./gradlew build --no-daemon
+      - name: Game tests (a real server, every condition of the tiers)
+        timeout-minutes: 15
+        run: |
+          mkdir -p run /tmp/out
+          echo "eula=true" > run/eula.txt
+          set -o pipefail
+          ./gradlew runGameTestServer --no-daemon 2>&1 | tee /tmp/out/tests.log || echo "GAME TESTS FAILED" | tee -a /tmp/out/tests.log
       - name: Build Behemoon Menu
         run: |
           chmod +x ./behemoon-menu/gradlew

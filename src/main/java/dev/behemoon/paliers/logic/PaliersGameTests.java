@@ -1,0 +1,250 @@
+package dev.behemoon.paliers.logic;
+
+import com.google.gson.JsonParser;
+import com.mojang.authlib.GameProfile;
+import dev.behemoon.paliers.Paliers;
+import dev.behemoon.paliers.Tier;
+import dev.behemoon.paliers.compat.Reflect;
+import dev.behemoon.paliers.config.Cond;
+import dev.behemoon.paliers.config.PaliersConfig;
+import dev.behemoon.paliers.config.PatternList;
+import dev.behemoon.paliers.data.PlayerProgress;
+import dev.behemoon.paliers.net.MenuPacket;
+import io.netty.buffer.Unpooled;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.locale.Language;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.network.Connection;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.network.ServerGamePacketListenerImpl;
+import net.minecraft.stats.Stats;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.animal.Wolf;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.block.LeverBlock;
+import net.minecraft.world.level.block.SweetBerryBushBlock;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.gametest.GameTestHolder;
+import net.minecraftforge.gametest.PrefixGameTestTemplate;
+
+import java.util.List;
+import java.util.UUID;
+
+/** Run with {@code ./gradlew runGameTestServer} (every push): the rules of the tiers on a real server, without the other mods. */
+@GameTestHolder(Paliers.MODID)
+@PrefixGameTestTemplate(false)
+public final class PaliersGameTests {
+
+    private PaliersGameTests() {
+    }
+
+    private static ServerPlayer player(GameTestHelper h, BlockPos at) {
+        ServerLevel level = h.getLevel();
+        ServerPlayer p = new ServerPlayer(level.getServer(), level, new GameProfile(UUID.randomUUID(), "paliers-test"));
+        p.connection = new ServerGamePacketListenerImpl(level.getServer(), new Connection(PacketFlow.SERVERBOUND), p);
+        p.gameMode.changeGameModeForPlayer(GameType.SURVIVAL);
+        BlockPos abs = h.absolutePos(at);
+        p.moveTo(abs.getX() + 0.5, abs.getY(), abs.getZ() + 0.5, 0, 0);
+        return p;
+    }
+
+    private static Cond cond(String id) {
+        for (Cond c : PaliersConfig.get().writtenConditions()) {
+            if (c.id.equals(id)) {
+                return c;
+            }
+        }
+        throw new IllegalStateException("no condition " + id);
+    }
+
+    private static Cond custom(String json) {
+        return Cond.parse(JsonParser.parseString(json).getAsJsonObject(), 1);
+    }
+
+    @GameTest(template = "platform")
+    public static void everyConditionReadsAndCloses(GameTestHelper h) {
+        List<Cond> all = PaliersConfig.get().writtenConditions();
+        h.assertTrue(all.size() == 99, "expected 99 conditions, got " + all.size());
+        for (Cond c : all) {
+            PlayerProgress p = new PlayerProgress();
+            h.assertTrue(!Progression.isDone(p, c), c.id + " is met from the start");
+            h.assertTrue(Language.getInstance().has(c.labelKey()), "no text for " + c.id);
+            h.assertTrue(h.getLevel().getServer().getAdvancements().getAdvancement(
+                    dev.behemoon.paliers.display.ConditionAdvancements.id(c.id)) != null, "no advancement for " + c.id);
+            p.forced.add(c.id);
+            PlayerProgress again = PlayerProgress.load(p.save());
+            h.assertTrue(Progression.isDone(again, c), c.id + " cannot be validated");
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "platform")
+    public static void impossibleConditionsAreNotAsked(GameTestHelper h) {
+        PaliersConfig cfg = PaliersConfig.get();
+        // the other mods are not here: their conditions are left aside, the game's own stay
+        for (String id : List.of("aventurier_navire", "expert_capitaine", "expert_mutant", "maitre_planeur", "legende_reacteur", "ascendant_voyage")) {
+            h.assertTrue(cfg.impossible().contains(id), id + " should be impossible without its mod");
+        }
+        for (String id : List.of("aventurier_monstres", "expert_illageurs", "expert_ocean", "maitre_warden", "maitre_dragon", "maitre_raid",
+                "legende_wither", "ascendant_raids", "ascendant_recoltes", "ascendant_peche")) {
+            h.assertTrue(!cfg.impossible().contains(id), id + " should be possible");
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "platform")
+    public static void harvest(GameTestHelper h) {
+        ServerPlayer p = player(h, new BlockPos(1, 2, 1));
+        Cond c = cond("ascendant_recoltes");
+        for (int x = 2; x <= 4; x++) {
+            h.setBlock(new BlockPos(x, 1, 2), Blocks.FARMLAND);
+            h.setBlock(new BlockPos(x, 2, 2), Blocks.WHEAT.defaultBlockState().setValue(CropBlock.AGE, x == 4 ? 3 : 7));
+        }
+        h.setBlock(new BlockPos(2, 1, 5), Blocks.GRASS_BLOCK);
+        h.setBlock(new BlockPos(2, 2, 5), Blocks.SWEET_BERRY_BUSH.defaultBlockState().setValue(SweetBerryBushBlock.AGE, 3));
+        for (int x = 2; x <= 4; x++) {
+            p.gameMode.destroyBlock(h.absolutePos(new BlockPos(x, 2, 2)));
+        }
+        BlockPos bush = h.absolutePos(new BlockPos(2, 2, 5));
+        p.gameMode.useItemOn(p, h.getLevel(), ItemStack.EMPTY, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(bush), Direction.UP, bush, false));
+        h.runAfterDelay(8, () -> {
+            int n = Progression.progress(p).counter(c.id);
+            h.assertTrue(n == 3, "2 ripe wheat + 1 berry bush = 3 harvests (not the young wheat), got " + n);
+            h.succeed();
+        });
+    }
+
+    @GameTest(template = "platform")
+    public static void bossSealWaitsForMaster(GameTestHelper h) {
+        ServerPlayer p = player(h, new BlockPos(1, 2, 1));
+        PaliersConfig cfg = PaliersConfig.get();
+        h.assertTrue(cfg.bossSeals.matches("goldenwarden:sanctuary_seal") && cfg.bossSealTier == Tier.MAITRE, "the seal of the Golden Warden is not in the config");
+        BlockPos lever = new BlockPos(3, 2, 3);
+        h.setBlock(lever, Blocks.LEVER.defaultBlockState().setValue(LeverBlock.FACE, net.minecraft.world.level.block.state.properties.AttachFace.FLOOR));
+        BlockPos abs = h.absolutePos(lever);
+        BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(abs), Direction.UP, abs, false);
+        PatternList real = cfg.bossSeals;
+        try {
+            cfg.bossSeals = PatternList.of("minecraft:lever");
+            Progression.progress(p).tier = Tier.EXPERT;
+            p.gameMode.useItemOn(p, h.getLevel(), ItemStack.EMPTY, InteractionHand.MAIN_HAND, hit);
+            h.assertTrue(!h.getBlockState(lever).getValue(LeverBlock.POWERED), "the seal answered an Expert");
+            Progression.progress(p).tier = Tier.MAITRE;
+            p.gameMode.useItemOn(p, h.getLevel(), ItemStack.EMPTY, InteractionHand.MAIN_HAND, hit);
+            h.assertTrue(h.getBlockState(lever).getValue(LeverBlock.POWERED), "the seal stayed silent for a Master");
+        } finally {
+            cfg.bossSeals = real;
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "platform")
+    public static void pastKillsAndRaidsCount(GameTestHelper h) {
+        ServerPlayer p = player(h, new BlockPos(1, 2, 1));
+        p.getStats().setValue(p, Stats.ENTITY_KILLED.get(EntityType.WARDEN), 1);
+        p.getStats().setValue(p, Stats.CUSTOM.get(Stats.RAID_WIN), 10);
+        p.getStats().setValue(p, Stats.ENTITY_KILLED.get(EntityType.VINDICATOR), 30);
+        p.getStats().setValue(p, Stats.ENTITY_KILLED.get(EntityType.PILLAGER), 20);
+        Tracking.scan(p, true);
+        PlayerProgress prog = Progression.progress(p);
+        for (String id : List.of("maitre_warden", "ascendant_raids", "expert_illageurs")) {
+            h.assertTrue(Progression.isDone(prog, cond(id)), id + " did not read the statistics");
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "platform")
+    public static void illagersOfAnyKind(GameTestHelper h) {
+        ServerPlayer p = player(h, new BlockPos(1, 2, 1));
+        Cond c = cond("expert_illageurs");
+        for (EntityType<? extends LivingEntity> type : List.of(EntityType.PILLAGER, EntityType.EVOKER, EntityType.ZOMBIE)) {
+            LivingEntity e = h.spawn(type, new BlockPos(3, 2, 3));
+            e.hurt(h.getLevel().damageSources().playerAttack(p), 1000F);
+        }
+        int n = Progression.progress(p).counter(c.id);
+        h.assertTrue(n == 2, "a pillager and an evoker, not the zombie: 2, got " + n);
+        h.succeed();
+    }
+
+    @GameTest(template = "platform")
+    public static void nestVariantsAndOwners(GameTestHelper h) {
+        ServerPlayer p = player(h, new BlockPos(1, 2, 1));
+        // a nest: scorched ground and piles of coins at once
+        Cond nest = custom("{\"id\":\"test_nest\",\"type\":\"nearby_blocks\",\"groups\":[[\"minecraft:raw_gold_block\"],[\"minecraft:(magma|basalt)_block\",\"minecraft:magma_block\"]],\"count\":2,\"radius\":8}");
+        h.setBlock(new BlockPos(3, 2, 3), Blocks.RAW_GOLD_BLOCK);
+        h.setBlock(new BlockPos(4, 2, 3), Blocks.RAW_GOLD_BLOCK);
+        h.assertTrue(!Places.near(p, nest), "gold alone is not a nest");
+        h.setBlock(new BlockPos(3, 2, 4), Blocks.MAGMA_BLOCK);
+        h.setBlock(new BlockPos(4, 2, 4), Blocks.MAGMA_BLOCK);
+        h.assertTrue(Places.near(p, nest), "the nest was not seen");
+        // data models told apart, loose and inside a holder of the same mod
+        Cond models = custom("{\"id\":\"test_models\",\"type\":\"variants\",\"patterns\":[\"minecraft:paper\"],\"nbt\":\"data_model.id\",\"count\":3}");
+        PlayerProgress prog = new PlayerProgress();
+        ItemStack a = model("hostilenetworks:zombie");
+        Tracking.variants(prog, models, a);
+        Tracking.variants(prog, models, a.copy());
+        Tracking.variants(prog, models, model("hostilenetworks:creeper"));
+        h.assertTrue(prog.distinctCount("test_models") == 2 && !Progression.isDone(prog, models), "2 different models, got " + prog.distinctCount("test_models"));
+        ItemStack learner = new ItemStack(Items.BOOK);
+        ListTag list = new ListTag();
+        list.add(model("hostilenetworks:blaze").save(new CompoundTag()));
+        CompoundTag inv = new CompoundTag();
+        inv.put("Items", list);
+        learner.getOrCreateTag().put("learner_inv", inv);
+        Tracking.variants(prog, models, learner);
+        h.assertTrue(Progression.isDone(PlayerProgress.load(prog.save()), models), "the model inside the learner was not seen");
+        // owner written in the data only
+        Wolf wolf = h.spawn(EntityType.WOLF, new BlockPos(5, 2, 5));
+        h.assertTrue(!Reflect.ownedBy(wolf, p.getUUID()), "a wild wolf has no owner");
+        wolf.setTame(true);
+        wolf.setOwnerUUID(p.getUUID());
+        h.assertTrue(Reflect.ownedBy(wolf, p.getUUID()) && !Reflect.ownedBy(wolf, UUID.randomUUID()), "owner of the wolf");
+        h.succeed();
+    }
+
+    private static ItemStack model(String mob) {
+        ItemStack stack = new ItemStack(Items.PAPER);
+        stack.getOrCreateTagElement("data_model").putString("id", mob);
+        return stack;
+    }
+
+    @GameTest(template = "platform")
+    public static void ascendant(GameTestHelper h) {
+        ServerPlayer p = player(h, new BlockPos(1, 2, 1));
+        PlayerProgress prog = Progression.progress(p);
+        prog.tier = Tier.LEGENDE;
+        AstralTiers.firstSteps(p);
+        h.assertTrue(prog.tier == Tier.LEGENDE, "Ascendant without its conditions");
+        for (Cond c : PaliersConfig.get().conditions(Tier.ASCENDANT)) {
+            prog.forced.add(c.id);
+        }
+        Progression.refresh(p);
+        h.assertTrue(prog.tier == Tier.ASCENDANT, "every condition met after the journey: Ascendant should come by itself, tier " + prog.tier);
+        h.succeed();
+    }
+
+    @GameTest(template = "platform")
+    public static void menuTravels(GameTestHelper h) {
+        ServerPlayer p = player(h, new BlockPos(1, 2, 1));
+        FriendlyByteBuf buf = new FriendlyByteBuf(Unpooled.buffer());
+        Menus.build(p, MenuPacket.MODE_VIEW, "").encode(buf);
+        MenuPacket read = MenuPacket.decode(buf);
+        h.assertTrue(buf.readableBytes() == 0 && read.tiers.size() == Tier.COUNT, "menu packet");
+        h.assertTrue(read.tiers.get(Tier.ASCENDANT).conds().size() == PaliersConfig.get().conditions(Tier.ASCENDANT).size(), "the Ascendant page has no conditions");
+        h.succeed();
+    }
+}
