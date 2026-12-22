@@ -1,0 +1,152 @@
++== m_ars
+--- base_a | ars_nouveau:enchanting_apparatus | VIOLET | Ars Nouveau: A-Z | Ars Nouveau: A-Z
+? Un sort se lit de gauche à droite : une forme, un effet, puis ce qui le modifie. Projectile + Dégâts + Amplifier : trois mots, ton premier sort.
+! A spell reads left to right: a form, an effect, then what changes it. Projectile + Harm + Amplify: three words, your first spell.
+@ns ars_nouveau
+- worn_notebook | Le livre du mod, en jeu. Tout y est. | The mod's in-game book. It has everything. | 25, s
+- source_gem*8 | De l'améthyste ou du lapis dans la *chambre d'imprégnation*. | Amethyst or lapis in the *imbuement chamber*.
+- novice_spell_book | *Ton grimoire.* Touche C pour ouvrir, X pour choisir le sort. | *Your spell book.* C opens it, X picks the spell. | 50, m
+- imbuement_chamber | Laisse l'objet dedans : il se charge tout seul, plus vite avec de la Source autour. | Leave the item in: it charges by itself, faster with Source around. | 50, m
+- scribes_table | *C'est ici qu'on apprend* : pose un parchemin, choisis un glyphe dans ton livre, jette les ingrédients. | *This is where you learn*: put a parchment, pick a glyph in your book, throw in the ingredients. | 50, m
+@ blank_parchment*4 archwood_planks*16 magebloom_fiber*8 magebloom_crop*2 | Les matières de base : parchemin, bois d'arcane, fibre de mageflore. | The basics: parchment, archwood, magebloom fiber.
+- arcane_core | Le cœur, sous l'appareil d'enchantement. | The core, under the enchanting apparatus.
+@ arcane_pedestal*8 | Huit autour, un par ingrédient. | Eight around, one per ingredient.
+- enchanting_apparatus | *Presque tout le mod sort d'ici.* L'objet principal au milieu, le reste sur les piédestaux. | *Almost the whole mod comes from here.* The main item in the middle, the rest on pedestals. | 75, m
+- apprentice_spell_book | Les glyphes du deuxième niveau. | Second tier glyphs. | 100, m
+- archmage_spell_book | Les glyphes du troisième niveau : il demande une étoile du Nether et un hommage aux Sauvages. | Third tier glyphs: it asks for a nether star and a Wilden tribute. | 200, l
+@ air_essence earth_essence fire_essence water_essence abjuration_essence conjuration_essence manipulation_essence | *Les sept essences* : chaque glyphe avancé en demande. | *The seven essences*: every advanced glyph wants some.
+--- source_a | ars_nouveau:source_jar | SKY | Source | Source
+@ns ars_nouveau
+- source_jar*2 | *Le réservoir de Source.* Pose-le près de tes machines : elles boivent toutes seules. | *The Source tank.* Place it near your machines: they drink by themselves. | 50, s
+@ agronomic_sourcelink volcanic_sourcelink mycelial_sourcelink vitalic_sourcelink alchemical_sourcelink | *Cinq façons d'en faire* : la pousse des plantes, ce qui brûle, la nourriture, la vie et la mort, les potions. | *Five ways to make it*: growing plants, burning things, food, life and death, potions. | m
+- relay | Envoie la Source plus loin. Relie-les avec la baguette de domination. | Sends Source farther. Link them with the dominion wand.
+@ relay_splitter relay_collector relay_deposit relay_warp redstone_relay brazier_relay dominion_wand | Relais qui partagent, ramassent, déposent, *traversent les distances*. | Relays that split, collect, deposit, *cross distances*.
+- potion_jar | Un bocal de *potion infinie*, avec ses diffuseurs. | A jar of *endless potion*, with its diffusers.
+@ potion_melder potion_diffuser potion_flask potion_flask_amplify potion_flask_extend_time splash_flask_cannon lingering_flask_cannon | Mélanger des potions, les porter en flasque, les tirer. | Mix potions, carry them in a flask, fire them.
+--- amis_a | ars_nouveau:drygmy_charm | GOLD | Companions | Companions
+? Ils font le ménage, les récoltes et les potions. Ils demandent surtout qu'on leur montre où.
+! They do the chores, the harvests and the potions. They mostly want to be shown where.
+@ns ars_nouveau
+- starbuncle_charm | *Transporte les objets* d'un coffre à l'autre. Apprivoise-le avec une pépite d'or. | *Carries items* from one chest to another. Tame it with a gold nugget. | 50, m
+- whirlisprig_charm | *Fait pousser la nature*, et te rend ses produits selon ce que tu plantes autour. | *Grows nature*, and gives back its goods depending on what you plant around. | 50, m
+- drygmy_charm | *Du butin sans tuer* : il câline les animaux autour de lui et t'en rapporte les produits. | *Loot without killing*: it cuddles nearby animals and brings you their goods. | 75, m
+- wixie_charm | *Fabrique des potions et des objets* dans un chaudron. | *Crafts potions and items* in a cauldron. | 75, m
+@ amethyst_golem_charm bookwyrm_charm starbuncle_shades wixie_hat | Le *golem d'améthyste* cultive les géodes, le *vouivre-livre* garde tes coffres dans son pupitre. | The *amethyst golem* farms geodes, the *bookwyrm* keeps your chests in its lectern. | m
+@ storage_lectern archwood_chest repository item_detector | *Le pupitre de stockage* : tous tes coffres dans un livre. | *The storage lectern*: all your chests in one book.
+--- armure_a | ars_nouveau:battlemage_robes | RED | Robes, threads, turrets | Robes, threads, turrets
+@ns ars_nouveau
+- blank_thread*4 | *Les fils* se cousent dans les robes, sur la table d'altération. | *Threads* are sewn into robes, on the alteration table.
+- alteration_table | La table de couture. | The sewing table.
+@ sorcerer_hood sorcerer_robes sorcerer_leggings sorcerer_boots | *Sorcier* : la plus légère, la plus de mana. | *Sorcerer*: the lightest, the most mana. | m
+@ arcanist_hood arcanist_robes arcanist_leggings arcanist_boots | *Arcaniste* : l'équilibre. | *Arcanist*: the balance. | m
+@ battlemage_hood battlemage_robes battlemage_leggings battlemage_boots | *Mage de bataille* : lourde et solide. | *Battlemage*: heavy and sturdy. | m
+@ thread_spellpower thread_magic_capacity thread_repairing thread_feather thread_high_step thread_gliding thread_warding thread_immolation thread_chilling thread_life_drain thread_undying thread_starbuncle thread_drygmy thread_whirlisprig thread_wixie thread_kindling thread_depths thread_heights thread_amethyst_golem | Un effet par fil : puissance, planer, soin, seconde chance... | One effect per thread: power, gliding, healing, second chance...
+- mundane_belt | Une ceinture ordinaire, à enchanter. | A plain belt, to enchant.
+@ belt_of_levitation belt_of_unstable_gifts ring_of_potential ring_of_lesser_discount ring_of_greater_discount jump_ring dull_trinket amulet_of_mana_boost amulet_of_mana_regen shapers_focus summon_focus | Les bijoux du mage : moins de mana, plus de sauts. | A mage's jewels: less mana, more jumps. | m
+@ enchanters_sword enchanters_shield enchanters_mirror spell_bow spell_crossbow amplify_arrow pierce_arrow split_arrow wand | *Ton sort dans une arme* : inscris-le à la table, chaque coup le lance. | *Your spell in a weapon*: inscribe it at the table, every hit casts it. | m
+- basic_spell_turret | *Un sort dans un bloc*, à la redstone. Une ferme ou une défense. | *A spell in a block*, with redstone. A farm or a defence.
+@ spell_turret timer_spell_turret rotating_spell_turret spell_sensor spell_prism void_prism runic_chalk | Tourelles minutées, orientables, prismes qui dévient les sorts, craie qui dessine des runes. | Timed or aimed turrets, prisms that bend spells, chalk that draws runes.
+--- rituels_a | ars_nouveau:ritual_brazier | ORANGE | Rituals, travel | Rituals, travel
+@ns ars_nouveau
+- ritual_brazier | *Un brasier, une tablette, un clic.* Certains rituels boivent beaucoup de Source. | *One brazier, one tablet, one click.* Some rituals drink a lot of Source. | 50, m
+@ ritual_moonfall ritual_sunrise ritual_cloudshaping ritual_warping ritual_flight ritual_gravity ritual_scrying ritual_restoration ritual_sanctuary ritual_containment ritual_binding ritual_awakening ritual_wilden_summon ritual_animal_summon ritual_challenge ritual_burrowing ritual_disintegration ritual_fertility ritual_flowering ritual_forestation ritual_harvest ritual_overgrowth ritual_conjure_island_plains ritual_conjure_island_desert | *Changer l'heure, voler, creuser jusqu'au fond, faire surgir une île* ou affronter la chimère. | *Change the time, fly, dig to the bottom, raise an island* or face the chimera.
+- warp_scroll | Enregistre un lieu. Jeté devant un cadre d'arcane avec de la Source, il ouvre un *portail permanent*. | Saves a place. Thrown before a sourcestone frame with Source, it opens a *permanent portal*. | 50, m
+@ stable_warp_scroll mimic_scroll scryers_oculus scryers_crystal enchanters_eye dowsing_rod jar_of_light void_jar mob_jar allow_scroll deny_scroll annotated_codex | *Voir au loin*, trouver le minerai, mettre un monstre en bocal, partager ses glyphes. | *See afar*, find ore, put a mob in a jar, share your glyphs.
+--- elem_a | ars_elemental:mark_of_mastery | ORANGE | Ars Elemental, Additions | Ars Elemental, Additions
+? Choisis un élément et tiens-toi à lui : son foyer renforce ses sorts et affaiblit les autres.
+! Choose one element and stick to it: its focus boosts its spells and weakens the others.
+@ns ars_elemental
+@ lesser_fire_focus lesser_water_focus lesser_air_focus lesser_earth_focus | *Les petits foyers.* Un seul à la fois. | *Lesser foci.* Only one at a time.
+- mark_of_mastery | La marque du maître : après la chimère. | The mark of mastery: after the chimera. | 100, l
+@ fire_focus water_focus air_focus earth_focus necrotic_focus | *Les grands foyers*, avec un pouvoir en plus. | *Greater foci*, with an extra power. | m
+@ fire_hat fire_robes fire_leggings fire_boots aqua_hat aqua_robes aqua_leggings aqua_boots air_hat air_robes air_leggings air_boots earth_hat earth_robes earth_leggings earth_boots | *Les tenues élémentaires.* | *Elemental outfits.* | m
+@ base_bangle fire_bangle water_bangle air_bangle earth_bangle anima_bangle summon_bangle siren_charm firenando_charm caster_bag curio_bag everfull_urn spell_horn spell_mirror | Bracelets, sirène et flammando, sac pour tous tes foyers. | Bangles, siren and flarecannon friends, a bag for all your foci.
+@ns ars_additions
+@ warp_index stabilized_warp_index handy_haversack wayfinder xp_jar ender_source_jar source_spawner unstable_reliquary advanced_dominion_wand | *Ton stockage dans un livre*, un sac sans fond, un bocal d'expérience, la Source partagée entre dimensions. | *Your storage in a book*, a bottomless bag, an experience jar, Source shared across dimensions. | m
+@ fire_resistance_charm water_breathing_charm night_vision_charm fall_prevention_charm void_protection_charm undying_charm wither_protection_charm sonic_boom_protection_charm dispel_protection_charm ender_mask_charm golden_charm | Un charme par danger. Celui du *vide* sauve plus de vies que tous les autres. | One charm per danger. The *void* one saves more lives than all the others.
++== m_sorts
+--- encres | irons_spellbooks:legendary_ink | BLUE | Books, inks, scrolls | Books, inks, scrolls
+? Un parchemin s'use en une fois. Copié dans un livre, il devient un sort pour toujours.
+! A scroll is used up at once. Copied into a book, it becomes a spell forever.
+@ns irons_spellbooks
+- inscription_table | *Mets un parchemin dans ton livre.* | *Put a scroll into your book.* | 50, s
+@ copper_spell_book iron_spell_book gold_spell_book diamond_spell_book netherite_spell_book | Chaque livre a plus de places que le précédent. | Each book has more slots than the last. | m
+@ ice_spell_book druidic_spell_book cursed_doll_spell_book dragonskin_spell_book | Les livres rares : chacun aime une école. | Rare books: each one favours a school. | l
+- arcane_essence*8 | *Tombe des mages*, et des coffres de leurs tours. | *Dropped by mages*, and found in their towers' chests.
+@ common_ink uncommon_ink rare_ink epic_ink legendary_ink | L'encre donne la *rareté* du parchemin. Elle s'extrait des vieux parchemins, au chaudron. | Ink sets the scroll's *rarity*. It is drawn from old scrolls, in the cauldron.
+- scroll_forge | *Fabrique le parchemin que tu veux* : encre, papier, et la matière de l'école. | *Make the scroll you want*: ink, paper and the school's material. | 75, m
+- alchemist_cauldron | Recycle les parchemins en encre, brasse des élixirs. | Recycles scrolls into ink, brews elixirs. | 50, m
+@ oakskin_elixir greater_oakskin_elixir evasion_elixir greater_evasion_elixir invisibility_elixir greater_invisibility_elixir greater_healing_potion | Les élixirs du chaudron. | The cauldron's elixirs.
+- arcane_anvil | *Améliore un sort d'un niveau* avec un deuxième parchemin, ou grave un sort dans une arme. | *Upgrade a spell by one level* with a second scroll, or engrave a spell into a weapon. | 75, m
+--- ecoles | irons_spellbooks:fire_rune | MAGENTA | Runes, robes | Runes, robes
+@ns irons_spellbooks
+- magic_cloth*8 | Le tissu de toutes les robes. | The cloth of every robe.
+- blank_rune*2 | La rune vierge. | The blank rune.
+@ fire_rune ice_rune lightning_rune holy_rune ender_rune blood_rune evocation_rune nature_rune arcane_rune cooldown_rune protection_rune | Une rune par *école*. | One rune per *school*.
+@ wandering_magician_helmet wandering_magician_chestplate wandering_magician_leggings wandering_magician_boots | *Magicien errant* : la première robe. | *Wandering magician*: the first robe.
+@ pyromancer_helmet pyromancer_chestplate pyromancer_leggings pyromancer_boots cryomancer_helmet cryomancer_chestplate cryomancer_leggings cryomancer_boots electromancer_helmet electromancer_chestplate electromancer_leggings electromancer_boots | *Feu, glace, foudre.* | *Fire, ice, lightning.* | m
+@ priest_helmet priest_chestplate priest_leggings priest_boots archevoker_helmet archevoker_chestplate archevoker_leggings archevoker_boots shadowwalker_helmet shadowwalker_chestplate shadowwalker_leggings shadowwalker_boots | *Lumière, invocation, End.* | *Holy, evocation, ender.* | m
+@ cultist_helmet cultist_chestplate cultist_leggings cultist_boots plagued_helmet plagued_chestplate plagued_leggings plagued_boots | *Sang et nature.* | *Blood and nature.* | m
+@ netherite_mage_helmet netherite_mage_chestplate netherite_mage_leggings netherite_mage_boots | *Mage de Netherite* : solide, et bon partout. | *Netherite mage*: sturdy, and good at everything. | l
+--- orbes | irons_spellbooks:upgrade_orb | SKY | Orbs, jewels, staves | Orbs, jewels, staves
+@ns irons_spellbooks
+- upgrade_orb | *Une orbe sur une pièce d'armure*, à l'enclume arcanique : plus de puissance dans une école. | *An orb on a piece of armor*, at the arcane anvil: more power in one school. | 50, m
+@ fire_upgrade_orb ice_upgrade_orb lightning_upgrade_orb holy_upgrade_orb ender_upgrade_orb blood_upgrade_orb evocation_upgrade_orb nature_upgrade_orb mana_upgrade_orb cooldown_upgrade_orb protection_upgrade_orb | Trois orbes au plus par pièce. | Three orbs per piece at most. | m
+@ mana_ring cooldown_ring cast_time_ring affinity_ring emerald_stoneplate_ring fireward_ring frostward_ring poisonward_ring visibility_ring heavy_chain_necklace concentration_amulet amethyst_resonance_charm conjurers_talisman greater_conjurers_talisman | *Les bijoux* : ne plus être interrompu, lancer plus vite, plus de mana. | *Jewels*: never interrupted again, faster casts, more mana.
+@ graybeard_staff artificer_cane ice_staff pyrium_staff | *Le bâton* se tient dans l'autre main et renforce tous les sorts. | *The staff* goes in your off hand and boosts every spell. | m
+@ mithril_ingot*2 arcane_ingot*4 mithril_weave energized_core divine_pearl lesser_spell_slot_upgrade | Les matières rares, et la place de sort en plus. | Rare materials, and the extra spell slot. | m
+@ spellbreaker amethyst_rapier boreal_blade hellrazor legionnaire_flamberge twilight_gale | Des lames qui lancent des sorts. | Blades that cast spells. | l
+@ wayward_compass portal_frame firefly_jar pedestal book_stack wisewood_bookshelf brazier speed_boots shriving_stone | La boussole mène aux *catacombes*, où dort le Roi mort. | The compass leads to the *catacombs*, where the Dead King sleeps.
++== m_occulte
+--- craies | occultism:chalk_white | MAGENTA | Occultism: A-Z | Occultism: A-Z
+? Le dictionnaire des esprits dessine chaque pentacle dans le monde : clique sur l'œil, puis au sol.
+! The dictionary of spirits draws each pentacle in the world: click the eye, then the ground.
+@ns occultism
+- datura*8 | *La fleur-démon.* Mange-la : tu vois l'Autre Monde un moment, ses arbres et ses pierres. | *The demon's dream.* Eat it: you see the Otherworld for a while, its trees and stones. | 25, s
+@ datura_seeds*4 otherstone*8 otherworld_ashes*4 otherworld_goggles | Avec les *lunettes*, plus besoin d'en manger. | With the *goggles*, no more need to eat it.
+- spirit_attuned_gem*4 | Jette un diamant dans un *feu d'esprit*. | Throw a diamond into *spirit fire*.
+- chalk_white | *La craie blanche*, purifiée dans le feu d'esprit. | *White chalk*, purified in spirit fire. | 50, m
+@ chalk_gold chalk_purple chalk_red | *Dorée, violette, rouge* : chacune ouvre des rituels plus forts. | *Golden, purple, red*: each opens stronger rituals. | m
+@ candle_white*4 sacrificial_bowl*8 golden_sacrificial_bowl butcher_knife brush | Les bols autour, le *bol d'or* au centre : clic avec le livre lié pour lancer. | Bowls around, the *golden bowl* in the center: click with the bound book to start.
+- book_of_binding_empty | Un livre par *rang* d'esprit. | One book per *rank* of spirit.
+@ book_of_binding_foliot book_of_binding_djinni book_of_binding_afrit book_of_binding_marid | *Foliot, djinn, afrit, marid* : du plus petit au plus grand. | *Foliot, djinni, afrit, marid*: from smallest to greatest. | m
+@ book_of_calling_foliot_lumberjack book_of_calling_foliot_transport_items book_of_calling_foliot_cleaner book_of_calling_djinni_manage_machine | *Des ouvriers* : bûcheron, porteur, ramasseur, machiniste. Le livre d'appel leur montre le travail. | *Workers*: lumberjack, porter, janitor, machinist. The book of calling shows them the job. | m
+--- mine_o | occultism:dimensional_mineshaft | GOLD | Mine, storage | Mine, storage
+@ns occultism
+- dimensional_mineshaft | *Des minerais sans creuser* : des esprits mineurs travaillent dans une autre dimension. | *Ores without digging*: miner spirits work in another dimension. | 100, m
+@ miner_foliot_unspecialized miner_djinni_ores miner_afrit_deeps miner_marid_master magic_lamp_empty | Quatre mineurs, du plus paresseux au plus *acharné*. | Four miners, from laziest to most *relentless*. | m
+- storage_controller | *Un stockage magique* de milliers d'objets. | *Magic storage* for thousands of items. | 75, m
+@ storage_stabilizer_tier1 storage_stabilizer_tier2 storage_stabilizer_tier3 storage_stabilizer_tier4 | *Pointés vers lui*, ils l'agrandissent. | *Aimed at it*, they make it grow. | m
+@ stable_wormhole storage_remote dimensional_matrix | Y accéder de loin, ou dans ta main. | Reach it from afar, or in your hand. | m
+@ iesnium_ingot*4 iesnium_pickaxe infused_pickaxe silver_ingot*4 satchel soul_gem familiar_ring divination_rod spirit_campfire spirit_lantern spirit_torch*4 | *L'iesnium* ne se voit qu'avec la troisième vue. La gemme d'âme garde une créature. | *Iesnium* is only visible with third sight. The soul gem holds a creature.
+@ns occultengineering
+@ mechanical_chamber mechanical_pulverizer phlogiport otherworld_detector combined_goggles chalk_brass sterling_silver_ingot encyclopedia_of_souls | *Create rencontre les esprits* : des rituels qui tournent tout seuls. | *Create meets the spirits*: rituals that run by themselves. | m
++== m_goety
+--- atelier_g | goety:dark_altar | LIME | Goety: A-Z | Goety: A-Z
+? Tout se paie en énergie d'âme : tue avec le mod en main, elle remplit ton totem ou ton jarre.
+! Everything is paid in soul energy: kill things, and it fills your totem or your jar.
+@ns goety
+- totem_of_souls | *Garde-le sur toi* : chaque monstre tué le remplit. Sans lui, aucun sort. | *Keep it on you*: each kill fills it. Without it, no spells. | 25, s
+- dark_wand | *La baguette.* Mets un foyer dedans, clic droit pour lancer. | *The wand.* Put a focus in, right-click to cast. | 50, m
+- cursed_infuser | Transforme lentement : lingot maudit, tissu magique... | Slowly transforms: cursed ingot, magic fabric... | 50, m
+@ cursed_ingot*4 magic_fabric*4 dark_fabric*2 dark_ingot*2 spirit_fabric magic_emerald soul_emerald soul_ruby mystic_core | Ses matières. | Its materials.
+- cursed_cage | *L'âme de l'autel* : pose un totem plein dedans. | *The altar's soul*: put a full totem inside.
+- dark_altar | *L'autel* et ses piédestaux. Le bon décor autour (tombes, livres, glace, mer...) décide des rituels possibles. | *The altar* and its pedestals. The right decor around it (graves, books, ice, sea...) decides which rituals work. | 75, m
+@ pedestal*8 soul_candlestick wind_blower necro_brazier witch_pole | De quoi entourer l'autel. | What goes around the altar.
+@ forbidden_scroll forbidden_piece bygone_scroll | *Lis-les* : ils ouvrent les rituels interdits. | *Read them*: they unlock forbidden rituals. | m
+--- foyers | goety:empty_focus | VIOLET | Focuses | Focuses
+@ns goety
+- empty_focus*2 | Le foyer vide. L'autel y grave un sort. | The empty focus. The altar engraves a spell into it.
+@ vexing_focus biting_focus fireball_focus lavaball_focus ice_spike_focus icicle_focus arrow_rain_focus lightning_focus magic_bolt_focus soul_bolt_focus sonic_boom_focus flame_strike_focus fire_breath_focus frost_breath_focus shocking_focus eruption_focus meteor_shower_focus cyclone_focus hail_focus blizzard_focus | *Attaquer.* | *Attack.* | s
+@ feast_focus soul_heal_focus leeching_focus iron_hide_focus soul_armor_focus bulwark_focus barricade_focus soul_light_focus glow_light_focus sensing_focus updraft_focus launch_focus leaping_focus blink_focus recall_focus end_walk_focus flying_focus illusion_focus telekinesis_focus ender_chest_focus | *Se protéger, se déplacer, s'éclairer.* | *Protect, move, light the way.*
+@ skeleton_focus undead_wolf_focus rotting_focus osseous_focus spooky_focus wraith_focus phantasm_focus quaking_focus vanguard_focus ghastly_focus blazing_focus guardian_focus creeperling_focus | *Invoquer des serviteurs.* La baguette leur montre où aller. | *Summon servants.* The wand shows them where to go. | m
+@ focus_bag focus_pack brew_bag | Un sac pour tous tes foyers, avec une roue pour choisir. | A bag for all your focuses, with a wheel to choose.
+--- tenues_g | goety:nameless_staff | SCARLET | Staves, robes, servants | Staves, robes, servants
+@ns goety
+@ omen_staff necro_staff wind_staff storm_staff geo_staff frost_staff wild_staff abyss_staff nether_staff | *Un bâton par école* : ses sorts coûtent moins et frappent plus. | *One staff per school*: its spells cost less and hit harder. | m
+@ dark_robe grand_robe necro_cape frost_robe wind_robe storm_robe geo_robe wild_robe abyss_robe illusion_robe | Les robes assorties. | Matching robes. | m
+@ cursed_knight_helmet cursed_knight_chestplate cursed_knight_leggings cursed_knight_boots dark_helmet dark_chestplate dark_leggings dark_boots | *Pour se battre de près* : le chevalier maudit, puis le métal noir. | *For close combat*: the cursed knight, then dark metal. | m
+@ dark_scythe death_scythe great_hammer fanged_dagger hungry_dagger hunters_bow blade_of_ender frozen_blade bonehead_hammer | Les armes. | Weapons. | m
+@ ring_of_want target_monocle warding_charm wayfarers_belt sea_amulet feline_amulet spider_amulet star_amulet alarming_charm | Les bijoux. | Jewels.
+@ command_horn call_focus command_focus soul_mender shade_gravestone redstone_golem_mold | *Commander, soigner, bâtir* des serviteurs géants. | *Command, heal, build* giant servants. | m
+@ witch_cauldron cauldron_ladle blazing_horn undeath_potion wolfsbane nightshade | *La sorcellerie* : un chaudron, une louche, et des brassins qui durent. | *Witchcraft*: a cauldron, a ladle, and brews that last.

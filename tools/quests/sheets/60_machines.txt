@@ -75,7 +75,7 @@
 * tesla | createaddition:tesla_coil | La bobine Tesla | The Tesla coil | item:createaddition:tesla_coil | 125
 > Elle recharge tes outils. Et tout ce qui s'approche.
 < It charges your tools. And anything that comes close.
-* enchant | create_enchantment_industry:blaze_enchanter | Enchanter à la chaîne | Enchanting on a line | item:create_enchantment_industry:disenchanter, item:create_enchantment_industry:printer | 200 | gear
+* enchant | create_enchantment_industry:enchanting_guide | Enchanter à la chaîne | Enchanting on a line | item:create_enchantment_industry:disenchanter, item:create_enchantment_industry:printer | 200 | gear
 > Expérience liquide, livres copiés, enchantements retirés : une usine à magie.
 < Liquid experience, copied books, removed enchantments: a magic factory.
 
@@ -157,7 +157,7 @@
 * orbe | powah:energizing_orb | L'orbe énergisante | The energizing orb | item:powah:energizing_orb, item:powah:energizing_rod_starter | 100
 > Pose les objets dans l'orbe, et des *tiges* alimentées autour.
 < Put items in the orb, and powered *rods* around it.
-* acier | powah:energised_steel | L'acier énergisé | Energized steel | item:powah:energised_steel*4 | 75
+* acier | powah:steel_energized | L'acier énergisé | Energized steel | item:powah:steel_energized*4 | 75
 > Fer et or, plus une bonne décharge.
 < Iron and gold, plus a good jolt.
 * blaze | powah:crystal_blazing | Le cristal Blazing | The Blazing crystal | item:powah:crystal_blazing*2 | 75

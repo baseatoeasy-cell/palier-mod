@@ -1,0 +1,123 @@
++== r_abeilles
+--- outils_a | productivebees:sturdy_bee_cage | GOLD | Nests, tools | Nests, tools
+? Les abeilles donnent presque tous les métaux du jeu. Le chemin est long, mais il tourne tout seul après.
+! Bees give almost every metal of the game. The road is long, but afterwards it runs by itself.
+@ns productivebees
+* capture | productivebees:bee_cage | Attraper une abeille, pas à pas | Catching a bee, step by step | item:productivebees:bee_cage*4 | 50, s
+> *1.* Pose un *nid* du bon type dehors, au bon endroit : clique sur un nid dans JEI pour savoir où.
+> *2.* Donne-lui une *friandise au miel* : une abeille s'y installe.
+> *3.* Clic droit sur l'abeille avec la *cage*. La cage en fer sert à l'infini.
+> *4.* Relâche-la près d'une *ruche avancée*, avec sa fleur à côté.
+< *1.* Place a *nest* of the right kind outside, in the right spot: click a nest in JEI to know where.
+< *2.* Give it a *honey treat*: a bee moves in.
+< *3.* Right-click the bee with the *cage*. The iron cage lasts forever.
+< *4.* Release it near an *advanced beehive*, with its flower beside.
+- honey_treat*4 | Attire les abeilles sauvages dans un nid, et soigne les tiennes. | Draws wild bees into a nest, and heals yours.
+- sturdy_bee_cage | La cage qui ne casse pas. | The cage that never breaks. | 50, m
+- nest_locator | *Montre le nid le plus proche* du type choisi. | *Points to the nearest nest* of the chosen kind.
+@ oak_wood_nest stone_nest coarse_dirt_nest sand_nest gravel_nest snow_nest sugar_cane_nest slimy_nest bumble_bee_nest | Les nids de l'Overworld : chacun attire ses propres abeilles. | Overworld nests: each draws its own bees.
+@ glowstone_nest soul_sand_nest nether_quartz_nest nether_gold_nest nether_brick_nest obsidian_nest end_stone_nest | Les nids du Nether et de l'End. Celui de *quartz* donne la cristalline, mère du fer et du cuivre. | Nether and End nests. The *quartz* one gives the crystalline bee, mother of iron and copper. | m
+--- ruches | productivebees:advanced_oak_beehive | ORANGE | Hives, honey | Hives, honey
+@ns productivebees
+- advanced_oak_beehive | *La ruche avancée* : trois abeilles, et leurs rayons tombent dans son coffre. | *The advanced beehive*: three bees, and their combs drop into its chest. | 50, m
+- expansion_box_oak | Pose-la dessus ou à côté : cinq abeilles et plus de place. | Place it on top or beside: five bees and more room.
+@ feeder*2 jar_oak | Le *plateau* tient la fleur dont l'abeille a besoin, bien au chaud. Le bocal garde une abeille en vitrine. | The *feeder* holds the flower the bee needs, safe inside. The jar displays a bee.
+- centrifuge | *Rayon → métal.* Elle donne aussi de la cire et du miel. | *Comb → metal.* It also gives wax and honey. | 75, m
+@ powered_centrifuge heated_centrifuge | À l'énergie, puis en chauffe : elle traite les *blocs* de rayons. | Powered, then heated: it handles comb *blocks*. | m
+- bottler | Met le miel, et les gènes, en bouteille. | Bottles honey, and genes.
+@ honey_generator honey_bucket wax*8 | Le miel devient de l'énergie. | Honey becomes energy.
+--- genes | productivebees:gene_indexer | PINK | Genes, breeding | Genes, breeding
+? Une abeille paresseuse le jour, craintive sous la pluie... ça se corrige.
+! A bee lazy by day, scared of rain... that can be fixed.
+@ns productivebees
+- breeding_chamber | *Croise deux abeilles dans leurs cages* sans courir après. | *Breeds two bees in their cages* without chasing them. | 75, m
+- incubator | Fait grandir un bébé, ou change un œuf en abeille. | Grows a baby, or turns an egg into a bee. | m
+- catcher | Aspire les abeilles devant lui dans des cages. | Sucks bees ahead of it into cages.
+@ gene_indexer cryo_stasis | Range tous tes gènes, et garde les abeilles au frais. | Sorts all your genes, and keeps bees on ice.
+- upgrade_base*4 | La base des améliorations de ruche. | The base of hive upgrades.
+@ upgrade_productivity upgrade_productivity_2 upgrade_productivity_3 upgrade_productivity_4 upgrade_time upgrade_comb_block upgrade_breeding upgrade_bee_sampler upgrade_range upgrade_filter upgrade_anti_teleport upgrade_simulator upgrade_not_babee | Plus de rayons, plus vite, en blocs. Le *simulateur* garde les abeilles dedans : bien mieux pour la fluidité du jeu. | More combs, faster, in blocks. The *simulator* keeps bees inside: much better for the game's smoothness.
+--- abeilles_a | productivebees:configurable_honeycomb | GOLD | Bees I | Bees I
+? L'arbre généalogique : la ligne monte vers l'un des parents. Une quête par rayon, à récolter dans une ruche avancée.
+! The family tree: the line goes up to one of the parents. One quest per comb, harvested in an advanced beehive.
+- comb:crystalline | *La mère de presque toutes.* Nid de quartz, dans le Nether. | *The mother of almost all.* Quartz nest, in the Nether. | 50, m
+@ comb:iron comb:copper comb:tin comb:gold comb:redstone comb:lapis comb:coal comb:zinc comb:lead comb:silver comb:osmium comb:steel comb:brass comb:bronze comb:electrum comb:mithril comb:quartz_enriched_iron comb:prosperity comb:spacial comb:fluix comb:uraninite comb:radioactive comb:refined_glowstone comb:refined_obsidian | Un rayon à la centrifugeuse donne la matière. | A comb in the centrifuge gives the material.
+--- abeilles_b | minecraft:bee_nest | GREEN | Bees II | Bees II
+- comb:ender | Nid de pierre de l'End. Croisée avec la lapis, elle donne la *diamant*. | End stone nest. Bred with the lapis bee, it gives the *diamond* bee. | 50, m
+- comb:magmatic | Nid en briques du Nether. | Nether brick nest.
+@ comb:glowing comb:slimy comb:draconic comb:silicon comb:silky comb:zombie comb:skeletal comb:prismarine comb:blazing comb:obsidian comb:sulfur comb:sculk comb:withered comb:frosty | Celles qu'on trouve, et celles qui naissent d'elles. | Those you find, and those born from them.
+- comb:diamond | *Ender et lapis.* Presque toutes les gemmes viennent d'elle, en lui donnant la pierre voulue. | *Ender and lapis.* Almost every gem comes from it, by feeding it the right stone. | 100, l
+@ comb:emerald comb:netherite comb:amethyst comb:fluorite comb:sapphire comb:rose_quartz comb:dark_gem comb:arcane_crystal comb:rune comb:experience comb:hyper_experience comb:etherium_ore comb:arcane_debris | Donne la pierre à l'abeille : elle change de robe. | Give the stone to the bee: it changes coat. | m
+@ comb:red_shroom comb:brown_shroom comb:crimson comb:warped comb:chocolate comb:tea | Les gourmandes. | The greedy ones.
+--- abeilles_c | mysticalagriculture:supremium_block | VIOLET | Bees III | Bees III | grid
+? Celles des autres mods : elles réclament leur bloc comme fleur, et lui seul.
+! Those from other mods: they want their own block as a flower, and nothing else.
+@ comb:inferium comb:prudentium comb:tertium comb:imperium comb:supremium comb:awakened_supremium comb:insanium comb:soulium comb:energized_steel comb:blazing_crystal comb:niotic_crystal comb:spirited_crystal comb:nitro_crystal comb:draconium comb:awakened comb:chaos comb:arcane comb:arcane_essence comb:infused_iron comb:tainted_gold comb:sky_ingot comb:deorum comb:stellarite comb:iesnium comb:bloody comb:fire_dragonsteel comb:ice_dragonsteel comb:lightning_dragonsteel | Les plus rares. Clique sur le rayon : JEI montre comment les faire naître. | The rarest. Click the comb: JEI shows how to breed them. | m
++== r_monstres
+--- hnn_a | hostilenetworks:sim_chamber | TURQUOISE | Hostile Networks: A-Z | Hostile Networks: A-Z
+? Du butin de monstres sans monstres : propre, silencieux, et bon pour la fluidité du serveur.
+! Mob loot without mobs: clean, silent, and good for server performance.
+@ns hostilenetworks
+- blank_data_model | *Clic droit sur un monstre* avec un modèle vierge : il devient le modèle de ce monstre. | *Right-click a mob* with a blank model: it becomes that mob's model. | 50, s
+- deep_learner | *Garde-le sur toi* avec jusqu'à quatre modèles dedans : chaque monstre tué instruit le sien. | *Keep it on you* with up to four models inside: each kill teaches its own model. | 50, m
+* paliers_m | hostilenetworks:data_model | Les cinq niveaux d'un modèle | The five tiers of a model | ok | 25, s
+> *Défectueux* : au départ. Il faut encore tuer : la chambre ne sait rien en faire.
+> *Basique* : 6 données. *Avancé* : 54. *Supérieur* : 354. *Conscient* : 1 254.
+> Un monstre tué vaut 1, puis 4, 10 et 18 données selon le niveau.
+> Plus le niveau est haut, plus la chambre réussit : 5 %, 22 %, 65 %, puis presque toujours.
+> La chambre fait aussi monter le modèle, lentement.
+< *Faulty*: at the start. Keep killing: the chamber cannot use it.
+< *Basic*: 6 data. *Advanced*: 54. *Superior*: 354. *Self aware*: 1,254.
+< A kill is worth 1, then 4, 10 and 18 data depending on the tier.
+< The higher the tier, the more often the chamber succeeds: 5%, 22%, 65%, then almost always.
+< The chamber also raises the model, slowly.
+- prediction_matrix*16 | Le carburant de la chambre : une par simulation. | The chamber's fuel: one per simulation.
+- sim_chamber | *Modèle + matrice + énergie* : elle rejoue le combat et sort des *prédictions*. | *Model + matrix + energy*: it replays the fight and outputs *predictions*. | 75, m
+- overworld_prediction*8 <sim_chamber | La prédiction générale : elle sert à fabriquer des choses de l'Overworld. | The generic prediction: it crafts Overworld things.
+@ nether_prediction*8 end_prediction*8 twilight_prediction*4 | Les mêmes, pour les monstres du Nether, de l'End et de la forêt du crépuscule. | The same, for mobs of the Nether, the End and the Twilight Forest.
+- loot_fabricator <sim_chamber | *Prédiction de monstre → butin de ton choix.* Clique dans sa liste pour choisir. | *Mob prediction → loot of your choice.* Click its list to choose. | 75, m
+* usine_m | minecraft:hopper | L'usine complète, pas à pas | The full factory, step by step | item:hostilenetworks:sim_chamber, item:hostilenetworks:loot_fabricator, item:minecraft:hopper*3 | 150, l | gear
+> *1.* Énergie dans les deux machines (Mekanism, Powah, un alternateur de Create...).
+> *2.* Un coffre de *matrices* → la chambre.
+> *3.* La chambre → le fabricateur : *les prédictions du monstre seulement*, avec un filtre.
+> *4.* Les prédictions générales → un coffre à part.
+> *5.* Le fabricateur → ton stockage. Tu peux partir à l'aventure.
+< *1.* Energy in both machines (Mekanism, Powah, a Create alternator...).
+< *2.* A chest of *matrices* → the chamber.
+< *3.* The chamber → the fabricator: *mob predictions only*, with a filter.
+< *4.* Generic predictions → a separate chest.
+< *5.* The fabricator → your storage. You can go adventuring.
+--- mod_ow | hostilenetworks:overworld_prediction | GREEN | Models: Overworld | Models: Overworld | grid
+? Un modèle par monstre. Sur chaque quête : tout ce que le fabricateur sait en tirer.
+! One model per mob. On each quest: everything the fabricator can make from it.
+@ model:zombie model:skeleton model:creeper model:spider model:slime model:witch model:drowned model:phantom model:guardian model:elder_guardian model:vindicator model:evoker model:warden | Les hostiles. Pour débuter : le zombie, l'araignée et le creeper. | The hostile ones. To begin with: zombie, spider and creeper.
+@ model:cow model:pig model:chicken model:sheep model:rabbit model:squid model:glow_squid model:cod model:bat model:mooshroom model:polar_bear model:snow_golem model:iron_golem | Les paisibles : nourriture, laine, cuir, encre et *fer*. | The peaceful ones: food, wool, leather, ink and *iron*.
+--- mod_nether | hostilenetworks:nether_prediction | SCARLET | Models: Nether, End | Models: Nether, End | grid
+@ model:blaze model:ghast model:magma_cube model:zombified_piglin model:hoglin model:wither_skeleton model:enderman model:shulker | Bâtons de blaze, larmes, perles et carapaces, sans quitter ta base. | Blaze rods, tears, pearls and shells without leaving home. | m
+@ model:wither model:ender_dragon | *Les plus chers en énergie*, et les plus rentables. | *The most energy hungry*, and the most rewarding. | l
+--- mod_twi | hostilenetworks:twilight_prediction | SKY | Models: Twilight | Models: Twilight | grid
+@ model:twilightforest/deer model:twilightforest/kobold model:twilightforest/redcap model:twilightforest/skeleton_druid model:twilightforest/fire_beetle model:twilightforest/raven model:twilightforest/wraith model:twilightforest/goblin model:twilightforest/helmet_crab model:twilightforest/minotaur model:twilightforest/towerwood_borer model:twilightforest/winter_wolf model:twilightforest/yeti model:twilightforest/troll model:twilightforest/giant model:twilightforest/death_tome model:twilightforest/carminite_golem model:twilightforest/stable_ice_core | Ceux de la forêt du crépuscule. | Those of the Twilight Forest.
+@ model:twilightforest/naga model:twilightforest/lich model:twilightforest/minoshroom model:twilightforest/hydra model:twilightforest/ur_ghast model:twilightforest/alpha_yeti model:twilightforest/snow_queen | *Ses boss*, à volonté. | *Its bosses*, on demand. | l
+@ model:artifacts/mimic model:ars_nouveau/wilden_mobs | Le mimique et ses *artefacts*, les monstres sauvages d'Ars Nouveau. | The mimic and its *artifacts*, the wilden of Ars Nouveau. | m
+--- mgu_a | mob_grinding_utils:saw | RED | Mob Grinding Utils: A-Z | Mob Grinding Utils: A-Z
+@ns mob_grinding_utils
+* ferme | mob_grinding_utils:fan | Monter une ferme, pas à pas | Building a farm, step by step | item:mob_grinding_utils:fan, item:mob_grinding_utils:saw, item:mob_grinding_utils:absorption_hopper | 100, m | gear
+> *1.* Une salle noire de 9 sur 9, en *terre redoutable* : les monstres y naissent sans arrêt.
+> *2.* Des *ventilateurs* sur un mur les poussent vers le mur d'en face.
+> *3.* Là, une rangée de *scies*, avec un signal de redstone.
+> *4.* Dessous, la *trémie d'absorption* : elle prend le butin *et l'expérience*.
+< *1.* A dark 9 by 9 room, made of *dreadful dirt*: mobs spawn there nonstop.
+< *2.* *Fans* on one wall push them to the opposite wall.
+< *3.* There, a row of *saws*, with a redstone signal.
+< *4.* Below, the *absorption hopper*: it takes the loot *and the experience*.
+@ dreadful_dirt delightful_dirt | La *terre redoutable* fait naître les monstres, la *terre délicieuse* les animaux. | *Dreadful dirt* spawns monsters, *delightful dirt* spawns animals.
+- fan*2 | Il pousse. | It pushes.
+@ fan_upgrade_height fan_upgrade_width fan_upgrade_speed | Plus haut, plus large, plus fort. | Higher, wider, stronger.
+- saw | Elle tue *comme un joueur* : le butin rare tombe aussi. | It kills *like a player*: rare loot drops too. | 50, m
+@ saw_upgrade_sharpness saw_upgrade_looting saw_upgrade_fire saw_upgrade_smite saw_upgrade_arthropod saw_upgrade_beheading | *Butin* d'abord. *Décapitation* pour les têtes. | *Looting* first. *Beheading* for heads.
+- absorption_hopper | Aspire objets et expérience autour. | Pulls in items and experience around. | 50, m
+@ absorption_upgrade tank jumbo_tank tank_sink xp_tap | L'expérience devient liquide : garde-la, et ouvre le *robinet* pour la boire. | Experience becomes liquid: store it, and open the *tap* to drink it.
+@ entity_spawner spawner_upgrade_height spawner_upgrade_width mob_swab gm_chicken_feed | *Choisir son monstre* : un coton-tige sur un monstre, et le générateur le fait naître. | *Choose your mob*: a swab on a mob, and the spawner makes it. | m
+@ entity_conveyor*4 spikes*4 ender_inhibitor_on wither_muffler dragon_muffler | Transporter, piquer, empêcher les endermen de se téléporter, *faire taire le Wither*. | Carry, spike, stop endermen teleporting, *silence the Wither*.
+@ xpsolidifier xp_solidifier_upgrade solid_xp_mould_blank solid_xp_mould_baby solid_xp_baby nutritious_chicken_feed | L'expérience solide : à manger, ou à garder pour plus tard. | Solid experience: to eat, or keep for later.
+@ns easy_villagers
+@ iron_farm incubator converter | *Une ferme à golems dans un bloc* : un villageois et de la place dans un coffre. | *An iron golem farm in one block*: a villager and room in a chest. | m

@@ -1,0 +1,128 @@
++== a_ae2
+--- meteore | ae2:meteorite_compass | SKY | Meteorite, crystals | Meteorite, crystals
+? Tout commence par une météorite : c'est le seul endroit où trouver les quatre presses.
+! It all starts with a meteorite: the only place to find the four presses.
+@ns ae2
+- certus_quartz_crystal*8 | On le trouve sur les *bourgeons* dans les météorites. | Found on *buds* inside meteorites.
+- charger | *Charge le quartz.* Tourne la manivelle, ou branche-le. | *Charges quartz.* Turn the crank, or plug it in.
+- charged_certus_quartz_crystal*4 | Un cristal passé au chargeur. | A crystal that went through the charger.
+- crank | L'énergie des débuts : à la main. | Early energy: by hand.
+- meteorite_compass | *Montre la météorite la plus proche.* | *Points to the nearest meteorite.*
+- fluix_crystal*8 | Jette dans l'eau : quartz *chargé*, redstone et quartz du Nether. | Throw into water: *charged* quartz, redstone and nether quartz. | 50, m
+- flawed_budding_quartz | Un bloc de quartz et du quartz chargé jetés ensemble dans l'eau : ton propre champ de cristaux. | A quartz block and charged quartz thrown together into water: your own crystal field.
+- growth_accelerator*4 | Collé à un bourgeon, il pousse *bien plus vite*. | Against a bud, it grows *much faster*.
+@ chipped_budding_quartz damaged_budding_quartz | Les étapes du bourgeon. Il s'abîme en donnant : pense à le remonter. | The bud's stages. It wears out as it gives: remember to restore it.
+@ calculation_processor_press engineering_processor_press logic_processor_press silicon_press | Dans la caisse au centre de la météorite. *Un bloc de fer dans l'inscripteur les copie* : ne les perds pas. | In the crate at the heart of the meteorite. *An iron block in the inscriber copies them*: don't lose them.
+- inscriber | Presse au-dessus, matière au milieu. | Press on top, material in the middle. | 50, m
+- silicon*8 | De la poussière de quartz au four. | Quartz dust in a furnace.
+@ printed_calculation_processor printed_engineering_processor printed_logic_processor printed_silicon | Les moitiés des processeurs. | The halves of processors.
+- logic_processor*4 | Or imprimé, silicium imprimé et redstone. | Printed gold, printed silicon and redstone.
+- calculation_processor*4 | Quartz imprimé, silicium imprimé et redstone. | Printed quartz, printed silicon and redstone.
+- engineering_processor*4 | Diamant imprimé, silicium imprimé et redstone. | Printed diamond, printed silicon and redstone.
+--- reseau | ae2:controller | VIOLET | ME network | ME network
+? Règle des canaux : un câble en porte 8, un câble dense 32. Chaque appareil en prend un. Sans contrôleur : 8 appareils en tout.
+! The channel rule: a cable carries 8, a dense cable 32. Each device takes one. Without a controller: 8 devices in total.
+@ns ae2
+- energy_acceptor | Fait entrer l'énergie d'un autre mod dans le réseau. | Brings another mod's energy into the network.
+- controller | Le cœur. Chaque face donne *32 canaux*. | The heart. Each face gives *32 channels*. | 75, m
+- quartz_fiber*4 | Partage l'énergie entre deux réseaux sans partager les objets. | Shares energy between two networks without sharing items.
+@ fluix_glass_cable*8 fluix_covered_cable*4 fluix_smart_cable*4 fluix_covered_dense_cable*2 fluix_smart_dense_cable*2 | Le câble *intelligent* montre combien de canaux sont pris. | The *smart* cable shows how many channels are used.
+- drive | Dix disques dans un bloc. | Ten disks in one block. | 50, m
+@ chest | Un seul disque, et un petit écran pour le lire. | A single disk, and a small screen to read it.
+- terminal | *Ton écran.* Tout ce que contient le réseau, avec une recherche. | *Your screen.* Everything in the network, with a search bar.
+- crafting_terminal | Le même avec une table d'artisanat. C'est lui que tu utiliseras tous les jours. | The same with a crafting table. The one you will use every day. | 50, m
+- interface | Garde un stock prêt pour les autres machines. | Keeps a stock ready for other machines.
+- import_bus | Aspire un coffre dans le réseau. | Pulls a chest into the network.
+- export_bus | Remplit une machine depuis le réseau. | Fills a machine from the network.
+- storage_bus | *Le réseau voit dans un coffre* sans le vider : barils, tiroirs, tout y passe. | *The network sees into a chest* without emptying it: barrels, drawers, anything.
+@ level_emitter energy_level_emitter toggle_bus cable_anchor me_p2p_tunnel*2 io_port condenser security_station cell_workbench | Pour régler finement : signal quand le stock baisse, *tunnel P2P* pour faire passer 32 canaux dans un câble, atelier des disques. | For fine control: a signal when stock drops, a *P2P tunnel* to carry 32 channels in one cable, a workbench for disks.
+@ annihilation_plane formation_plane | L'un *casse et aspire*, l'autre *pose* : une ferme en deux plaques. | One *breaks and absorbs*, the other *places*: a farm in two plates.
+@ storage_monitor conversion_monitor light_detector | Un compteur sur le mur, qui te donne l'objet d'un clic. | A counter on the wall that hands you the item with a click.
+--- disques | ae2:item_storage_cell_64k | GOLD | Storage cells | Storage cells
+@ns ae2
+- item_cell_housing | La coque : garde-la quand tu changes de composant. | The shell: keep it when you change components.
+@ cell_component_1k cell_component_4k cell_component_16k cell_component_64k cell_component_256k | Quatre petits font un grand, avec un processeur. | Four small ones make a bigger one, plus a processor.
+- item_storage_cell_1k | *63 sortes d'objets* au maximum par disque, quelle que soit sa taille. | *63 kinds of items* at most per disk, whatever its size.
+@ item_storage_cell_4k item_storage_cell_16k item_storage_cell_64k item_storage_cell_256k | La même chose, quatre fois plus grande à chaque fois. | The same thing, four times bigger each time. | m
+- fluid_cell_housing | La même coque, pour les liquides. | The same shell, for liquids.
+@ fluid_storage_cell_1k fluid_storage_cell_4k fluid_storage_cell_16k fluid_storage_cell_64k fluid_storage_cell_256k | Disques à liquides : lave, expérience, essence... | Fluid disks: lava, experience, essence...
+@ portable_item_cell_1k portable_item_cell_4k portable_item_cell_16k portable_item_cell_64k portable_item_cell_256k portable_fluid_cell_1k | Des disques qui s'ouvrent dans la main. | Disks that open in your hand.
+@ view_cell void_card fuzzy_card equal_distribution_card inverter_card | Les cartes changent le comportement d'un disque : filtrer, détruire le trop-plein, partager également. | Cards change how a disk behaves: filter, void the overflow, share equally.
+@ns appmek
+- chemical_cell_housing | *Les gaz de Mekanism dans ton réseau.* | *Mekanism's gases in your network.*
+@ chemical_storage_cell_1k chemical_storage_cell_4k chemical_storage_cell_16k chemical_storage_cell_64k chemical_storage_cell_256k | Hydrogène, oxygène, acide : plus besoin de réservoirs. | Hydrogen, oxygen, acid: no more tanks.
+--- fabriquer | ae2:molecular_assembler | GREEN | Autocrafting | Autocrafting
+? Demande cent pistons, va te promener : le réseau fabrique, étape par étape, tout ce qui manque.
+! Ask for a hundred pistons and go for a walk: the network crafts, step by step, everything missing.
+@ns ae2
+- crafting_unit*4 | Le cube de calcul : assemble-le en un bloc plein. | The computing cube: assemble it into one solid block.
+@ 1k_crafting_storage 4k_crafting_storage 16k_crafting_storage 64k_crafting_storage 256k_crafting_storage | La mémoire : plus la commande est grosse, plus il en faut. *Au moins une.* | Memory: the bigger the order, the more you need. *At least one.*
+@ crafting_accelerator*2 crafting_monitor | Le co-processeur lance plusieurs étapes à la fois. | The co-processor runs several steps at once.
+- blank_pattern*8 | Un modèle vierge. | A blank pattern.
+- pattern_encoding_terminal | *Écris la recette* : mets-la dans la grille, clique sur la flèche. JEI la remplit pour toi. | *Write the recipe*: put it in the grid, click the arrow. JEI fills it for you. | 50, m
+- pattern_provider | Garde les modèles et envoie les ingrédients à la machine d'à côté. | Holds patterns and sends ingredients to the machine beside it. | 75, m
+- molecular_assembler | Colle-le au fournisseur : il fait les recettes d'établi. | Put it against the provider: it does crafting table recipes. | 75, m
+- pattern_access_terminal | Tous tes fournisseurs dans un seul écran. | All your providers in one screen.
+@ basic_card*2 advanced_card*2 speed_card*4 capacity_card redstone_card crafting_card energy_card | *La carte d'accélération* se met partout : bus, assembleur, inscripteur. | *The acceleration card* goes everywhere: buses, assembler, inscriber.
+@ns expatternprovider
+@ ex_pattern_provider ex_molecular_assembler ex_drive ex_interface ex_import_bus_part ex_export_bus_part ex_inscriber ex_charger ex_io_port | *ExtendedAE* : les mêmes appareils, en deux à neuf fois plus grand. | *ExtendedAE*: the same devices, two to nine times bigger. | m
+@ tag_storage_bus mod_storage_bus precise_export_bus threshold_level_emitter wireless_connect wireless_tool pattern_modifier ingredient_buffer caner circuit_cutter | Trier par *étiquette* ou par *mod*, relier deux câbles sans fil, multiplier tes modèles d'un clic. | Sort by *tag* or by *mod*, join two cables wirelessly, multiply your patterns in one click. | m
+@ assembler_matrix_frame*4 assembler_matrix_wall assembler_matrix_speed assembler_matrix_pattern assembler_matrix_crafter | *La matrice d'assemblage* : des dizaines d'assembleurs dans un cube. | *The assembler matrix*: dozens of assemblers in one cube. | m
+--- loin2 | ae2:quantum_ring | TURQUOISE | Wireless, quantum, spatial | Wireless, quantum, spatial
+@ns ae2
+- wireless_receiver | La puce de tout ce qui est sans fil. | The chip of everything wireless.
+- wireless_access_point | L'antenne de la base. | The base's antenna.
+- wireless_booster*4 | Mets-en dans l'antenne : portée plus grande. | Put some in the antenna: longer range.
+- wireless_terminal | Relie-le au point d'accès, et *ton stockage est dans ta poche*. | Link it to the access point, and *your storage is in your pocket*. | 75, m
+@ wireless_crafting_terminal | Le même avec l'établi. | The same with a crafting grid. | m
+@ns ae2wtlib
+@ wireless_pattern_encoding_terminal wireless_pattern_access_terminal quantum_bridge_card magnet_card | Le terminal universel les réunit tous. La *carte pont quantique* marche partout, même dans une autre dimension. | The universal terminal joins them all. The *quantum bridge card* works anywhere, even in another dimension. | m
+@ns ae2
+- quantum_entangled_singularity*2 | Une singularité et de la poudre de perle, avec *une explosion*. Elles naissent par deux. | A singularity and pearl dust, plus *an explosion*. They are born in pairs. | m
+- quantum_ring*8 | Huit anneaux autour d'un lien : *un pont entre deux bases*, à n'importe quelle distance. | Eight rings around a link: *a bridge between two bases*, at any distance. | 150, l
+@ quantum_link | Le centre du pont. | The center of the bridge.
+- spatial_pylon*4 | *Range un morceau du monde dans un disque.* Une cage de pylônes, un port, beaucoup d'énergie. | *Stores a piece of the world on a disk.* A cage of pylons, a port, a lot of energy. | m
+@ spatial_io_port spatial_anchor spatial_storage_cell_2 spatial_storage_cell_16 spatial_storage_cell_128 | Le port, l'ancre qui garde le terrain chargé, et les disques de 2, 16 et 128 blocs de côté. | The port, the anchor that keeps the land loaded, and disks 2, 16 and 128 blocks wide. | m
+@ energy_cell dense_energy_cell vibration_chamber | De quoi tenir quand le courant s'arrête. | Something to hold on when power stops.
+@ matter_cannon entropy_manipulator charged_staff color_applicator network_tool memory_card certus_quartz_wrench certus_quartz_cutting_knife | Des outils : un canon à matière, un bâton qui gèle ou fait bouillir, une carte qui copie les réglages. | Tools: a matter cannon, a rod that freezes or boils, a card that copies settings.
+@ fluix_pickaxe fluix_sword fluix_axe fluix_shovel | Des outils qui frappent avec *Fortune* ou *Butin* sans enchantement. | Tools with built-in *Fortune* or *Looting*.
++== a_rs
+--- pieces | refinedstorage:advanced_processor | ORANGE | Processors | Processors
+@ns refinedstorage
+- quartz_enriched_iron*16 | Trois fers et un quartz. Le métal de tout le mod. | Three iron and one quartz. The metal of the whole mod.
+- silicon*8 | Du quartz au four. | Quartz in a furnace.
+- processor_binding*4 | Ficelle, slime et redstone : la colle des processeurs. | String, slime and redstone: the glue of processors.
+@ basic_processor*4 improved_processor*4 advanced_processor*4 | Fer, or, diamant. Fabrique la version crue, puis *passe-la au four*. | Iron, gold, diamond. Craft the raw version, then *smelt it*.
+- machine_casing*4 | Le châssis commun. | The common casing.
+@ construction_core destruction_core | L'un pour poser et sortir, l'autre pour casser et rentrer. | One to place and output, the other to break and input.
+--- reseau2 | refinedstorage:controller | SKY | Network | Network
+? Plus simple qu'AE2 : pas de canaux. En échange, chaque appareil consomme de l'énergie.
+! Simpler than AE2: no channels. In return, every device uses energy.
+@ns refinedstorage
+- controller | Un seul par réseau. Donne-lui de l'énergie. | One per network. Give it energy. | 50, m
+- cable*8 | Relie tout. | Links everything.
+- disk_drive | Huit disques. | Eight disks.
+- grid | L'écran de ton stockage. | The screen of your storage.
+- crafting_grid | Avec l'établi, et JEI y pose les recettes. | With a crafting table, and JEI fills in recipes. | 50, m
+@ pattern_grid fluid_grid portable_grid | Pour écrire les recettes, voir les liquides, ou emporter un petit réseau. | To write recipes, see fluids, or carry a small network.
+- importer | Aspire. | Pulls in.
+- exporter | Envoie. | Sends out.
+@ constructor destructor interface fluid_interface external_storage detector storage_monitor relay | Poser, casser, réserver un stock, lire dans un coffre, mesurer, couper une branche. | Place, break, reserve a stock, read a chest, measure, cut a branch.
+@ disk_manipulator security_manager security_card | Déplacer des disques, et choisir qui a le droit de toucher. | Move disks, and choose who may touch.
+- network_transmitter | *Relie deux bases*, même entre deux dimensions, avec le récepteur et une carte. | *Links two bases*, even across dimensions, with the receiver and a card. | 75, m
+@ network_receiver network_card | L'autre bout du lien. | The other end of the link.
+- wireless_transmitter | L'antenne. | The antenna.
+@ wireless_grid wireless_fluid_grid wireless_crafting_monitor | Ton stockage dans la main. | Your storage in your hand. | m
+--- disques2 | refinedstorage:64k_storage_disk | GREEN | Disks | Disks
+@ns refinedstorage
+- storage_housing | La coque des disques. | The shell of the disks.
+@ 1k_storage_part 4k_storage_part 16k_storage_part 64k_storage_part | Quatre petits font un grand. | Four small ones make a big one.
+@ 1k_storage_disk 4k_storage_disk 16k_storage_disk 64k_storage_disk | Ici, *pas de limite de sortes* : seul le nombre compte. | Here, *no limit on kinds*: only the count matters. | m
+@ 64k_fluid_storage_part 256k_fluid_storage_part 1024k_fluid_storage_part 4096k_fluid_storage_part 64k_fluid_storage_disk 256k_fluid_storage_disk 1024k_fluid_storage_disk 4096k_fluid_storage_disk | Les mêmes, pour les liquides. | The same, for liquids.
+--- craft2 | refinedstorage:crafter | GOLD | Autocrafting | Autocrafting
+@ns refinedstorage
+- pattern*4 | Une recette écrite. | A written recipe.
+- crafter | *Il fabrique tout seul* : mets les modèles dedans, colle-le à une machine si la recette en demande une. | *It crafts by itself*: put patterns in, place it against a machine if the recipe needs one. | 75, m
+@ crafter_manager crafting_monitor | Tous les fabricants en un écran, et la liste des travaux en cours. | All crafters in one screen, and the list of running jobs.
+- upgrade*2 | La base des améliorations. | The base of upgrades.
+@ speed_upgrade*4 stack_upgrade range_upgrade crafting_upgrade regulator_upgrade silk_touch_upgrade fortune_1_upgrade fortune_2_upgrade fortune_3_upgrade | Vitesse, pile entière, portée, fabrication à la demande. | Speed, whole stack, range, crafting on demand.

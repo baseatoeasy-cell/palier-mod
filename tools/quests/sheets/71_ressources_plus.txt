@@ -1,0 +1,90 @@
++== r_mystique
+--- autel | mysticalagriculture:infusion_altar | LIME | Infusion altar | Infusion altar
+? Le principe : une essence de niveau supérieur, c'est quatre de l'inférieure. Monte les niveaux dans l'ordre.
+! The idea: one essence of a higher tier is four of the one below. Climb the tiers in order.
+@ns mysticalagriculture
+- inferium_essence*16 | *Les monstres et les animaux en laissent tomber.* Le minerai, lui, est un peu partout sous terre. | *Monsters and animals drop it.* Its ore is all around underground.
+- prosperity_shard*16 | L'autre minerai du mod, sous terre. | The mod's other ore, underground.
+- infusion_crystal | *Il change une essence en la suivante* : il s'use, garde-le bien. | *It turns an essence into the next one*: it wears out, keep it safe. | 50, m
+- master_infusion_crystal | Le même, *sans fin*. | The same, *forever*. | 125, l
+@ prudentium_essence*8 tertium_essence*8 imperium_essence*8 supremium_essence*8 | Quatre essences du niveau d'en dessous et le cristal d'infusion. | Four essences of the tier below and the infusion crystal. | m
+- prosperity_seed_base*4 | La graine vierge de presque toutes les cultures. | The blank seed of almost every crop.
+* autel_montage | mysticalagriculture:infusion_pedestal | Monter l'autel, pas à pas | Building the altar, step by step | item:mysticalagriculture:infusion_altar, item:mysticalagriculture:infusion_pedestal*8 | 100, m | gear
+> *1.* Pose l'autel. Des silhouettes montrent où mettre les *huit piédestaux*.
+> *2.* La graine vierge au milieu.
+> *3.* Autour, en alternant : *4 essences* du bon niveau et *4 fois la matière* (du fer, de la redstone...).
+> *4.* Un signal de redstone, ou la *baguette*, lance l'infusion.
+> *5.* Plante la graine : elle donne une essence, et les essences redonnent la matière.
+< *1.* Place the altar. Ghosts show where the *eight pedestals* go.
+< *2.* The blank seed in the middle.
+< *3.* Around it, alternating: *4 essences* of the right tier and *4 times the material* (iron, redstone...).
+< *4.* A redstone signal, or the *wand*, starts the infusion.
+< *5.* Plant the seed: it gives an essence, and essences give the material back.
+- wand | Lance l'infusion d'un clic. | Starts the infusion in one click.
+@ water_agglomeratio air_agglomeratio earth_agglomeratio fire_agglomeratio nature_agglomeratio nether_agglomeratio dye_agglomeratio coral_agglomeratio honey_agglomeratio prismarine_agglomeratio end_agglomeratio mystical_flower_agglomeratio | *Les agglomérats* remplacent la matière quand la graine donne plusieurs choses. | *Agglomerations* stand in for the material when a seed gives several things.
+- awakening_altar | *Le niveau éveillé* : supremium et quatre essences élémentaires. | *The awakened tier*: supremium and four elemental essences. | 150, l
+@ awakening_pedestal*4 essence_vessel*4 awakened_supremium_essence*4 | Quatre récipients remplis d'eau, de feu, d'air et de terre. | Four vessels filled with water, fire, air and earth. | m
+--- fermes | mysticalagriculture:supremium_growth_accelerator | GOLD | Farmland, growth | Farmland, growth
+@ns mysticalagriculture
+@ inferium_growth_accelerator*4 prudentium_growth_accelerator*4 tertium_growth_accelerator*4 imperium_growth_accelerator*4 supremium_growth_accelerator*4 | *Sous la terre cultivée*, il fait pousser la plante du dessus. Empile-les : chaque niveau porte plus haut. | *Under the farmland*, it grows the plant above. Stack them: each tier reaches higher.
+@ watering_can inferium_watering_can prudentium_watering_can tertium_watering_can imperium_watering_can supremium_watering_can awakened_supremium_watering_can | L'arrosoir. *Accroupi + clic* : il arrose tout seul dans ta main. | The watering can. *Sneak + click*: it waters by itself in your hand.
+- mystical_fertilizer*4 | Fait mûrir une culture d'un coup. | Ripens a crop at once.
+- harvester | *Récolte et replante* devant lui. Il lui faut du charbon. | *Harvests and replants* in front of it. It needs coal. | 75, m
+- machine_frame | Le châssis des machines. | The machine frame.
+- upgrade_base*2 | La base des améliorations. | The base of upgrades.
+@ inferium_upgrade prudentium_upgrade tertium_upgrade imperium_upgrade supremium_upgrade awakened_supremium_upgrade | À glisser dans une machine : plus vite, plus loin. | Slide into a machine: faster, farther.
+@ inferium_furnace prudentium_furnace tertium_furnace imperium_furnace supremium_furnace awakened_supremium_furnace | *Des fours* de plus en plus rapides. Le dernier est presque immédiat. | *Furnaces*, faster and faster. The last is almost instant.
+@ seed_reprocessor soul_extractor soulium_spawner enchanter tinkering_table | Recycler des graines, tirer une âme d'un butin, *faire apparaître des monstres* avec des essences, enchanter avec des essences, sertir. | Recycle seeds, draw a soul from loot, *spawn monsters* from essences, enchant with essences, socket gear. | m
+--- ames | mysticalagriculture:soulium_dagger | VIOLET | Soulium | Soulium
+? Les graines de monstres demandent des âmes. Rien de sinistre : un poignard et un bocal.
+! Mob seeds need souls. Nothing sinister: a dagger and a jar.
+@ns mysticalagriculture
+- soulstone*8 | La pierre des âmes, dans le Nether. | The soulstone, in the Nether.
+- soulium_ingot*4 | Le métal des âmes. | The metal of souls.
+- soulium_dagger | *Tue avec elle, bocal dans le sac* : le bocal prend les âmes. | *Kill with it, jar in your bag*: the jar takes the souls. | 50, m
+- soul_jar*4 | Il se remplit d'une seule sorte de monstre. | It fills with a single kind of monster.
+@ soulium_seed_base*2 soulium_gemstone experience_capsule*2 | La graine vierge des monstres, et la capsule qui garde l'expérience que tu ramasses. | The blank seed for mobs, and the capsule that stores the experience you pick up.
+--- tenues | mysticalagriculture:supremium_chestplate | SCARLET | Essence gear | Essence gear
+? Cinq équipements complets. Le supremium permet de voler, avec la bonne gemme. L'imperium est une condition de palier.
+! Five full sets. Supremium lets you fly, with the right augment. Imperium is a tier condition.
+@ns mysticalagriculture
+- prosperity_ingot*4 | Le métal de départ. | The starting metal.
+@ inferium_ingot*4 prudentium_ingot*4 tertium_ingot*4 imperium_ingot*4 supremium_ingot*4 awakened_supremium_ingot*4 | L'essence change le lingot, niveau après niveau. | Essence turns the ingot, tier after tier.
+@ inferium_sword inferium_pickaxe inferium_bow inferium_helmet inferium_chestplate inferium_leggings inferium_boots prudentium_sword prudentium_pickaxe prudentium_bow prudentium_helmet prudentium_chestplate prudentium_leggings prudentium_boots | Inferium et prudentium : mieux que le fer, puis mieux que le diamant. | Inferium and prudentium: better than iron, then better than diamond.
+@ tertium_sword tertium_pickaxe tertium_bow tertium_helmet tertium_chestplate tertium_leggings tertium_boots imperium_sword imperium_pickaxe imperium_bow imperium_helmet imperium_chestplate imperium_leggings imperium_boots | Tertium et imperium : au-delà de la Netherite. | Tertium and imperium: beyond netherite. | m
+@ supremium_sword supremium_pickaxe supremium_bow supremium_helmet supremium_chestplate supremium_leggings supremium_boots | Supremium. Chaque pièce porte une *gemme* : vitesse, vol, vision, résistance. | Supremium. Each piece holds an *augment*: speed, flight, vision, resistance. | m
+@ awakened_supremium_sword awakened_supremium_pickaxe awakened_supremium_bow awakened_supremium_helmet awakened_supremium_chestplate awakened_supremium_leggings awakened_supremium_boots | L'équipement éveillé : le sommet du mod. | Awakened gear: the top of the mod. | l
+- unattuned_augment*2 | La gemme vierge : l'autel la change en force, saut, absorption... | The blank augment: the altar turns it into strength, leaping, absorption...
+@ inferium_sickle inferium_scythe prudentium_scythe tertium_scythe imperium_scythe supremium_scythe awakened_supremium_scythe | *La faux* récolte et replante en large. La faucille coupe feuilles et herbes. | *The scythe* harvests and replants over an area. The sickle cuts leaves and grass.
+--- plus6 | mysticalagradditions:insanium_essence | AQUA | Mystical Agradditions | Mystical Agradditions
+@ns mysticalagradditions
+- insanium_essence*4 | *Le sixième niveau.* Il fait pousser l'étoile du Nether et l'œuf de dragon. | *The sixth tier.* It grows nether stars and dragon eggs. | 150, l
+@ insanium_ingot insanium_farmland nether_star_crux dragon_egg_crux awakened_draconium_crux | *Le nœud* : il se pose sous la terre, sinon ces graines-là ne poussent pas. | *The crux*: it goes under the farmland, or these seeds won't grow. | m
+@ inferium_apple prudentium_apple tertium_apple imperium_apple supremium_apple insanium_apple | Des pommes qui soignent et renforcent. | Apples that heal and strengthen.
+@ inferium_coal prudentium_coal tertium_coal imperium_coal supremium_coal insanium_coal | Du charbon qui brûle très longtemps. | Coal that burns for ages.
+@ inferium_paxel prudentium_paxel tertium_paxel imperium_paxel supremium_paxel awakened_supremium_paxel | Pioche, hache et pelle en un seul outil. | Pickaxe, axe and shovel in one tool.
+--- botany | botanypots:terracotta_hopper_botany_pot | BROWN | Botany Pots+ | Botany Pots+
+@ns botanypots
+- terracotta_botany_pot | *Une terre, une graine*, et il donne pour toujours. Il accepte les graines de Mystical Agriculture. | *One soil, one seed*, and it yields forever. It takes Mystical Agriculture seeds. | 50, m
+- terracotta_hopper_botany_pot | Il *vide ses récoltes* dans le coffre du dessous. | It *drops its harvest* into the chest below. | 50, m
+@ white_glazed_terracotta_botany_pot black_concrete_botany_pot purple_concrete_hopper_botany_pot | Toutes les couleurs existent, en terre cuite, en béton et en émail. | Every color exists, in terracotta, concrete and glazed.
+=== r_graines | ressources | mysticalagriculture:diamond_seeds | mystique | GREEN | §a | Toutes les graines | Every seed | Mystical Agriculture, graine par graine | Mystical Agriculture, seed by seed
+> Chaque culture du mod, rangée par *niveau d'essence*. Une graine plantée donne sa matière *pour toujours*.
+> Sur chaque quête, la recette de l'autel : la graine vierge, l'essence, la matière.
+> Personne ne t'oblige à tout faire. Mais une serre complète, ça se regarde.
+< Every crop of the mod, sorted by *essence tier*. A planted seed gives its material *forever*.
+< On each quest, the altar's recipe: the blank seed, the essence, the material.
+< No one asks you to do them all. But a full greenhouse is quite a sight.
+--- t1 | mysticalagriculture:inferium_essence | LIME | Inferium | Inferium | grid
+@ns mysticalagriculture
+@ inferium_seeds stone_seeds dirt_seeds wood_seeds ice_seeds deepslate_seeds air_seeds earth_seeds water_seeds fire_seeds | Niveau 1. Les graines *élémentaires* (air, terre, eau, feu) serviront plus tard, à l'éveil. | Tier 1. *Elemental* seeds (air, earth, water, fire) will be used later, for the awakening.
+--- t2 | mysticalagriculture:prudentium_essence | GREEN | Prudentium | Prudentium | grid
+@ nature_seeds dye_seeds nether_seeds coal_seeds coral_seeds honey_seeds amethyst_seeds pig_seeds chicken_seeds cow_seeds sheep_seeds squid_seeds fish_seeds slime_seeds turtle_seeds silicon_seeds sulfur_seeds limestone_seeds | Niveau 2. Animaux et monstres demandent une graine de *soulium* et un bocal d'âmes plein. | Tier 2. Animals and monsters need a *soulium* seed and a full soul jar.
+--- t3 | mysticalagriculture:tertium_essence | ORANGE | Tertium | Tertium | grid
+@ iron_seeds copper_seeds nether_quartz_seeds glowstone_seeds redstone_seeds obsidian_seeds prismarine_seeds zombie_seeds skeleton_seeds creeper_seeds spider_seeds rabbit_seeds tin_seeds bronze_seeds zinc_seeds brass_seeds silver_seeds lead_seeds steeleaf_seeds ironwood_seeds sky_stone_seeds certus_quartz_seeds quartz_enriched_iron_seeds | Niveau 3. Le fer, la redstone et le quartz : celles qui changent la vie. | Tier 3. Iron, redstone and quartz: the ones that change your life.
+--- t4 | mysticalagriculture:imperium_essence | SKY | Imperium | Imperium | grid
+@ gold_seeds lapis_lazuli_seeds end_seeds experience_seeds blaze_seeds ghast_seeds enderman_seeds steel_seeds electrum_seeds mithril_seeds uranium_seeds sapphire_seeds soulium_seeds osmium_seeds fluorite_seeds refined_glowstone_seeds refined_obsidian_seeds knightmetal_seeds fiery_ingot_seeds fluix_seeds energized_steel_seeds blazing_crystal_seeds | Niveau 4. L'or, l'expérience, l'acier et les cristaux des mods de machines. | Tier 4. Gold, experience, steel and the crystals of machine mods. | m
+--- t5 | mysticalagriculture:supremium_essence | RED | Supremium | Supremium | grid
+@ diamond_seeds emerald_seeds netherite_seeds wither_skeleton_seeds draconium_seeds niotic_crystal_seeds spirited_crystal_seeds uraninite_seeds | Niveau 5. Le diamant qui pousse. | Tier 5. Diamonds that grow. | m
+--- t6 | mysticalagradditions:insanium_essence | VIOLET | Insanium | Insanium | grid
+@ nether_star_seeds dragon_egg_seeds awakened_draconium_seeds nitro_crystal_seeds | Niveau 6. Il lui faut son *nœud* sous la terre. | Tier 6. It needs its *crux* under the farmland. | l

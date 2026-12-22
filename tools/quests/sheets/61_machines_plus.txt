@@ -1,0 +1,141 @@
+# The big trees of the machines. The branches are drawn from the recipes.
++== a_mek
+--- depart | mekanism:metallurgic_infuser | AQUA | Mekanism, base | Mekanism, base
+@ns mekanism
+- ingot_osmium*8 | Le minerai bleuté des montagnes et des grottes. Tout le mod commence avec lui. | The bluish ore of mountains and caves. The whole mod starts with it. | 25, s
+- metallurgic_infuser | *Première machine.* Elle mélange un métal et une poudre : fer et charbon donnent l'acier, fer et redstone donnent l'alliage infusé. Donne-lui de l'énergie avec un générateur à chaleur collé à elle. | *First machine.* It blends a metal and a powder: iron and coal give steel, iron and redstone give the infused alloy. Power it with a heat generator placed against it. | 50, m
+- ingot_steel*4 <metallurgic_infuser | Fer enrichi au charbon, puis encore au charbon, puis un passage au four. Deux passages dans l'infuseur, pas un. | Iron infused with coal, then with coal again, then smelted. Two trips through the infuser, not one.
+- alloy_infused*4 | Fer et redstone. Il t'en faudra par *dizaines* : chaque circuit, chaque tuyau, chaque usine en veut. | Iron and redstone. You will need *dozens*: every circuit, pipe and factory wants some.
+- basic_control_circuit*2 | Le cerveau des machines simples : de l'osmium infusé à la redstone. | The brain of simple machines: osmium infused with redstone.
+- steel_casing | La carcasse de presque toutes les machines. Fais-en plusieurs d'avance. | The body of almost every machine. Make several in advance.
+- enrichment_chamber | *Double tes minerais* : un minerai donne deux poussières. Elle enrichit aussi le charbon et la redstone, qui comptent alors pour 8 dans l'infuseur. | *Doubles your ores*: one ore gives two dusts. It also enriches coal and redstone, which then count for 8 in the infuser. | 50, m
+- crusher | Broie les lingots en poussière et les plantes en biocarburant. | Crushes ingots into dust and plants into bio fuel.
+- osmium_compressor | Obsidienne raffinée et lumière raffinée : les matériaux de la fin de partie passent par lui. | Refined obsidian and refined glowstone: late game materials go through it.
+- combiner | Fait le chemin inverse : une poussière et de la pierre redonnent un minerai. | Goes the other way: dust and stone give an ore back.
+- energized_smelter | Un four qui marche à l'énergie. Plus rapide que le charbon, et il devient une usine. | A furnace that runs on energy. Faster than coal, and it becomes a factory.
+- precision_sawmill | *Six planches par bûche* au lieu de quatre, et de la sciure en plus. | *Six planks per log* instead of four, plus sawdust.
+- formulaic_assemblicator | Une table d'artisanat automatique : mets une *formule* dedans, elle fabrique en boucle. | An automatic crafting table: put a *formula* inside, it crafts in a loop.
+- energy_tablet*2 | Une pile portable. Elle sert surtout à fabriquer les outils électriques. | A portable battery, mostly used to craft electric tools.
+- teleportation_core | Le cœur des téléporteurs, de la mineuse et du réseau QIO. | The heart of teleporters, of the miner and of the QIO network.
+--- alliages | mekanism:alloy_atomic | RED | Alloys, circuits | Alloys, circuits
+@ns mekanism
+- enriched_redstone*4 | Un enrichi vaut *huit* poudres dans l'infuseur : passe toujours par la chambre d'enrichissement. | One enriched item is worth *eight* powders in the infuser: always go through the enrichment chamber.
+@ enriched_carbon enriched_diamond enriched_gold enriched_tin enriched_refined_obsidian | Les autres matières concentrées de l'infuseur. | The other concentrated materials of the infuser.
+- alloy_reinforced*4 | Alliage infusé et *diamant enrichi*. | Infused alloy and *enriched diamond*.
+- alloy_atomic*4 | Alliage renforcé et *obsidienne raffinée enrichie*. Le meilleur. | Reinforced alloy and *enriched refined obsidian*. The best one.
+- advanced_control_circuit | Circuit de base, entouré d'alliage infusé. | Basic circuit surrounded by infused alloy.
+- elite_control_circuit | Circuit avancé, entouré d'alliage renforcé. | Advanced circuit surrounded by reinforced alloy.
+- ultimate_control_circuit | Circuit élite, entouré d'alliage atomique. Une condition de palier l'attend. | Elite circuit surrounded by atomic alloy. A tier condition awaits it. | 75, m
+@ ingot_bronze ingot_refined_glowstone ingot_refined_obsidian hdpe_sheet hdpe_rod hdpe_stick lithium ingot_tin ingot_lead ingot_uranium fluorite_gem | Les matériaux de base des machines avancées. Le HDPE, un plastique, sort de la chambre à réaction. | The base materials of advanced machines. HDPE, a plastic, comes from the reaction chamber.
+--- usines | mekanism:basic_smelting_factory | GOLD | Factories | Factories
+? Une machine améliorée garde ce qu'elle contient : un installateur suffit, pas besoin de la casser.
+! An upgraded machine keeps its contents: a tier installer is enough, no need to break it.
+@ns mekanism
+- basic_tier_installer | *L'astuce à connaître* : clic droit sur une machine posée, et elle devient une usine. | *The trick to know*: right-click a placed machine and it becomes a factory.
+@ advanced_tier_installer elite_tier_installer ultimate_tier_installer | Fait passer une usine au niveau suivant sans la casser. | Moves a factory to the next tier without breaking it.
+@ basic_smelting_factory basic_enriching_factory basic_crushing_factory basic_compressing_factory basic_combining_factory basic_purifying_factory basic_injecting_factory basic_infusing_factory basic_sawing_factory | Usine de base : *3 opérations* en même temps. | Basic factory: *3 operations* at once.
+@ advanced_smelting_factory advanced_enriching_factory advanced_crushing_factory advanced_compressing_factory advanced_combining_factory advanced_purifying_factory advanced_injecting_factory advanced_infusing_factory advanced_sawing_factory | Usine avancée : *5 opérations* en même temps. | Advanced factory: *5 operations* at once.
+@ elite_smelting_factory elite_enriching_factory elite_crushing_factory elite_compressing_factory elite_combining_factory elite_purifying_factory elite_injecting_factory elite_infusing_factory elite_sawing_factory | Usine élite : *7 opérations* en même temps. | Elite factory: *7 operations* at once. | m
+@ ultimate_smelting_factory ultimate_enriching_factory ultimate_crushing_factory ultimate_compressing_factory ultimate_combining_factory ultimate_purifying_factory ultimate_injecting_factory ultimate_infusing_factory ultimate_sawing_factory | Usine ultime : *9 opérations* en même temps. | Ultimate factory: *9 operations* at once. | m
+--- minerais | mekanism:chemical_crystallizer | SKY | Ores x2 x3 x4 x5 | Ores x2 x3 x4 x5
+? Un minerai peut donner jusqu'à cinq lingots. Monte une étape à la fois : chaque machine se met AVANT la précédente.
+! One ore can give up to five ingots. Add one step at a time: each machine goes BEFORE the previous one.
+@ns mekanism
+* x2 | mekanism:enrichment_chamber | Étape 1 : doubler | Step 1: double | ok | 25, s
+> *Minerai → chambre d'enrichissement → four.*
+> Tu as deux poussières par minerai. C'est la base, tout le reste vient se mettre devant.
+< *Ore → enrichment chamber → furnace.*
+< You get two dusts per ore. This is the base, everything else goes in front of it.
+- purification_chamber | *Étape 2 : tripler.* Minerai et *oxygène* donnent 3 fragments. Fragments au concasseur, puis à l'enrichissement. | *Step 2: triple.* Ore and *oxygen* give 3 clumps. Clumps go to the crusher, then to enrichment. | 50, m
+- electrolytic_separator | Sépare l'eau en *hydrogène et oxygène*. C'est lui qui nourrit la chambre de purification. | Splits water into *hydrogen and oxygen*. It feeds the purification chamber.
+- electric_pump | Pose-la au-dessus d'un point d'eau : elle remplit ton séparateur toute seule. | Place it above water: it fills your separator by itself.
+- chemical_injection_chamber | *Étape 3 : quadrupler.* Minerai et *chlorure d'hydrogène* donnent 4 éclats, qui passent ensuite à la purification. | *Step 3: quadruple.* Ore and *hydrogen chloride* give 4 shards, which then go to purification. | 50, m
+- chemical_infuser | Mélange deux gaz : hydrogène et chlore pour le chlorure d'hydrogène, dioxyde de soufre et oxygène pour l'acide. | Blends two gases: hydrogen and chlorine for hydrogen chloride, sulfur dioxide and oxygen for the acid.
+- chemical_oxidizer | Transforme un solide en gaz : le soufre devient dioxyde de soufre, le sel devient saumure. | Turns a solid into gas: sulfur becomes sulfur dioxide, salt becomes brine.
+- chemical_dissolution_chamber | *Étape 4 : quintupler.* Minerai et *acide sulfurique* donnent une boue sale. | *Step 4: quintuple.* Ore and *sulfuric acid* give a dirty slurry. | 75, m
+- chemical_washer | Lave la boue avec de l'eau. Il en boit beaucoup : prévois une pompe pour lui seul. | Washes the slurry with water. It drinks a lot: give it its own pump.
+- chemical_crystallizer | Fait des *cristaux* avec la boue propre. Cristaux → injection → purification → concassage → enrichissement → four. | Makes *crystals* from clean slurry. Crystals → injection → purification → crushing → enrichment → furnace. | 75, m
+- rotary_condensentrator | Fait passer un gaz en liquide, et l'inverse. | Turns a gas into a liquid and back.
+- pressurized_reaction_chamber | Mélange solide, liquide et gaz : c'est elle qui fabrique le *plastique HDPE*. | Mixes solid, liquid and gas: it makes the *HDPE plastic*.
+- isotopic_centrifuge | Sépare l'hexafluorure d'uranium et le plutonium. Pour le réacteur, plus tard. | Splits uranium hexafluoride and plutonium. For the reactor, later.
+- solar_neutron_activator | Le soleil change les déchets nucléaires en polonium. | The sun turns nuclear waste into polonium.
+- antiprotonic_nucleosynthesizer | Fabrique la matière la plus rare du mod avec de l'antimatière. | Makes the rarest matter of the mod out of antimatter. | 150, l
+- salt*8 | L'ingrédient de la saumure, donc du chlore. | The ingredient of brine, hence of chlorine.
+--- transport | mekanism:logistical_sorter | GREEN | Pipes, tubes, cables | Pipes, tubes, cables
+@ns mekanism
+- basic_universal_cable*8 | *L'énergie.* Les câbles se relient tout seuls. Accroupi avec le configurateur, tu choisis si un côté tire ou pousse. | *Energy.* Cables connect by themselves. Sneak with the configurator to choose whether a side pulls or pushes.
+@ advanced_universal_cable elite_universal_cable ultimate_universal_cable | Le même câble, en plus rapide. Clic droit avec un alliage sur un câble posé suffit à l'améliorer. | The same cable, faster. Right-clicking a placed cable with an alloy is enough to upgrade it.
+- basic_mechanical_pipe*8 | *Les liquides.* | *Liquids.*
+@ advanced_mechanical_pipe elite_mechanical_pipe ultimate_mechanical_pipe | Le même tuyau, en plus rapide. | The same pipe, faster.
+- basic_pressurized_tube*8 | *Les gaz* : oxygène, hydrogène, acide. | *Gases*: oxygen, hydrogen, acid.
+@ advanced_pressurized_tube elite_pressurized_tube ultimate_pressurized_tube | Le même tube, en plus rapide. | The same tube, faster.
+- basic_logistical_transporter*8 | *Les objets.* Une machine éjecte dedans si tu actives l'éjection dans son onglet. | *Items.* A machine ejects into it if you turn on auto-eject in its tab.
+@ advanced_logistical_transporter elite_logistical_transporter ultimate_logistical_transporter restrictive_transporter diversion_transporter | Transporteurs plus rapides, ou qui choisissent leur chemin. | Faster transporters, or ones that choose their way.
+- basic_thermodynamic_conductor*4 | *La chaleur*, pour les chaudières. | *Heat*, for boilers.
+@ advanced_thermodynamic_conductor elite_thermodynamic_conductor ultimate_thermodynamic_conductor | Le même conducteur, en mieux. | The same conductor, better.
+- configurator | L'outil indispensable : il règle les côtés de tout. *Accroupi + molette* change de mode. | The must-have tool: it sets the sides of everything. *Sneak + scroll* changes mode.
+- logistical_sorter | Trie et envoie chaque objet vers la bonne couleur de tuyau. | Sorts and sends each item to the right pipe color.
+- configuration_card | Copie les réglages d'une machine sur une autre. | Copies the settings of one machine onto another.
+- network_reader | Dit combien passe dans un câble ou un tuyau. | Tells how much flows through a cable or pipe.
+- teleporter | Deux cadres et une fréquence : objets et joueurs passent de l'un à l'autre. | Two frames and one frequency: items and players go from one to the other. | 75, m
+- quantum_entangloporter | Un tuyau *sans tuyau* : tout ce qui entre sort ailleurs, même dans une autre dimension. | A pipe *without a pipe*: whatever goes in comes out elsewhere, even in another dimension. | 75, m
+- upgrade_speed*4 | Accélère une machine. Toujours avec des améliorations d'énergie, sinon elle avale tout ton courant. | Speeds a machine up. Always pair it with energy upgrades, or it eats all your power.
+@ upgrade_energy*4 upgrade_filter upgrade_muffling upgrade_gas upgrade_anchor upgrade_stone_generator | Les autres améliorations : économie, eau lourde, silence, gaz, chargement du terrain. | The other upgrades: savings, heavy water, silence, gas, chunk loading.
+--- stock | mekanism:ultimate_energy_cube | BLUE | Storage | Storage
+@ns mekanism
+- basic_energy_cube | La batterie de ta base. Un côté reçoit, un côté donne : règle-les dans son onglet. | Your base's battery. One side receives, one gives: set them in its tab.
+@ advanced_energy_cube elite_energy_cube ultimate_energy_cube | Quatre fois plus grand à chaque niveau. Améliore celui que tu as : il garde sa charge. | Four times bigger at each tier. Upgrade the one you have: it keeps its charge.
+- basic_bin | Un *baril* pour un seul objet, visible de face. Clic pour prendre une pile. | A *bin* for a single item, seen from the front. Click to take a stack.
+@ advanced_bin elite_bin ultimate_bin | Jusqu'à 262 144 objets dans un seul bloc. | Up to 262,144 items in a single block.
+- basic_fluid_tank | Transporte un liquide sans le perdre, même cassé. | Carries a liquid without losing it, even once broken.
+@ advanced_fluid_tank elite_fluid_tank ultimate_fluid_tank | Le même réservoir, en plus grand. | The same tank, bigger.
+- basic_chemical_tank | La même chose pour les gaz. | The same for gases.
+@ advanced_chemical_tank elite_chemical_tank ultimate_chemical_tank | Le même réservoir, en plus grand. | The same tank, bigger.
+- dynamic_tank*8 | Un réservoir *en plusieurs blocs*, creux, de 3 à 18 de côté. Mets des valves pour entrer et sortir. | A *multiblock* tank, hollow, 3 to 18 blocks wide. Add valves to go in and out.
+- dynamic_valve*2 | L'entrée et la sortie du réservoir. | The way in and out of the tank.
+- induction_casing*8 | La *matrice d'induction* : la plus grosse batterie du mod, en plusieurs blocs. | The *induction matrix*: the biggest battery of the mod, a multiblock.
+- induction_port | Par où l'énergie entre et sort de la matrice. | Where energy enters and leaves the matrix.
+@ basic_induction_cell advanced_induction_cell elite_induction_cell ultimate_induction_cell | Les cellules décident *combien* la matrice garde. | Cells decide *how much* the matrix holds.
+@ basic_induction_provider advanced_induction_provider elite_induction_provider ultimate_induction_provider | Les fournisseurs décident *à quelle vitesse* elle se vide. | Providers decide *how fast* it empties.
+- personal_chest | Un coffre que toi seul ouvres, même dans ta main. | A chest only you can open, even in your hand.
+- cardboard_box | *Déplace un bloc avec tout son contenu* : coffre, machine, et même un générateur de monstres. | *Moves a block with everything inside*: chest, machine, even a monster spawner.
+- qio_drive_array | Le *QIO*, réseau de stockage sans fil de Mekanism. Il lui faut une fréquence à ton nom. | The *QIO*, Mekanism's wireless storage. It needs a frequency in your name. | 100, m
+@ qio_drive_base qio_dashboard portable_qio_dashboard qio_importer qio_exporter qio_redstone_adapter qio_drive_hyper_dense qio_drive_time_dilating qio_drive_supermassive | Les pièces du réseau QIO : disques, tableau de bord, entrée et sortie. | The parts of the QIO network: drives, dashboard, import and export.
+--- outils2 | mekanism:meka_tool | VIOLET | Tools, suits, lasers | Tools, suits, lasers
+@ns mekanism
+- atomic_disassembler | *Un outil pour tout creuser.* Il change de mode : lent, rapide, filon entier. | *One tool to dig everything.* It switches modes: slow, fast, whole vein.
+- jetpack | Remplis-le d'*hydrogène*. Trois modes : vol, stationnaire, arrêt. | Fill it with *hydrogen*. Three modes: fly, hover, off.
+- jetpack_armored | Le même, qui protège comme un plastron. | The same, protecting like a chestplate.
+@ free_runners free_runners_armored electric_bow flamethrower scuba_mask scuba_tank canteen gauge_dropper dosimeter geiger_counter seismic_reader seismic_vibrator portable_teleporter | Des outils à énergie : amortir les chutes, tirer, respirer, manger, mesurer, se téléporter. | Energy tools: softer falls, shooting, breathing, eating, measuring, teleporting.
+- digital_miner | *Elle mine pour toi* : choisis les minerais, elle les aspire sans laisser de trou. | *It mines for you*: choose the ores, it pulls them out without leaving a hole. | 150, l
+- robit | Un petit robot qui te suit, avec un four et une table. | A small robot that follows you, with a furnace and a table.
+- chargepad | Marche dessus : tes outils se rechargent. | Step on it: your tools recharge.
+- laser | Envoie-le sur un bloc : il le casse et ramasse. | Point it at a block: it breaks it and collects.
+@ laser_amplifier laser_tractor_beam security_desk industrial_alarm | Pour concentrer les lasers, protéger tes machines et entendre quand ça chauffe. | To focus lasers, protect your machines and hear trouble coming.
+- modification_station | La table où l'on installe les *modules* de la combinaison MekaSuit et de l'outil. | The table where you install *modules* into the MekaSuit and the tool. | 75, m
+- module_base*2 | La base de tous les modules. | The base of every module.
+- meka_tool | L'outil ultime : pioche, épée, houe et téléportation. | The ultimate tool: pickaxe, sword, hoe and teleport. | 200, l
+@ mekasuit_helmet mekasuit_bodyarmor mekasuit_pants mekasuit_boots | *La combinaison MekaSuit* : presque invincible tant qu'il reste de l'énergie. | *The MekaSuit*: almost invincible as long as energy remains. | 150, l
+- hazmat_mask | La combinaison jaune : obligatoire près d'un réacteur. | The yellow suit: mandatory near a reactor.
+@ hazmat_gown hazmat_pants hazmat_boots | Il faut *les quatre pièces* pour bloquer les radiations. | *All four pieces* are needed to block radiation.
+@ns mekanism_turrets
+@ basic_laser_turret advanced_laser_turret elite_laser_turret ultimate_laser_turret | Des tourelles laser qui gardent ta base. Elles reconnaissent leur propriétaire. | Laser turrets that guard your base. They know their owner. | m
+--- energie | mekanismgenerators:wind_generator | ORANGE | Generators, reactors | Generators, reactors
+? Commence par la chaleur et le vent. La fission est puissante, mais elle pollue pour de vrai.
+! Start with heat and wind. Fission is powerful, but it really pollutes.
+@ns mekanismgenerators
+- heat_generator | *Le tout premier.* Verse de la lave dedans, ou pose-le au contact de la lave. | *The very first.* Pour lava in, or place it touching lava.
+- wind_generator | Plus il est haut, plus il produit. Pose-le au sommet d'une montagne. | The higher, the better. Place it on a mountain top.
+- solar_generator | Le jour, sous le ciel. | By day, under the open sky.
+- advanced_solar_generator | Bien plus fort, et il suit le soleil. | Much stronger, and it follows the sun. | m
+- bio_generator | Brûle le *biocarburant* : toutes tes récoltes en trop. | Burns *bio fuel*: all your spare crops.
+- gas_burning_generator | Brûle l'hydrogène, et surtout l'*éthylène* : une très bonne énergie de milieu de partie. | Burns hydrogen, and above all *ethylene*: very good mid-game power. | m
+- fission_reactor_casing*8 | *Réacteur à fission.* Un cube de boîtiers avec du combustible et des barres. Refroidis-le à l'eau ou au sodium, et *évacue ses déchets*. | *Fission reactor.* A cube of casings with fuel and rods. Cool it with water or sodium, and *take its waste away*. | 100, m
+@ fission_reactor_port fission_fuel_assembly control_rod_assembly fission_reactor_logic_adapter reactor_glass | Les pièces du réacteur à fission. S'il surchauffe, il explose et contamine la région. | The parts of the fission reactor. If it overheats, it blows up and contaminates the area. | m
+- turbine_casing*8 | *La turbine* transforme la vapeur du réacteur ou de la chaudière en énergie. | *The turbine* turns steam from the reactor or boiler into energy. | 100, m
+@ turbine_rotor turbine_blade*2 turbine_vent turbine_valve rotational_complex electromagnetic_coil saturating_condenser | Les pièces de la turbine : un axe, des pales, puis les bobines au-dessus. | The parts of the turbine: a shaft, blades, then the coils above. | m
+- fusion_reactor_controller | *La fusion* : la meilleure énergie, sans déchets. Un laser doit l'allumer. | *Fusion*: the best power, no waste. A laser has to ignite it. | 250, l
+@ fusion_reactor_frame*4 fusion_reactor_port laser_focus_matrix hohlraum | Les pièces du réacteur à fusion. Le hohlraum se remplit de deutérium et de tritium. | The parts of the fusion reactor. The hohlraum is filled with deuterium and tritium. | l
+@ns mekanism
+- boiler_casing*8 | *La chaudière* : de la chaleur et de l'eau donnent de la vapeur. | *The boiler*: heat and water give steam. | m
+@ boiler_valve superheating_element pressure_disperser thermal_evaporation_controller thermal_evaporation_block*8 thermal_evaporation_valve structural_glass | Chaudière et *tour d'évaporation* : la tour change l'eau en saumure, et la saumure en lithium. | Boiler and *evaporation tower*: the tower turns water into brine, and brine into lithium.

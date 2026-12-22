@@ -207,10 +207,10 @@
 * friandise | hedges_bestiary:plain_treat | Une friandise | A treat | item:hedges_bestiary:plain_treat | 25
 > Quatre qualités, de la simple à la délicieuse. Les bêtes difficiles demandent les meilleures.
 < Four qualities, from plain to luscious. Fussy beasts want the best ones.
-* luxe | hedges_bestiary:luscious_treat | La meilleure | The best one | item:hedges_bestiary:luscious_treat | 75
+* luxe | hedges_bestiary:hearty_treat | La meilleure | The best one | item:hedges_bestiary:hearty_treat | 75
 > Pour gagner la confiance des plus méfiantes.
 < To win the trust of the wariest.
-* lait | hedges_bestiary:rich_milk_bottle | Un lait riche | Rich milk | item:hedges_bestiary:rich_milk_bottle | 50
+* lait | hedges_bestiary:fine_milk_bottle | Un lait riche | Rich milk | item:hedges_bestiary:fine_milk_bottle | 50
 > Certaines de ces bêtes ont de quoi nourrir toute une base.
 < Some of these beasts can feed a whole base.
 --- golems | golems:golem_head | STEEL | Extra Golems | Extra Golems
@@ -302,7 +302,7 @@
 --- tides | thieves_tides:captain_saber | SCARLET | Thieves of the Tides | Thieves of the Tides
 ? Quatre paliers demandent quelque chose en mer. Choisis ton camp avant que la rancune ne choisisse pour toi.
 ! Four tiers ask for something at sea. Choose your side before the grudge chooses for you.
-* ile | thieves_tides:tortuga_map | Terre en vue ! | Land ho! | adv:thieves_tides:land_ho | 75
+* ile | minecraft:filled_map | Terre en vue ! | Land ho! | adv:thieves_tides:land_ho | 75
 > Pose le pied sur une *île pirate*. Tant que tu ne frappes personne, on te laisse passer.
 < Set foot on a *pirate island*. As long as you hit no one, they let you through.
 * doublon | thieves_tides:doubloon | Pièces de huit | Pieces of eight | adv:thieves_tides:pieces_of_eight | 50

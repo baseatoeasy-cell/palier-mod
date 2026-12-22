@@ -161,3 +161,6 @@ background: behemoon:textures/quests/wall/abeilles.png
 [0DB373FBF7408A40]
 background: behemoon:textures/quests/wall/donnees.png
 
+[496BC1D33C6A6C33]
+background: behemoon:textures/quests/wall/mystique.png
+

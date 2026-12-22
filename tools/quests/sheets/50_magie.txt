@@ -146,7 +146,7 @@
 * iesnium | occultism:iesnium_ingot | L'iesnium | Iesnium | item:occultism:iesnium_ingot | 150, bag:sac_expert | gear
 > Un minerai qu'on ne voit qu'avec les yeux de l'autre monde.
 < An ore seen only through the eyes of the other world.
---- evil | evilcraft:blood_orb | SCARLET | EvilCraft | EvilCraft | chain
+--- evil | evilcraft:blood_orb_empty | SCARLET | EvilCraft | EvilCraft | chain
 * gemme | evilcraft:dark_gem | La gemme sombre | The dark gem | item:evilcraft:dark_gem | 50
 > Un minerai noir, partout sous terre.
 < A black ore, everywhere underground.
@@ -173,7 +173,7 @@
 > Des rituels automatisés par les rouages de *Create*.
 < Rituals automated by *Create*'s cogs.
 
-=== m_nature | magie | naturesaura:book | nature | GREEN | §a | Aura et arcanes | Aura and arcana | Nature's Aura, Forbidden and Arcanus | Nature's Aura, Forbidden and Arcanus
+=== m_nature | magie | naturesaura:eye | nature | GREEN | §a | Aura et arcanes | Aura and arcana | Nature's Aura, Forbidden and Arcanus | Nature's Aura, Forbidden and Arcanus
 > L'une demande de respecter la nature, l'autre de marchander avec les âmes. Rien n'interdit d'apprendre les deux.
 < One asks you to respect nature, the other to bargain with souls. Nothing forbids learning both.
 --- aura | naturesaura:nature_altar | GREEN | Nature's Aura | Nature's Aura | chain
@@ -225,7 +225,7 @@
 --- debut | goety:dark_wand | LIME | L'apprenti | The apprentice | chain
 ? Trois serviteurs et deux boss de Goety pour Légende, cinq pour Ascendant.
 ! Three servants and two Goety bosses for Legend, five for Ascendant.
-* livre | goety:black_book | Le livre noir | The black book | item:goety:black_book | 25
+* livre | minecraft:writable_book | Le livre noir | The black book | ok | 25
 > Le guide du mod. Lis-le la nuit, pour l'ambiance.
 < The mod's guide. Read it at night, for the mood.
 * ectoplasme | goety:ectoplasm | L'ectoplasme | Ectoplasm | item:goety:ectoplasm*4 | 50

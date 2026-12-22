@@ -1591,11 +1591,14 @@ def summary(chapters):
     images, y = [], 0.6
     for g in GROUPS:
         chs = [c for c in chapters if c["group"] == g["key"]]
-        w = 15.4
-        images.append({"tex": ("frame", w, 2.1, g["color"]), "x": 0, "y": y + 1.05, "w": w, "h": 2.1, "order": -5})
-        step = 1.72
-        x = -(len(chs) - 1) * step / 2
-        for c in chs:
+        w, step = 15.4, 1.72
+        rows = [chs[i:i + 8] for i in range(0, len(chs), 8)]
+        h = 0.3 + 1.8 * len(rows)
+        images.append({"tex": ("frame", w, h, g["color"]), "x": 0, "y": y + h / 2, "w": w, "h": h, "order": -5})
+        for r, c in [(r, c) for r, row in enumerate(rows) for c in row]:
+            if c is rows[r][0]:
+                x = -(len(rows[r]) - 1) * step / 2
+                y += 1.8 if r else 0
             images.append({"tex": ("halo", c["accent"]), "x": x, "y": y + 1.05, "w": 2.0, "h": 2.0, "order": -4, "alpha": 170})
             images.append({"icon": c["icon"], "x": x, "y": y + 1.05, "w": 1.15, "h": 1.15, "order": 2, "click": c["key"],
                            "hover": [c["title"], c["subtitle"], T("Clique pour ouvrir ce chapitre", "Click to open this chapter")]})

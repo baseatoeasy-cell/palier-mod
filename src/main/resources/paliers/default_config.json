@@ -114,6 +114,7 @@
       "minecraft:overworld",
       "ae2:spatial_storage",
       "irons_spellbooks:pocket_dimension",
+      "behemothmoon:behemoon",
       "flying_stuff:.*"
     ],
     "new_dimension_menu": true

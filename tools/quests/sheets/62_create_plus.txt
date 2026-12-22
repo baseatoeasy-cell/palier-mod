@@ -1,0 +1,93 @@
++== a_create
+--- moteurs | create:large_water_wheel | SKY | Power | Power
+? Tout le mod tient en deux mots : la vitesse, et la force. Chaque machine consomme de la force ; si tu dépasses, tout s'arrête.
+! The whole mod fits in two words: speed, and strength. Every machine uses strength; go over and everything stops.
+@ns create
+- hand_crank | *Ta première source.* Garde le clic droit enfoncé. Parfait pour essayer une machine. | *Your first source.* Hold right-click. Perfect to try a machine.
+- water_wheel | Fais couler l'eau sur ses pales : elle tourne pour toujours. | Let water flow over its blades: it spins forever. | 50, s
+- large_water_wheel | La même en grand : deux fois plus de force. | The same, bigger: twice the strength.
+@ shaft*8 cogwheel*8 large_cogwheel*4 | *Un grand rouage contre un petit double la vitesse.* L'inverse la divise, et donne plus de force disponible. | *A large cogwheel against a small one doubles the speed.* The other way halves it and leaves more strength available.
+- gearbox | Fait tourner un arbre à angle droit. | Turns a shaft at a right angle.
+@ vertical_gearbox clutch gearshift encased_chain_drive adjustable_chain_gearshift chain_conveyor | Diriger la rotation : l'arrêter ou l'inverser avec de la redstone, la faire passer le long d'un mur, l'envoyer au loin par une chaîne. | Steer the rotation: stop or reverse it with redstone, run it along a wall, send it far away with a chain.
+- windmill_bearing | *Le moulin* : de 8 à 128 voiles. Clic droit sur le palier pour le lancer. | *The windmill*: 8 to 128 sails. Right-click the bearing to start it. | 50, m
+@ white_sail*8 sail_frame*8 | Les voiles se collent entre elles : pas besoin de colle. | Sails stick together: no glue needed.
+- steam_engine | *La vapeur* : un grand réservoir d'eau, des brûleurs dessous, des moteurs autour. Jusqu'à 18 niveaux de chaudière. | *Steam*: a big water tank, burners below, engines around. Up to 18 boiler levels. | 100, l
+@ flywheel steam_whistle | La beauté et le bruit d'une vraie machine à vapeur. | The looks and the noise of a real steam engine.
+- speedometer | Affiche la vitesse. | Shows the speed.
+@ stressometer goggles wrench | Le *stressomètre* montre ce qu'il reste de force. Les lunettes montrent tout, la clé démonte sans rien perdre. | The *stressometer* shows the strength left. Goggles show everything, the wrench dismantles without losing anything.
+- rotation_speed_controller | Choisis la vitesse exacte, de 1 à 256. | Choose the exact speed, from 1 to 256. | m
+@ sequenced_gearshift | Une petite suite d'ordres : tourne d'un quart, attends, reviens. | A small list of orders: turn a quarter, wait, come back.
+--- traitement | create:mechanical_press | GOLD | Machines | Machines
+@ns create
+- andesite_alloy*16 | Andésite et pépites de fer ou de zinc. Il t'en faudra des centaines. | Andesite and iron or zinc nuggets. You will need hundreds.
+- andesite_casing*4 | Clic droit avec l'alliage sur une *bûche écorcée*. Pas de recette d'établi ! | Right-click a *stripped log* with the alloy. No crafting table recipe!
+- millstone | Le premier broyeur : blé en farine, minerais en morceaux, fleurs en teinture. | The first grinder: wheat into flour, ores into bits, flowers into dye.
+- mechanical_press | Presse les lingots en *plaques*. Au-dessus d'un bassin, elle compacte. | Presses ingots into *sheets*. Above a basin, it compacts. | 50, m
+@ iron_sheet*4 copper_sheet*4 golden_sheet*4 brass_sheet*4 sturdy_sheet | Les plaques : la matière de toutes les machines suivantes. La plaque *robuste* se fait avec de l'obsidienne, en plusieurs passages. | Sheets: the material of every next machine. The *sturdy* one is made from obsidian, in several passes.
+- basin | Le bac où l'on mélange et compacte. | The bowl where you mix and compact.
+- mechanical_mixer | Mélange dans le bassin. Sur un *brûleur à blaze*, il fait le laiton. | Mixes in the basin. On a *blaze burner*, it makes brass. | 50, m
+- empty_blaze_burner | Clic droit sur un blaze pour l'attraper. | Right-click a blaze to catch it.
+- blaze_cake | Le gâteau qui fait passer le brûleur au *bleu* : surchauffe. | The cake that turns the burner *blue*: superheated.
+- encased_fan | *Quatre machines en une* : souffle à travers l'eau pour laver, le feu pour fumer, la lave pour fondre, le feu des âmes pour hanter. | *Four machines in one*: blow through water to wash, fire to smoke, lava to smelt, soul fire to haunt. | 50, m
+- mechanical_saw | Coupe les bûches, et abat les arbres entiers. | Cuts logs, and fells whole trees.
+- crushing_wheel*2 | Deux roues *face à face, qui tournent l'une vers l'autre*. Le meilleur rendement sur les minerais. | Two wheels *facing each other, turning inward*. The best yield on ores. | 75, m
+- deployer | Une main : elle pose, clique, frappe. Les chaînes d'assemblage en dépendent. | A hand: it places, clicks, hits. Assembly lines depend on it. | 50, m
+- mechanical_crafter*9 | Des établis géants, jusqu'à 9 sur 9. Oriente les flèches vers la sortie avec la clé. | Giant crafting tables, up to 9 by 9. Point the arrows to the exit with the wrench. | m
+- precision_mechanism | *Assemblage séquencé* : une plaque d'or, puis rouage, grand rouage et pépite de fer, cinq fois de suite. | *Sequenced assembly*: a golden sheet, then cogwheel, large cogwheel and iron nugget, five times over. | 100, m
+- electron_tube*2 | Du quartz rose poli et une plaque de fer : la base de l'électronique. | Polished rose quartz and an iron sheet: the base of electronics.
+@ rose_quartz*4 polished_rose_quartz*2 sand_paper | Quartz et redstone, puis papier de verre : tiens-le dans l'autre main et garde le clic. | Quartz and redstone, then sandpaper: hold it in the other hand and keep clicking.
+@ zinc_ingot*16 brass_ingot*16 copper_casing brass_casing railway_casing | Les métaux et les châssis de chaque âge du mod. | The metals and casings of each age of the mod.
+--- objets2 | create:brass_tunnel | GREEN | Belts, funnels, arms | Belts, funnels, arms
+@ns create
+- belt_connector*2 | Clique sur un arbre, puis sur un autre : le tapis se tend entre les deux. | Click a shaft, then another: the belt stretches between them.
+- andesite_funnel*2 | Pose-le sur un coffre ou une machine : il charge ou décharge le tapis. | Place it on a chest or machine: it loads or unloads the belt.
+- andesite_tunnel | Sépare le tapis en plusieurs voies. | Splits the belt into lanes.
+- chute | Fait tomber les objets d'un étage à l'autre. | Drops items from one floor to the next.
+@ smart_chute brass_funnel brass_tunnel | Les versions en laiton *choisissent* : filtre et quantité exacte. | Brass versions *choose*: filter and exact amount.
+- filter | Une liste d'objets, à glisser dans tout ce qui a une case filtre. | A list of items, to slide into anything with a filter slot.
+@ attribute_filter package_filter | Filtrer par propriété : enchanté, abîmé, qui brûle... ou par adresse de colis. | Filter by property: enchanted, damaged, burnable... or by package address.
+- depot | Pose un objet : la presse ou le déployeur travaille dessus. | Put an item down: the press or deployer works on it.
+- weighted_ejector | Un tremplin : objets, animaux et toi. | A springboard: items, animals and you.
+- item_vault*4 | Un gros coffre en plusieurs blocs, fait pour les machines. | A big multiblock chest, made for machines.
+- mechanical_arm | Clique sur les machines *avant* de le poser : il apprend où prendre et où mettre. | Click the machines *before* placing it: it learns where to take and where to put. | 100, m
+@ content_observer stockpile_switch display_link display_board nixie_tube | Compter et afficher : combien reste-t-il, à quelle heure, dans quel réservoir. | Count and display: how much is left, at what time, in which tank.
+- packager | *Les colis* : il met en boîte ce que contient un coffre et l'envoie à une adresse. | *Packages*: it boxes what a chest contains and sends it to an address. | m
+@ repackager stock_link stock_ticker redstone_requester factory_gauge package_frogport cardboard*8 | Une vraie boutique : le *gardien de stock* te laisse commander depuis ta chaise. | A real shop: the *stock keeper* lets you order from your chair. | m
+--- fluides | create:mechanical_pump | AQUA | Fluids | Fluids
+@ns create
+- fluid_pipe*8 | Les tuyaux de cuivre se relient seuls. | Copper pipes connect by themselves.
+- mechanical_pump | Sans pompe, rien ne coule. La flèche montre le sens. | Without a pump nothing flows. The arrow shows the way.
+@ fluid_tank*4 smart_fluid_pipe fluid_valve copper_valve_handle portable_fluid_interface | Stocker, filtrer, ouvrir et fermer. | Store, filter, open and close.
+- spout | *Remplit* : seaux, bouteilles, et même les ruches... | *Fills*: buckets, bottles, even hives...
+- item_drain | *Vide* ce qui passe dessus. | *Empties* whatever passes over it.
+- hose_pulley | Pompe un lac entier, ou le remplit. | Pumps a whole lake, or fills it. | m
+@ns create_enchantment_industry
+- disenchanter | *Reprend l'expérience* des objets enchantés et des joueurs qui montent dessus. | *Takes back the experience* of enchanted items, and of players who stand on it. | m
+@ printer enchanting_guide experience_rotor hyper_experience_bottle | Copier un livre enchanté, ou enchanter à la chaîne avec un blaze savant. | Copy an enchanted book, or enchant in bulk with a learned blaze. | m
+--- contraptions | create:mechanical_bearing | VIOLET | Contraptions, trains | Contraptions, trains
+@ns create
+- super_glue | *Colle deux coins* et tout le volume devient un seul morceau. | *Click two corners* with it and the whole volume becomes one piece.
+- mechanical_piston | Pousse et tire un morceau de bâtiment. | Pushes and pulls a chunk of building.
+@ sticky_mechanical_piston piston_extension_pole*4 rope_pulley gantry_carriage gantry_shaft*4 mechanical_bearing clockwork_bearing turntable | Monter, tourner, glisser : portes géantes, ascenseurs, horloges. | Lift, turn, slide: giant doors, elevators, clocks.
+@ elevator_pulley contraption_controls redstone_contact*2 | *L'ascenseur* : une cabine collée, une poulie, un contact par étage. | *The elevator*: a glued cabin, a pulley, one contact per floor.
+@ mechanical_drill*3 mechanical_harvester*3 mechanical_plough mechanical_roller portable_storage_interface | Sur une machine qui bouge, ils *creusent, récoltent, labourent, posent* tout seuls. | On a moving machine they *dig, harvest, plough and place* by themselves.
+@ linear_chassis*4 radial_chassis*2 sticker cart_assembler minecart_coupling | Assembler une machine sur un wagonnet et la reprendre dans ton sac. | Assemble a machine on a minecart and put it back in your bag.
+- track*32 | *Le train.* Clic au départ, clic à l'arrivée : la voie se courbe toute seule. | *The train.* Click the start, click the end: the track curves by itself.
+- track_station | Crée le train, l'assemble, le nomme. | Creates the train, assembles it, names it. | 100, m
+@ controls schedule track_signal*2 track_observer | Un poste de conduite, un horaire à donner au conducteur, des feux pour éviter les accidents. | A driving cab, a schedule to give the conductor, signals to avoid crashes. | m
+--- outils3 | create:schematicannon | PINK | Tools, comfort | Tools, comfort
+@ns create
+- schematic_table | Dépose un plan que tu as enregistré. | Drop off a blueprint you saved.
+@ schematic_and_quill empty_schematic schematicannon | Copie un bâtiment, et le canon le reconstruit. | Copy a building, and the cannon rebuilds it.
+- extendo_grip | Un bras plus long : pose et frappe de loin. | A longer arm: place and hit from afar.
+@ potato_cannon wand_of_symmetry copper_backtank copper_diving_helmet copper_diving_boots netherite_backtank netherite_diving_helmet netherite_diving_boots linked_controller redstone_link*2 clipboard cuckoo_clock tree_fertilizer | Tirer des pommes de terre, bâtir en miroir, plonger sous l'eau et même *sous la lave*. | Shoot potatoes, build in mirror, dive under water and even *under lava*.
+@ dough bar_of_chocolate sweet_roll chocolate_glazed_berries honeyed_apple builders_tea | La cantine de l'ingénieur : le *thé du bâtisseur* fait travailler plus vite. | The engineer's canteen: *builder's tea* makes you work faster.
+--- electricite | createaddition:tesla_coil | ORANGE | Electricity | Electricity
+@ns createaddition
+- rolling_mill | Étire les plaques en *tiges*, et les tiges en *fil*. | Rolls sheets into *rods* and rods into *wire*.
+@ copper_wire*4 gold_wire*2 iron_rod*2 electrum_ingot*4 spool copper_spool gold_spool electrum_spool | Les fils et les bobines : ce qui relie deux connecteurs. | Wires and spools: what links two connectors.
+- capacitor | La pièce commune de toute l'électricité. | The part all electricity shares.
+- alternator | *Rotation → énergie.* Branche tes moulins sur Mekanism, Powah ou AE2. | *Rotation → energy.* Plug your windmills into Mekanism, Powah or AE2. | 75, m
+- electric_motor | *Énergie → rotation.* Le chemin inverse. | *Energy → rotation.* The way back. | 75, m
+@ connector*2 large_connector*2 small_light_connector redstone_relay modular_accumulator portable_energy_interface digital_adapter tesla_coil | Transporter, stocker, afficher. La *bobine Tesla* charge ce qui passe dessous, et foudroie le reste. | Carry, store, display. The *Tesla coil* charges what passes under it, and shocks the rest.
+@ biomass_pellet*4 barbed_wire electrum_amulet festive_spool | Carburant végétal, barbelés, et un peu de fête. | Plant fuel, barbed wire, and a bit of a party.

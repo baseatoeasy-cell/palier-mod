@@ -24,6 +24,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import content  # noqa: E402
 import art  # noqa: E402
+import loot  # noqa: E402
+import tree  # noqa: E402
 import sheet  # noqa: E402
 import walls  # noqa: E402
 
@@ -91,6 +93,9 @@ class Raw:
 
 
 def item(id_, count=1):
+    special = tree.DATA["items"].get(id_, {})
+    if "tag" in special:
+        return {"Count": Raw("%db" % count), "id": special["id"], "tag": special["tag"]}
     return {"Count": Raw("%db" % count), "id": id_}
 
 
@@ -99,6 +104,8 @@ def icon(value):
     if value.startswith("tex:"):
         return {"Count": Raw("1b"), "id": "ftbquests:custom_icon",
                 "tag": {"Icon": "behemoon:textures/quests/%s.png" % value[4:]}}
+    if "tag" in tree.DATA["items"].get(value, {}):
+        return item(value)
     return value
 
 
@@ -218,6 +225,9 @@ def build_task(t, qkey, i, texts):
     task["type"] = kind
     if kind == "item":
         task["item"] = item(t["item"])
+        if "tag" in task["item"]:
+            task["match_nbt"] = True
+            task["weak_nbt_match"] = True
         if t.get("count", 1) > 1:
             task["count"] = Raw("%dL" % t["count"])
     elif kind == "advancement":
@@ -237,9 +247,12 @@ def build_task(t, qkey, i, texts):
     return task
 
 
-def build_reward(r, qkey, i, tables):
+def build_reward(r, qkey, i, tables, chapter):
     rid = hex_id(qkey, "reward", str(i))
     kind = r["type"]
+    if kind == "find":        # small and medium ones are given at once, large ones open the draw
+        kind = "loot" if r["size"] == "l" else "random"
+        r = {"table": "find_%s_%s" % (loot.theme(chapter), r["size"])}
     reward = {"id": rid, "type": kind}
     if kind == "xp":
         reward["xp"] = r["xp"]
@@ -252,6 +265,51 @@ def build_reward(r, qkey, i, tables):
     else:
         raise SystemExit("unknown reward type " + kind)
     return reward
+
+
+def with_find(rewards):
+    """Every quest gives something at random: quests with only experience get a find of the matching size."""
+    if any(r["type"] in ("find", "loot", "random") for r in rewards):
+        return rewards
+    points = sum(r.get("xp", 0) for r in rewards if r["type"] == "xp")
+    if points <= 10 and rewards:
+        return rewards
+    return [{"type": "find", "size": "s" if points <= 50 else "m" if points <= 125 else "l"}] + rewards
+
+
+def names_of(texts):
+    """The lines shared by every object of the trees."""
+    texts.once("behemoon.q.made", "§7Fabrication :§r", "§7Made with:§r")
+    texts.once("behemoon.q.jei", "§8Clique sur l'objet, à gauche : JEI montre sa recette, et à quoi il sert.", "§8Click the object, on the left: JEI shows its recipe and what it is for.")
+    texts.once("behemoon.q.adv", "§8Un progrès du mod : il se valide tout seul quand tu le réussis.", "§8One of the mod's advancements: it completes by itself once you succeed.")
+    texts.once("behemoon.q.breed", "§7Deux abeilles à réunir :", "§7Two bees to breed:")
+    texts.once("behemoon.q.convert", "§7Donne à cette abeille :", "§7Give this bee:")
+    texts.once("behemoon.q.nest", "§7Elle vient d'un nid posé dehors :", "§7It comes from a nest placed outside:")
+    texts.once("behemoon.q.flower", "§7Sa fleur, à poser près de la ruche :", "§7Its flower, to place near the hive:")
+    texts.once("behemoon.q.drops", "§7Le fabricateur peut en tirer :", "§7The fabricator can turn it into:")
+    for kind in tree.METHODS:
+        k, fr, en = tree.method(kind)
+        texts.once("behemoon.q." + k, fr, en)
+
+
+def object_lines(q, texts, hl):
+    """Explanation, recipe in one line, reminder that a click opens JEI."""
+    data = tree.DATA["items"].get(q["auto"], {})
+    desc = []
+    if q["desc"][0]:
+        key = "behemoon.quest.%s.desc" % (q.get("shared") or q["key"])
+        desc += [texts.once(key, q["desc"][0][0].replace("§e", hl), q["desc"][1][0].replace("§e", hl)), ""]
+    if data.get("r"):
+        how, parts = data["r"]
+        how = "{%s}" % how[1:] if how.startswith("@") else "{behemoon.q.m.%s}" % how
+        desc += ["{behemoon.q.made} %s%s" % (hl, how), "§7" + ", ".join("{%s}%s" % (k, " ×%d" % n if n > 1 else "") for k, n in parts), ""]
+    if data.get("x"):
+        desc += data["x"] + [""]
+    return desc + ["{behemoon.q.jei}"]
+
+
+def adv_text(value):
+    return "{%s}" % value[2:] if value.startswith("k:") else value.replace("{", "(").replace("}", ")").replace("&", "+")
 
 
 def base_textures():
@@ -360,6 +418,21 @@ def main():
         }
         write(os.path.join(QUESTS, "reward_tables", t["key"] + ".snbt"), table)
 
+    for n, (tkey, ticon, fr, en, rewards) in enumerate(loot.tables()):
+        tables[tkey] = hex_id("table", tkey)
+        key = "behemoon.loot.%s" % tkey
+        texts.put(key, fr, en)
+        entries = []
+        for item_id, amount, weight in rewards:
+            entry = {"id": hex_id("table", tkey, item_id), "type": "item", "item": item(item_id), "weight": float(weight)}
+            if amount > 1:
+                entry["count"] = amount
+            entries.append(entry)
+        write(os.path.join(QUESTS, "reward_tables", tkey + ".snbt"), {
+            "id": tables[tkey], "title": colored(key, {"s": "#CFE3D2", "m": "#8FD3FF", "l": "#FFC94A"}[tkey[-1]]), "icon": ticon, "loot_size": 1,
+            "order_index": len(content.TABLES) + n, "rewards": entries})
+    names_of(texts)
+
     # groups
     groups = []
     group_ids = {}
@@ -427,15 +500,26 @@ def main():
         for q in ch["quests"]:
             qkey = q["key"]
             color = q.get("color", accent)
-            texts.put("behemoon.quest.%s.title" % qkey, *q["title"])
             quest = {
                 "id": quest_ids[qkey],
                 "x": float(q["x"]),
                 "y": float(q["y"]),
-                "title": colored("behemoon.quest.%s.title" % qkey, art.hexc(color), q.get("bold", False)),
                 "tasks": [build_task(t, qkey, i, texts) for i, t in enumerate(q["tasks"])],
-                "rewards": [build_reward(r, qkey, i, tables) for i, r in enumerate(q.get("rewards", []))],
+                "rewards": [build_reward(r, qkey, i, tables, ckey) for i, r in enumerate(with_find(q.get("rewards", [])))],
             }
+            if q["title"]:
+                texts.put("behemoon.quest.%s.title" % qkey, *q["title"])
+                quest["title"] = colored("behemoon.quest.%s.title" % qkey, art.hexc(color), q.get("bold", False))
+            elif q.get("auto"):
+                name = tree.DATA["items"].get(q["auto"], {}).get("n")
+                if name:
+                    quest["title"] = colored(name, art.hexc(color))
+            elif q.get("adv"):
+                d = tree.DATA["adv"][q["adv"]]
+                if d.get("title", "").startswith("k:"):
+                    quest["title"] = colored(d["title"][2:], art.hexc(color))
+                elif d.get("title"):
+                    quest["title"] = json.dumps({"text": d["title"], "color": art.hexc(color)}, ensure_ascii=False)
             if "subtitle" in q:
                 quest["subtitle"] = texts.put("behemoon.quest.%s.subtitle" % qkey, *q["subtitle"])
             desc = []
@@ -445,13 +529,20 @@ def main():
                 desc += shot_line(q["shot"], color, tex)
             if q.get("banner"):
                 desc += ["{image:%s width:240 height:84 align:center}" % tex.make("banner/" + q["banner"]), ""]
-            elif q.get("deco") and not q["deco"].startswith("tex:"):
+            elif q.get("deco") and not q["deco"].startswith(("tex:", "comb:", "model:")):
                 desc += ["{image:item:%s width:40 height:40 align:center}" % q["deco"], ""]
             tier = next((t["advancement"].split("/")[1].split("_")[0] for t in q["tasks"]
                          if t.get("advancement", "").startswith("paliers:conditions/")), None)
             if tier and "deco" in q:
                 desc += [texts.once("behemoon.condition." + tier, *content.CONDITION_OF[tier]), ""]
-            if "desc" in q:
+            if q.get("auto"):
+                desc += object_lines(q, texts, hl)
+            elif q.get("adv"):
+                d = tree.DATA["adv"][q["adv"]]
+                if d.get("description"):
+                    desc += [adv_text(d["description"]), ""]
+                desc += ["{behemoon.q.adv}"]
+            elif "desc" in q:
                 fr = [l.replace("§e", hl) for l in q["desc"][0]]
                 en = [l.replace("§e", hl) for l in q["desc"][1]]
                 desc += texts.lines("behemoon.quest.%s.desc" % qkey, fr, en)

@@ -1,0 +1,120 @@
++== a_robots
+--- robots_a | behemoon_robotics:robot_controller | BRASS | AutonomRobotic | AutonomRobotic
+? Un robot se monte en trois blocs, l'un sur l'autre. La tête se pose en dernier : c'est elle qui l'éveille.
+! A robot is built from three blocks, one on top of the other. The head goes last: it is what wakes it up.
+@ns behemoon_robotics
+* m_create | behemoon_robotics:mechanical_head | Monter l'automate de Create | Building the Create automaton | item:create:andesite_casing, item:create:brass_casing, item:behemoon_robotics:mechanical_head | 75, m | gear
+> *1.* Tout en bas : le *carter en andésite*.
+> *2.* Dessus : le *carter en laiton*.
+> *3.* Tout en haut, *en dernier* : la *tête mécanique*. Il s'éveille aussitôt.
+> Clique sur la tête, à gauche : JEI ouvre l'onglet *Assemblage*, avec les trois blocs dessinés.
+> Il récolte, replante et mine, entre deux coins que tu choisis.
+< *1.* At the bottom: the *andesite casing*.
+< *2.* Above: the *brass casing*.
+< *3.* On top, *last*: the *mechanical head*. It wakes up at once.
+< Click the head, on the left: JEI opens the *Assembly* tab, with the three blocks drawn.
+< It harvests, replants and mines, between two corners you choose.
+* m_ars | behemoon_robotics:arcane_head | Monter le golem d'Ars Nouveau | Building the Ars Nouveau golem | item:ars_nouveau:sourcestone, item:ars_nouveau:source_gem_block, item:behemoon_robotics:arcane_head | 100, l | gear
+> *1.* En bas : la *pierre de Source*.
+> *2.* Dessus : le *bloc de gemme de Source*.
+> *3.* En dernier : la *tête arcanique*.
+> Il vole, soigne ses amis et affaiblit les autres.
+< *1.* At the bottom: *sourcestone*.
+< *2.* Above: the *source gem block*.
+< *3.* Last: the *arcane head*.
+< It flies, heals its friends and weakens the others.
+* m_mek | behemoon_robotics:technological_head | Monter le robot de Mekanism | Building the Mekanism robot | item:mekanism:block_steel, item:mekanism:steel_casing, item:behemoon_robotics:technological_head | 100, l | gear
+> *1.* En bas : le *bloc d'acier*.
+> *2.* Dessus : le *boîtier en acier*.
+> *3.* En dernier : la *tête technologique*.
+> Il patrouille, armé, et sait piloter les tourelles laser.
+< *1.* At the bottom: the *steel block*.
+< *2.* Above: the *steel casing*.
+< *3.* Last: the *technological head*.
+< It patrols, armed, and can man the laser turrets.
+- robot_controller | *Tes ordres.* Clic sur un robot pour l'associer, accroupi + clic droit dans le vide pour changer de sélection. | *Your orders.* Click a robot to bind it, sneak + right-click in the air to change selection. | 75, m
+- charging_station | Robots et fusils s'y rechargent. | Robots and rifles recharge there. | 50, m
+- energy_weapon | Le fusil à énergie. Il se recharge à la station. | The energy rifle. It recharges at the station. | 75, m
+@ dual_laser_turret heavy_laser_turret | *On monte dedans* : vise avec la vue, maintiens Attaquer. La double tire vite, la lourde porte loin. | *You climb in*: aim with your view, hold Attack. The dual one shoots fast, the heavy one reaches far. | 75, m
+--- robots_b | behemoon_robotics:arcane_head | SKY | AutonomRobotic+ | AutonomRobotic+
+% behemoon_robotics:*
+--- sent_a | sentinelles:engineer_workbench | GOLD | Sentinelles: arsenal | Sentinelles: arsenal
+@ns sentinelles
+- engineer_workbench | La table où tout se fabrique. | The table where everything is made. | 50, s
+- turret_frame*2 | Le socle commun. | The common frame.
+- bullets*64 | *Une tourelle sans munitions ne sert à rien.* Clic droit dessus pour la remplir. | *A turret without ammo is useless.* Right-click it to fill it.
+- gatling_turret | La base : rapide, sûre. | The basic one: fast, reliable. | 50, m
+- crossbow_turret | Des flèches, de loin. | Arrows, from afar. | 50, m
+- flak_turret | *Contre ce qui vole.* | *Against anything that flies.* | 50, m
+- mortar_turret | Tire en cloche, et touche toute une zone. | Lobs its shells and hits a whole area. | 50, m
+- mortar_shell*16 | Les obus du mortier. | Mortar shells.
+- flamethrower_turret | Des flammes, de près. | Flames, up close. | 50, m
+- frost_turret | Le froid ralentit. | Cold slows them down. | 50, m
+- tesla_turret | L'éclair saute d'un ennemi à l'autre. | Lightning jumps from one enemy to the next. | 75, m
+- sculk_turret | La plus étrange des dix. | The strangest of the ten. | 75, m
+- aquatic_turret | Pour les côtes et les bateaux. | For coasts and boats. | 50, m
+- harpoon*16 | Ses harpons. | Its harpoons.
+- support_turret | Elle aide, au lieu de tirer. | It helps instead of shooting. | 75, m
+- blank_module | La base des quatre modules. | The base of the four modules.
+@ damage_module speed_module range_module efficiency_module | Un module dans une tourelle : dégâts, cadence, portée, économie. | A module in a turret: damage, fire rate, range, savings.
+--- sent_b | sentinelles:tesla_turret | RED | Sentinelles+ | Sentinelles+
+% sentinelles:*
++== a_logi
+--- pipez2 | pipez:universal_pipe | SKY | Pipez+ | Pipez+
+@ns pipez
+- item_pipe*8 | *Accroupi + clic avec la clé* : ce côté se met à tirer. Sans ça, rien ne bouge. | *Sneak + click with the wrench*: that side starts pulling. Without it, nothing moves.
+@ fluid_pipe*8 energy_pipe*8 gas_pipe*8 | Le même geste pour les liquides, l'énergie et les gaz. | The same gesture for liquids, energy and gases.
+- universal_pipe*8 | Les quatre à la fois. | All four at once.
+- wrench | L'outil du mod. | The mod's tool.
+- basic_upgrade | Plus vite, et des filtres. | Faster, with filters.
+@ improved_upgrade advanced_upgrade ultimate_upgrade filter_destination_tool | Une amélioration *par côté qui tire*. L'outil de filtre choisit où va chaque objet. | One upgrade *per pulling side*. The filter tool chooses where each item goes.
+--- routeurs2 | modularrouters:modular_router | RED | Modular Routers+ | Modular Routers+
+@ns modularrouters
+- modular_router | *Une boîte, neuf modules.* Elle fait passer un objet à la fois dans sa case, et chaque module en fait quelque chose. | *One box, nine modules.* It passes one item at a time through its slot, and each module does something with it. | 50, m
+- blank_module*4 | La base des modules. | The base of modules.
+@ puller_module_1 puller_module_2 sender_module_1 sender_module_2 sender_module_3 distributor_module | *Prendre et envoyer.* Tiens le module et clique sur le coffre visé. | *Take and send.* Hold the module and click the target chest.
+@ dropper_module flinger_module placer_module breaker_module extruder_module_1 extruder_module_2 vacuum_module void_module | *Agir* : lâcher, lancer, poser, casser, aspirer, détruire. | *Act*: drop, fling, place, break, vacuum, void.
+@ detector_module player_module activator_module fluid_module fluid_module_2 energy_output_module energy_distributor_module | *Réfléchir* : signal si un objet passe, remplir ton sac, cliquer à ta place. | *Think*: signal if an item passes, fill your bag, click for you.
+- blank_upgrade*4 | La base des améliorations. | The base of upgrades.
+@ speed_upgrade*4 stack_upgrade*4 fluid_upgrade energy_upgrade camouflage_upgrade muffler_upgrade security_upgrade sync_upgrade blast_upgrade | Accélérer, envoyer par piles, cacher le bloc. | Faster, by stacks, hidden.
+- augment_core | La base des ajouts qui vont *dans un module*. | The base of augments that go *into a module*.
+@ stack_augment fast_pickup_augment range_up_augment range_down_augment redstone_augment regulator_augment pickup_delay_augment xp_vacuum_augment mimic_augment filter_round_robin_augment | Portée, quantité, redstone, réserve minimale. | Range, amount, redstone, minimum reserve.
+@ bulk_item_filter mod_filter tag_filter regex_filter inspection_filter | Des filtres plus malins : par mod, par étiquette, par état. | Smarter filters: by mod, by tag, by condition.
+--- paquets2 | packagedauto:packager | GOLD | PackagedAuto+ | PackagedAuto+
+@ns packagedauto
+- encoder | *Écris une recette de n'importe quelle taille* : même une fusion draconique. | *Write a recipe of any size*: even a draconic fusion. | 50, m
+- recipe_holder*2 | La recette écrite. | The written recipe.
+- packager | Emballe les ingrédients en colis. | Boxes ingredients into packages. | 50, m
+- unpackager | Les déballe dans la machine. | Unboxes them into the machine. | 50, m
+@ distributor crafter fluid_package_filler packager_extension crafting_proxy | Distribuer autour, fabriquer, remplir des liquides. | Distribute around, craft, fill liquids.
+@ns packageddraconic
+@ fusion_crafter marked_draconium_injector marked_wyvern_injector marked_draconic_injector marked_chaotic_injector | *La fusion draconique automatique.* | *Automatic draconic fusion.* | m
+--- jets | ironjetpacks:strap | AQUA | Trash, chests, jetpacks | Trash, chests, jetpacks
+@ns dimstorage
+- dimensional_chest | *Le même coffre partout* : choisis un numéro, et tous les coffres du même numéro partagent leur contenu. | *The same chest everywhere*: choose a number, and every chest with it shares its contents. | 50, m
+@ dimensional_tank dimensional_tablet | Pour les liquides, et dans ta main. | For liquids, and in your hand.
+@ns trashcans
+- item_trash_can | Ce qui y tombe disparaît. | Whatever falls in is gone.
+@ liquid_trash_can energy_trash_can ultimate_trash_can | Pour les liquides, l'énergie, ou les trois. | For liquids, energy, or all three.
+@ns itemcollectors
+- basic_collector | *Un aimant posé au sol* : il ramasse autour de lui et remplit le coffre du dessous. | *A magnet on the ground*: it collects around it and fills the chest below.
+@ advanced_collector | Le même, avec un filtre et une portée réglable. | The same, with a filter and adjustable range.
+@ns ironjetpacks
+- strap | La sangle : la première pièce de tous les jetpacks. | The strap: the first part of every jetpack.
+@ cell capacitor thruster jetpack | *Cellule, condensateur, réacteur* : chaque métal a son jetpack, du bois au plus rare. | *Cell, capacitor, thruster*: each metal has its jetpack, from wood to the rarest. | m
+--- secu2 | securitycraft:keypad_item | SCARLET | SecurityCraft+ | SecurityCraft+
+? Sur un serveur, une porte n'arrête personne. Celles-ci, si.
+! On a server, a door stops no one. These do.
+@ns securitycraft
+@ universal_block_reinforcer_lvl1 | Clic droit sur un bloc de ta maison : *il devient incassable* pour les autres. | Right-click a block of your house: *it becomes unbreakable* for others. | 50, m
+@ universal_block_reinforcer_lvl2 universal_block_reinforcer_lvl3 universal_block_modifier universal_block_remover universal_owner_changer | Plus d'usages, et de quoi défaire, régler ou donner un bloc renforcé. | More uses, plus what you need to undo, tune or give away a reinforced block.
+- keypad_item | Une porte à code. | A door with a code.
+@ keypad_frame keycard_reader keycard_lock keycard_lv1 keycard_lv2 keycard_lv3 keycard_lv4 keycard_lv5 limited_use_keycard keycard_holder codebreaker | Un lecteur de cartes, cinq niveaux d'accès, et l'outil de ceux qui trichent. | A card reader, five access levels, and the tool of those who cheat.
+@ security_camera camera_monitor | *Des caméras* : relie-les au moniteur et regarde chez toi de loin. | *Cameras*: link them to the monitor and watch home from afar.
+@ laser_block*2 inventory_scanner*2 portable_radar alarm motion_activated_light block_change_detector username_logger projector | Barrières laser, fouille à l'entrée, alarme, projecteur de faux blocs. | Laser gates, searches at the door, alarms, a projector of fake blocks.
+@ mine claymore bouncing_betty track_mine ims remote_access_mine cage_trap floor_trap | *Les pièges.* La cage garde le voleur vivant. | *Traps.* The cage keeps the thief alive.
+@ harming_module whitelist_module blacklist_module disguise_module redstone_module smart_module storage_module | Des modules à glisser dans les blocs : amis, ennemis, déguisement. | Modules to slide into blocks: friends, enemies, disguise.
+--- redstone2 | redstonepen:pen | RED | Redstone Pen+ | Redstone Pen+
+@ns redstonepen
+- pen | *Dessine la redstone* fil par fil, au mur et au plafond. Avec des pointillés, deux fils se croisent sans se mélanger. | *Draw redstone* wire by wire, on walls and ceilings. Wires can cross without mixing.
+@ quill relay inverted_relay pulse_relay bistable_relay bridge_relay basic_lever basic_button control_box | Des relais minuscules, et une *boîte de contrôle* où l'on écrit sa logique. | Tiny relays, and a *control box* where you write your logic.
