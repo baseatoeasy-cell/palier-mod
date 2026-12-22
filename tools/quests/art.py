@@ -115,12 +115,15 @@ def label(text, color):
     except TypeError:                       # old Pillow
         font = ImageFont.load_default()
     x0, y0, x1, y1 = font.getbbox(text)
-    w, h = x1 - x0 + 5, y1 - y0 + 4
+    w, h = int(x1 - x0) + 30, int(y1 - y0) + 8      # roomy: pixel letters can be wider than announced
     mask = Image.new("L", (w, h), 0)
     d = ImageDraw.Draw(mask)
     d.fontmode = "1"
     d.text((2 - x0, 2 - y0), text, font=font, fill=255)
     d.text((3 - x0, 2 - y0), text, font=font, fill=255)   # bold
+    bx = mask.getbbox()
+    mask = mask.crop((bx[0] - 1, bx[1] - 1, bx[2] + 1, bx[3] + 1))
+    w, h = mask.size
     img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     m, px = mask.load(), img.load()
     for y in range(h):
