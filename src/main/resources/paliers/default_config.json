@@ -310,6 +310,7 @@
         { "id": "heros_armure", "type": "items", "sets": [["behemothmoon:heliorite_helmet", "behemothmoon:heliorite_chestplate", "behemothmoon:heliorite_leggings", "behemothmoon:heliorite_boots"]] },
         { "id": "heros_vesh", "type": "items", "sets": [["behemothmoon:vesh_helmet", "behemothmoon:vesh_chestplate", "behemothmoon:vesh_leggings", "behemothmoon:vesh_boots"]] },
         { "id": "heros_trempe", "type": "advancement", "advancement": "behemothmoon:trempe_4" },
+        { "id": "heros_sac", "type": "items", "sets": [["behemoon_backpacks:heliorite_backpack"]] },
         { "id": "heros_varkhun", "type": "kill", "patterns": ["behemothmoon:varkhun"], "count": 1 },
         { "id": "heros_korvath", "type": "kill", "patterns": ["behemothmoon:korvath"], "count": 1 },
         { "id": "heros_ysmera", "type": "kill", "patterns": ["behemothmoon:ysmera"], "count": 1 },

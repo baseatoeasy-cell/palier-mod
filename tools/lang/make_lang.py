@@ -250,6 +250,7 @@ conds.update({
  "heros_armure": ("Une armure complète en héliorite", "A full set of heliorite armor"),
  "heros_vesh": ("L'armure complète de Vesh", "The whole Vesh armor"),
  "heros_trempe": ("Porter une pièce au rang IV de la trempe solaire", "Bring a piece to rank IV of the solar tempering"),
+ "heros_sac": ("Fabriquer le sac à dos en héliorite", "Craft the heliorite backpack"),
  "heros_varkhun": ("Vaincre Varkhûn, le Fléau des Terres écarlates", "Defeat Varkhûn, the Scourge of the Scarlet Wastes"),
  "heros_korvath": ("Vaincre Korvath, le Bourreau Écarlate (premier bras de la Légion)", "Defeat Korvath, the Scarlet Executioner (first arm of the Legion)"),
  "heros_ysmera": ("Vaincre Ysmera, la Tisseuse de Sang (second bras de la Légion)", "Defeat Ysmera, the Blood Weaver (second arm of the Legion)"),

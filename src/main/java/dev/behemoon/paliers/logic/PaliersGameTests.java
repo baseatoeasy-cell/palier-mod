@@ -78,7 +78,7 @@ public final class PaliersGameTests {
     @GameTest(template = "platform")
     public static void everyConditionReadsAndCloses(GameTestHelper h) {
         List<Cond> all = PaliersConfig.get().writtenConditions();
-        h.assertTrue(all.size() == 118, "expected 118 conditions, got " + all.size());
+        h.assertTrue(all.size() == 119, "expected 119 conditions, got " + all.size());
         for (Cond c : all) {
             PlayerProgress p = new PlayerProgress();
             h.assertTrue(!Progression.isDone(p, c), c.id + " is met from the start");
