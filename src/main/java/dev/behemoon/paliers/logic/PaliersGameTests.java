@@ -110,13 +110,15 @@ public final class PaliersGameTests {
     public static void harvest(GameTestHelper h) {
         ServerPlayer p = player(h, new BlockPos(1, 2, 1));
         Cond c = cond("ascendant_recoltes");
-        for (int x = 2; x <= 4; x++) {
-            h.setBlock(new BlockPos(x, 1, 2), Blocks.FARMLAND);
-            h.setBlock(new BlockPos(x, 2, 2), Blocks.WHEAT.defaultBlockState().setValue(CropBlock.AGE, x == 4 ? 3 : 7));
+        // apart from each other and set without neighbour updates: a fresh test world has no light yet, and wheat dies without it
+        for (int x = 2; x <= 6; x += 2) {
+            h.getLevel().setBlock(h.absolutePos(new BlockPos(x, 1, 2)), Blocks.FARMLAND.defaultBlockState(), 18);
+            h.getLevel().setBlock(h.absolutePos(new BlockPos(x, 2, 2)), Blocks.WHEAT.defaultBlockState().setValue(CropBlock.AGE, x == 6 ? 3 : 7), 18);
         }
-        h.setBlock(new BlockPos(2, 1, 5), Blocks.GRASS_BLOCK);
-        h.setBlock(new BlockPos(2, 2, 5), Blocks.SWEET_BERRY_BUSH.defaultBlockState().setValue(SweetBerryBushBlock.AGE, 3));
-        for (int x = 2; x <= 4; x++) {
+        h.getLevel().setBlock(h.absolutePos(new BlockPos(2, 1, 5)), Blocks.GRASS_BLOCK.defaultBlockState(), 18);
+        h.getLevel().setBlock(h.absolutePos(new BlockPos(2, 2, 5)), Blocks.SWEET_BERRY_BUSH.defaultBlockState().setValue(SweetBerryBushBlock.AGE, 3), 18);
+        for (int x = 2; x <= 6; x += 2) {
+            h.assertTrue(h.getBlockState(new BlockPos(x, 2, 2)).is(Blocks.WHEAT), "the wheat of the test is gone at " + x);
             p.gameMode.destroyBlock(h.absolutePos(new BlockPos(x, 2, 2)));
         }
         BlockPos bush = h.absolutePos(new BlockPos(2, 2, 5));

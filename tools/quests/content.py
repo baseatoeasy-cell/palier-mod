@@ -401,7 +401,7 @@ G2_TIERS = [
         "§7• Compétences :§r jusqu'à 8.",
         "§7• Lunes :§r seulement les lunes classiques.",
         "",
-        "§bPour passer Aventurier :§r 7 conditions. Elles sont toutes dans le chapitre « Premiers pas ».",
+        "§bPour passer Aventurier :§r 11 conditions. Elles sont toutes dans le chapitre « Premiers pas ».",
     ], [
         "§aYour starting point.§r Everybody begins here.",
         "",
@@ -410,7 +410,7 @@ G2_TIERS = [
         "§7• Skills:§r up to 8.",
         "§7• Moons:§r classic moons only.",
         "",
-        "§bTo become an Adventurer:§r 7 conditions. They're all in the \"First Steps\" chapter.",
+        "§bTo become an Adventurer:§r 11 conditions. They're all in the \"First Steps\" chapter.",
     ]),
     tier_quest("aventurier", -3.75, ["g2_t_debutant"], T("Aventurier", "Adventurer"), SKY, [
         "§bLe monde s'ouvre.§r",
@@ -419,7 +419,9 @@ G2_TIERS = [
         "§7• Équipement :§r jusqu'au diamant.",
         "§7• Compétences :§r jusqu'à 16.",
         "",
-        "§dPour passer Expert :§r 4 dimensions dont le Nether et l'Otherside, une armure en diamant ou mieux, un équipement complet enchanté, un avion, un rottweiler, 50 poissons dans l'Overworld et 10 dans la lave du Nether, 500 monstres, un golem en or, une créature de Hedge's Bestiary apprivoisée.",
+        "§dPour passer Expert :§r 4 dimensions dont le Nether, une armure en diamant ou mieux, un équipement complet enchanté, un avion, un rottweiler, 50 poissons dans l'Overworld et 10 dans la lave du Nether, 500 monstres, un golem en or, une créature de Hedge's Bestiary apprivoisée.",
+        "",
+        "§dEt aussi :§r un rituel d'Occultism, un nid de dragon, 50 illageois, 5 structures océaniques, un capitaine pirate, une arme de Create, un mutant, un grimoire d'Ars Nouveau, un stockage Refined Storage et la barre d'un navire pirate.",
     ], [
         "§bThe world opens up.§r",
         "",
@@ -427,7 +429,9 @@ G2_TIERS = [
         "§7• Gear:§r up to diamond.",
         "§7• Skills:§r up to 16.",
         "",
-        "§dTo become an Expert:§r 4 dimensions including the Nether and the Otherside, diamond armor or better, a fully enchanted set of gear, an aircraft, a rottweiler, 50 fish in the Overworld and 10 in Nether lava, 500 monsters, a gold golem, a tamed Hedge's Bestiary creature.",
+        "§dTo become an Expert:§r 4 dimensions including the Nether, diamond armor or better, a fully enchanted set of gear, an aircraft, a rottweiler, 50 fish in the Overworld and 10 in Nether lava, 500 monsters, a gold golem, a tamed Hedge's Bestiary creature.",
+        "",
+        "§dAnd also:§r an Occultism ritual, a dragon's nest, 50 illagers, 5 ocean structures, a pirate captain, a Create weapon, a mutant, an Ars Nouveau spell book, a Refined Storage system and the helm of a pirate ship.",
     ]),
     tier_quest("expert", -1.25, ["g2_t_aventurier"], T("Expert", "Expert"), MAGENTA, [
         "§dLes lunes se réveillent.§r",
@@ -436,8 +440,11 @@ G2_TIERS = [
         "§7• Boss :§r +15 % de vie et de dégâts.",
         "§7• Équipement :§r jusqu'à la Netherite. §7Compétences :§r jusqu'à 24.",
         "§7• Lunes :§r les super lunes et la §5Lune Béhémoth§r peuvent se lever quand un Expert est connecté.",
+        "§7• Pirates :§r ceux qui t'en veulent commencent leurs §eraids§r (Thieves of the Tides).",
         "",
         "§6Pour passer Maître :§r armures Netherite et Imperium, un masque Kitsune ou Oni, survivre à une Lune Béhémoth, 1 000 monstres, un villageois Maître, un golem de diamant, un cristal Spirited, 2 abeilles Productive Bees, un raid gagné, une éolienne, un Murk, un échange avec un nain, un Soul Extractor. Puis l'End s'ouvre : l'Ender Dragon est la dernière marche.",
+        "",
+        "§6Et aussi :§r survivre au raid pirate le plus fort, tuer le Warden et un creeper mutant, 3 grottes d'Alex's Caves, une Explorer's Compass, un planeur de Sky Lands, 5 modèles de données (Hostile Neural Networks) et un Digital Miner.",
     ], [
         "§dThe moons awaken.§r",
         "",
@@ -445,8 +452,11 @@ G2_TIERS = [
         "§7• Bosses:§r +15% health and damage.",
         "§7• Gear:§r up to Netherite. §7Skills:§r up to 24.",
         "§7• Moons:§r super moons and the §5Behemoth Moon§r can rise when an Expert is online.",
+        "§7• Pirates:§r those who hold a grudge start their §eraids§r (Thieves of the Tides).",
         "",
         "§6To become a Master:§r Netherite and Imperium armor, a Kitsune or Oni mask, survive a Behemoth Moon, 1,000 monsters, a Master villager, a diamond golem, a Spirited crystal, 2 Productive Bees, a won raid, a wind turbine, a Murk, a trade with a dwarf, a Soul Extractor. Then the End opens: the Ender Dragon is the last step.",
+        "",
+        "§6And also:§r survive the strongest pirate raid, kill the Warden and a mutant creeper, 3 Alex's Caves caves, an Explorer's Compass, a Sky Lands glider, 5 data models (Hostile Neural Networks) and a Digital Miner.",
     ]),
     tier_quest("maitre", 1.25, ["g2_t_expert"], T("Maître", "Master"), GOLD, [
         "§6Plus rien ne t'est interdit.§r",
@@ -454,16 +464,22 @@ G2_TIERS = [
         "§7• Monstres :§r niveaux 21 à 30, 10 à 20 % de résistance.",
         "§7• Boss :§r +30 % de vie et de dégâts.",
         "§7• Équipement :§r tout. §7Compétences :§r jusqu'à 32.",
+        "§7• Golden Warden :§r son sceau te répond enfin.",
         "",
-        "§cPour passer Légende :§r les grands boss (Wither, un boss de Cataclysm, un de BOMD, un dragon d'Ice and Fire, un de Saint's Dragons, l'Hydre), toutes les dimensions, le Phare météore, une pièce d'armure Béhémoth, un golem de Netherite, le Supremium, 2 000 monstres, une caméra SecurityCraft, un set Ars Nouveau, un réseau ME, une armure en Enderite, et commercer avec chaque métier de villageois.",
+        "§cPour passer Légende :§r les grands boss (Wither, 3 boss de Cataclysm, un de BOMD, un dragon d'Ice and Fire, un de Saint's Dragons, l'Hydre), toutes les dimensions, le Phare météore, une pièce d'armure Béhémoth, un golem de Netherite, le Supremium, 2 000 monstres, une caméra SecurityCraft, un set Ars Nouveau, un réseau ME, une armure en Enderite, et commercer avec chaque métier de villageois.",
+        "",
+        "§cEt aussi :§r le Golden Warden, 2 boss de Goety, la Monstruosité de redstone, 3 serviteurs, un Varasuchus, un rottweiler à 100 victimes, une usine de broyage avancée, une armure de Samurai Dynasty, 10 simulations de monstres et un réacteur draconique.",
     ], [
         "§6Nothing is off limits anymore.§r",
         "",
         "§7• Monsters:§r levels 21 to 30, 10 to 20% resistance.",
         "§7• Bosses:§r +30% health and damage.",
         "§7• Gear:§r everything. §7Skills:§r up to 32.",
+        "§7• Golden Warden:§r its seal answers you at last.",
         "",
-        "§cTo become a Legend:§r the great bosses (Wither, a Cataclysm boss, a BOMD boss, an Ice and Fire dragon, a Saint's Dragons dragon, the Hydra), every dimension, the Meteor Beacon, a piece of Behemoth armor, a Netherite golem, Supremium, 2,000 monsters, a SecurityCraft camera, an Ars Nouveau set, an ME network, Enderite armor, and trading with every villager profession.",
+        "§cTo become a Legend:§r the great bosses (Wither, 3 Cataclysm bosses, a BOMD boss, an Ice and Fire dragon, a Saint's Dragons dragon, the Hydra), every dimension, the Meteor Beacon, a piece of Behemoth armor, a Netherite golem, Supremium, 2,000 monsters, a SecurityCraft camera, an Ars Nouveau set, an ME network, Enderite armor, and trading with every villager profession.",
+        "",
+        "§cAnd also:§r the Golden Warden, 2 Goety bosses, the Redstone Monstrosity, 3 servants, a Varasuchus, a rottweiler with 100 kills, an Advanced Crushing Factory, Samurai Dynasty armor, 10 mob simulations and a Draconic Reactor.",
     ]),
     tier_quest("legende", 3.75, ["g2_t_maitre"], T("Légende", "Legend"), SCARLET, [
         "§cTu as fini Behemoon.§r",
@@ -490,13 +506,13 @@ G2 = [
         "title": T("Qu'est-ce qu'un palier ?", "What is a tier?"),
         "subtitle": T("Le cœur de Behemoon", "The heart of Behemoon"),
         "desc": D([
-            "Dans Behemoon, ta progression se mesure en §epaliers§r : §aDébutant§r, §bAventurier§r, §dExpert§r, §6Maître§r, §cLégende§r… et un sixième, encore caché.",
+            "Dans Behemoon, ta progression se mesure en §epaliers§r : §aDébutant§r, §bAventurier§r, §dExpert§r, §6Maître§r, §cLégende§r… et deux autres, là-haut.",
             "",
             "Ton palier décide de la force des monstres autour de toi, de l'équipement que tu peux porter et de jusqu'où tu peux pousser tes compétences.",
             "",
             "Tout le monde commence §aDébutant§r. Atteindre §cLégende§r, c'est finir le pack.",
         ], [
-            "In Behemoon, your progress is measured in §etiers§r: §aBeginner§r, §bAdventurer§r, §dExpert§r, §6Master§r, §cLegend§r… and a sixth one, still hidden.",
+            "In Behemoon, your progress is measured in §etiers§r: §aBeginner§r, §bAdventurer§r, §dExpert§r, §6Master§r, §cLegend§r… and two more, up there.",
             "",
             "Your tier decides how strong the monsters around you are, which gear you can wear and how far you can push your skills.",
             "",
@@ -718,11 +734,11 @@ G2 = [
         "icon": "tex:tier_mystere",
         "title": T("Ascendant", "Ascendant"),
         "desc": D([
-            "Après Légende vient §dAscendant§r. Il n'a pas de conditions : il se gagne en posant le pied sur Béhémoon, porté par la lumière d'un autel sélénien.",
+            "Après Légende vient §dAscendant§r : les plus grandes épreuves de ce monde (Ignivorus, un dragon de stade 5 à tuer et un autre à chevaucher, 10 Grands Corsaires, 10 raids, 10 000 récoltes…) et tes premiers pas sur Béhémoon, porté par la lumière d'un autel sélénien. Dans l'ordre que tu veux : le palier vient tout seul.",
             "",
             "Au-delà, un dernier palier attend : §6Héros astral§r. Son histoire reste à écrire, là-haut.",
         ], [
-            "After Legend comes §dAscendant§r. It has no conditions: it is earned by setting foot on Behemoon, carried by the light of a Selenian altar.",
+            "After Legend comes §dAscendant§r: the greatest trials of this world (Ignivorus, a stage 5 dragon to kill and another to ride, 10 Grand Corsairs, 10 raids, 10,000 crops…) and your first steps on Behemoon, carried by the light of a Selenian altar. In any order: the tier comes by itself.",
             "",
             "Beyond it, one last tier waits: §6Astral Hero§r. Its story is yet to be written, up there.",
         ]),
@@ -948,7 +964,7 @@ LUNE = [
             "",
             "C'est pour ça que chaque mod compte, et que chaque palier te rapproche de la Lune.",
             "",
-            "§5Le dernier palier, ???, n'existe que là-bas.",
+            "§5Les deux derniers paliers se gagnent là-bas.",
         ], [
             "Behemoth shards don't fall by chance. The §dMeteor Beacon§r, Behemoth armor, the seals… everything leads back up there.",
             "",
@@ -958,7 +974,7 @@ LUNE = [
             "",
             "That's why every mod matters, and why every tier brings you closer to the Moon.",
             "",
-            "§5The last tier, ???, exists only up there.",
+            "§5The last two tiers are earned up there.",
         ]),
         "tasks": [check(T("Un jour…", "One day…"))],
         "rewards": [xp(25)],
@@ -1151,7 +1167,7 @@ P0 = [
         "rewards": [xp(50)],
     },
     {
-        "key": "p0_sac", "x": 4.6, "y": -2.7, "size": 1.5, "color": GOLD, "shot": "sac_ouvert",
+        "key": "p0_sac", "x": 4.2, "y": -2.7, "size": 1.5, "color": GOLD, "shot": "sac_ouvert",
         "icon": "sophisticatedbackpacks:backpack",
         "title": T("Un sac à dos", "A backpack"),
         "desc": D([
@@ -1187,7 +1203,7 @@ P0 = [
         "rewards": [xp(50)],
     },
     {
-        "key": "p0_recrue", "x": 4.6, "y": -0.9, "size": 1.5, "color": GOLD, "shot": "recrue_embauche",
+        "key": "p0_recrue", "x": 4.2, "y": -0.9, "size": 1.5, "color": GOLD, "shot": "recrue_embauche",
         "icon": "minecraft:shield",
         "title": T("Une première recrue", "A first recruit"),
         "desc": D([
@@ -1225,7 +1241,7 @@ P0 = [
         "rewards": [xp(50)],
     },
     {
-        "key": "p0_grotte", "x": 4.6, "y": 0.9, "size": 1.5, "color": GOLD, "shot": "grotte_alex",
+        "key": "p0_grotte", "x": 4.2, "y": 0.9, "size": 1.5, "color": GOLD, "shot": "grotte_alex",
         "icon": "minecraft:lantern",
         "title": T("Les grottes d'Alex", "Alex's caves"),
         "desc": D([
@@ -1250,7 +1266,7 @@ P0 = [
         "min_width": 340,
     },
     {
-        "key": "p0_dimension", "x": 3.4, "y": 2.7, "size": 1.5, "color": GOLD, "shot": "portail_crepuscule",
+        "key": "p0_dimension", "x": 6.2, "y": 1.8, "size": 1.5, "color": GOLD, "shot": "portail_crepuscule",
         "icon": "minecraft:obsidian",
         "title": T("Une autre dimension", "Another dimension"),
         "desc": D([
@@ -1269,10 +1285,83 @@ P0 = [
         "tasks": [cond("aventurier_dimension", T("Franchir une dimension", "Cross into a dimension"))],
         "rewards": [xp(100)],
     },
+    {
+        "key": "p0_tourelle", "x": 2.2, "y": 2.7, "size": 1.5, "color": GOLD,
+        "icon": "sentinelles:crossbow_turret",
+        "title": T("Une première tourelle", "A first turret"),
+        "desc": D([
+            CONDITION_FR + "Fabrique une §etourelle§r (Sentinelles), n'importe laquelle.",
+            "",
+            "La plus simple est la tourelle arbalète : une arbalète, un distributeur, du fer, du bois et un châssis de tourelle (JEI : §e@sentinelles§r).",
+            "Pose-la près de ta base et donne-lui des munitions : elle monte la garde pendant que tu dors.",
+        ], [
+            CONDITION_EN + "Craft a §eturret§r (Sentinelles), any of them.",
+            "",
+            "The simplest is the crossbow turret: a crossbow, a dispenser, iron, wood and a turret frame (JEI: §e@sentinelles§r).",
+            "Place it near your base and give it ammunition: it keeps watch while you sleep.",
+        ]),
+        "tasks": [cond("aventurier_tourelle", T("Fabriquer une tourelle", "Craft a turret"))],
+        "rewards": [xp(50)],
+    },
+    {
+        "key": "p0_table", "x": 4.2, "y": 2.7, "size": 1.5, "color": GOLD,
+        "icon": "linkedcrafting:linked_crafting_table",
+        "title": T("L'établi relié", "The linked table"),
+        "desc": D([
+            CONDITION_FR + "Fabrique un §eÉtabli relié§r (Linked Crafting) : un établi et un coffre en bois.",
+            "",
+            "Colle-le à tes coffres et à tes tonneaux : il se sert dedans. Le bouton §e+§r de JEI remplit la grille tout seul, et un bouton range tout ton inventaire.",
+        ], [
+            CONDITION_EN + "Craft a §eLinked Crafting Table§r (Linked Crafting): a crafting table and a wooden chest.",
+            "",
+            "Put it against your chests and barrels: it takes what it needs from them. JEI's §e+§r button fills the grid by itself, and one button puts your whole inventory away.",
+        ]),
+        "tasks": [cond("aventurier_table", T("Fabriquer un Établi relié", "Craft a Linked Crafting Table"))],
+        "rewards": [xp(50)],
+    },
+    {
+        "key": "p0_relique", "x": 6.2, "y": -1.8, "size": 1.5, "color": GOLD,
+        "icon": "relics:magic_mirror",
+        "title": T("Une première relique", "A first relic"),
+        "desc": D([
+            CONDITION_FR + "Obtiens une §erelique§r (Relics).",
+            "",
+            "Les reliques dorment dans les §ecoffres des structures§r : ruines, temples, donjons, mines. Fouille tout ce que tu croises.",
+            "Chacune a son pouvoir. Beaucoup se portent dans un emplacement d'accessoire plutôt que dans la main.",
+        ], [
+            CONDITION_EN + "Get a §erelic§r (Relics).",
+            "",
+            "Relics sleep in §estructure chests§r: ruins, temples, dungeons, mines. Search everything you come across.",
+            "Each has its own power. Many are worn in an accessory slot rather than held.",
+        ]),
+        "tasks": [cond("aventurier_relique", T("Obtenir une relique", "Get a relic"))],
+        "rewards": [xp(50)],
+    },
+    {
+        "key": "p0_navire", "x": 6.2, "y": 0, "size": 1.5, "color": GOLD,
+        "icon": "thieves_tides:ship_wheel",
+        "title": T("Monter à bord", "Come aboard"),
+        "desc": D([
+            CONDITION_FR + "Pose le pied sur un navire de la §eMarine§r, des §epirates§r ou d'un §emarchand§r (Thieves of the Tides).",
+            "",
+            "Longe les côtes et l'océan : quand un navire est à l'arrêt, tu peux monter dessus. Celui d'un marchand est le plus tranquille, et il a de quoi vendre.",
+            "",
+            "§cAttention :§r les pirates n'oublient pas ceux qui les frappent. À partir du palier Expert, ils viennent se venger.",
+        ], [
+            CONDITION_EN + "Set foot on a ship of the §eNavy§r, of the §epirates§r or of a §emerchant§r (Thieves of the Tides).",
+            "",
+            "Follow the coasts and the ocean: when a ship lies still, you can climb aboard. A merchant's is the quietest, and has things to sell.",
+            "",
+            "§cBeware:§r pirates don't forget those who hit them. From the Expert tier on, they come for revenge.",
+        ]),
+        "tasks": [cond("aventurier_navire", T("Monter sur un navire", "Board a ship"))],
+        "rewards": [xp(50)],
+    },
     # ---- the tier
     {
-        "key": "p0_aventurier", "x": 8.6, "y": 0, "shape": "gear", "size": 2.6, "bold": True, "color": SKY, "hide_lines": True,
-        "deps": ["p0_armure", "p0_sac", "p0_monstres", "p0_recrue", "p0_boussole", "p0_grotte", "p0_dimension"],
+        "key": "p0_aventurier", "x": 10.0, "y": 0, "shape": "gear", "size": 2.6, "bold": True, "color": SKY, "hide_lines": True,
+        "deps": ["p0_armure", "p0_sac", "p0_monstres", "p0_recrue", "p0_boussole", "p0_grotte", "p0_dimension",
+                 "p0_tourelle", "p0_table", "p0_relique", "p0_navire"],
         "icon": "tex:tier_aventurier",
         "title": T("Aventurier !", "Adventurer!"),
         "subtitle": T("Le premier palier", "The first tier"),
@@ -1343,10 +1432,10 @@ CHAPTERS = [
      "quests": P0,
      "images": [
          {"tex": ("frame", 6.4, 6.0, GREEN), "x": -3.6, "y": 0, "w": 6.4, "h": 6.0, "order": -1},
-         {"tex": ("frame", 4.8, 7.6, GOLD), "x": 3.4, "y": 0, "w": 4.8, "h": 7.6, "order": -1},
+         {"tex": ("frame", 6.4, 7.6, GOLD), "x": 4.2, "y": 0, "w": 6.4, "h": 7.6, "order": -1},
          {"tex": ("halo", GREEN), "x": -8.2, "y": 0, "w": 3.4, "h": 3.4, "order": -1},
-         {"tex": ("halo", SKY), "x": 8.6, "y": 0, "w": 4.6, "h": 4.6, "order": -1},
-         {"tex": ("arrow", 1.2, 0.8, GOLD), "x": 6.6, "y": 0, "w": 1.2, "h": 0.8},
+         {"tex": ("halo", SKY), "x": 10.0, "y": 0, "w": 4.6, "h": 4.6, "order": -1},
+         {"tex": ("arrow", 1.2, 0.8, GOLD), "x": 8.0, "y": 0, "w": 1.2, "h": 0.8},
      ] + [
          {"tex": ("arrow", 0.6, 0.4, GREEN), "x": x, "y": y, "w": 0.6, "h": 0.4}
          for x in (-4.6, -2.6) for y in (-2, 0)

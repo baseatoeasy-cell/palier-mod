@@ -14,6 +14,8 @@ Mod Forge 1.20.1 (Forge 47) du modpack **Behemoon** : la difficulté par paliers
 
 **1.5.0 — paliers du voyage.** Ascendant (indice 5, id historique `mystere` conservé pour les sauvegardes et les progrès) se gagne quand un joueur Légende pose vraiment le pied sur Béhémoon : arrivé par la lumière d'un autel, le titre passé, descendu de l'autel sur le sol (appel `AstralTiers.firstSteps` par Behemoth Moon 2.18+), Héros astral (6) à la première victoire contre Khar'Zuul (progrès `behemothmoon:kharzuul_first_victory`, posé par Behemoth Moon quand le combat existera). Aucune condition à remplir, pas de bouton « Je suis prêt » : le palier est donné au moment de l'événement seulement, au joueur du palier juste en dessous (ni `/paliers set` ni la connexion ne promeuvent). Behemoth Moon 2.16+ exige Légende pour le voyage. Tests : `/paliers set <joueur> 5` ou `6`. 1.5.1 : niveaux 41-50 et 51-70, vie/dégâts/résistance et boss renforcés, **seulement sur Béhémoon** (ailleurs, la bande Légende) ; toutes les créatures de Behemoth Moon et tous les mobs de Béhémoon reçoivent un niveau. Un fichier de config à 6 paliers garde ses valeurs pour les 5 premiers. 1.5.2 : sur Béhémoon, tout est au moins Ascendant (41-50), même si le joueur était encore Légende quand la créature est apparue ; les créatures sauvages de Béhémoon déjà notées plus bas, ou sous le palier du joueur le plus proche, sont retirées au chargement.
 
+**1.6.0 — 99 conditions, Ascendant compris.** Ascendant demande maintenant 19 conditions, dont les premiers pas sur Béhémoon ; il vient tout seul quand tout est rempli, dans n'importe quel ordre (le voyage reste ouvert dès Légende). Sceau du Golden Warden muet avant Maître (`boss_seals`). Marine de Thieves of the Tides avec un niveau. Une condition que rien ne peut remplir dans le pack (mod absent, objet renommé) n'est jamais demandée et est signalée par `/paliers verifier`. Les victoires passées comptent (statistiques du jeu). `/paliers valider|annuler <joueur> <condition|tout>` pour tester ou débloquer un joueur. `/paliers set` sous Ascendant oublie le voyage. Tests automatiques : `logic/PaliersGameTests` (`./gradlew runGameTestServer`, résultat dans `tests.log` sur la branche `builds`).
+
 ## Ce que fait le mod
 
 - **Menu des paliers** (touche P) : une page par palier, de plus en plus sombre ; conditions cochées avec la progression ; « Je suis prêt » quand tout est rempli (deux clics, pas de retour).
@@ -30,7 +32,7 @@ Mod Forge 1.20.1 (Forge 47) du modpack **Behemoon** : la difficulté par paliers
 
 `config/paliers/paliers.json` (créé au premier lancement). Identifiants modifiables sans recompiler, expressions régulières acceptées.
 
-Commandes : `/paliers`, `/paliers menu`, `/paliers info <joueur>`, `/paliers set <joueur> <0-5>`, `/paliers verifier`, `/paliers candidats`, `/paliers jlf`, `/paliers reload`.
+Commandes : `/paliers`, `/paliers menu`, `/paliers info <joueur>`, `/paliers set <joueur> <0-6>`, `/paliers valider <joueur> <condition|tout>`, `/paliers annuler <joueur> <condition|tout>`, `/paliers verifier`, `/paliers candidats`, `/paliers jlf`, `/paliers reload`.
 
 ## Compilation
 
