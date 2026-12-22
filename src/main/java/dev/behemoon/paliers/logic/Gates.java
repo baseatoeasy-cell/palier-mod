@@ -160,6 +160,28 @@ public final class Gates {
         }
     }
 
+    // ------------------------------------------------------------------ the seals of the great bosses
+
+    /** The Golden Warden's seal (goldenwarden:sanctuary_seal) stays silent below the Master tier. */
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void onUseBlock(PlayerInteractEvent.RightClickBlock event) {
+        if (!(event.getEntity() instanceof ServerPlayer player) || player.isCreative()) {
+            return;
+        }
+        PaliersConfig cfg = PaliersConfig.get();
+        if (cfg.bossSeals.isEmpty() || !cfg.bossSeals.matches(Ids.of(event.getLevel().getBlockState(event.getPos()).getBlock()))) {
+            return;
+        }
+        if (Progression.tier(player) >= cfg.bossSealTier) {
+            return;
+        }
+        event.setCanceled(true);
+        event.setCancellationResult(InteractionResult.FAIL);
+        player.displayClientMessage(Component.translatable("paliers.msg.boss_seal_locked", Tier.name(cfg.bossSealTier))
+                .withStyle(ChatFormatting.GOLD), true);
+        player.playNotifySound(net.minecraft.sounds.SoundEvents.SCULK_SHRIEKER_STEP, net.minecraft.sounds.SoundSource.BLOCKS, 1.0F, 0.6F);
+    }
+
     static void clear() {
         LAST_MESSAGE.clear();
     }

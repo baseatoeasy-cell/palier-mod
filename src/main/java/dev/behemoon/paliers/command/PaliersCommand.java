@@ -66,12 +66,21 @@ public final class PaliersCommand {
                         .then(Commands.argument("player", EntityArgument.player())
                                 .then(Commands.argument("palier", IntegerArgumentType.integer(0, Tier.MAX))
                                         .executes(PaliersCommand::set))))
+                .then(Commands.literal("valider").requires(s -> s.hasPermission(2))
+                        .then(Commands.argument("player", EntityArgument.player())
+                                .then(Commands.argument("condition", com.mojang.brigadier.arguments.StringArgumentType.word())
+                                        .suggests(PaliersCommand::suggestConditions).executes(ctx -> force(ctx, true)))))
+                .then(Commands.literal("annuler").requires(s -> s.hasPermission(2))
+                        .then(Commands.argument("player", EntityArgument.player())
+                                .then(Commands.argument("condition", com.mojang.brigadier.arguments.StringArgumentType.word())
+                                        .suggests(PaliersCommand::suggestConditions).executes(ctx -> force(ctx, false)))))
                 .then(Commands.literal("verifier").requires(s -> s.hasPermission(2)).executes(ctx -> verify(ctx.getSource())))
                 .then(Commands.literal("candidats").requires(s -> s.hasPermission(2)).executes(ctx -> candidates(ctx.getSource())))
                 .then(Commands.literal("jlf").requires(s -> s.hasPermission(2)).executes(ctx -> jlf(ctx.getSource())))
                 .then(Commands.literal("reload").requires(s -> s.hasPermission(2)).executes(ctx -> {
                     String result = PaliersConfig.reload();
                     dev.behemoon.paliers.logic.Tracking.clear();
+                    dev.behemoon.paliers.logic.Availability.check(ctx.getSource().getServer());
                     dev.behemoon.paliers.logic.GearGate.rebuild(PaliersConfig.get().jlfAutoFix);
                     dev.behemoon.paliers.logic.GearGate.syncAll(ctx.getSource().getServer());
                     dev.behemoon.paliers.display.TierBadges.refreshAll();
@@ -90,9 +99,61 @@ public final class PaliersCommand {
     private static int set(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
         ServerPlayer player = EntityArgument.getPlayer(ctx, "player");
         int tier = IntegerArgumentType.getInteger(ctx, "palier");
+        if (tier < Tier.ASCENDANT) {
+            // the journey can be made again: a Legend with every condition met would become Ascendant at once otherwise
+            Progression.progress(player).arrivedBehemoon = false;
+        }
         Progression.setTier(player, tier, true);
         ctx.getSource().sendSuccess(() -> Component.translatable("paliers.cmd.set", player.getDisplayName(), Tier.name(tier)), true);
         return 1;
+    }
+
+    /** Conditions of the tier after the player's own, and "tout" for all of them. */
+    private static java.util.concurrent.CompletableFuture<com.mojang.brigadier.suggestion.Suggestions> suggestConditions(
+            CommandContext<CommandSourceStack> ctx, com.mojang.brigadier.suggestion.SuggestionsBuilder builder) {
+        List<String> ids = new ArrayList<>();
+        ids.add("tout");
+        for (Cond c : PaliersConfig.get().allConditions()) {
+            ids.add(c.id);
+        }
+        return net.minecraft.commands.SharedSuggestionProvider.suggest(ids, builder);
+    }
+
+    /** /paliers valider | annuler: marks a condition as met by hand (tests, or a player stuck), or takes it back. */
+    private static int force(CommandContext<CommandSourceStack> ctx, boolean on) throws CommandSyntaxException {
+        ServerPlayer player = EntityArgument.getPlayer(ctx, "player");
+        String which = com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "condition");
+        dev.behemoon.paliers.data.PlayerProgress p = Progression.progress(player);
+        List<Cond> conds = new ArrayList<>();
+        if (which.equals("tout")) {
+            // everything the next tier asks, except what must truly be lived: the final dragon and the journey
+            for (Cond c : PaliersConfig.get().conditions(p.tier + 1)) {
+                if (!c.isFinal && c.type != Cond.Type.ARRIVAL) {
+                    conds.add(c);
+                }
+            }
+        } else {
+            for (Cond c : PaliersConfig.get().allConditions()) {
+                if (c.id.equals(which)) {
+                    conds.add(c);
+                }
+            }
+        }
+        if (conds.isEmpty()) {
+            ctx.getSource().sendFailure(Component.translatable("paliers.cmd.force_unknown", which));
+            return 0;
+        }
+        for (Cond c : conds) {
+            if (on) {
+                p.forced.add(c.id);
+            } else {
+                p.forced.remove(c.id);
+            }
+        }
+        Progression.data(player.server).setDirty();
+        ctx.getSource().sendSuccess(() -> Component.translatable(on ? "paliers.cmd.forced" : "paliers.cmd.unforced", conds.size(),
+                player.getDisplayName()), true);
+        return conds.size();
     }
 
     // ------------------------------------------------------------------ Just Leveling
@@ -148,10 +209,11 @@ public final class PaliersCommand {
         }
         List<Component> problems = new ArrayList<>();
 
-        for (Cond c : cfg.allConditions()) {
+        dev.behemoon.paliers.logic.Availability.check(server);
+        for (Cond c : cfg.writtenConditions()) {
             switch (c.type) {
-                case KILL, TAMED, BRED, TRADED -> check(problems, c.id, "entity", c.patterns, entities);
-                case CRAFTED -> check(problems, c.id, "item", c.patterns, items);
+                case KILL, TAMED, BRED, TRADED, PET_VALUE, RIDDEN -> check(problems, c.id, "entity", c.patterns, entities);
+                case CRAFTED, VARIANTS -> check(problems, c.id, "item", c.patterns, items);
                 case PROFESSIONS -> {
                     java.util.List<String> asked = dev.behemoon.paliers.logic.Trades.requiredProfessions(c);
                     source.sendSuccess(() -> Component.translatable("paliers.cmd.verify_professions", asked.size(), String.join(", ", asked))
@@ -177,14 +239,21 @@ public final class PaliersCommand {
                         check(problems, c.id, "item", group, both);
                     }
                 }
+                case NEARBY_BLOCKS -> {
+                    for (PatternList group : c.groups) {
+                        check(problems, c.id, "block", group, blocks);
+                    }
+                }
                 case GOLEM -> {
                     if (!entities.contains(c.entity)) {
                         problems.add(problem(c.id, "entity", c.entity));
                     }
                 }
                 case ADVANCEMENT -> {
-                    if (c.advancement == null || server.getAdvancements().getAdvancement(c.advancement) == null) {
-                        problems.add(problem(c.id, "advancement", String.valueOf(c.advancement)));
+                    for (ResourceLocation id : c.advancements) {
+                        if (server.getAdvancements().getAdvancement(id) == null) {
+                            problems.add(problem(c.id, "advancement", id.toString()));
+                        }
                     }
                 }
                 case DIMENSIONS -> {
@@ -214,6 +283,15 @@ public final class PaliersCommand {
         check(problems, "levels.extra_entities", "entity", cfg.extraEntities, entities);
         check(problems, "levels.excluded_entities", "entity", cfg.excludedEntities, entities);
         check(problems, "moons.advanced_seals", "item", cfg.advancedSeals, items);
+        check(problems, "boss_seals.blocks", "block", cfg.bossSeals, blocks);
+
+        int asked = cfg.allConditions().size();
+        if (cfg.impossible().isEmpty()) {
+            source.sendSuccess(() -> Component.translatable("paliers.cmd.verify_all_possible", asked).withStyle(ChatFormatting.GREEN), false);
+        } else {
+            source.sendSuccess(() -> Component.translatable("paliers.cmd.verify_impossible", cfg.impossible().size(), String.join(", ", cfg.impossible()))
+                    .withStyle(ChatFormatting.RED), false);
+        }
 
         if (problems.isEmpty()) {
             source.sendSuccess(() -> Component.translatable("paliers.cmd.verify_ok").withStyle(ChatFormatting.GREEN), false);

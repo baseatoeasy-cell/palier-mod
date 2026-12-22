@@ -1,5 +1,7 @@
 package dev.behemoon.paliers.compat;
 
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.StringTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.OwnableEntity;
@@ -107,5 +109,59 @@ public final class Reflect {
         } catch (Throwable t) {
             return null;
         }
+    }
+
+    private static final Map<String, Method> NUMBERS = new ConcurrentHashMap<>();
+
+    /** A number read on a creature by one of its public methods without arguments ("getKills", "getDragonStage"), or the fallback. */
+    public static int number(Entity entity, String method, int fallback) {
+        Method m = NUMBERS.computeIfAbsent(entity.getClass().getName() + "#" + method, k -> {
+            try {
+                Method found = entity.getClass().getMethod(method);
+                found.setAccessible(true);
+                return Number.class.isAssignableFrom(box(found.getReturnType())) ? found : NONE;
+            } catch (Throwable t) {
+                return NONE;
+            }
+        });
+        if (m == NONE) {
+            return fallback;
+        }
+        try {
+            return ((Number) m.invoke(entity)).intValue();
+        } catch (Throwable t) {
+            return fallback;
+        }
+    }
+
+    private static Class<?> box(Class<?> type) {
+        return type == int.class ? Integer.class : type == long.class ? Long.class : type == float.class ? Float.class
+                : type == double.class ? Double.class : type == short.class ? Short.class : type == byte.class ? Byte.class : type;
+    }
+
+    /** Owner, or - for a creature that does not tell - the owner written in its saved data. */
+    public static boolean ownedBy(Entity entity, UUID player) {
+        UUID owner = owner(entity);
+        if (owner != null) {
+            return owner.equals(player);
+        }
+        try {
+            CompoundTag tag = entity.saveWithoutId(new CompoundTag());
+            for (String key : tag.getAllKeys()) {
+                String k = key.toLowerCase(java.util.Locale.ROOT);
+                if (!k.contains("owner") && !k.contains("tamer") && !k.contains("master")) {
+                    continue;
+                }
+                if (tag.hasUUID(key) && tag.getUUID(key).equals(player)) {
+                    return true;
+                }
+                if (tag.get(key) instanceof StringTag text && text.getAsString().equals(player.toString())) {
+                    return true;
+                }
+            }
+        } catch (Throwable ignored) {
+            // not saved like the others
+        }
+        return false;
     }
 }

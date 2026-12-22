@@ -34,6 +34,10 @@ public final class PlayerProgress {
     public final Set<String> traded = new HashSet<>();
     /** Villager professions the player traded with. */
     public final Set<String> professions = new HashSet<>();
+    /** 1.6.0: different things found, by condition id (caves, sea structures, data models...). */
+    public final Map<String, Set<String>> distinct = new HashMap<>();
+    /** 1.6.0: conditions validated by an operator (/paliers valider). */
+    public final Set<String> forced = new HashSet<>();
     public int lastFishStat = -1;
     /** Agreed to enter the End (Maitre door). */
     public boolean endConsent = false;
@@ -53,6 +57,16 @@ public final class PlayerProgress {
 
     public int counter(String id) {
         return counters.getOrDefault(id, 0);
+    }
+
+    public int distinctCount(String id) {
+        Set<String> set = distinct.get(id);
+        return set == null ? 0 : set.size();
+    }
+
+    /** @return true if it was not known yet */
+    public boolean addDistinct(String id, String value) {
+        return distinct.computeIfAbsent(id, k -> new HashSet<>()).add(value);
     }
 
     public void add(String id, int amount) {
@@ -83,6 +97,10 @@ public final class PlayerProgress {
         tag.put("fish", f);
         tag.put("traded", strings(traded));
         tag.put("professions", strings(professions));
+        CompoundTag d = new CompoundTag();
+        distinct.forEach((id, set) -> d.put(id, strings(set)));
+        tag.put("distinct", d);
+        tag.put("forced", strings(forced));
         tag.putInt("lastFishStat", lastFishStat);
         tag.putBoolean("endConsent", endConsent);
         tag.putBoolean("arrivedBehemoon", arrivedBehemoon);
@@ -113,6 +131,11 @@ public final class PlayerProgress {
         }
         readStrings(tag, "traded", p.traded);
         readStrings(tag, "professions", p.professions);
+        CompoundTag d = tag.getCompound("distinct");
+        for (String key : d.getAllKeys()) {
+            readStrings(d, key, p.distinct.computeIfAbsent(key, k -> new HashSet<>()));
+        }
+        readStrings(tag, "forced", p.forced);
         p.lastFishStat = tag.contains("lastFishStat") ? tag.getInt("lastFishStat") : -1;
         p.endConsent = tag.getBoolean("endConsent");
         p.arrivedBehemoon = tag.getBoolean("arrivedBehemoon");

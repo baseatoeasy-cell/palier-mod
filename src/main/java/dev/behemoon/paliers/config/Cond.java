@@ -26,7 +26,7 @@ public final class Cond {
         ITEMS,
         /** Dimensions visited (count, required ones, or all the counted ones). */
         DIMENSIONS,
-        /** A biome visited. */
+        /** A biome visited; with "count" above 1, that many different ones. */
         BIOME,
         /** Enchanted gear carried, by category (helmet, chestplate, leggings, boots, sword, pickaxe). */
         ENCHANTED,
@@ -36,7 +36,7 @@ public final class Cond {
         FISHED,
         /** An Extra Golems golem of the listed materials built near the player. */
         GOLEM,
-        /** An advancement earned. */
+        /** An advancement earned (or any one of "advancements"). */
         ADVANCEMENT,
         /** Animals of the listed types bred by the player. */
         BRED,
@@ -49,7 +49,24 @@ public final class Cond {
         /** A trade made with a merchant of the listed entity types (villagers, dwarves...). */
         TRADED,
         /** A trade made with every villager profession of the game (vanilla and modded), except "excluded". */
-        PROFESSIONS
+        PROFESSIONS,
+        // ---- 1.6.0
+        /** A counter of the game's own statistics screen ("minecraft:raid_win"...). */
+        STAT,
+        /** Different places of a kind visited: structures of the sea, or the listed ones ("patterns"). */
+        STRUCTURES,
+        /** Items of one kind told apart by a text inside them ("nbt" path): data models of different mobs... */
+        VARIANTS,
+        /** A number kept by an owned creature ("getter"), nearby: the kills of the player's own dog. */
+        PET_VALUE,
+        /** Standing near blocks of every group at once (a dragon's nest: scorched ground and piles of coins). */
+        NEARBY_BLOCKS,
+        /** Riding an owned creature. */
+        RIDDEN,
+        /** Ripe crops harvested, all mods together. */
+        HARVESTED,
+        /** Set foot on Behemoon through the light of an altar. */
+        ARRIVAL
     }
 
     public final String id;
@@ -79,6 +96,25 @@ public final class Cond {
     public ResourceLocation advancement;
     /** PROFESSIONS: professions not asked for (patterns). */
     public PatternList excluded = PatternList.EMPTY;
+    /** ADVANCEMENT: any one of these is enough. */
+    public final List<ResourceLocation> advancements = new ArrayList<>();
+    /** ITEMS / PLACED: lang keys of the parts, when a pattern covers many items ("Helmet" instead of the first one found). */
+    public final List<String> names = new ArrayList<>();
+    /** CRAFTED: having carried the item is enough too (crafted in a machine, by another mod's bench...). */
+    public boolean orCarried = false;
+    /** KILL: any illager counts, whatever its mod. */
+    public boolean illagers = false;
+    /** KILL / RIDDEN: only dragons of this stage or older (Ice and Fire: getDragonStage). */
+    public int minStage = 0;
+    /** TAMED: riding it is enough (creatures whose owner cannot be read). */
+    public boolean rideOk = false;
+    /** STAT: id of the statistic. */
+    @Nullable
+    public ResourceLocation stat;
+    /** VARIANTS: path of the text in the item's data ("data_model.id"). */
+    public String nbt = "";
+    /** PET_VALUE: name of the method read on the creature. */
+    public String getter = "";
 
     private Cond(String id, int tier, Type type) {
         this.id = id;
@@ -144,6 +180,24 @@ public final class Cond {
         String adv = str(json, "advancement", "");
         c.advancement = adv.isEmpty() ? null : ResourceLocation.tryParse(adv);
         c.excluded = new PatternList(strings(json, "excluded"));
+        if (c.advancement != null) {
+            c.advancements.add(c.advancement);
+        }
+        for (String other : strings(json, "advancements")) {
+            ResourceLocation id2 = ResourceLocation.tryParse(other);
+            if (id2 != null) {
+                c.advancements.add(id2);
+            }
+        }
+        c.names.addAll(strings(json, "names"));
+        c.orCarried = bool(json, "or_carried", false);
+        c.illagers = bool(json, "illagers", false);
+        c.minStage = integer(json, "min_stage", 0);
+        c.rideOk = bool(json, "ride_ok", false);
+        String stat = str(json, "stat", "");
+        c.stat = stat.isEmpty() ? null : ResourceLocation.tryParse(stat);
+        c.nbt = str(json, "nbt", "");
+        c.getter = str(json, "getter", "");
         return c;
     }
 

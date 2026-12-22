@@ -69,6 +69,19 @@ public final class Progression {
     // ------------------------------------------------------------------ conditions
 
     public static MenuPacket.CondView view(PlayerProgress p, Cond c) {
+        MenuPacket.CondView v = read(p, c);
+        if (v.done() || !p.forced.contains(c.id)) {
+            return v;
+        }
+        // validated by an operator
+        List<MenuPacket.Detail> details = new ArrayList<>();
+        for (MenuPacket.Detail d : v.details()) {
+            details.add(new MenuPacket.Detail(d.key(), d.fallback(), d.target(), d.target(), true, d.unit()));
+        }
+        return new MenuPacket.CondView(v.id(), v.key(), v.fallback(), v.target(), v.target(), true, v.isFinal(), details);
+    }
+
+    private static MenuPacket.CondView read(PlayerProgress p, Cond c) {
         PaliersConfig cfg = PaliersConfig.get();
         List<MenuPacket.Detail> details = new ArrayList<>();
         int cur;
@@ -80,15 +93,28 @@ public final class Progression {
                 target = c.count;
                 done = cur >= target;
             }
-            case KILL, TAMED, GOLEM, BRED -> {
-                cur = p.counter(c.id);
+            case KILL, TAMED, GOLEM, BRED, STAT, PET_VALUE, HARVESTED -> {
+                cur = Math.min(p.counter(c.id), c.count);
                 target = c.count;
                 done = cur >= target;
             }
             case CRAFTED -> {
                 cur = Math.min(p.counter(c.id), c.count);
+                if (c.orCarried && anyMatch(p.seen, c.patterns)) {
+                    cur = c.count;
+                }
                 target = c.count;
                 done = cur >= target;
+            }
+            case STRUCTURES, VARIANTS -> {
+                cur = Math.min(p.distinctCount(c.id), c.count);
+                target = c.count;
+                done = cur >= target;
+            }
+            case ARRIVAL -> {
+                cur = p.arrivedBehemoon ? 1 : 0;
+                target = 1;
+                done = p.arrivedBehemoon;
             }
             case TRADED -> {
                 cur = Math.min(1, p.counter(c.id));
@@ -109,10 +135,11 @@ public final class Progression {
                 target = Math.max(1, asked.size());
                 done = !asked.isEmpty() && cur >= asked.size();
             }
-            case ADVANCEMENT, VILLAGER_MASTER, BIOME -> {
-                cur = Math.min(1, p.counter(c.id));
-                target = 1;
-                done = cur >= 1;
+            case ADVANCEMENT, VILLAGER_MASTER, BIOME, NEARBY_BLOCKS, RIDDEN -> {
+                boolean several = c.type == Cond.Type.BIOME && c.count > 1;
+                target = several ? c.count : 1;
+                cur = Math.min(target, several ? p.distinctCount(c.id) : p.counter(c.id));
+                done = cur >= target;
             }
             case ARMOR -> {
                 cur = 0;
@@ -150,8 +177,9 @@ public final class Progression {
                 target = Math.max(1, set.size());
                 done = !set.isEmpty() && bestMet >= set.size();
                 if (set.size() > 1) {
-                    for (PatternList part : set) {
-                        details.add(new MenuPacket.Detail(itemNameKey(part), part.sources().get(0), 0, 0, anyMatch(p.seen, part), ""));
+                    for (int i = 0; i < set.size(); i++) {
+                        PatternList part = set.get(i);
+                        details.add(new MenuPacket.Detail(partName(c, i, set.size(), part), part.sources().get(0), 0, 0, anyMatch(p.seen, part), ""));
                     }
                 }
             }
@@ -219,7 +247,7 @@ public final class Progression {
                     if (ok) {
                         cur++;
                     }
-                    details.add(new MenuPacket.Detail(itemNameKey(group), group.sources().isEmpty() ? "?" : group.sources().get(0), 0, 0, ok, ""));
+                    details.add(new MenuPacket.Detail(partName(c, details.size(), c.groups.size(), group), group.sources().isEmpty() ? "?" : group.sources().get(0), 0, 0, ok, ""));
                 }
                 done = cur >= target;
             }
@@ -275,6 +303,10 @@ public final class Progression {
         return false;
     }
 
+    private static String partName(Cond c, int index, int parts, PatternList patterns) {
+        return c.names.size() == parts ? c.names.get(index) : itemNameKey(patterns);
+    }
+
     /** Translation key of the first registered item matching the pattern (its in-game name). */
     static String itemNameKey(PatternList patterns) {
         String source = patterns.sources().isEmpty() ? "" : patterns.sources().get(0);
@@ -311,6 +343,9 @@ public final class Progression {
         PlayerProgress p = progress(player);
         int next = p.tier + 1;
         noticeConditions(player, p, next);
+        if (AstralTiers.tryAscend(player, p)) {
+            return;
+        }
         if (p.readyNotified == next) {
             return;
         }
@@ -366,10 +401,13 @@ public final class Progression {
      */
     static void noticeConditions(ServerPlayer player, PlayerProgress p, int next) {
         PaliersConfig cfg = PaliersConfig.get();
-        if (next > Tier.MAX || cfg.isLocked(next) || Tier.isEvent(next)) {
+        if (next > Tier.MAX || cfg.isLocked(next)) {
             return;
         }
         List<Cond> conds = cfg.conditions(next);
+        if (conds.isEmpty()) {
+            return;
+        }
         java.util.Set<String> done = new java.util.HashSet<>();
         MenuPacket.CondView newest = null;
         for (Cond c : conds) {
@@ -409,9 +447,9 @@ public final class Progression {
         if (Tier.isEvent(next)) {
             lines.add(Component.translatable("paliers.info.next", Tier.name(next)));
             lines.add(Component.translatable("paliers.event." + Tier.id(next)).withStyle(ChatFormatting.GRAY));
-            return lines;
+        } else {
+            lines.add(Component.translatable("paliers.info.next", Tier.name(next)));
         }
-        lines.add(Component.translatable("paliers.info.next", Tier.name(next)));
         for (Cond c : cfg.conditions(next)) {
             MenuPacket.CondView v = view(p, c);
             lines.add(Component.literal(v.done() ? " ✔ " : " ✘ ").withStyle(v.done() ? ChatFormatting.GREEN : ChatFormatting.RED)

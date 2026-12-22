@@ -1,7 +1,9 @@
 package dev.behemoon.paliers.config;
 
 import dev.behemoon.paliers.Paliers;
+import net.minecraft.locale.Language;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraftforge.registries.ForgeRegistries;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
@@ -21,6 +23,11 @@ public final class PatternList {
     private final List<String> sources;
     private final Set<String> exact = new HashSet<>();
     private final List<Pattern> regex = new ArrayList<>();
+    /** "somemod:~word|other": what a mod calls by that name, in its id or in its displayed name. */
+    private record Named(String namespace, Pattern words) {
+    }
+
+    private final List<Named> named = new ArrayList<>();
 
     public PatternList(Collection<String> sources) {
         this.sources = List.copyOf(sources);
@@ -31,6 +38,13 @@ public final class PatternList {
             }
             if (s.matches("[a-z0-9_\\-/:]+")) {
                 exact.add(s);
+            } else if (s.matches("[a-z0-9_\\-]+:~.+")) {
+                int at = s.indexOf(":~");
+                try {
+                    named.add(new Named(s.substring(0, at + 1), Pattern.compile(s.substring(at + 2), Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE)));
+                } catch (PatternSyntaxException e) {
+                    Paliers.LOGGER.warn("[Paliers] Invalid pattern '{}' in the config: {}", s, e.getMessage());
+                }
             } else {
                 try {
                     regex.add(Pattern.compile(s));
@@ -57,7 +71,26 @@ public final class PatternList {
                 return true;
             }
         }
+        for (Named n : named) {
+            if (id.startsWith(n.namespace()) && (n.words().matcher(id.substring(n.namespace().length())).find()
+                    || n.words().matcher(displayName(id)).find())) {
+                return true;
+            }
+        }
         return false;
+    }
+
+    /** Name of an item, in the language loaded here (English on a dedicated server). */
+    private static String displayName(String id) {
+        ResourceLocation rl = ResourceLocation.tryParse(id);
+        if (rl == null || !ForgeRegistries.ITEMS.containsKey(rl)) {
+            return "";
+        }
+        try {
+            return Language.getInstance().getOrDefault(ForgeRegistries.ITEMS.getValue(rl).getDescriptionId());
+        } catch (RuntimeException e) {
+            return "";
+        }
     }
 
     public boolean matches(@Nullable ResourceLocation id) {
@@ -65,7 +98,7 @@ public final class PatternList {
     }
 
     public boolean isEmpty() {
-        return exact.isEmpty() && regex.isEmpty();
+        return exact.isEmpty() && regex.isEmpty() && named.isEmpty();
     }
 
     /** The patterns as written in the config. */

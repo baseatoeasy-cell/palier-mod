@@ -1,11 +1,13 @@
 {
-  "config_version": 6,
+  "config_version": 7,
 
   "_info": [
     "Behemoon : Paliers - configuration (config/paliers/paliers.json).",
     "Supprime ce fichier pour retrouver les valeurs par defaut. /paliers reload relit le fichier sans redemarrer.",
     "Les identifiants acceptent les expressions regulieres (ex : \"cataclysm:.*\"). /paliers verifier liste ceux qui ne trouvent rien.",
-    "Index des paliers : 0 Debutant, 1 Aventurier, 2 Expert, 3 Maitre, 4 Legende, 5 Mystere.",
+    "\"monmod:~mot|autre\" : tout objet de ce mod dont l'identifiant ou le nom affiche contient un de ces mots.",
+    "Une condition impossible dans ce pack (mod absent, objet renomme) n'est jamais demandee : /paliers verifier la signale.",
+    "Index des paliers : 0 Debutant, 1 Aventurier, 2 Expert, 3 Maitre, 4 Legende, 5 Ascendant, 6 Heros astral.",
     "levels.stats : bonus de vie / degats / resistance au niveau le plus bas puis le plus haut du palier (0.10 = 10 %).",
     "La resistance reduit les degats recus par le monstre (apres son armure)."
   ],
@@ -29,7 +31,8 @@
       "recruits:.*",
       "hedges_bestiary:.*",
       "dwarfs_tyranny:.*",
-      ".*:.*dwarf.*"
+      ".*:.*dwarf.*",
+      "thieves_tides:(marine|navy_.*)"
     ],
     "excluded_entities": [
       "minecraft:armor_stand"
@@ -70,6 +73,7 @@
       "illagerinvasion:invoker",
       "irons_spellbooks:fire_boss",
       "legendary_monsters:.*",
+      "thieves_tides:admiral",
       "traveloptics:(enraged_dead_king|fading_mage|fading_mage_fragment_two|the_nightwarden|zaevorath)"
     ]
   },
@@ -84,6 +88,12 @@
       "behemothmoon:seal_super_.*",
       "behemothmoon:seal_behemoth_moon"
     ]
+  },
+
+  "boss_seals": {
+    "_info": "Sceaux qui eveillent un grand boss (Golden Warden) : muets en dessous de ce palier.",
+    "required_palier": 3,
+    "blocks": ["goldenwarden:sanctuary_seal"]
   },
 
   "dimensions": {
@@ -157,13 +167,17 @@
         { "id": "aventurier_grotte", "type": "biome", "patterns": ["alexscaves:.*"] },
         { "id": "aventurier_dimension", "type": "dimensions", "count": 1 },
         { "id": "aventurier_recrue", "type": "tamed", "patterns": ["recruits:.*"], "count": 1 },
-        { "id": "aventurier_boussole", "type": "crafted", "patterns": ["naturescompass:naturescompass"], "count": 1 }
+        { "id": "aventurier_boussole", "type": "crafted", "patterns": ["naturescompass:naturescompass"], "count": 1 },
+        { "id": "aventurier_tourelle", "type": "crafted", "patterns": ["sentinelles:.*_turret"], "count": 1, "or_carried": true },
+        { "id": "aventurier_navire", "type": "advancement", "advancement": "thieves_tides:aboard" },
+        { "id": "aventurier_table", "type": "crafted", "patterns": ["linkedcrafting:linked_crafting_table"], "count": 1, "or_carried": true },
+        { "id": "aventurier_relique", "type": "items", "sets": [["relics:(?!solid_snowball|relic_experience_bottle|researching_table|.*_spawn_egg).*"]] }
       ]
     },
     {
       "palier": 2,
       "conditions": [
-        { "id": "expert_dimensions", "type": "dimensions", "count": 4, "required": ["minecraft:the_nether", "deeperdarker:otherside"] },
+        { "id": "expert_dimensions", "type": "dimensions", "count": 4, "required": ["minecraft:the_nether"] },
         { "id": "expert_armure", "type": "armor", "min_defense": [3, 8, 6, 3] },
         { "id": "expert_enchante", "type": "enchanted", "categories": ["helmet", "chestplate", "leggings", "boots", "sword", "pickaxe"] },
         { "id": "expert_avion", "type": "items", "sets": [
@@ -174,7 +188,17 @@
         { "id": "expert_peche", "type": "fished", "per_dimension": { "minecraft:overworld": 50, "minecraft:the_nether": 10 } },
         { "id": "expert_monstres", "type": "kills", "count": 500 },
         { "id": "expert_golem", "type": "golem", "entity": "golems:golem", "materials": ["golems:gold"], "radius": 16 },
-        { "id": "expert_bestiaire", "type": "tamed", "patterns": ["hedges_bestiary:.*"], "count": 1 }
+        { "id": "expert_bestiaire", "type": "tamed", "patterns": ["hedges_bestiary:.*"], "count": 1 },
+        { "id": "expert_rituel", "type": "advancement", "advancement": "paliers:suivi/rituel_occultism", "advancements": ["occultism:occultism/summon_foliot_crusher", "occultism:occultism/possess_endermite", "occultism:occultism/craft_dimensional_matrix", "occultism:occultism/craft_infused_pickaxe"] },
+        { "id": "expert_nid", "type": "nearby_blocks", "groups": [["iceandfire:(gold|silver|copper)_pile"], ["iceandfire:(charr?ed|frozen|crackled)_(grass|dirt|dirt_path|gravel|stone|cobblestone)"]], "count": 3, "radius": 24 },
+        { "id": "expert_illageurs", "type": "kill", "illagers": true, "patterns": ["minecraft:(pillager|vindicator|evoker|illusioner)", "illagerinvasion:(archivist|basher|firecaller|fire_caller|alchemist|inquisitor|marauder|necromancer|provoker|sorcerer|surrendered|invoker)"], "count": 50, "radius": 0 },
+        { "id": "expert_ocean", "type": "structures", "patterns": [".*:.*(ocean_monument|ocean_ruin|shipwreck).*"], "count": 5 },
+        { "id": "expert_capitaine", "type": "kill", "patterns": ["thieves_tides:(pirate_captain|grand_corsair)"], "count": 1, "radius": 64 },
+        { "id": "expert_arme_create", "type": "items", "sets": [["create:(potato_cannon|cardboard_sword)"]] },
+        { "id": "expert_mutant", "type": "kill", "patterns": ["mutantmonsters:mutant_(creeper|enderman|skeleton|zombie)"], "count": 1, "radius": 64 },
+        { "id": "expert_grimoire", "type": "items", "sets": [["ars_nouveau:(novice|apprentice|archmage)_spell_book"]] },
+        { "id": "expert_rs", "type": "placed", "groups": [["refinedstorage:(.*_)?controller"], ["refinedstorage:disk_drive"], ["refinedstorage:(.*_)?grid"]], "names": ["paliers.part.rs_controller", "paliers.part.rs_drive", "paliers.part.rs_grid"] },
+        { "id": "expert_navire_pirate", "type": "advancement", "advancement": "thieves_tides:pirate_helm" }
       ]
     },
     {
@@ -194,6 +218,14 @@
         { "id": "maitre_murk", "type": "tamed", "patterns": ["hedges_bestiary:murk"], "count": 1 },
         { "id": "maitre_nain", "type": "advancement", "advancement": "dwarfs_tyranny:progression/a_fair_trade" },
         { "id": "maitre_extracteur", "type": "crafted", "patterns": ["forbidden_arcanus:soul_extractor"], "count": 1 },
+        { "id": "maitre_raid_pirate", "type": "advancement", "advancements": ["thieves_tides:strongest_raid", "thieves_tides:fort_bonus_3"] },
+        { "id": "maitre_warden", "type": "kill", "patterns": ["minecraft:warden"], "count": 1, "radius": 64 },
+        { "id": "maitre_grottes", "type": "biome", "patterns": ["alexscaves:.*"], "count": 3 },
+        { "id": "maitre_boussole", "type": "crafted", "patterns": ["explorerscompass:explorerscompass"], "count": 1, "or_carried": true },
+        { "id": "maitre_planeur", "type": "items", "sets": [["flying_stuff:~glid|planeur|paravoile|parapente|deltaplane"]] },
+        { "id": "maitre_neurones", "type": "variants", "patterns": ["hostilenetworks:data_model"], "nbt": "data_model.id", "count": 5 },
+        { "id": "maitre_mutant_creeper", "type": "kill", "patterns": ["mutantmonsters:mutant_creeper"], "count": 1, "radius": 64 },
+        { "id": "maitre_mineur", "type": "items", "sets": [["mekanism:digital_miner"]] },
         { "id": "maitre_dragon", "type": "kill", "patterns": ["minecraft:ender_dragon"], "count": 1, "final": true }
       ]
     },
@@ -201,13 +233,13 @@
       "palier": 4,
       "conditions": [
         { "id": "legende_wither", "type": "kill", "patterns": ["minecraft:wither"], "count": 1 },
-        { "id": "legende_cataclysm", "type": "kill", "patterns": ["cataclysm:(ignis|netherite_monstrosity|ender_guardian|the_harbinger|the_leviathan|ancient_remnant|maledictus|scylla)"], "count": 1 },
+        { "id": "legende_cataclysm", "type": "kill", "patterns": ["cataclysm:(ignis|netherite_monstrosity|ender_guardian|the_harbinger|the_leviathan|ancient_remnant|maledictus|scylla)"], "count": 3 },
         { "id": "legende_bomd", "type": "kill", "patterns": ["bosses_of_mass_destruction:(lich|obsidilith|gauntlet|void_blossom)"], "count": 1 },
         { "id": "legende_dimensions", "type": "dimensions", "all": true },
         { "id": "legende_phare", "type": "items", "sets": [["behemothmoon:meteor_beacon"]] },
         { "id": "legende_behemoth", "type": "items", "sets": [["behemothmoon:behemoth_(helmet|chestplate|leggings|boots)"]] },
         { "id": "legende_enderite", "type": "items", "sets": [["enderite:enderite_helmet", "enderite:enderite_chestplate", "enderite:enderite_leggings", "enderite:enderite_boots"]] },
-        { "id": "legende_metiers", "type": "professions", "excluded": [] },
+        { "id": "legende_metiers", "type": "professions", "excluded": ["behemothmoon:.*"] },
         { "id": "legende_golem", "type": "golem", "entity": "golems:golem", "materials": ["golems:netherite"], "radius": 16 },
         { "id": "legende_supremium", "type": "items", "sets": [["mysticalagriculture:supremium_(essence|ingot)"]] },
         { "id": "legende_monstres", "type": "kills", "count": 2000 },
@@ -224,13 +256,42 @@
           ["ae2:drive"],
           ["ae2:(terminal|crafting_terminal)"],
           ["ae2:(energy_acceptor|cable_energy_acceptor)"]
-        ] }
+        ] },
+        { "id": "legende_golden_warden", "type": "kill", "patterns": ["goldenwarden:golden_warden"], "count": 1 },
+        { "id": "legende_varasuchus", "type": "tamed", "patterns": ["saintsdragons:varasuchus"], "count": 1 },
+        { "id": "legende_goety", "type": "kill", "patterns": ["goety:(apostle|vizier|ender_keeper|skull_lord|wither_necromancer|minister|heresiarch|brood_mother|(hostile_)?redstone_monstrosity)"], "count": 2 },
+        { "id": "legende_monstruosite", "type": "kill", "patterns": ["goety:(hostile_)?redstone_monstrosity"], "count": 1 },
+        { "id": "legende_serviteurs", "type": "tamed", "patterns": ["goety:.*"], "count": 3 },
+        { "id": "legende_rottweiler", "type": "pet_value", "patterns": ["rottweilercompanions:.*"], "getter": "getKills", "count": 100 },
+        { "id": "legende_concasseur", "type": "items", "sets": [["mekanism:advanced_crushing_factory"]] },
+        { "id": "legende_samurai", "type": "items", "sets": [["samurai_dynasty:.*_(samurai|ninja)_helmet.*", "samurai_dynasty:.*_(samurai|ninja)_chestplate.*", "samurai_dynasty:(.*_samurai|ninja)_leggings.*", "samurai_dynasty:.*_(samurai|ninja)_boots.*"]], "names": ["paliers.slot.head", "paliers.slot.chest", "paliers.slot.legs", "paliers.slot.feet"] },
+        { "id": "legende_predictions", "type": "variants", "patterns": ["hostilenetworks:prediction"], "nbt": "data_model.id", "count": 10 },
+        { "id": "legende_reacteur", "type": "items", "sets": [["draconicevolution:reactor_core", "draconicevolution:reactor_stabilizer", "draconicevolution:reactor_injector"]] }
       ]
     },
     {
       "palier": 5,
-      "locked": true,
-      "conditions": []
+      "conditions": [
+        { "id": "ascendant_ignivorus", "type": "kill", "patterns": ["saintsdragons:ignivorus"], "count": 1 },
+        { "id": "ascendant_monstres", "type": "kills", "count": 5000 },
+        { "id": "ascendant_cataclysm", "type": "kill", "patterns": ["cataclysm:(ignis|netherite_monstrosity|ender_guardian|the_harbinger|the_leviathan|ancient_remnant|maledictus|scylla)"], "count": 5 },
+        { "id": "ascendant_goety", "type": "kill", "patterns": ["goety:(apostle|vizier|ender_keeper|skull_lord|wither_necromancer|minister|heresiarch|brood_mother|(hostile_)?redstone_monstrosity)"], "count": 5 },
+        { "id": "ascendant_abomination", "type": "kill", "patterns": ["legendary_monsters:withered_abomination"], "count": 1 },
+        { "id": "ascendant_mimic", "type": "kill", "patterns": ["legendary_monsters:shulker_mimic"], "count": 1 },
+        { "id": "ascendant_skeletosaurus", "type": "tamed", "patterns": ["legendary_monsters:.*skeletosaurus.*"], "count": 1, "ride_ok": true },
+        { "id": "ascendant_behemoth", "type": "items", "sets": [["behemothmoon:behemoth_helmet", "behemothmoon:behemoth_chestplate", "behemothmoon:behemoth_leggings", "behemothmoon:behemoth_boots", "behemothmoon:behemoth_sword", "behemothmoon:behemoth_warhammer"]] },
+        { "id": "ascendant_cristal", "type": "items", "sets": [["powah:crystal_spirited"]] },
+        { "id": "ascendant_supremium", "type": "items", "sets": [["mysticalagriculture:supremium_essence"]] },
+        { "id": "ascendant_rottweiler", "type": "pet_value", "patterns": ["rottweilercompanions:.*"], "getter": "getKills", "count": 200 },
+        { "id": "ascendant_canister", "type": "items", "sets": [["bhc:soul_heart_canister"]] },
+        { "id": "ascendant_peche", "type": "fished", "per_dimension": {"minecraft:overworld": 100, "minecraft:the_nether": 25} },
+        { "id": "ascendant_raids", "type": "stat", "stat": "minecraft:raid_win", "count": 10 },
+        { "id": "ascendant_corsaires", "type": "kill", "patterns": ["thieves_tides:grand_corsair"], "count": 10, "radius": 64 },
+        { "id": "ascendant_recoltes", "type": "harvested", "count": 10000 },
+        { "id": "ascendant_dragon_tue", "type": "kill", "patterns": ["iceandfire:(fire_dragon|ice_dragon|lightning_dragon)"], "min_stage": 5, "count": 1 },
+        { "id": "ascendant_dragon_monte", "type": "ridden", "patterns": ["iceandfire:(fire_dragon|ice_dragon|lightning_dragon)"], "min_stage": 5 },
+        { "id": "ascendant_voyage", "type": "arrival" }
+      ]
     }
   ]
 }

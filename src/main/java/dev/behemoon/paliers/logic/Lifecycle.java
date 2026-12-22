@@ -6,6 +6,7 @@ import dev.behemoon.paliers.config.PaliersConfig;
 import dev.behemoon.paliers.data.PaliersData;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.server.ServerAboutToStartEvent;
+import net.minecraftforge.event.server.ServerStartedEvent;
 import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -25,6 +26,12 @@ public final class Lifecycle {
         // Just Leveling's lock list checked (never more than its clients accept) and modded gear sorted by tier,
         // before any player connects: a mod added or removed since last time is taken into account.
         GearGate.rebuild(PaliersConfig.get().jlfAutoFix);
+    }
+
+    /** Worlds, biomes, structures and advancements are all there: which conditions can be met in this pack. */
+    @SubscribeEvent
+    public static void onServerStarted(ServerStartedEvent event) {
+        Availability.check(event.getServer());
     }
 
     @SubscribeEvent

@@ -1,0 +1,39 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "goldenwarden"
+    }
+  ],
+  "display": {
+    "icon": {
+      "item": "goldenwarden:gilded_city_bricks"
+    },
+    "title": {
+      "translate": "advancements.goldenwarden.golden_city.title"
+    },
+    "description": {
+      "translate": "advancements.goldenwarden.golden_city.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "city": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "structure": "goldenwarden:golden_ancient_city"
+          }
+        }
+      }
+    }
+  },
+  "parent": "goldenwarden:progress/root",
+  "rewards": {
+    "experience": 100
+  }
+}

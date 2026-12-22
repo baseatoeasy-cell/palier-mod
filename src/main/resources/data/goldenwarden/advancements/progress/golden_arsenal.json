@@ -1,0 +1,65 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "goldenwarden"
+    }
+  ],
+  "display": {
+    "icon": {
+      "item": "goldenwarden:ancient_gold_block"
+    },
+    "title": {
+      "translate": "advancements.goldenwarden.golden_arsenal.title"
+    },
+    "description": {
+      "translate": "advancements.goldenwarden.golden_arsenal.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "goldenwarden:golden_sword"
+            ]
+          }
+        ]
+      }
+    },
+    "has_1": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "goldenwarden:sanctuary_bow"
+            ]
+          }
+        ]
+      }
+    },
+    "has_2": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "goldenwarden:ancient_golden_pickaxe"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "goldenwarden:progress/golden_sword",
+  "rewards": {
+    "experience": 250
+  }
+}

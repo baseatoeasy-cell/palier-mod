@@ -29,7 +29,10 @@ public final class Tier {
     private Tier() {
     }
 
-    /** 1.5.0: the astral tiers are reached by an event of the journey (arrival, victory), never by conditions. */
+    /**
+     * 1.5.0: the astral tiers are reached by the journey itself (arrival, victory), never by the "I am ready" button.
+     * 1.6.0: Ascendant also has conditions - it comes by itself once they are all met and Behemoon has been walked on.
+     */
     public static boolean isEvent(int tier) {
         return tier >= ASCENDANT;
     }

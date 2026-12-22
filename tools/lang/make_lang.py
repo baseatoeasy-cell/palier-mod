@@ -38,7 +38,25 @@ add("paliers.msg.end_sealed", "L'End est scellé. Conditions de Maître : %s/%s.
 add("paliers.msg.end_sealed_tier", "L'End est scellé. Deviens d'abord %s.", "The End is sealed. Become %s first.")
 add("paliers.msg.seal_locked", "Ce sceau ne répond qu'à partir du palier %s.", "This seal only answers from the %s tier.")
 
+add("paliers.msg.boss_seal_locked", "Le sceau reste muet. Il n'éveille le Golden Warden qu'à partir du palier %s.", "The seal stays silent. It only wakes the Golden Warden from the %s tier.")
+add("paliers.msg.ascendant_waits", "Tu as marché sur Béhémoon ! Il reste des épreuves avant de devenir %s : %s/%s remplies. Menu des paliers : %s.",
+    "You have walked on Behemoon! Trials remain before you become %s: %s/%s met. Tier menu: %s.")
 # info / commands
+add("paliers.cmd.verify_all_possible", "Les %s conditions des paliers peuvent toutes être remplies dans ce pack.", "All %s tier conditions can be met in this pack.")
+add("paliers.cmd.verify_impossible", "%s condition(s) impossibles dans ce pack, donc plus demandées : %s", "%s condition(s) impossible in this pack, so no longer asked for: %s")
+add("paliers.cmd.forced", "%s condition(s) validées à la main pour %s.", "%s condition(s) validated by hand for %s.")
+add("paliers.cmd.unforced", "%s validation(s) à la main retirées pour %s.", "%s hand validation(s) removed for %s.")
+add("paliers.cmd.force_unknown", "Aucune condition ne correspond à « %s ».", "No condition matches \"%s\".")
+# Golden Warden: the advancements its own mod leaves out
+for k, ft, fd, et, ed in [
+    ("golden_city", "La cité oubliée", "Trouver la cité dorée ancienne.", "The Forgotten City", "Find the Golden Ancient City."),
+    ("golden_sword", "Le poids de l'histoire", "Obtenir l'épée dorée ancienne.", "The Weight of History", "Get the Ancient Golden Sword."),
+    ("sanctuary_bow", "Trait de lumière", "Obtenir l'arc du Sanctuaire.", "Shaft of Light", "Get the Sanctuary Bow."),
+    ("ancient_pickaxe", "La roche s'incline", "Obtenir la pioche dorée ancienne.", "The Rock Bows", "Get the Ancient Golden Pickaxe."),
+    ("golden_arsenal", "L'arsenal du Sanctuaire", "Réunir l'épée, l'arc et la pioche de l'ancienne cité.", "Arsenal of the Sanctuary", "Gather the sword, the bow and the pickaxe of the ancient city."),
+]:
+    add("advancements.goldenwarden.%s.title" % k, ft, et)
+    add("advancements.goldenwarden.%s.description" % k, fd, ed)
 add("paliers.info.header", "%s : palier %s", "%s: %s tier")
 add("paliers.info.none", "Aucun palier suivant disponible pour l'instant.", "No next tier available for now.")
 add("paliers.info.next", "Pour le palier %s :", "For the %s tier:")
@@ -88,23 +106,23 @@ add("paliers.change.aventurier",
     "Les monstres montent en niveau : plus de vie, plus de dégâts, et plus d'expérience (+3 % par niveau). Majrusz passe au stade Aventurier. Les lunes restent classiques.",
     "Mobs level up: more health, more damage, and more experience (+3% per level). Majrusz moves to the Adventurer stage. The moons stay classic.")
 add("paliers.change.expert",
-    "Toutes les lunes peuvent maintenant se lever : super lunes et Lune Béhémoth, et les sceaux lunaires avancés répondent. Les boss deviennent plus coriaces (+25 % de vie par joueur en plus). Majrusz passe au stade Expert.",
-    "Every moon can now rise: super moons and the Behemoth Moon, and the advanced lunar seals answer. Bosses get tougher (+25% health per extra player). Majrusz moves to the Expert stage.")
+    "Toutes les lunes peuvent maintenant se lever : super lunes et Lune Béhémoth, et les sceaux lunaires avancés répondent. Les boss deviennent plus coriaces (+25 % de vie par joueur en plus). Les pirates qui t'en veulent lancent leurs raids. Majrusz passe au stade Expert.",
+    "Every moon can now rise: super moons and the Behemoth Moon, and the advanced lunar seals answer. Bosses get tougher (+25% health per extra player). Pirates who hold a grudge start their raids. Majrusz moves to the Expert stage.")
 add("paliers.change.maitre",
-    "Le palier se gagne dans l'End : quand toutes les autres conditions sont remplies, l'End s'ouvre. Entre, et tue l'Ender Dragon. Majrusz passe au stade Maître.",
-    "This tier is won in the End: once every other condition is met, the End opens. Go in, and kill the Ender Dragon. Majrusz moves to the Master stage.")
+    "Le palier se gagne dans l'End : quand toutes les autres conditions sont remplies, l'End s'ouvre. Entre, et tue l'Ender Dragon. Le sceau du Golden Warden te répondra. Majrusz passe au stade Maître.",
+    "This tier is won in the End: once every other condition is met, the End opens. Go in, and kill the Ender Dragon. The Golden Warden's seal will answer you. Majrusz moves to the Master stage.")
 add("paliers.change.legende",
     "Le sommet de ton monde. Atteindre Légende, c'est avoir tout affronté ici-bas... et pouvoir enfin rejoindre Béhémoon.",
     "The summit of your world. Reaching Legend means having faced everything down here... and being able to join Behemoon at last.")
 add("paliers.change.mystere",
-    "Le passage vers Béhémoon. Ce palier ne se remplit pas : il se gagne en posant le pied sur la lune, porté par la lumière d'un autel sélénien.",
-    "The passage to Behemoon. This tier has no conditions to fill: it is earned by setting foot on the moon, carried by the light of a Selenian altar.")
+    "Le passage vers Béhémoon. Remplis les plus grandes épreuves de ton monde et pose le pied sur la lune, porté par la lumière d'un autel sélénien : dans l'ordre que tu veux.",
+    "The passage to Behemoon. Meet the greatest trials of your world and set foot on the moon, carried by the light of a Selenian altar: in any order.")
 add("paliers.change.heros_astral",
     "Le dernier palier. Il attend celui ou celle qui aura changé le cours de la guerre, là-haut.",
     "The last tier. It awaits the one who will have changed the course of the war, up there.")
 add("paliers.event.mystere",
-    "Pour devenir Ascendant : rejoindre Béhémoon par la lumière d'un autel sélénien (il faut être Légende).",
-    "To become Ascendant: reach Behemoon through the light of a Selenian altar (you must be a Legend).")
+    "Pour devenir Ascendant : remplis toutes ces conditions, dont tes premiers pas sur Béhémoon (l'autel sélénien n'emmène que les Légendes). Le palier vient alors tout seul.",
+    "To become Ascendant: meet all these conditions, your first steps on Behemoon included (the Selenian altar only carries Legends). The tier then comes by itself.")
 add("paliers.event.heros_astral",
     "Pour devenir Héros astral : un exploit t'attend sur Béhémoon. Son histoire reste à écrire.",
     "To become an Astral Hero: a feat awaits you on Behemoon. Its story is yet to be written.")
@@ -121,7 +139,7 @@ conds = {
  "aventurier_dimension": ("Franchir une dimension (n'importe laquelle)", "Cross into a dimension (any)"),
  "aventurier_recrue": ("Avoir une recrue (Villager Recruits)", "Have a recruit (Villager Recruits)"),
  "aventurier_boussole": ("Fabriquer une Nature's Compass", "Craft a Nature's Compass"),
- "expert_dimensions": ("Visiter %s dimensions, dont le Nether et l'Otherside", "Visit %s dimensions, including the Nether and the Otherside"),
+ "expert_dimensions": ("Visiter %s dimensions, dont le Nether (les autres au choix)", "Visit %s dimensions, including the Nether (any others)"),
  "expert_armure": ("Une armure complète en diamant, ou mieux", "A full set of diamond armor, or better"),
  "expert_enchante": ("Casque, plastron, jambières, bottes, épée et pioche enchantés", "Enchanted helmet, chestplate, leggings, boots, sword and pickaxe"),
  "expert_avion": ("Fabriquer un avion (Immersive Aircraft)", "Build an aircraft (Immersive Aircraft)"),
@@ -146,7 +164,7 @@ conds = {
  "maitre_eolienne": ("Fabriquer une éolienne (Mekanism Generators)", "Build a wind generator (Mekanism Generators)"),
  "maitre_dragon": ("entrer dans l'End et tuer l'Ender Dragon", "enter the End and kill the Ender Dragon"),
  "legende_wither": ("Tuer le Wither", "Kill the Wither"),
- "legende_cataclysm": ("Vaincre un boss de L'Ender's Cataclysm", "Defeat a L'Ender's Cataclysm boss"),
+ "legende_cataclysm": ("Vaincre %s boss de L'Ender's Cataclysm", "Defeat %s L'Ender's Cataclysm bosses"),
  "legende_bomd": ("Vaincre un boss de Bosses of Mass Destruction", "Defeat a Bosses of Mass Destruction boss"),
  "legende_dimensions": ("Visiter toutes les dimensions", "Visit every dimension"),
  "legende_phare": ("Fabriquer le Phare météore (Behemoth Moon)", "Build the Meteor Beacon (Behemoth Moon)"),
@@ -163,6 +181,62 @@ conds = {
  "legende_ars": ("Un ensemble complet d'armure d'Ars Nouveau", "A full Ars Nouveau armor set"),
  "legende_me": ("Un réseau ME : ME Drive, terminal et Energy Acceptor (AE2)", "An ME network: ME Drive, terminal and Energy Acceptor (AE2)"),
 }
+conds.update({
+ # 1.6.0
+ "aventurier_tourelle": ("Fabriquer une tourelle (Sentinelles)", "Craft a turret (Sentinelles)"),
+ "aventurier_navire": ("Monter sur un navire de la Marine, des pirates ou d'un marchand (Thieves of the Tides)", "Board a Navy, pirate or merchant ship (Thieves of the Tides)"),
+ "aventurier_table": ("Fabriquer un Établi relié (Linked Crafting)", "Craft a Linked Crafting Table (Linked Crafting)"),
+ "aventurier_relique": ("Obtenir une première relique (Relics)", "Get a first relic (Relics)"),
+ "expert_rituel": ("Accomplir un rituel (Occultism)", "Perform a ritual (Occultism)"),
+ "expert_nid": ("Trouver un nid de dragon (Ice and Fire)", "Find a dragon's nest (Ice and Fire)"),
+ "expert_illageurs": ("Tuer %s illageois, de n'importe quel type", "Kill %s illagers of any kind"),
+ "expert_ocean": ("Visiter %s monuments ou structures océaniques", "Visit %s ocean monuments or structures"),
+ "expert_capitaine": ("Tuer un capitaine pirate (Thieves of the Tides)", "Kill a pirate captain (Thieves of the Tides)"),
+ "expert_arme_create": ("Fabriquer une première arme de Create (canon à patates ou épée en carton)", "Craft a first Create weapon (potato cannon or cardboard sword)"),
+ "expert_mutant": ("Tuer un mutant (Mutant Monsters)", "Kill a mutant (Mutant Monsters)"),
+ "expert_grimoire": ("Fabriquer un grimoire (Ars Nouveau)", "Craft a spell book (Ars Nouveau)"),
+ "expert_rs": ("Construire un premier stockage Refined Storage", "Build a first Refined Storage system"),
+ "expert_navire_pirate": ("Prendre le commandement d'un navire pirate (Thieves of the Tides)", "Take command of a pirate ship (Thieves of the Tides)"),
+ "maitre_raid_pirate": ("Survivre au raid pirate le plus fort (rancune au maximum, ou Colère des Grands Corsaires sur un fort)", "Survive the strongest pirate raid (highest grudge, or the Wrath of the Grand Corsairs on a fort)"),
+ "maitre_warden": ("Tuer le Warden", "Kill the Warden"),
+ "maitre_grottes": ("Découvrir %s grottes différentes d'Alex's Caves", "Discover %s different Alex's Caves caves"),
+ "maitre_boussole": ("Fabriquer une boussole des structures (Explorer's Compass)", "Craft a structure compass (Explorer's Compass)"),
+ "maitre_planeur": ("Fabriquer un planeur (Sky Lands)", "Craft a glider (Sky Lands)"),
+ "maitre_neurones": ("Capturer et stocker %s types de monstres (Hostile Neural Networks)", "Capture and store %s kinds of mobs (Hostile Neural Networks)"),
+ "maitre_mutant_creeper": ("Tuer un creeper mutant (Mutant Monsters)", "Kill a mutant creeper (Mutant Monsters)"),
+ "maitre_mineur": ("Fabriquer un Digital Miner (Mekanism)", "Craft a Digital Miner (Mekanism)"),
+ "legende_golden_warden": ("Vaincre le Golden Warden", "Defeat the Golden Warden"),
+ "legende_varasuchus": ("Adopter un Varasuchus (Saint's Dragons)", "Tame a Varasuchus (Saint's Dragons)"),
+ "legende_goety": ("Vaincre %s boss de Goety", "Defeat %s Goety bosses"),
+ "legende_monstruosite": ("Tuer la Monstruosité de redstone (Goety)", "Kill the Redstone Monstrosity (Goety)"),
+ "legende_serviteurs": ("Avoir %s serviteurs près de toi (Goety)", "Have %s servants near you (Goety)"),
+ "legende_rottweiler": ("Ton rottweiler a fait %s victimes", "Your rottweiler has made %s kills"),
+ "legende_concasseur": ("Fabriquer une usine de broyage avancée (Mekanism)", "Craft an Advanced Crushing Factory (Mekanism)"),
+ "legende_samurai": ("Une armure complète de Samurai Dynasty", "A full Samurai Dynasty armor set"),
+ "legende_predictions": ("Obtenir les données de simulation de %s monstres différents (Hostile Neural Networks)", "Get the simulation data of %s different mobs (Hostile Neural Networks)"),
+ "legende_reacteur": ("Fabriquer un réacteur draconique (Draconic Evolution)", "Craft a Draconic Reactor (Draconic Evolution)"),
+ "ascendant_ignivorus": ("Tuer Ignivorus (Saint's Dragons)", "Kill Ignivorus (Saint's Dragons)"),
+ "ascendant_monstres": ("Tuer %s monstres hostiles", "Kill %s hostile mobs"),
+ "ascendant_cataclysm": ("Vaincre %s boss de L'Ender's Cataclysm", "Defeat %s L'Ender's Cataclysm bosses"),
+ "ascendant_goety": ("Vaincre %s boss de Goety", "Defeat %s Goety bosses"),
+ "ascendant_abomination": ("Vaincre la Withered Abomination (Legendary Monsters)", "Defeat the Withered Abomination (Legendary Monsters)"),
+ "ascendant_mimic": ("Vaincre le Shulker Mimic (Legendary Monsters)", "Defeat the Shulker Mimic (Legendary Monsters)"),
+ "ascendant_skeletosaurus": ("Adopter un Skeletosaurus (Legendary Monsters)", "Tame a Skeletosaurus (Legendary Monsters)"),
+ "ascendant_behemoth": ("Tout l'équipement de Béhémoth : armure, épée et marteau", "The whole Behemoth gear: armor, sword and warhammer"),
+ "ascendant_cristal": ("Avoir un cristal Spirited (Powah)", "Have a Spirited crystal (Powah)"),
+ "ascendant_supremium": ("Avoir une essence de Supremium (Mystical Agriculture)", "Have a Supremium Essence (Mystical Agriculture)"),
+ "ascendant_rottweiler": ("Ton rottweiler a fait %s victimes", "Your rottweiler has made %s kills"),
+ "ascendant_canister": ("Fabriquer un Soul Heart Canister (Baubley Heart Canisters)", "Craft a Soul Heart Canister (Baubley Heart Canisters)"),
+ "ascendant_peche": ("Pêcher dans l'Overworld et dans la lave du Nether", "Fish in the Overworld and in the Nether's lava"),
+ "ascendant_raids": ("Gagner %s raids de village", "Win %s village raids"),
+ "ascendant_corsaires": ("Tuer %s Grands Corsaires (Thieves of the Tides)", "Kill %s Grand Corsairs (Thieves of the Tides)"),
+ "ascendant_recoltes": ("Récolter %s cultures mûres, tous mods confondus", "Harvest %s ripe crops, all mods together"),
+ "ascendant_dragon_tue": ("Tuer un dragon de stade 5 (Ice and Fire)", "Kill a stage 5 dragon (Ice and Fire)"),
+ "ascendant_dragon_monte": ("Chevaucher ton propre dragon de stade 5 (Ice and Fire)", "Ride your own stage 5 dragon (Ice and Fire)"),
+ "ascendant_voyage": ("Faire tes premiers pas sur Béhémoon, par la lumière d'un autel sélénien", "Take your first steps on Behemoon, through the light of a Selenian altar"),
+})
+for k, (f, e) in {"rs_controller": ("Contrôleur", "Controller"), "rs_drive": ("Lecteur de disques", "Disk Drive"), "rs_grid": ("Grille", "Grid")}.items():
+    add("paliers.part." + k, f, e)
 for k,(f,e) in conds.items():
     add("paliers.cond."+k, f, e)
 
@@ -217,7 +291,7 @@ for tid, fr_t, fr_d, en_t, en_d in [
     ("expert", "Expert", "Atteindre le palier Expert.", "Expert", "Reach the Expert tier."),
     ("maitre", "Maître", "Atteindre le palier Maître.", "Master", "Reach the Master tier."),
     ("legende", "Légende", "Atteindre le palier Légende.", "Legend", "Reach the Legend tier."),
-    ("mystere", "Ascendant", "Rejoindre Béhémoon par la lumière d'un autel.", "Ascendant", "Reach Behemoon through the light of an altar."),
+    ("mystere", "Ascendant", "Réussir toutes les épreuves d'Ascendant et marcher sur Béhémoon.", "Ascendant", "Pass every trial of the Ascendant and walk on Behemoon."),
     ("heros_astral", "Héros astral", "Changer le cours de la guerre sur Béhémoon.", "Astral Hero", "Change the course of the war on Behemoon."),
 ]:
     add("paliers.adv.%s.title" % tid, fr_t, en_t)
@@ -326,13 +400,13 @@ add("paliers.help.2.more",
     "• +%1$s %% d'expérience par niveau au-dessus de 1.\n"
     "• La résistance réduit les dégâts que le monstre reçoit, après son armure.\n"
     "• Le niveau et la résistance s'affichent sous la vie du monstre quand tu le regardes (Jade).\n"
-    "• Les nains de Dwarf's Tyranny et les recrues ont aussi un niveau.\n"
+    "• Les nains de Dwarf's Tyranny, les recrues et les marins de la Marine ont aussi un niveau.\n"
     "• Tes créatures apprivoisées et tes recrues prennent TON palier : elles montent avec toi, jamais avec celui d'un autre joueur.\n"
     "• En multijoueur, un monstre prend le palier du joueur le plus proche : les niveaux se mélangent quand des joueurs de paliers différents jouent ensemble.",
     "• +%1$s%% experience per level above 1.\n"
     "• Resistance reduces the damage the mob takes, after its armor.\n"
     "• The level and the resistance show under the mob's health when you look at it (Jade).\n"
-    "• Dwarf's Tyranny dwarves and recruits have a level too.\n"
+    "• Dwarf's Tyranny dwarves, recruits and the sailors of the Navy have a level too.\n"
     "• Your tamed creatures and recruits take YOUR tier: they level up with you, never with another player.\n"
     "• In multiplayer, a mob takes the nearest player's tier: levels mix when players of different tiers play together.")
 add("paliers.help.3.line", "vie +%s %%, dégâts +%s %%, résistance %s %%", "health +%s%%, damage +%s%%, resistance %s%%")

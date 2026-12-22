@@ -153,17 +153,23 @@ public final class Tracking {
         for (Cond c : cfg.allConditions()) {
             switch (c.type) {
                 case BIOME -> {
-                    if (p.counter(c.id) < 1 && c.patterns.matches(biomeId)) {
+                    if (c.count > 1) {
+                        if (p.distinctCount(c.id) < c.count && c.patterns.matches(biomeId)) {
+                            changed |= p.addDistinct(c.id, biomeId);
+                        }
+                    } else if (p.counter(c.id) < 1 && c.patterns.matches(biomeId)) {
                         p.atLeast(c.id, 1);
                         changed = true;
                     }
                 }
                 case ADVANCEMENT -> {
-                    if (p.counter(c.id) < 1 && c.advancement != null) {
-                        Advancement adv = player.server.getAdvancements().getAdvancement(c.advancement);
-                        if (adv != null && player.getAdvancements().getOrStartProgress(adv).isDone()) {
-                            p.atLeast(c.id, 1);
-                            changed = true;
+                    if (p.counter(c.id) < 1) {
+                        for (net.minecraft.resources.ResourceLocation id : c.advancements) {
+                            Advancement adv = player.server.getAdvancements().getAdvancement(id);
+                            if (adv != null && player.getAdvancements().getOrStartProgress(adv).isDone()) {
+                                p.atLeast(c.id, 1);
+                                changed = true;
+                            }
                         }
                     }
                 }
@@ -193,10 +199,74 @@ public final class Tracking {
                 case TAMED -> {
                     if (slow && p.counter(c.id) < c.count) {
                         int owned = countOwnedNearby(player, c.patterns);
+                        if (owned == 0 && c.rideOk && player.getVehicle() != null && c.patterns.matches(Ids.of(player.getVehicle()))) {
+                            owned = 1;
+                        }
                         if (owned > p.counter(c.id)) {
                             p.atLeast(c.id, owned);
                             changed = true;
                         }
+                    }
+                }
+                case KILL -> {
+                    // kills made before the condition existed: the game's own statistics (not for the final dragon,
+                    // whose death must come after the End door, nor for the dragons of a given age)
+                    if (slow && !c.isFinal && c.minStage <= 0 && p.counter(c.id) < c.count) {
+                        int killed = 0;
+                        for (net.minecraft.world.entity.EntityType<?> type : entityTypes(c)) {
+                            killed += player.getStats().getValue(Stats.ENTITY_KILLED.get(type));
+                        }
+                        if (killed > p.counter(c.id)) {
+                            p.atLeast(c.id, killed);
+                            changed = true;
+                        }
+                    }
+                }
+                case STAT -> {
+                    int value = c.stat == null || !net.minecraft.core.registries.BuiltInRegistries.CUSTOM_STAT.containsKey(c.stat) ? 0
+                            : player.getStats().getValue(Stats.CUSTOM.get(net.minecraft.core.registries.BuiltInRegistries.CUSTOM_STAT.get(c.stat)));
+                    if (value > p.counter(c.id)) {
+                        p.atLeast(c.id, value);
+                        changed = true;
+                    }
+                }
+                case STRUCTURES -> {
+                    if (p.distinctCount(c.id) < c.count) {
+                        changed |= Places.structures(player, p, c);
+                    }
+                }
+                case NEARBY_BLOCKS -> {
+                    if (slow && p.counter(c.id) < 1 && Places.near(player, c)) {
+                        p.atLeast(c.id, 1);
+                        changed = true;
+                    }
+                }
+                case VARIANTS -> {
+                    if (p.distinctCount(c.id) < c.count) {
+                        for (int i = 0; i < inventory.getContainerSize(); i++) {
+                            changed |= variants(p, c, inventory.getItem(i));
+                        }
+                        ItemStack carried = player.containerMenu.getCarried();
+                        changed |= variants(p, c, carried);
+                    }
+                }
+                case PET_VALUE -> {
+                    if (slow && p.counter(c.id) < c.count) {
+                        for (Entity pet : player.level().getEntities(player, player.getBoundingBox().inflate(48.0), e -> c.patterns.matches(Ids.of(e)))) {
+                            int value = Reflect.number(pet, c.getter, 0);
+                            if (value > p.counter(c.id) && Reflect.ownedBy(pet, player.getUUID())) {
+                                p.atLeast(c.id, value);
+                                changed = true;
+                            }
+                        }
+                    }
+                }
+                case RIDDEN -> {
+                    Entity mount = p.counter(c.id) < 1 ? player.getVehicle() : null;
+                    if (mount != null && c.patterns.matches(Ids.of(mount)) && Reflect.number(mount, "getDragonStage", c.minStage) >= c.minStage
+                            && Reflect.ownedBy(mount, player.getUUID())) {
+                        p.atLeast(c.id, 1);
+                        changed = true;
                     }
                 }
                 default -> {
@@ -211,6 +281,54 @@ public final class Tracking {
             PaliersData.get(player.server).setDirty();
         }
         Progression.refresh(player);
+    }
+
+    /** The text a stack holds at the condition's path ("data_model.id"), also for the ones kept inside it (a Deep Learner). */
+    static boolean variants(PlayerProgress p, Cond c, ItemStack stack) {
+        if (stack.isEmpty() || !stack.hasTag()) {
+            return false;
+        }
+        String id = Ids.of(stack.getItem());
+        if (c.patterns.matches(id)) {
+            String value = textAt(stack.getTag(), c.nbt);
+            return !value.isEmpty() && p.addDistinct(c.id, value);
+        }
+        // a holder of the same mod: the stacks written in its data
+        for (String source : c.patterns.sources()) {
+            if (Ids.namespace(source).equals(Ids.namespace(id))) {
+                return inside(p, c, stack.getTag(), 0);
+            }
+        }
+        return false;
+    }
+
+    private static boolean inside(PlayerProgress p, Cond c, net.minecraft.nbt.Tag tag, int depth) {
+        if (depth > 6) {
+            return false;
+        }
+        boolean changed = false;
+        if (tag instanceof net.minecraft.nbt.CompoundTag compound) {
+            if (c.patterns.matches(compound.getString("id"))) {
+                String value = textAt(compound.getCompound("tag"), c.nbt);
+                return !value.isEmpty() && p.addDistinct(c.id, value);
+            }
+            for (String key : compound.getAllKeys()) {
+                changed |= inside(p, c, compound.get(key), depth + 1);
+            }
+        } else if (tag instanceof net.minecraft.nbt.ListTag list) {
+            for (net.minecraft.nbt.Tag t : list) {
+                changed |= inside(p, c, t, depth + 1);
+            }
+        }
+        return changed;
+    }
+
+    private static String textAt(@javax.annotation.Nullable net.minecraft.nbt.CompoundTag tag, String path) {
+        String[] parts = path.split("\\.");
+        for (int i = 0; i < parts.length - 1 && tag != null; i++) {
+            tag = tag.getCompound(parts[i]);
+        }
+        return tag == null ? "" : tag.getString(parts[parts.length - 1]);
     }
 
     /** Remembers what a carried stack brings: watched item, armor points, enchanted category. */
@@ -262,7 +380,7 @@ public final class Tracking {
         int count = 0;
         UUID id = player.getUUID();
         for (Entity entity : player.level().getEntities(player, player.getBoundingBox().inflate(32.0), e -> types.matches(Ids.of(e)))) {
-            if (id.equals(Reflect.owner(entity))) {
+            if (entity instanceof LivingEntity && entity.isAlive() && Reflect.ownedBy(entity, id)) {
                 count++;
             }
         }
@@ -286,7 +404,10 @@ public final class Tracking {
         }
         String id = Ids.of(victim);
         for (Cond c : cfg.allConditions()) {
-            if (c.type != Cond.Type.KILL || !c.patterns.matches(id)) {
+            if (c.type != Cond.Type.KILL || !(c.patterns.matches(id) || c.illagers && isWildIllager(victim))) {
+                continue;
+            }
+            if (c.minStage > 0 && Reflect.number(victim, "getDragonStage", 0) < c.minStage) {
                 continue;
             }
             int radius = c.isFinal ? Math.max(c.radius, cfg.endFinalRadius) : c.radius;
@@ -299,6 +420,12 @@ public final class Tracking {
                 }
             }
         }
+    }
+
+    /** Any illager, whatever its mod, but not one that serves somebody (Goety's servants). */
+    private static boolean isWildIllager(LivingEntity victim) {
+        return (victim.getMobType() == net.minecraft.world.entity.MobType.ILLAGER
+                || victim instanceof net.minecraft.world.entity.monster.AbstractIllager) && Reflect.owner(victim) == null;
     }
 
     /** The killer, plus every player within the radius in the same dimension. */
@@ -456,7 +583,7 @@ public final class Tracking {
             return;
         }
         for (Cond c : PaliersConfig.get().allConditions()) {
-            if (c.type == Cond.Type.ADVANCEMENT && event.getAdvancement().getId().equals(c.advancement)) {
+            if (c.type == Cond.Type.ADVANCEMENT && c.advancements.contains(event.getAdvancement().getId())) {
                 Progression.progress(player).atLeast(c.id, 1);
                 PaliersData.get(player.server).setDirty();
             }
@@ -500,9 +627,27 @@ public final class Tracking {
         });
     }
 
+    /** Mobs matching a KILL condition (computed once). */
+    private static final java.util.Map<String, java.util.List<net.minecraft.world.entity.EntityType<?>>> KILL_TYPES = new java.util.HashMap<>();
+
+    static java.util.List<net.minecraft.world.entity.EntityType<?>> entityTypes(Cond c) {
+        return KILL_TYPES.computeIfAbsent(c.id, k -> {
+            java.util.List<net.minecraft.world.entity.EntityType<?>> list = new java.util.ArrayList<>();
+            for (net.minecraft.world.entity.EntityType<?> type : net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getValues()) {
+                if (c.patterns.matches(Ids.of(type))) {
+                    list.add(type);
+                }
+            }
+            return list;
+        });
+    }
+
     public static void clear() {
         VILLAGERS.clear();
         CRAFTED_ITEMS.clear();
+        KILL_TYPES.clear();
+        Places.clear();
+        Harvest.clear();
         Trades.clear();
     }
 }

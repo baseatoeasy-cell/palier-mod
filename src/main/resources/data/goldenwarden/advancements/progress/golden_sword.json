@@ -1,0 +1,41 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "goldenwarden"
+    }
+  ],
+  "display": {
+    "icon": {
+      "item": "goldenwarden:golden_sword"
+    },
+    "title": {
+      "translate": "advancements.goldenwarden.golden_sword.title"
+    },
+    "description": {
+      "translate": "advancements.goldenwarden.golden_sword.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "goldenwarden:golden_sword"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "goldenwarden:progress/ancient_gold",
+  "rewards": {
+    "experience": 100
+  }
+}

@@ -26,7 +26,7 @@ public final class PaliersConfig {
 
     private static final String DEFAULT_RESOURCE = "/paliers/default_config.json";
     /** Bumped when the defaults change in a way old files must follow (the old file is backed up). */
-    private static final int CONFIG_VERSION = 6;
+    private static final int CONFIG_VERSION = 7;
     private static volatile PaliersConfig current = null;
 
     // ------------------------------------------------------------------ values
@@ -57,6 +57,10 @@ public final class PaliersConfig {
     public int moonRequiredTier = Tier.EXPERT;
     public PatternList advancedMoons = PatternList.EMPTY;
     public PatternList advancedSeals = PatternList.EMPTY;
+
+    /** 1.6.0: blocks that wake a great boss (the Golden Warden's seal), silent below a tier. */
+    public PatternList bossSeals = PatternList.EMPTY;
+    public int bossSealTier = Tier.MAITRE;
 
     public final List<String> countedDimensions = new ArrayList<>();
     public PatternList excludedDimensions = PatternList.EMPTY;
@@ -259,6 +263,10 @@ public final class PaliersConfig {
         advancedMoons = new PatternList(Cond.strings(moons, "advanced_moons"));
         advancedSeals = new PatternList(Cond.strings(moons, "advanced_seals"));
 
+        JsonObject seals = obj(json, "boss_seals");
+        bossSeals = new PatternList(Cond.strings(seals, "blocks"));
+        bossSealTier = Tier.clamp(Cond.integer(seals, "required_palier", bossSealTier));
+
         JsonObject dims = obj(json, "dimensions");
         countedDimensions.addAll(Cond.strings(dims, "counted"));
         excludedDimensions = new PatternList(Cond.strings(dims, "excluded"));
@@ -317,6 +325,9 @@ public final class PaliersConfig {
                         continue;
                     }
                     conditions.get(tier).add(cond);
+                    if (cond.type == Cond.Type.CRAFTED && cond.orCarried) {
+                        itemPatterns.addAll(cond.patterns.sources());
+                    }
                     if (cond.type == Cond.Type.ITEMS) {
                         for (List<PatternList> set : cond.sets) {
                             for (PatternList part : set) {
@@ -386,14 +397,46 @@ public final class PaliersConfig {
         return majruszStages[Tier.clamp(tier)];
     }
 
+    /** Conditions asked for a tier; those that nothing in this pack can meet are left aside (see logic/Availability). */
     public List<Cond> conditions(int tier) {
-        return tier >= 0 && tier < conditions.size() ? conditions.get(tier) : List.of();
+        if (tier < 0 || tier >= conditions.size()) {
+            return List.of();
+        }
+        List<Cond> all = conditions.get(tier);
+        if (impossible.isEmpty()) {
+            return all;
+        }
+        List<Cond> out = new ArrayList<>(all.size());
+        for (Cond c : all) {
+            if (!impossible.contains(c.id)) {
+                out.add(c);
+            }
+        }
+        return out;
+    }
+
+    /** Every condition written in the file, the impossible ones too (for /paliers verifier). */
+    public List<Cond> writtenConditions() {
+        List<Cond> out = new ArrayList<>();
+        conditions.forEach(out::addAll);
+        return out;
+    }
+
+    /** Ids of the conditions that cannot be met here (their mod or their item is missing): never asked for. */
+    private volatile java.util.Set<String> impossible = java.util.Set.of();
+
+    public java.util.Set<String> impossible() {
+        return impossible;
+    }
+
+    public void setImpossible(java.util.Set<String> ids) {
+        impossible = java.util.Set.copyOf(ids);
     }
 
     public List<Cond> allConditions() {
         List<Cond> out = new ArrayList<>();
-        for (List<Cond> list : conditions) {
-            out.addAll(list);
+        for (int tier = 0; tier < conditions.size(); tier++) {
+            out.addAll(conditions(tier));
         }
         return out;
     }

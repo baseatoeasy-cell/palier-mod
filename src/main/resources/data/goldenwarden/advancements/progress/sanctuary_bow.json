@@ -1,0 +1,41 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "goldenwarden"
+    }
+  ],
+  "display": {
+    "icon": {
+      "item": "goldenwarden:sanctuary_bow"
+    },
+    "title": {
+      "translate": "advancements.goldenwarden.sanctuary_bow.title"
+    },
+    "description": {
+      "translate": "advancements.goldenwarden.sanctuary_bow.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "has_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "goldenwarden:sanctuary_bow"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "goldenwarden:progress/ancient_gold",
+  "rewards": {
+    "experience": 100
+  }
+}

@@ -170,12 +170,14 @@ public final class PaliersScreen extends Screen {
             return;
         }
         if (Tier.isEvent(slide)) {
-            // 1.5.0: no conditions to fill - the journey itself gives this tier
+            // 1.5.0: the journey itself gives this tier (1.6.0: with conditions for Ascendant)
             rows.add(new Row(FormattedCharSequence.EMPTY, MenuArt.TEXT, "", 0, "", 0));
             addWrapped(Component.translatable(slide <= data.tier ? "paliers.event.done" : "paliers.event." + Tier.id(slide)),
                     accent(), textWidth);
-            finishRows();
-            return;
+            if (view.conds().isEmpty()) {
+                finishRows();
+                return;
+            }
         }
         rows.add(new Row(FormattedCharSequence.EMPTY, MenuArt.TEXT, "", 0, "", 0));
         rows.add(new Row(Component.translatable(slide <= data.tier ? "paliers.menu.conditions_done" : "paliers.menu.conditions")
@@ -253,9 +255,10 @@ public final class PaliersScreen extends Screen {
             return;
         }
         if (Tier.isEvent(slide + 1)) {
-            // 1.5.0: an astral tier comes from the journey itself, not from conditions
             addWrapped(Component.translatable("paliers.event." + Tier.id(slide + 1)), accent(), textWidth);
-            return;
+            if (next.conds().isEmpty()) {
+                return;
+            }
         }
         int done = 0;
         for (MenuPacket.CondView c : next.conds()) {
