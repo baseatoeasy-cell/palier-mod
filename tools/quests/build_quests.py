@@ -16,6 +16,7 @@ Usage: python3 tools/quests/build_quests.py   (from the repository root)
 import hashlib
 import json
 import os
+import re
 import shutil
 import sys
 
@@ -216,6 +217,104 @@ class Texts:
         return out
 
 
+    def expand(self, text, lang):
+        """Our own keys replaced by their text; the game's keys stay."""
+        table = self.lang[lang]
+        while True:
+            new = re.sub(r"\{(behemoon\.[^}]+)\}", lambda m: table[m[1]] if m[1] in table else m[0], text)
+            if new == text:
+                return text
+            text = new
+
+    def short(self, kind, name, text):
+        """The whole quest book is sent to each player in one message of 1 MiB at most: a quest only carries
+        very short keys, and everything else stays in the language files."""
+        n, tail = long_id(hex_id("text", kind, name)), ""
+        for _ in range(6):
+            n, digit = divmod(n, 36)
+            tail += "0123456789abcdefghijklmnopqrstuvwxyz"[digit]
+        key = "b" + kind + tail
+        fr, en = self.expand(text, "fr"), self.expand(text, "en")
+        if key in self.lang["fr"] and self.lang["fr"][key] != fr:
+            raise SystemExit("two texts share the key " + key)
+        self.lang["fr"][key], self.lang["en"][key] = fr, en
+        return "{" + key + "}"
+
+    def page(self, name, lines):
+        """A description: the pictures alone on their line, the text between them in one piece."""
+        out, block = [], []
+
+        def flush():
+            while block and not block[-1]:
+                block.pop()
+            if block:
+                out.append(self.short("d", "%s.%d" % (name, len(out)), "\n§r".join(block)))
+            block.clear()
+
+        for line in lines:
+            if line.startswith("{image:"):
+                flush()
+                out.append(self.short("i", line, line))
+            elif line == "{@pagebreak}":
+                flush()
+                out.append(line)
+            elif line or block:
+                block.append(line)
+        flush()
+        return out
+
+    def prune(self, used):
+        """The keys that only served to write other texts are not written."""
+        for table in self.lang.values():
+            for k in [k for k in table if k.startswith("behemoon.") and k not in used]:
+                del table[k]
+
+
+def colored_text(text, color):
+    """The same as colored(), for a text that goes through a language file."""
+    return "§" + color + text
+
+
+SMALL = 0.86      # size of the objects at the end of a branch: the usual one
+PICTURES = []
+NET = []          # bytes of each chapter and table on the network, counted as FTB Quests writes them
+
+
+def text_size(value):
+    return len(value.encode()) + (1 if len(value) < 128 else 2)
+
+
+def item_size(value):
+    return 5 + (len(json.dumps(value["tag"])) if isinstance(value, dict) and "tag" in value else 0)
+
+
+def net_object(o):
+    return 9 + (text_size(o["title"]) if "title" in o else 0) + (item_size(o["icon"]) if "icon" in o else 0)
+
+
+def net_reward(r):
+    return net_object(r) + 6 + (8 if "table_id" in r else 0) + (item_size(r["item"]) + 3 if "item" in r else 0) + (3 if "xp" in r else 0)
+
+
+def net_chapter(c):
+    size = net_object(c) + text_size(c["filename"]) + 60 + sum(text_size(t) for t in c.get("subtitle", []))
+    for im in c.get("images", []):
+        PICTURES.append(text_size(im["image"]) + 63)
+        size += 40 + text_size(im["image"]) + 12 + 1 + sum(text_size(t) for t in im.get("hover", [])) + text_size(im.get("click", "")) + 10
+    for q in c["quests"]:
+        size += net_object(q) + 34 + text_size(q.get("shape", "")) + 1 + sum(text_size(t) for t in q.get("description", [])) + 8 * len(q.get("dependencies", [])) \
+            + (8 if "size" in q else 0) + (text_size(q["subtitle"]) if "subtitle" in q else 0)
+        for t in q["tasks"]:
+            size += net_object(t) + 5 + (item_size(t["item"]) if "item" in t else 0) + (text_size(t["advancement"]) + 1 if "advancement" in t else 0) \
+                + text_size(t.get("entity", "")) + text_size(t.get("dimension", "")) + 4
+        size += sum(net_reward(r) for r in q["rewards"])
+    return size
+
+
+def net_table(t):
+    return net_object(t) + 80 + sum(net_reward(r) + 8 for r in t["rewards"])
+
+
 # ---------------------------------------------------------------- build
 
 def build_task(t, qkey, i, texts):
@@ -243,7 +342,7 @@ def build_task(t, qkey, i, texts):
     else:
         raise SystemExit("unknown task type " + kind)
     if "title" in t:
-        task["title"] = texts.put("behemoon.quest.%s.task%d" % (qkey, i), t["title"][0], t["title"][1])
+        task["title"] = texts.short("t", t["title"][0] + "/" + t["title"][1], texts.put("behemoon.quest.%s.task%d" % (qkey, i), t["title"][0], t["title"][1]))
     return task
 
 
@@ -428,6 +527,7 @@ def main():
             if amount > 1:
                 entry["count"] = amount
             entries.append(entry)
+        NET.append(80 + sum(35 for _ in entries))
         write(os.path.join(QUESTS, "reward_tables", tkey + ".snbt"), {
             "id": tables[tkey], "title": colored(key, {"s": "#CFE3D2", "m": "#8FD3FF", "l": "#FFC94A"}[tkey[-1]]), "icon": ticon, "loot_size": 1,
             "order_index": len(content.TABLES) + n, "rewards": entries})
@@ -459,6 +559,8 @@ def main():
         texts.put("behemoon.chapter.%s.title" % ckey, *ch["title"])
         chapter = {
             "default_hide_dependency_lines": ch.get("hide_lines", False),
+            "default_min_width": 300,
+            "default_quest_size": SMALL,
             "default_quest_shape": "",
             "filename": ckey,
             "group": group_ids[ch["group"]],
@@ -486,7 +588,8 @@ def main():
                 "rotation": 0.0,
             }
             if im.get("hover"):
-                entry["hover"] = Lines([texts.put("behemoon.hover.%s.%d.%d" % (ckey, n_im, k), *t)[1:-1] for k, t in enumerate(im["hover"])])
+                entry["hover"] = Lines([texts.short("h", "%s.%d.%d" % (ckey, n_im, k), texts.put("behemoon.hover.%s.%d.%d" % (ckey, n_im, k), *t))[1:-1]
+                                        for k, t in enumerate(im["hover"])])
             if im.get("click"):
                 entry["click"] = "#" + chapter_ids[im["click"]]
             if im.get("alpha", 255) != 255:
@@ -509,19 +612,19 @@ def main():
             }
             if q["title"]:
                 texts.put("behemoon.quest.%s.title" % qkey, *q["title"])
-                quest["title"] = colored("behemoon.quest.%s.title" % qkey, art.hexc(color), q.get("bold", False))
+                quest["title"] = texts.short("q", qkey, colored_text(("§l" if q.get("bold") else "") + "{behemoon.quest.%s.title}" % qkey, art.hexc(color)))
             elif q.get("auto"):
                 name = tree.DATA["items"].get(q["auto"], {}).get("n")
                 if name:
-                    quest["title"] = colored(name, art.hexc(color))
+                    quest["title"] = texts.short("q", qkey, colored_text("{%s}" % name, art.hexc(color)))
             elif q.get("adv"):
                 d = tree.DATA["adv"][q["adv"]]
                 if d.get("title", "").startswith("k:"):
-                    quest["title"] = colored(d["title"][2:], art.hexc(color))
+                    quest["title"] = texts.short("q", qkey, colored_text("{%s}" % d["title"][2:], art.hexc(color)))
                 elif d.get("title"):
-                    quest["title"] = json.dumps({"text": d["title"], "color": art.hexc(color)}, ensure_ascii=False)
+                    quest["title"] = colored_text(d["title"], art.hexc(color))
             if "subtitle" in q:
-                quest["subtitle"] = texts.put("behemoon.quest.%s.subtitle" % qkey, *q["subtitle"])
+                quest["subtitle"] = texts.short("s", qkey, texts.put("behemoon.quest.%s.subtitle" % qkey, *q["subtitle"]))
             desc = []
             for line in q.get("images_top", []):
                 desc += ["{image:%s width:%d height:%d align:center}" % (tex.make(line[0]), line[1], line[2]), ""]
@@ -547,24 +650,26 @@ def main():
                 en = [l.replace("§e", hl) for l in q["desc"][1]]
                 desc += texts.lines("behemoon.quest.%s.desc" % qkey, fr, en)
             if desc:
-                quest["description"] = desc
-            if "icon" in q:
+                quest["description"] = Lines(texts.page(qkey, desc))
+            if "icon" in q and not q.get("auto"):
                 quest["icon"] = icon(q["icon"])
             if "shape" in q:
                 quest["shape"] = q["shape"]
-            if "size" in q:
-                quest["size"] = float(q["size"])
+            if q.get("size", 1.0) != SMALL:
+                quest["size"] = float(q.get("size", 1.0))
             if q.get("deps"):
                 quest["dependencies"] = [quest_ids[d] for d in q["deps"]]
             if q.get("optional"):
                 quest["optional"] = True
             if q.get("hide_lines"):
                 quest["hide_dependency_lines"] = True
-            quest["min_width"] = q.get("min_width", 300)
             quests.append(quest)
             count += 1
         chapter["quests"] = quests
+        NET.append(net_chapter(chapter))
         write(os.path.join(QUESTS, "chapters", ckey + ".snbt"), chapter)
+
+    prune_and_measure(texts, chapters)
 
     # lang files
     for name, lang in (("fr_fr", "fr"), ("fr_ca", "fr"), ("en_us", "en")):
@@ -605,6 +710,22 @@ def main():
 
     print("%d chapters, %d quests, %d texts, %d textures, %d condition advancements -> %s"
           % (len(chapters), count, len(texts.lang["fr"]), len(tex.images), len(conditions), OUT))
+
+
+def prune_and_measure(texts, chapters):
+    """Removes the unused keys, then checks that the book fits in the one message that carries it to the players."""
+    used, size = set(), 2000 + sum(NET)
+    for folder, _, files in os.walk(QUESTS):
+        for name in files:
+            with open(os.path.join(folder, name), encoding="utf-8") as f:
+                used.update(re.findall(r"behemoon\.[\w.]+", f.read()))
+    for table in texts.lang.values():
+        for value in table.values():
+            used.update(re.findall(r"behemoon\.[\w.]+", value))
+    texts.prune(used)
+    print("message to the players: %d KB of 1024 (%d of them for the biggest chapter)" % (size / 1024, max(NET) / 1024), "pictures", sum(PICTURES) // 1024)
+    if size > 920 * 1024:
+        raise SystemExit("the quest book is too big to be sent")
 
 
 def condition_ids():

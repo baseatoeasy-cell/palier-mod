@@ -113,6 +113,18 @@ background: behemoon:textures/quests/wall/boss.png
 [6CAD8139316F4532]
 background: behemoon:textures/quests/wall/lunes.png
 
+[5DAA6B2A8382F3A0]
+background: behemoon:textures/quests/wall/equipement.png
+
+[12B14F991E409019]
+background: behemoon:textures/quests/wall/boss.png
+
+[5B8AD07470796D0A]
+background: behemoon:textures/quests/wall/lunes.png
+
+[584F4ECD56F7227B]
+background: behemoon:textures/quests/wall/behemoon.png
+
 [4218F988598DBC56]
 background: behemoon:textures/quests/wall/ars.png
 

@@ -51,6 +51,10 @@ MACHINE = {
 SKIP = re.compile(r"painting|reprocess|recycl|salvag|stonecut|sawing|bee_conversion|bee_spawning|crush|milling|splashing|fossil|combiner|tconstruct|thermal|immersive|eidolon|astral|alchemistry|botania|campfire")
 
 
+def clean(key):
+    return not re.search(r"[%&{}\\§]", EN.get(key, "") + FR.get(key, ""))
+
+
 def name_key(item):
     ns, _, path = item.partition(":")
     path = path.replace("/", ".")
@@ -59,7 +63,8 @@ def name_key(item):
     for kind in ("item", "block"):
         k = "%s.%s.%s" % (kind, ns, path)
         if k in EN:
-            return k
+            # a name with a hole in it ("%s Jetpack") cannot be written alone
+            return k if clean(k) else None
     return None
 
 
@@ -257,7 +262,9 @@ def section_parents(sec, out):
         return False
 
     first = sec["quests"][0]["key"]
-    lead = None
+    lead = first if not sec["quests"][0].get("shared") else None
+    last, heads, below = None, {}, collections.Counter()
+    sizes = collections.Counter(q["shared"] for q in sec["quests"] if q.get("shared"))
     for q in sec["quests"]:
         k = q["key"]
         if q.get("parent"):
@@ -281,10 +288,17 @@ def section_parents(sec, out):
             low = lower_tier(q["auto"], nodes)
             if low and not under(nodes[low], k):
                 parents[k] = nodes[low]
-        if k not in parents and q.get("shared") and lead and not under(lead, k):
-            parents[k] = lead           # a list without recipes hangs under the object written just before it
-        if not q.get("shared"):
-            lead = k
+        g = q.get("shared")
+        if g and lead and (k not in parents or sizes[g] > 3 and parents[k] in (lead, first)):
+            # a list without recipes: its first object hangs under the object written just before it, the others under that first one
+            up = heads.get(g) or (last if last and below[lead] >= 5 else lead)
+            if not under(up, k):
+                parents[k] = up
+            if g not in heads:
+                heads[g] = last = k
+                below[lead] += 1
+        if not g:
+            lead, last = k, None
         if k not in parents and k != first and not under(first, k):
             parents[k] = first
     out.update(parents)
@@ -297,6 +311,8 @@ def advancement(a):
     for k in ("title", "description"):
         v = d.get(k)
         if isinstance(v, dict) and "translate" in v:
+            if not clean(v["translate"]):
+                continue
             out[k] = "k:" + v["translate"]
             if v["translate"] not in FR:
                 out["en"] = True
@@ -310,16 +326,29 @@ def advancement(a):
 
 
 def main():
+    own = {"behemothmoon", "thieves_tides", "sentinelles", "goldenwarden", "rottweilercompanions", "lunardynasty", "behemoon_backpacks", "behemoon_robotics", "renforceur", "linkedcrafting"}
+    children = {}
+    for k, v in ADV.items():
+        children.setdefault(v.get("parent"), []).append(k)
+
+    def family(k):
+        return [k] + [d for c in children.get(k, []) for d in family(c)]
+
     lines = [l for p in glob.glob(os.path.join(tree.HERE, "sheets", "*.txt")) for l in open(p, encoding="utf-8") if l.startswith("% ")]
-    data = {"items": {}, "adv": {}, "parents": {}}
+    data = {"items": {}, "adv": {}, "parents": {}, "family": {}}
     for l in lines:
         for a in l[2:].split():
+            if a.endswith(">"):
+                data["family"][a.strip("!>")] = family(a.strip("!>"))
             for k in ADV:
-                if k == a or (a.endswith("*") and k.startswith(a[:-1])):
+                if k == a or (a.endswith("*") and k.startswith(a[:-1])) or (a.endswith(">") and k in data["family"][a.strip("!>")]):
                     d = ADV[k].get("display")
                     triggers = {c.get("trigger") for c in ADV[k].get("criteria", {}).values()}
                     if d and (not d.get("hidden") or k == a) and not (triggers <= {"minecraft:tick"} or (not ADV[k].get("parent") and triggers <= {"minecraft:tick", "minecraft:location"})):
-                        data["adv"][k] = advancement(k)
+                        e = advancement(k)
+                        if k.split(":")[0] in own or not e.pop("en", None):      # another mod's text only if it exists in French
+                            e.pop("en", None)
+                            data["adv"][k] = e
     tree.DATA.clear()
     tree.DATA.update(data)
     import sheet

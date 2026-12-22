@@ -1,0 +1,55 @@
++== m_occulte
+--- sang_e | evilcraft:blood_infuser | RED | EvilCraft: A-Z | EvilCraft: A-Z
+? Tout tourne autour du sang : celui des monstres qui tombent sur une plaque à pointes, au-dessus d'un réservoir.
+! It all runs on blood: from monsters that fall on a spiked plate, above a tank.
+@ns evilcraft
+- dark_gem*8 | La gemme noire, sous terre. Certaines tombent en poussière. | The dark gem, underground. Some crumble to dust. | 25, s
+@ dark_gem_crushed*4 dark_stick*2 dark_power_gem dark_spike golden_string | Ses premiers usages. | Its first uses.
+- blood_extractor | *Garde-le sur toi* : il se remplit à chaque monstre tué. | *Keep it on you*: it fills with every kill. | 50, m
+- spiked_plate | Avec un réservoir dessous, le sang coule *tout seul*. | With a tank below, blood flows *by itself*. | 50, m
+@ dark_tank | Le réservoir : il se vide et se remplit dans ta main. | The tank: it fills and empties in your hand.
+- blood_infuser | *Trempe les objets dans le sang.* | *Soaks items in blood.* | 75, m
+@ blood_infusion_core hardened_blood_shard*4 flesh_rejuvenated blood_waxed_coal darkened_apple | Ce qu'on y trempe, et ce qui en sort. | What goes in, and what comes out.
+@ promise_tier_1 promise_tier_2 promise_tier_3 promise_speed_0 promise_efficiency_0 bowl_of_promises_empty | *Les promesses* améliorent les machines. | *Promises* upgrade machines.
+- spirit_furnace | *Du butin de monstre sans combat* : capture son âme, donne du sang. | *Mob loot without a fight*: capture its spirit, give blood. | 100, m
+@ blood_chest purifier spirit_reanimator sanguinary_pedestal_0 sanguinary_environmental_accumulator colossal_blood_chest | Le *coffre de sang* répare ce qu'il contient ; le purificateur retire malédictions et enchantements. | The *blood chest* repairs what it holds; the purifier removes curses and enchantments. | m
+@ vengeance_ring vengeance_focus piercing_vengeance_focus effortless_ring invigorating_pendant kineticator blood_pearl_of_teleportation mace_of_distortion mace_of_destruction necromancer_staff sceptre_of_thunder spikey_claws eternal_water weather_container potentia_sphere inverted_potentia primed_pendant | *Voir les esprits vengeurs*, attirer les objets, commander la météo. | *See vengeance spirits*, pull items in, command the weather.
+@ broom_part burning_gem_stone lightning_bomb lightning_grenade gem_stone_torch biome_extract | *Le balai volant*, assemblé pièce par pièce. | *The flying broom*, assembled piece by piece.
++== m_nature
+--- aura_a | naturesaura:nature_altar | GREEN | Nature's Aura: A-Z | Nature's Aura: A-Z
+? L'aura est l'air que respire la nature. Trop en prendre abîme le terrain ; planter et générer la rend.
+! Aura is the air nature breathes. Taking too much hurts the land; planting and generating gives it back.
+@ns naturesaura
+- eye | *L'œil* montre l'aura autour de toi. | *The eye* shows the aura around you. | 25, s
+- gold_leaf*4 | Un or posé sur les feuilles d'un arbre : elles se changent une à une. | Gold placed on a tree's leaves: they turn one by one.
+@ gold_fiber*2 gold_powder*8 ancient_stick*2 wood_stand*8 | La fibre fait tourner l'or, la poudre dessine les *traits* des rituels. | Fiber turns leaves to gold, powder draws the *lines* of rituals.
+* rituel_f | naturesaura:wood_stand | Le rituel de la forêt, pas à pas | The forest ritual, step by step | item:naturesaura:wood_stand*8, item:naturesaura:gold_powder*16 | 75, m | gear
+> *1.* Une *pousse* au milieu, le dessin en poudre d'or autour.
+> *2.* Huit *supports en bois*, un ingrédient sur chacun.
+> *3.* Fais pousser l'arbre : il donne sa vie, et l'objet apparaît.
+> Le livre du mod montre le dessin exact.
+< *1.* A *sapling* in the middle, the gold powder drawing around it.
+< *2.* Eight *wooden stands*, one ingredient on each.
+< *3.* Let the tree grow: it gives its life, and the item appears.
+< The mod's book shows the exact drawing.
+- nature_altar | *Infuse avec l'aura.* | *Infuses with aura.* | 75, m
+@ infused_iron*8 infused_stone*8 sky_ingot*4 tainted_gold*2 depth_ingot | Le fer infusé, puis *l'acier du ciel* et *des profondeurs*. | Infused iron, then *sky* and *depth* ingots. | m
+- offering_table | *Une offrande au ciel* : l'étoile du Nether en échange de l'acier céleste. | *An offering to the sky*: a nether star for sky ingots. | 100, m
+@ token_joy token_anger token_fear token_sorrow token_euphoria token_rage token_terror token_grief | *Les huit émotions*, nées de l'autel : la clé des objets avancés. | *The eight emotions*, born from the altar: the key to advanced items.
+@ flower_generator moss_generator oak_generator firework_generator potion_generator projectile_generator animal_generator chorus_generator | *Rendre l'aura* : chaque générateur se nourrit autrement. | *Giving aura back*: each generator eats something else. | m
+@ aura_cache aura_trove eye_improved aura_detector aura_timer range_visualizer | Garder de l'aura sur toi, et la mesurer. | Carry aura with you, and measure it.
+@ infused_iron_helmet infused_iron_chest infused_iron_pants infused_iron_shoes infused_iron_sword infused_iron_pickaxe | Des outils avec un petit pouvoir chacun. | Tools, each with a small power.
+@ sky_helmet sky_chest sky_pants sky_shoes sky_sword sky_pickaxe depth_helmet depth_chest depth_pants depth_shoes depth_sword depth_pickaxe | Le ciel rend léger, les profondeurs rendent solide. | The sky makes you light, the depths make you sturdy. | m
+@ animal_spawner furnace_heater time_changer weather_changer chunk_loader spawn_lamp placer field_creator item_distributor grated_chute blast_furnace_booster snow_creator ender_access rf_converter lower_limiter | *Changer l'heure ou le temps*, faire naître des animaux, chauffer un four sans charbon. | *Change time or weather*, spawn animals, heat a furnace without coal. | m
+@ break_prevention pet_reviver death_ring cave_finder loot_finder fortress_finder outpost_finder end_city_finder netherite_finder light_staff color_changer shockwave_creator bottle_two_the_rebottling mover_cart | *Des trouveurs* pour les coffres, les forteresses et la Netherite, et un anneau qui te rattrape au bord de la mort. | *Finders* for chests, fortresses and netherite, and a ring that catches you at death's door.
+--- arcane_a | forbidden_arcanus:hephaestus_forge | MAGENTA | Forbidden Arcanus: A-Z | Forbidden Arcanus: A-Z
+@ns forbidden_arcanus
+- arcane_crystal*8 | Le cristal rose des profondeurs. | The pink crystal of the depths. | 25, s
+@ rune*2 dark_rune deorum_ingot*4 dark_nether_star obsidian_ingot xpetrified_orb stellarite_piece*2 darkstone_pedestal*4 | *Le déorum* naît d'or et de poussière d'arcane. L'orbe garde de l'expérience. | *Deorum* is born of gold and arcane dust. The orb stores experience.
+- mystical_dagger | *Clic droit* : ton sang nourrit la forge. | *Right-click*: your blood feeds the forge.
+- clibano_core | *Le Clibano*, haut fourneau en plusieurs blocs. Feu des âmes ou feu enchanté : il fond ce qu'aucun autre ne sait fondre. | *The Clibano*, a multiblock furnace. Soul fire or enchanted fire: it smelts what nothing else can. | 100, m
+- hephaestus_forge | *La forge d'Héphaïstos* : clic droit avec le marteau de déorum sur une table de forgeron. Quatre jauges à remplir : auréal, âmes, sang, expérience. | *The Hephaestus forge*: right-click a smithing table with the deorum gavel. Four gauges to fill: aureal, souls, blood, experience. | 125, l
+@ wooden_blacksmith_gavel stone_blacksmith_gavel iron_blacksmith_gavel golden_blacksmith_gavel diamond_blacksmith_gavel | *Les marteaux* ajoutent un modificateur à un outil, avec du déorum. | *Gavels* add a modifier to a tool.
+@ draco_arcanus_helmet draco_arcanus_chestplate draco_arcanus_leggings draco_arcanus_boots draco_arcanus_sword draco_arcanus_pickaxe draco_arcanus_staff draco_arcanus_scepter draco_arcanus_arrow*8 | Forgés avec des écailles de dragon. | Forged from dragon scales. | l
+@ tyr_helmet tyr_chestplate tyr_leggings tyr_boots mortem_helmet mortem_chestplate mortem_leggings mortem_boots | *Tyr* protège, *Mortem* ne meurt pas. | *Tyr* protects, *Mortem* refuses to die. | l
+@ eternal_stella dragon_scale silver_dragon_scale golden_dragon_scale aquatic_dragon_scale spectral_eye_amulet lens_of_veritatis quantum_catcher soul_extractor test_tube utrem_jar edelwood_ladder obsidian_skull boom_arrow*4 slimec_pickaxe purifying_soap sanity_meter | *L'éternelle étoile* rend un outil incassable. Le *piège quantique* transporte une créature. | *The eternal stella* makes a tool unbreakable. The *quantum catcher* carries a creature. | m

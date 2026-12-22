@@ -336,6 +336,7 @@ for _k, _fr, _en in [
 add("paliers.cmd.quests_none", "Aucun fichier de quêtes dans %s.", "No quest file in %s.")
 add("paliers.cmd.quests_ok", "Quêtes : les %s références existent toutes dans le jeu.", "Quests: all %s references exist in the game.")
 add("paliers.cmd.quests_bad", "Quêtes : sur %s références, %s introuvables.", "Quests: out of %s references, %s not found.")
+add("paliers.cmd.quests_size", "Poids du livre envoyé à chaque joueur : %s Ko sur 1024.", "Weight of the book sent to each player: %s KB of 1024.")
 add("paliers.cmd.quests_files", "Détail dans %s, et liste des objets du pack dans %s.", "Details in %s, and the pack's object list in %s.")
 add("paliers.badge.hover", "Palier : %s", "Tier: %s")
 add("paliers.msg.condition_done", "✔ %1$s (%2$s/%3$s pour %4$s)", "✔ %1$s (%2$s/%3$s for %4$s)")

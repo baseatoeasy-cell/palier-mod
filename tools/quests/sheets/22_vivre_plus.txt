@@ -1,0 +1,119 @@
++== v_table
+--- tan_a | toughasnails:thermoregulator | SKY | Tough As Nails: A-Z | Tough As Nails: A-Z
+? L'eau sale rend souvent malade. Une gourde remplie d'eau pure règle la question.
+! Dirty water often makes you sick. A canteen of pure water settles the matter.
+@ns toughasnails
+- thermometer | *La température* autour de toi, chiffre en main. | *The temperature* around you. | 25, s
+@ temperature_gauge rain_collector | Pour la base : une jauge, et un *récupérateur de pluie* qui donne de l'eau pure. | For the base: a gauge, and a *rain collector* that gives pure water.
+- empty_leather_canteen | *La gourde* : plusieurs gorgées. Clic droit sur l'eau. | *The canteen*: several sips. Right-click water.
+@ empty_copper_canteen empty_iron_canteen empty_gold_canteen empty_diamond_canteen empty_netherite_canteen | Chaque métal contient davantage. | Each metal holds more.
+- water_purifier | *Purifie l'eau* : une gourde sale, du charbon, une gourde pure. | *Purifies water*: a dirty canteen, charcoal, a pure canteen. | 50, m
+@ apple_juice sweet_berry_juice glow_berry_juice melon_juice pumpkin_juice cactus_juice chorus_fruit_juice | *Les jus* désaltèrent bien plus que l'eau. | *Juices* quench far better than water.
+@ wool_helmet wool_chestplate wool_leggings wool_boots leaf_helmet leaf_chestplate leaf_leggings leaf_boots | *La laine* contre le froid, *les feuilles* contre la chaleur. | *Wool* against cold, *leaves* against heat.
+@ thermoregulator ice_cream charc_os | Le *thermorégulateur* rend toute une pièce agréable. | The *thermoregulator* makes a whole room comfortable. | m
+--- cuisine_a | farmersdelight:stove | GREEN | Farmer's Delight: A-Z | Farmer's Delight: A-Z
+? Manger varié et chaud : un bon plat nourrit longtemps et donne des effets.
+! Varied, warm food: a good meal lasts long and gives effects.
+@ns farmersdelight
+- flint_knife | *Le couteau* : de la paille dans l'herbe, et le meilleur outil de cuisine. | *The knife*: straw from grass, and the best kitchen tool. | 25, s
+@ iron_knife golden_knife diamond_knife netherite_knife | Plus il est bon, plus il dure. | The better, the longer it lasts.
+- cutting_board | *Pose un aliment, clic avec le couteau.* | *Put food on it, click with the knife.* | 25, s
+- stove | *La cuisinière* chauffe la marmite et la poêle. | *The stove* heats the pot and the skillet. | 50, m
+- cooking_pot | *La marmite* : jusqu'à six ingrédients. Sers dans un bol. | *The pot*: up to six ingredients. Serve in a bowl. | 50, m
+@ skillet canvas*4 rope*4 straw*8 tree_bark*4 organic_compost wooden_basket oak_cabinet rice_bag cabbage_crate tatami | La poêle, le compost qui devient *terre riche*, les paniers et les placards. | The skillet, the compost that turns into *rich soil*, baskets and cabinets.
+@ tomato_seeds cabbage_seeds onion rice tomato cabbage | Dans la nature, *selon le biome* : tomates en savane, choux sur la plage, oignons en plaine, riz au bord de l'eau. | In the wild, *by biome*: tomatoes in savannas, cabbages on beaches, onions in plains, rice by the water.
+@ minced_beef beef_patty chicken_cuts cooked_chicken_cuts bacon cooked_bacon cod_slice salmon_slice ham smoked_ham mutton_chops wheat_dough pie_crust raw_pasta | *Couper et préparer.* | *Cut and prepare.*
+@ fried_egg tomato_sauce hot_cocoa apple_cider melon_juice bone_broth milk_bottle | *Le petit déjeuner.* | *Breakfast.*
+@ egg_sandwich chicken_sandwich hamburger bacon_sandwich mutton_wrap dumplings stuffed_potato cabbage_rolls salmon_roll cod_roll kelp_roll barbecue_stick | *Sur le pouce* : à emporter en exploration. | *On the go*: to take exploring.
+@ beef_stew chicken_soup vegetable_soup fish_stew fried_rice pumpkin_soup baked_cod_stew noodle_soup onion_soup | *Les soupes* réchauffent et rassasient. | *Soups* warm you and fill you up. | m
+@ bacon_and_eggs pasta_with_meatballs pasta_with_mutton_chop mushroom_rice roasted_mutton_chops vegetable_noodles steak_and_potatoes ratatouille squid_ink_pasta grilled_salmon | *Les grands plats* : Nourriture, cœurs et confort. | *Big plates*: nourishment, hearts and comfort. | m
+@ roast_chicken_block stuffed_pumpkin_block honey_glazed_ham_block shepherds_pie_block | *Les festins* se posent sur la table et nourrissent toute l'équipe. | *Feasts* go on the table and feed the whole team. | m
+@ apple_pie sweet_berry_cheesecake chocolate_pie honey_cookie sweet_berry_cookie melon_popsicle glow_berry_custard fruit_salad mixed_salad nether_salad dog_food horse_feed | *Les desserts*, et de quoi gâter chiens et chevaux. | *Desserts*, and treats for dogs and horses.
+% farmersdelight:*
++== v_maison
+--- tonneaux | sophisticatedstorage:controller | BROWN | Barrels, chests, tanks | Barrels, chests, tanks
+? Un baril limité montre ce qu'il contient, et le contrôleur range tout d'un clic.
+! A limited barrel shows what it holds, and the controller puts everything away in one click.
+@ns sophisticatedstorage
+- barrel | Le baril simple. | The plain barrel. | 25, s
+@ copper_barrel iron_barrel gold_barrel diamond_barrel netherite_barrel | *Améliore-le sur place* : rien ne tombe. | *Upgrade it in place*: nothing drops.
+- chest | Le coffre, dans le même esprit. | The chest, in the same spirit.
+@ copper_chest iron_chest gold_chest diamond_chest netherite_chest | Jusqu'à 132 cases. | Up to 132 slots.
+- limited_barrel_1 | *Une seule matière, des milliers d'objets*, affichés de face. | *One material, thousands of items*, shown on the front. | 50, m
+@ limited_barrel_2 limited_barrel_3 limited_barrel_4 | Deux, trois ou quatre matières. | Two, three or four materials.
+@ basic_tier_upgrade basic_to_iron_tier_upgrade iron_to_gold_tier_upgrade gold_to_diamond_tier_upgrade diamond_to_netherite_tier_upgrade | *Un clic* sur un coffre posé, même vanilla. | *One click* on a placed chest, even a vanilla one.
+- controller | *Le chef d'orchestre* : il relie jusqu'à des dizaines de barils. Double-clic pour tout y vider. | *The conductor*: it links dozens of barrels. Double-click to empty your bag into them. | 100, m
+@ storage_link storage_input storage_output storage_io storage_tool | *Un entonnoir sur l'entrée* : toute la réserve se range seule. | *A hopper on the input*: the whole storage sorts itself. | m
+@ upgrade_base*2 stack_upgrade_tier_1 stack_upgrade_tier_2 stack_upgrade_tier_3 stack_upgrade_tier_4 hopper_upgrade compacting_upgrade advanced_compacting_upgrade void_upgrade compression_upgrade filter_upgrade | *Piles plus hautes*, compactage automatique, destruction du trop-plein. | *Taller stacks*, automatic compacting, voiding the overflow.
+@ packing_tape super_packing_tape paintbrush decoration_table shulker_box netherite_shulker_box tank netherite_tank | *Le ruban* emballe un coffre plein pour le déménager. | *Tape* wraps a full chest so you can move it.
+--- sacs | sophisticatedbackpacks:netherite_backpack | ORANGE | Backpack: every upgrade | Backpack: every upgrade
+? Touche B pour l'ouvrir. Sur le dos, il laisse ton plastron libre.
+! B opens it. On your back, it leaves your chestplate free.
+@ns sophisticatedbackpacks
+- backpack | *Ton premier vrai confort.* Du cuir, de la ficelle, un coffre. | *Your first real comfort.* Leather, string, a chest. | 50, s
+@ copper_backpack iron_backpack gold_backpack diamond_backpack netherite_backpack | Il garde tout quand tu l'améliores. | It keeps everything when you upgrade it. | m
+- upgrade_base*4 | La base de toutes les améliorations. | The base of every upgrade.
+@ pickup_upgrade advanced_pickup_upgrade magnet_upgrade advanced_magnet_upgrade filter_upgrade advanced_filter_upgrade void_upgrade advanced_void_upgrade | *Ramasser* : l'aimant, et ce qu'il faut ignorer. | *Pick up*: the magnet, and what to ignore.
+@ deposit_upgrade advanced_deposit_upgrade restock_upgrade advanced_restock_upgrade refill_upgrade advanced_refill_upgrade | *Vider et remplir* : accroupi sur un coffre, tout y va. | *Empty and refill*: sneak on a chest, everything goes in.
+@ feeding_upgrade advanced_feeding_upgrade everlasting_upgrade | *Mange pour toi*, et le sac survit au feu et au vide. | *Eats for you*, and the bag survives fire and void. | m
+@ smelting_upgrade auto_smelting_upgrade smoking_upgrade auto_smoking_upgrade blasting_upgrade auto_blasting_upgrade stonecutter_upgrade anvil_upgrade smithing_upgrade compacting_upgrade advanced_compacting_upgrade | *Un atelier dans le dos* : four, enclume, forge. | *A workshop on your back*: furnace, anvil, forge.
+@ stack_upgrade_starter_tier stack_upgrade_tier_1 stack_upgrade_tier_2 stack_upgrade_tier_3 stack_upgrade_tier_4 stack_upgrade_omega_tier | *Des piles de 128, 256... et au-delà.* | *Stacks of 128, 256... and beyond.* | m
+@ tank_upgrade battery_upgrade pump_upgrade advanced_pump_upgrade xp_pump_upgrade tool_swapper_upgrade advanced_tool_swapper_upgrade jukebox_upgrade advanced_jukebox_upgrade alchemy_upgrade advanced_alchemy_upgrade mob_catcher_upgrade advanced_mob_catcher_upgrade inception_upgrade | Réservoir, batterie, *bon outil au bon moment*, musique, potions, et même un sac dans le sac. | Tank, battery, *the right tool at the right time*, music, potions, even a bag in the bag. | m
+% behemoon_backpacks:*
+--- fours | ironfurnaces:netherite_furnace | RED | Furnaces, chests | Furnaces, chests
+@ns ironfurnaces
+- iron_furnace | *Plus rapide que la pierre.* Clic droit avec l'amélioration sur un four posé. | *Faster than stone.* Right-click a placed furnace with the upgrade. | 50, s
+@ copper_furnace silver_furnace gold_furnace diamond_furnace emerald_furnace crystal_furnace obsidian_furnace netherite_furnace million_furnace | Chaque métal double presque la vitesse. | Each metal almost doubles the speed.
+@ upgrade_iron upgrade_gold upgrade_diamond upgrade_obsidian upgrade_netherite | Pour ne rien démonter. | So you dismantle nothing.
+@ augment_blasting augment_smoking augment_speed augment_fuel augment_factory augment_generator heater item_heater item_linker rainbow_core | *Augments* : haut fourneau, fumoir, usine à six objets, *générateur d'énergie*. Le chauffeur marche au courant. | *Augments*: blast furnace, smoker, six-item factory, *power generator*. The heater runs on power. | m
+@ns ironchest
+@ copper_chest iron_chest gold_chest diamond_chest obsidian_chest crystal_chest dirt_chest | Les coffres classiques : simples, et très grands. | Classic chests: simple, and very big.
+--- lien | linkedcrafting:linked_crafting_table | TURQUOISE | Linked Crafting | Linked Crafting
+? Une table qui voit les coffres autour d'elle : plus besoin de vider ton sac pour fabriquer.
+! A table that sees the chests around it: no more emptying your bag to craft.
+% linkedcrafting:*
+--- salon | cfm:oak_chair | SKY | Furniture | Furniture
+@ns cfm
+@ oak_chair oak_table oak_coffee_table oak_cabinet oak_desk oak_bedside_cabinet oak_blinds oak_park_bench oak_mail_box | *Le salon.* Toutes les essences de bois existent. La boîte aux lettres reçoit des colis des autres joueurs. | *The living room.* Every wood exists. The mail box receives parcels from other players.
+@ oak_kitchen_counter oak_kitchen_drawer oak_kitchen_sink_light fridge_light red_grill red_cooler | *La cuisine* : l'évier donne de l'eau, le frigo fait de la glace, le barbecue grille. | *The kitchen*: the sink gives water, the fridge makes ice, the grill grills.
+@ red_sofa diving_board spatula post_box rock_path*8 white_picket_fence | *Le jardin* : un plongeoir qui fait vraiment sauter. | *The garden*: a diving board that really bounces.
+@ns comforts
+@ sleeping_bag_red hammock_red rope_and_nail*2 | *Dormir sans changer ton point de retour*, et faire la sieste le jour pour passer à la nuit. | *Sleep without moving your spawn point*, and nap by day to skip to night.
+@ns supplementaries
+@ sack jar safe pulley_block turn_table faucet spring_launcher bellows globe clock_block notice_board blackboard hourglass flax_seeds rope*8 slingshot quiver bamboo_spikes sconce | *Mille détails utiles* : le sac se remplit même par terre, le coffre-fort reconnaît son maître, l'horloge donne l'heure. | *A thousand useful details*: the sack stays full when picked up, the safe knows its master, the clock tells the time.
++== v_compagnons
+--- rott_a | rottweilercompanions:rottweiler_kennel | GOLD | Rottweiler Companions+ | Rottweiler Companions+
+@ns rottweilercompanions
+- dog_biscuit*4 | *La friandise* : pour l'apprivoiser, le soigner et le faire grandir. | *The treat*: to tame, heal and raise it. | 25, s
+@ rottweiler_kennel rottweiler_collar rage_biscuit lineage_seal | Sa niche, son collier, le *biscuit de rage* des grands soirs, et le sceau de sa lignée. | Its kennel, its collar, the *rage biscuit* for big nights, and the seal of its line. | m
+@ rottweiler_armor_iron rottweiler_armor_diamond rottweiler_armor_netherite | *Une armure à sa taille.* | *Armor made to measure.* | m
+% rottweilercompanions:*
+--- vill | easy_villagers:trader | LIME | Easy Villagers, golems | Easy Villagers, golems
+? Accroupi + clic droit : le villageois se range dans ton sac. Tes couloirs de villageois t'attendent en un seul bloc.
+! Sneak + right-click: the villager goes in your bag. Your villager halls fit in a single block.
+@ns easy_villagers
+- trader | *Un marchand dans un bloc* : il ne bouge plus, il commerce. | *A merchant in a block*: it stands still and trades. | 50, m
+@ auto_trader breeder incubator converter farmer iron_farm | Échanger tout seul, élever, faire grandir, *guérir pour des prix plus bas*, cultiver, faire du fer. | Trade by itself, breed, raise, *cure for lower prices*, farm, make iron. | m
+@ns golems
+@ golem_head | *Le livre des golems* dit quels blocs donnent vie à quoi : il y en a des dizaines. | *The golem book* tells which blocks come to life: there are dozens.
++== v_mers
+--- pir | thieves_tides:ship_wheel | SCARLET | Thieves of the Tides+ | Thieves of the Tides+
+@ns thieves_tides
+@ captain_saber pirate_saber navy_cutlass great_saber flintlock_pistol musket cannonball*16 pirate_cannon handcuffs logbook rum | *L'attirail du marin* : lames, poudre, fers et carnet de bord. | *A sailor's kit*: blades, powder, irons and a logbook. | m
+@ tavern_table tavern_chair tavern_bench bar_stool piano ship_wheel | *La taverne*, à refaire chez toi. | *The tavern*, to rebuild at home.
+% thieves_tides:*
+--- aqua_a | aquamirae:terrible_sword | AQUA | Aquamirae | Aquamirae
+? La brume de glace, dans l'océan gelé : habille-toi chaudement, et ne pars pas seul.
+! The ice mist, in the frozen ocean: dress warmly, and do not go alone.
+@ns aquamirae
+- sharp_bones*4 | Ce que laissent les monstres des glaces. | What the ice monsters leave.
+@ three_bolt_suit three_bolt_leggings three_bolt_boots oxygen_tank | *Le scaphandre.* | *The diving suit.* | m
+@ terrible_helmet terrible_chestplate terrible_leggings terrible_boots terrible_sword fin_cutter remnants_saber poisoned_blade poisoned_chakra divider whisper_of_the_abyss maze_rose | *L'équipement terrible* et les lames des profondeurs. | *Terrible gear* and blades of the deep. | m
+@ abyssal_heaume abyssal_brigantine abyssal_leggings abyssal_boots abyssal_tiara abyssal_amethyst | *L'armure abyssale* : après la capitaine Cornelia. | *Abyssal armor*: after Captain Cornelia. | l
+@ sea_casserole sea_stew cooked_spinefish poseidons_breakfast luminescent_lamp treasure_pouch | La table du marin. | The sailor's table.
+--- pech | fishofthieves:splashtail | SKY | Fishing | Fishing
+? Cinq robes par poisson : l'heure, la météo, le biome et l'appât décident.
+! Five coats per fish: the hour, the weather, the biome and the bait decide.
+@ns fishofthieves
+@ splashtail pondie islehopper ancientscale plentifin wildsplash devilfish battlegill wrecker stormfish | *Dix espèces.* Certaines n'aiment que l'orage, d'autres que les épaves. | *Ten species.* Some only like storms, others only wrecks. | m
+@ earthworms*4 grubs*4 leeches*4 cooked_splashtail | *Trois appâts*, et de quoi se faire un bon dîner. | *Three baits*, and a good dinner.

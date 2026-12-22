@@ -18,7 +18,7 @@ rewards  50 (xp) | +ID*N | bag:TABLE, separated by commas (default 25)
 @ns mekanism                                   the mod of the objects that follow
 - crusher*2 <parent | FR sentence | EN sentence | rewards    one object with its own explanation
 @ a b c*4 other:d | FR sentence | EN sentence | rewards      many objects sharing one explanation ("grid" option: no branches)
-% ns:path ns:path/*                            the mod's own advancements, with their own texts and branches
+% ns:path ns:path/* ns:path> !ns:path>         the mod's own advancements, with their own texts and branches (> = and all that follow, ! = except)
 +== key                                        more sections for a chapter written in another file
 rewards may also be s, m or l: a small, medium or large random find.
 In the texts: *word* = highlighted in the chapter's color, _word_ = grey, !!word!! = red.
@@ -179,8 +179,13 @@ def read(path, registry=None):
             sec["quests"].append(auto(ch, sec, ns, token.strip(), fr, en, None, rewards, where, parent.strip() or None))
             texts = None
         elif line.startswith("% "):
-            for a in line[2:].split():
-                found = sorted(k for k in tree.DATA["adv"] if k.startswith(a[:-1])) if a.endswith("*") else [a]
+            tokens, family = line[2:].split(), tree.DATA.get("family", {})
+            without = {k for a in tokens if a.startswith("!") for k in family.get(a.strip("!>"), [])}
+            for a in [a for a in tokens if not a.startswith("!")]:
+                if a.endswith(">"):
+                    found = [k for k in family.get(a[:-1], []) if k in tree.DATA["adv"] and k not in without]
+                else:
+                    found = sorted(k for k in tree.DATA["adv"] if k.startswith(a[:-1])) if a.endswith("*") else [a]
                 for k in found:
                     if not any(q.get("adv") == k for q in sec["quests"]):
                         sec["quests"].append(adv_quest(ch, sec, k, where))
@@ -304,15 +309,25 @@ def layout(ch):
     secs = ch["sections"]
     biggest = max(len(s["quests"]) for s in secs)
     width = PANEL_W if biggest <= 18 else 11.3 if biggest <= 60 else 14.0
+    units, by_mod = [], {}                  # the frames of one mod stay together, one above the other
+    for s in secs:
+        mod = s["deco"].split(":")[0]
+        if mod in by_mod and mod != "minecraft":
+            by_mod[mod].append(s)
+        else:
+            units.append([s])
+            by_mod[mod] = units[-1]
+    if len(units) < 3 or max(len(u) for u in units) > 4:
+        units = [[s] for s in secs]
     best = None
-    for ncol in range(1, min(len(secs), 6) + 1):        # the page closest to the shape of a screen
+    for ncol in range(1, min(len(units), 7) + 1):        # the page closest to the shape of a screen
         images, quests = [], []
         total = ncol * width + (ncol - 1) * GAP
         tops = [0.0] * ncol
-        for s in secs:
+        for unit in units:
             i = min(range(ncol), key=lambda k: (round(tops[k], 2), k))
-            h = build_section(s, -total / 2 + i * (width + GAP), tops[i], images, quests, width)
-            tops[i] += h + GAP
+            for s in unit:
+                tops[i] += build_section(s, -total / 2 + i * (width + GAP), tops[i], images, quests, width) + GAP
         score = abs(math.log(total / (max(tops) + 3) / 1.6))
         if best is None or score < best[0]:
             best = (score, images, quests, tops)

@@ -1,0 +1,84 @@
++== c_equip
+--- apo_a | apotheosis:library | VIOLET | Apotheosis: enchanting | Apotheosis: enchanting
+? Les bibliothèques ne font plus tout : chaque sorte de rayonnage pousse une jauge. Éterna, quanta, arcana.
+! Bookshelves no longer do it all: each kind of shelf pushes a gauge. Eterna, quanta, arcana.
+@ns apotheosis
+* jauges | minecraft:enchanting_table | Les trois jauges | The three gauges | ok | 25, s
+> *Éterna* : la force. Elle monte jusqu'à 50, donc des enchantements bien au-delà de V.
+> *Quanta* : le hasard. Peut donner beaucoup plus, ou beaucoup moins.
+> *Arcana* : le nombre et la rareté des enchantements.
+> Certaines recettes se font *dans la table* : pose l'objet, atteins les bonnes valeurs, et l'enchantement le transforme.
+< *Eterna*: strength. It goes up to 50, for enchantments far beyond V.
+< *Quanta*: luck. It may give much more, or much less.
+< *Arcana*: how many enchantments, and how rare.
+< Some recipes happen *in the table*: place the item, reach the right values, and enchanting transforms it.
+- hellshelf*4 | Du Nether : beaucoup d'éterna. | From the Nether: lots of eterna.
+@ blazing_hellshelf glowing_hellshelf infused_hellshelf | La version *infusée* s'obtient dans la table. | The *infused* version is made in the table. | m
+- seashelf*4 | De la mer : de l'arcana. | From the sea: arcana.
+@ heart_seashelf crystal_seashelf infused_seashelf | La version *infusée* s'obtient dans la table. | The *infused* version is made in the table. | m
+- dormant_deepshelf | Des profondeurs. Elle dort : *infuse-la*. | From the deep. It sleeps: *infuse it*. | m
+@ deepshelf echoing_deepshelf soul_touched_deepshelf echoing_sculkshelf soul_touched_sculkshelf | Le sculk et le Warden, pour les plus hautes valeurs. | Sculk and the Warden, for the highest values. | m
+- endshelf | De l'End : l'éterna la plus haute. | From the End: the highest eterna. | m
+@ pearl_endshelf draconic_endshelf | Souffle de dragon infusé. | Infused dragon breath. | l
+@ beeshelf melonshelf stoneshelf rectifier rectifier_t2 rectifier_t3 sightshelf sightshelf_t2 filtering_shelf treasure_shelf | *Les correcteurs* : pour baisser une jauge, voir plus d'indices, interdire un enchantement, ou permettre les trésors. | *The correctors*: lower a gauge, see more clues, ban an enchantment, or allow treasures.
+- library | *La bibliothèque* range tous tes livres enchantés et te les rend au niveau voulu. | *The library* stores all your enchanted books and gives them back at the level you want. | 100, m
+@ ender_library scrap_tome improved_scrap_tome extraction_tome | *Reprendre* les enchantements d'un objet : la moitié, tous, ou sans le détruire. | *Take back* an item's enchantments: half, all, or without destroying it. | m
+@ obsidian_arrow*8 broadhead_arrow*8 explosive_arrow*4 iron_mining_arrow*4 diamond_mining_arrow*4 inert_trident | *Des flèches qui creusent.* | *Arrows that dig.*
+--- apo_b | apotheosis:mythic_material | GOLD | Apotheosis: affixes, gems | Apotheosis: affixes, gems
+? Un objet violet n'est pas mieux qu'un bleu si ses bonus ne te servent pas. La table de reforge est là pour ça.
+! A purple item is no better than a blue one if its bonuses are useless to you. That is what the reforging table is for.
+@ns apotheosis
+- salvaging_table | *Démonte le butin en trop* : il devient des matériaux de sa rareté. | *Break down spare loot*: it becomes materials of its rarity. | 50, m
+@ common_material*4 uncommon_material*4 rare_material*2 epic_material mythic_material | Un matériau par rareté. | One material per rarity.
+- simple_reforging_table | *Rejoue les bonus* d'un objet : trois propositions à la fois. | *Rerolls the bonuses* of an item: three offers at a time. | 50, m
+@ reforging_table augmenting_table | La vraie, jusqu'au mythique, et celle qui *améliore un seul bonus*. | The real one, up to mythic, and the one that *improves a single bonus*. | m
+- gem_dust*8 | Une gemme écrasée sous l'enclume. | A gem crushed under an anvil.
+- gem_cutting_table | *Deux gemmes pareilles* en font une meilleure. | *Two identical gems* make a better one. | 50, m
+@ sigil_of_socketing sigil_of_withdrawal sigil_of_rebirth sigil_of_enhancement sigil_of_unnaming gem_fused_slate | Ajouter une *châsse*, reprendre une gemme, repartir de zéro. | Add a *socket*, take a gem back, start over. | m
+--- coeurs | bhc:soul_heart_amulet | RED | Baubley Heart Canisters | Baubley Heart Canisters
+@ns bhc
+- relic_apple | Une pomme qui soigne tout. | An apple that heals it all.
+- canister | Le réceptacle vide. | The empty canister. | 50, s
+@ red_heart yellow_heart green_heart blue_heart | *Rouge* : les monstres. *Jaune* : les boss. *Vert* : le dragon. *Bleu* : les marques des plus grands. | *Red*: monsters. *Yellow*: bosses. *Green*: the dragon. *Blue*: the greatest ones. | m
+@ red_heart_canister yellow_heart_canister green_heart_canister blue_heart_canister | *Un cœur de plus* par canister, et ils s'empilent jusqu'à dix. | *One more heart* per canister, and they stack up to ten. | m
+- heart_amulet | *L'amulette* les porte tous à la fois. | *The amulet* carries them all at once. | 100, m
+@ soul_heart_crystal soul_heart_canister soul_heart_amulet blade_of_vitality | Les cœurs d'âme, et la *lame de vitalité* qui frappe selon ta vie. | Soul hearts, and the *blade of vitality* that hits according to your health. | l
+=== c_reliques | combattre | relics:midnight_robe | equipement | ORANGE | §6 | Reliques et curiosités | Relics and curios | Chaque emplacement de ton corps compte | Every slot of your body counts
+> Dans ton inventaire, un petit bouton ouvre tes *emplacements d'accessoires* : anneau, collier, ceinture, dos, mains...
+> Ce chapitre fait l'inventaire de ce qu'on peut y mettre. Rien n'est obligatoire : c'est une collection.
+< In your inventory, a small button opens your *accessory slots*: ring, necklace, belt, back, hands...
+< This chapter lists what can go there. Nothing is mandatory: it is a collection.
+--- rel | relics:researching_table | SKY | Relics | Relics | grid
+? Une relique gagne de l'expérience quand tu t'en sers. Pose-la sur la table de recherche pour choisir ce qu'elle apprend.
+! A relic gains experience as you use it. Put it on the researching table to choose what it learns.
+@ns relics
+- researching_table | *La table de recherche* : améliore les pouvoirs, et fais une relique à ton goût. | *The researching table*: upgrade powers, and shape a relic to your taste. | 50, m
+@ amphibian_boot aqua_walker arrow_quiver bastion_ring blazing_flask chorus_inhibitor drowned_belt elytra_booster enders_hand holy_locket horse_flute hunter_belt ice_breaker ice_skates infinity_ham jellyfish_necklace leather_belt magic_mirror magma_walker midnight_robe rage_glove reflection_necklace roller_skates shadow_glaive space_dissector spore_sack wool_mitten | Dans les *coffres du monde entier*, selon le lieu : la glace dans la neige, le magma dans le Nether. | In *chests all over the world*, depending on the place: ice in the snow, magma in the Nether. | m
+--- art | artifacts:umbrella | PINK | Artifacts | Artifacts | grid
+? Les campements souterrains et les coffres mimiques. Un coffre qui te mord en cache un.
+! Underground campsites and mimic chests. A chest that bites hides one.
+@ns artifacts
+@ snorkel night_vision_goggles villager_hat superstitious_hat cowboy_hat anglers_hat plastic_drinking_hat novelty_drinking_hat | *La tête.* | *Head.* | m
+@ lucky_scarf scarf_of_invisibility cross_necklace panic_necklace shock_pendant flame_pendant thorn_pendant charm_of_sinking | *Le cou.* | *Neck.* | m
+@ digging_claws feral_claws power_glove fire_gauntlet pocket_piston vampiric_glove golden_hook onion_ring pickaxe_heater | *Les mains.* | *Hands.* | m
+@ aqua_dashers bunny_hoppers kitty_slippers running_shoes snowshoes steadfast_spikes flippers rooted_boots | *Les pieds.* | *Feet.* | m
+@ cloud_in_a_bottle obsidian_skull antidote_vessel universal_attractor crystal_heart helium_flamingo chorus_totem umbrella whoopee_cushion eternal_steak everlasting_beef | *La ceinture et le sac.* | *Belt and bag.* | m
+--- enig | enigmaticlegacy:the_twist | MAGENTA | Enigmatic Legacy | Enigmatic Legacy
+? L'anneau des sept malédictions ne se retire pas. Il rend tout plus dur, et ouvre la moitié du mod. Réfléchis bien.
+! The ring of seven curses cannot be removed. It makes everything harder, and opens half the mod. Think it through.
+@ns enigmaticlegacy
+- the_acknowledgment | Le livre du mod : il se remplit au fil de tes découvertes. | The mod's book: it fills as you discover. | 25, s
+@ iron_ring golden_ring ender_ring magnet_ring super_magnet_ring monster_charm mining_charm berserk_charm enchanter_pearl | *Anneaux et charmes* sans contrepartie. L'anneau de l'End ouvre ton coffre de l'Ender n'importe où. | *Rings and charms* with no downside. The ender ring opens your ender chest anywhere.
+@ thicc_scroll xp_scroll escape_scroll heaven_scroll fabulous_scroll cursed_scroll avarice_scroll | *Les parchemins* : garder l'expérience, revenir d'une mort, *voler*. | *Scrolls*: store experience, return from death, *fly*. | m
+@ etherium_ingot*4 etherium_helmet etherium_chestplate etherium_leggings etherium_boots etherium_sword etherium_pickaxe etherium_scythe | *L'éthérium*, dans les îles de l'End : ses outils creusent en 3 sur 3. | *Etherium*, on the End islands: its tools dig 3 by 3. | m
+@ extradimensional_eye mending_mixture soul_compass ender_rod astral_breaker astral_potato enigmatic_elytra mega_sponge infinimeal curse_transposer enchantment_transposer lore_inscriber end_anchor | *L'œil extradimensionnel* déplace un coffre plein. La boussole mène à ton âme. | *The extradimensional eye* moves a full chest. The compass leads to your soul.
+@ evil_ingot cursed_stone twisted_heart twisted_mirror infernal_shield hunter_guidebook animal_guidebook desolation_ring the_twist the_infinitum eldritch_pan ender_slayer cosmic_heart cosmic_cake | *Réservé aux porteurs de l'anneau.* | *For bearers of the ring only.* | l
+--- reliq | reliquary:hero_medallion | RED | Reliquary | Reliquary
+@ns reliquary
+- mob_charm_fragment*4 | Des morceaux de monstres : ils tombent, un peu au hasard. | Bits of monsters: they drop, somewhat at random.
+@ bat_wing zombie_heart squid_beak rib_bone chelicerae catalyzing_gland slime_pearl eye_of_the_storm nebulous_heart molten_core frozen_core fertile_essence infernal_claw kraken_shell_fragment guardian_spike | Les ingrédients de tout le mod. | The ingredients of the whole mod.
+@ mob_charm mob_charm_belt | *Porte le charme d'un monstre* : il ne t'attaque plus. | *Wear a mob's charm*: it no longer attacks you. | m
+- void_tear | Aspire et garde une matière par milliers. | Absorbs and holds one material by the thousands. | 50, m
+@ ender_staff rending_gale harvest_rod glacial_staff ice_magus_rod pyromancer_staff serpent_staff sojourner_staff rod_of_lyssa | *Les bâtons* : voler comme le vent, planter des torches de loin, voler dans la poche des autres. | *Staves*: ride the wind, place torches from afar, pick pockets. | m
+@ angelic_feather phoenix_down angelheart_vial hero_medallion fortune_coin midas_touchstone emperor_chalice infernal_chalice infernal_claws infernal_tear kraken_shell twilight_cloak salamander_eye mercy_cross lantern_of_paranoia destruction_catalyst witherless_rose shears_of_winter magicbane interdiction_torch wraith_node | *La plume de phénix* te sauve. La *torche d'interdiction* repousse les monstres. | *The phoenix down* saves you. The *interdiction torch* pushes monsters away. | m
+@ handgun hammer_assembly barrel_assembly grip_assembly holy_hand_grenade apothecary_cauldron apothecary_mortar alkahestry_tome alkahestry_altar fertile_lily_pad crimson_cloth | *Un pistolet*, un alchimiste, une grenade sainte. | *A handgun*, an alchemist, a holy hand grenade.

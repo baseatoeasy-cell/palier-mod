@@ -123,8 +123,8 @@
 @ mechanical_chamber mechanical_pulverizer phlogiport otherworld_detector combined_goggles chalk_brass sterling_silver_ingot encyclopedia_of_souls | *Create rencontre les esprits* : des rituels qui tournent tout seuls. | *Create meets the spirits*: rituals that run by themselves. | m
 +== m_goety
 --- atelier_g | goety:dark_altar | LIME | Goety: A-Z | Goety: A-Z
-? Tout se paie en énergie d'âme : tue avec le mod en main, elle remplit ton totem ou ton jarre.
-! Everything is paid in soul energy: kill things, and it fills your totem or your jar.
+? Tout se paie en énergie d'âme : tue avec le mod en main, elle remplit ton totem.
+! Everything is paid in soul energy: kill things, and it fills your totem.
 @ns goety
 - totem_of_souls | *Garde-le sur toi* : chaque monstre tué le remplit. Sans lui, aucun sort. | *Keep it on you*: each kill fills it. Without it, no spells. | 25, s
 - dark_wand | *La baguette.* Mets un foyer dedans, clic droit pour lancer. | *The wand.* Put a focus in, right-click to cast. | 50, m
@@ -137,16 +137,16 @@
 --- foyers | goety:empty_focus | VIOLET | Focuses | Focuses
 @ns goety
 - empty_focus*2 | Le foyer vide. L'autel y grave un sort. | The empty focus. The altar engraves a spell into it.
-@ vexing_focus biting_focus fireball_focus lavaball_focus ice_spike_focus icicle_focus arrow_rain_focus lightning_focus magic_bolt_focus soul_bolt_focus sonic_boom_focus flame_strike_focus fire_breath_focus frost_breath_focus shocking_focus eruption_focus meteor_shower_focus cyclone_focus hail_focus blizzard_focus | *Attaquer.* | *Attack.* | s
-@ feast_focus soul_heal_focus leeching_focus iron_hide_focus soul_armor_focus bulwark_focus barricade_focus soul_light_focus glow_light_focus sensing_focus updraft_focus launch_focus leaping_focus blink_focus recall_focus end_walk_focus flying_focus illusion_focus telekinesis_focus ender_chest_focus | *Se protéger, se déplacer, s'éclairer.* | *Protect, move, light the way.*
-@ skeleton_focus undead_wolf_focus rotting_focus osseous_focus spooky_focus wraith_focus phantasm_focus quaking_focus vanguard_focus ghastly_focus blazing_focus guardian_focus creeperling_focus | *Invoquer des serviteurs.* La baguette leur montre où aller. | *Summon servants.* The wand shows them where to go. | m
+@ vexing_focus biting_focus fireball_focus lavaball_focus ice_spike_focus arrow_rain_focus lightning_focus magic_bolt_focus soul_bolt_focus sonic_boom_focus flame_strike_focus fire_breath_focus frost_breath_focus shocking_focus eruption_focus meteor_shower_focus cyclone_focus hail_focus blizzard_focus | *Attaquer.* | *Attack.* | s
+@ feast_focus soul_heal_focus leeching_focus iron_hide_focus bulwark_focus barricade_focus soul_light_focus glow_light_focus sensing_focus updraft_focus launch_focus leaping_focus blink_focus recall_focus end_walk_focus flying_focus illusion_focus telekinesis_focus ender_chest_focus | *Se protéger, se déplacer, s'éclairer.* | *Protect, move, light the way.*
+@ rotting_focus osseous_focus spooky_focus phantasm_focus quaking_focus vanguard_focus ghastly_focus blazing_focus guardian_focus hunting_focus swarm_focus troop_focus | *Invoquer des serviteurs.* La baguette leur montre où aller. | *Summon servants.* The wand shows them where to go. | m
 @ focus_bag focus_pack brew_bag | Un sac pour tous tes foyers, avec une roue pour choisir. | A bag for all your focuses, with a wheel to choose.
 --- tenues_g | goety:nameless_staff | SCARLET | Staves, robes, servants | Staves, robes, servants
 @ns goety
-@ omen_staff necro_staff wind_staff storm_staff geo_staff frost_staff wild_staff abyss_staff nether_staff | *Un bâton par école* : ses sorts coûtent moins et frappent plus. | *One staff per school*: its spells cost less and hit harder. | m
+@ necro_staff ominous_staff wind_staff storm_staff geo_staff frost_staff wild_staff abyss_staff nether_staff | *Un bâton par école* : ses sorts coûtent moins et frappent plus. | *One staff per school*: its spells cost less and hit harder. | m
 @ dark_robe grand_robe necro_cape frost_robe wind_robe storm_robe geo_robe wild_robe abyss_robe illusion_robe | Les robes assorties. | Matching robes. | m
 @ cursed_knight_helmet cursed_knight_chestplate cursed_knight_leggings cursed_knight_boots dark_helmet dark_chestplate dark_leggings dark_boots | *Pour se battre de près* : le chevalier maudit, puis le métal noir. | *For close combat*: the cursed knight, then dark metal. | m
 @ dark_scythe death_scythe great_hammer fanged_dagger hungry_dagger hunters_bow blade_of_ender frozen_blade bonehead_hammer | Les armes. | Weapons. | m
-@ ring_of_want target_monocle warding_charm wayfarers_belt sea_amulet feline_amulet spider_amulet star_amulet alarming_charm | Les bijoux. | Jewels.
-@ command_horn call_focus command_focus soul_mender shade_gravestone redstone_golem_mold | *Commander, soigner, bâtir* des serviteurs géants. | *Command, heal, build* giant servants. | m
-@ witch_cauldron cauldron_ladle blazing_horn undeath_potion wolfsbane nightshade | *La sorcellerie* : un chaudron, une louche, et des brassins qui durent. | *Witchcraft*: a cauldron, a ladle, and brews that last.
+@ ring_of_want targeting_monocle warding_charm wayfarers_belt sea_amulet feline_amulet star_amulet alarming_charm | Les bijoux. | Jewels.
+@ command_horn call_focus command_focus soul_mender shade_gravestone | *Commander, soigner, bâtir* des serviteurs géants. | *Command, heal, build* giant servants. | m
+@ witch_cauldron cauldron_ladle blazing_horn | *La sorcellerie* : un chaudron, une louche, et des brassins qui durent. | *Witchcraft*: a cauldron, a ladle, and brews that last.

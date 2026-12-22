@@ -1,0 +1,128 @@
++== c_combat
+--- samurai | samurai_dynasty:diamond_samurai_chestplate | RED | Lunar Dynasty | Lunar Dynasty
+? Les armures et les lames de samouraï, forgées dans la pierre de lune et l'Enderite.
+! Samurai armor and blades, forged from moonstone and Enderite.
+@ns lunardynasty
+- lunar_upgrade_smithing_template | *Le gabarit lunaire* : à la table de forgeron, une pièce de samouraï en *Netherite* et un lingot de Béhémoth. | *The lunar template*: at the smithing table, a *netherite* samurai piece and a Behemoth ingot. | 75, m
+@ behemoth_samurai_helmet behemoth_samurai_chestplate behemoth_samurai_leggings behemoth_samurai_boots behemoth_katana behemoth_wakizashi behemoth_odachi behemoth_naginata | L'arsenal du *Béhémoth*. | The *Behemoth* arsenal. | l
+@ enderite_samurai_helmet enderite_samurai_chestplate enderite_samurai_leggings enderite_samurai_boots enderite_katana enderite_wakizashi enderite_odachi enderite_naginata | L'arsenal d'*Enderite* : il se moque du vide. | The *Enderite* arsenal: it laughs at the void. | l
+% lunardynasty:*
+--- forge | renforceur:reinforcer | GOLD | Renforceur | Renforceur
+? Il double toutes les statistiques d'une arme ou d'une armure, une seule fois par objet. Choisis bien.
+! It doubles all the stats of a weapon or armor, only once per item. Choose well.
+@ns renforceur
+- reinforcer | *La forge interdite* : une arme ou une armure dedans, des niveaux d'expérience, et ses statistiques *doublent*. Ce qui vient du Béhémoth ne s'y prête pas. | *The forbidden forge*: a weapon or armor inside, some experience levels, and its stats *double*. Behemoth items refuse it. | 100, m
+% renforceur:*
+=== c_dragons | combattre | iceandfire:dragon_skull_fire | boss | ORANGE | §6 | Dragons et chasses | Dragons and hunts | Ice and Fire, Saint's Dragons, et les grandes proies | Ice and Fire, Saint's Dragons, and the big game
+> Un dragon grandit pendant *cent jours et plus*. Les petits se laissent chasser ; les anciens, non.
+> Écoute avant d'entrer dans une grotte : un tas d'or qui respire n'est pas un tas d'or.
+< A dragon grows for *a hundred days and more*. Small ones can be hunted; old ones cannot.
+< Listen before entering a cave: a gold pile that breathes is no gold pile.
+--- iaf_a | iceandfire:bestiary | RED | Ice and Fire: dragons | Ice and Fire: dragons
+? Le sang de dragon et les écailles servent à tout. Ne gaspille pas un cadavre : il se dépèce au clic droit, morceau par morceau.
+! Dragon blood and scales are used for everything. Do not waste a corpse: skin it with right-clicks, piece by piece.
+@ns iceandfire
+- bestiary | *Le bestiaire* : ajoute-lui des pages manuscrites sur un pupitre. | *The bestiary*: add manuscript pages to it on a lectern. | 25, s
+- dragonbone*8 | L'os de dragon : le cadavre en donne à la pioche, à l'épée ou à la main. | Dragon bone: the corpse gives it.
+@ dragonscales_red dragonscales_green dragonscales_bronze dragonscales_gray dragonscales_blue dragonscales_white dragonscales_sapphire dragonscales_silver dragonscales_electric dragonscales_amythest dragonscales_copper dragonscales_black | *Douze couleurs* : quatre de feu, quatre de glace, quatre de foudre. | *Twelve colors*: four of fire, four of ice, four of lightning. | m
+@ dragonbone_sword dragonbone_pickaxe dragonbone_bow dragonbone_arrow*8 | Les outils en os. | Bone tools. | m
+@ fire_dragon_blood ice_dragon_blood lightning_dragon_blood | *Fiole vide sur le cadavre* d'un dragon adulte. | *An empty bottle on the corpse* of an adult dragon. | m
+@ dragonbone_sword_fire dragonbone_sword_ice dragonbone_sword_lightning | L'épée trempée dans le sang : brûler, geler, foudroyer. | The sword quenched in blood: burn, freeze, shock. | m
+- dragon_stick | *Commande ton dragon* : suis-moi, reste, va. | *Command your dragon*: follow, stay, go. | 75, m
+@ dragon_horn dragon_flute dragon_meal*4 dragonarmor_iron_head dragonarmor_diamond_head dragonarmor_gold_head earplugs | *La corne* range un dragon dans ton sac, la *flûte* fait atterrir les sauvages. | *The horn* stores a dragon in your bag, the *flute* makes wild ones land.
+- dragonsteel_fire_ingot | *L'acier de dragon* : une forge de briques, un dragon qui souffle dedans. | *Dragonsteel*: a brick forge, and a dragon breathing into it. | 150, l
+@ dragonsteel_ice_ingot dragonsteel_lightning_ingot dragonforge_fire_brick*8 dragonforge_ice_brick*8 dragonforge_lightning_brick*8 | Une forge par élément. | One forge per element. | l
+@ dragonsteel_fire_helmet dragonsteel_fire_chestplate dragonsteel_fire_leggings dragonsteel_fire_boots dragonsteel_fire_sword dragonsteel_ice_sword dragonsteel_lightning_sword | La meilleure armure du mod. | The best armor of the mod. | l
+--- iaf_b | iceandfire:gorgon_head | GREEN | Ice and Fire: myths | Ice and Fire: myths
+@ns iceandfire
+- blindfold | *Contre la gorgone* : les yeux bandés, son regard ne change plus personne en pierre. | *Against the gorgon*: blindfolded, her gaze turns no one to stone. | 50, s
+@ cockatrice_scepter amphithere_macuahuitl hippogryph_sword hippocampus_slapper deathworm_gauntlet_red deathworm_gauntlet_white deathworm_gauntlet_yellow stymphalian_bird_dagger tide_trident ghost_sword | *Une arme par bête.* | *One weapon per beast.* | m
+@ chain iron_hippogryph_armor gold_hippogryph_armor diamond_hippogryph_armor ambrosia pixie_house_mushroom_red | *Se faire des amis* : un hippogriffe aime les pattes de lapin, une fée aime les gâteaux. | *Making friends*: a hippogryph likes rabbit's feet, a pixie likes cake.
+@ sea_serpent_scales_blue sea_serpent_scales_green sea_serpent_scales_bronze sea_serpent_scales_purple sea_serpent_scales_red sea_serpent_scales_teal sea_serpent_scales_deepblue | *Le serpent de mer* : sept robes, et une armure qui respire sous l'eau. | *The sea serpent*: seven coats, and an armor that breathes under water. | m
+@ myrmex_desert_chitin*8 myrmex_jungle_chitin*8 myrmex_desert_helmet myrmex_desert_chestplate myrmex_desert_leggings myrmex_desert_boots myrmex_desert_staff myrmex_jungle_staff | *Les fourmis géantes* : une ruche alliée te vend ses trésors. | *Giant ants*: an allied hive sells you its treasures. | m
+@ forest_troll_leather_helmet forest_troll_leather_chestplate frost_troll_leather_helmet frost_troll_leather_chestplate mountain_troll_leather_helmet mountain_troll_leather_chestplate | *Les trolls* deviennent de pierre au soleil. | *Trolls* turn to stone in the sun. | m
+--- iaf_c | iceandfire:dragon_horn | ORANGE | Ice and Fire+ | Ice and Fire+
+% iceandfire:*
+--- saint_a | saintsdragons:draconic_crucible | SKY | Saint's Dragons | Saint's Dragons
+@ns saintsdragons
+- draconic_codex | Le codex des dragons. | The dragon codex. | 25, s
+- draconic_crucible | *Le creuset* : il fond les écailles avec le métal. | *The crucible*: it melts scales with metal. | 75, m
+--- mowz | mowziesmobs:wrought_helmet | LIME | Mowzie's Mobs | Mowzie's Mobs
+? Chaque boss a sa danse. Regarde-le deux minutes avant de frapper.
+! Every boss has its dance. Watch it for two minutes before striking.
+@ns mowziesmobs
+@ wrought_helmet wrought_axe | *Ferrous Wroughtnaut* : attends que sa hache soit coincée au sol, et frappe dans le dos. | *Ferrous Wroughtnaut*: wait until its axe is stuck in the ground, and hit its back. | l
+@ ice_crystal | *Frostmaw* : il dort. Vole le cristal si tu ne veux pas te battre. | *Frostmaw*: it sleeps. Steal the crystal if you do not want to fight. | l
+@ sol_visage | *L'Umvuthi*, au milieu de sa tribu masquée. | *The Umvuthi*, amid its masked tribe. | l
+@ umvuthana_mask_fury umvuthana_mask_fear umvuthana_mask_rage umvuthana_mask_bliss umvuthana_mask_misery umvuthana_mask_faith | Chaque masque donne un effet, et change ce que la tribu pense de toi. | Each mask gives an effect, and changes what the tribe thinks of you.
+@ earthrend_gauntlet sculptor_staff geomancer_beads geomancer_robe geomancer_belt geomancer_sandals | *Le Sculpteur*, au sommet de sa montagne, te met à l'épreuve plutôt qu'à mort. | *The Sculptor*, on top of its mountain, tests you rather than kills you. | l
+@ naga_fang naga_fang_dagger blowgun dart*8 spear foliaath_seed glowing_jelly | Le reste de la ménagerie. | The rest of the menagerie. | m
+--- bmd | bosses_of_mass_destruction:brimstone_nectar | VIOLET | Bosses of Mass Destruction | Bosses of Mass Destruction
+@ns bosses_of_mass_destruction
+@ soul_star | *La Liche de la nuit*, dans sa tour enneigée. | *The Night Lich*, in its snowy tower. | l
+@ obsidian_heart | *L'Obsidilith*, dans l'End : elle est de pierre, ses coups non. | *The Obsidilith*, in the End: it is made of stone, its blows are not. | l
+@ blazing_eye ancient_anima | *Le Gantelet*, sous le Nether. | *The Gauntlet*, below the Nether. | l
+@ void_thorn void_lily | *La Fleur du vide*, tout au fond. | *The Void Blossom*, at the very bottom. | l
+@ earthdive_spear charged_ender_pearl brimstone_nectar mob_ward | Ce qu'on forge avec leurs restes. | What you forge from their remains. | m
+--- mutant | mutantmonsters:hulk_hammer | GREY | Mutant Monsters | Mutant Monsters
+@ns mutantmonsters
+@ hulk_hammer creeper_shard endersoul_hand mutant_skeleton_chestplate mutant_skeleton_skull mutant_skeleton_leggings mutant_skeleton_boots chemical_x | Les monstres mutants laissent *un morceau d'eux-mêmes*. Le produit X en crée un, à tes risques. | Mutant monsters leave *a part of themselves*. Chemical X creates one, at your own risk. | m
+=== b_lune | combattre | behemothmoon:behemoth_sword | lunes | SCARLET | §c | La Lune Béhémoth, de près | The Behemoth Moon, up close | Tout ce que cette nuit peut t'apprendre | Everything that night can teach you
+> Le chapitre *Lunes et invasions* explique la nuit. Celui-ci dit tout ce que l'on peut y gagner, étape par étape.
+> L'*Almanach lunaire* reste ton meilleur ami : il annonce ce qui vient.
+< The *Moons and invasions* chapter explains the night. This one lists everything it can give you, step by step.
+< The *Lunar Almanac* remains your best friend: it tells what is coming.
+--- nuit | behemothmoon:lunar_almanac | SCARLET | Behemoth Moon | Behemoth Moon
+% behemothmoon:root> !behemothmoon:behemoon>
+--- objets_l | behemothmoon:behemoth_ingot | VIOLET | Forge | Forge
+@ns behemothmoon
+- lunar_almanac | *L'almanach* : la lune de ce soir, et celles qui suivent. | *The almanac*: tonight's moon, and the next ones. | 25, s
+- blank_lunar_seal | *Un sceau vierge* : il appellera la lune que tu y graveras. | *A blank seal*: it will call the moon you engrave into it.
+@ seal_blood_moon seal_harvest_moon seal_super_moon seal_super_blood_moon seal_super_harvest_moon seal_behemoth_moon | *Un sceau par lune.* Réfléchis avant de l'utiliser : toute la région en profite. | *One seal per moon.* Think before using it: the whole region will share it. | m
+- behemoth_ingot*4 | Les fragments tombés du ciel, une fois fondus. | Fragments fallen from the sky, once smelted. | 100, m
+@ behemoth_helmet behemoth_chestplate behemoth_leggings behemoth_boots behemoth_sword behemoth_warhammer | L'équipement du Béhémoth. | Behemoth gear. | l
+- meteor_beacon | *La balise à météores* s'éveille sur une *pyramide*, comme une balise, et protège bien plus fort. Quatre étages au mieux. | *The meteor beacon* wakes on a *pyramid*, like a beacon, and protects far better. Four tiers at best. | 150, l
+@ns behemoon_backpacks
+- behemoth_backpack | *Les sacs lunaires* : un par métal de là-haut. | *Lunar backpacks*: one per metal from up there. | 75, m
+@ lunar_silver_backpack selenite_backpack sanguinite_backpack heliorite_backpack enderite_backpack stack_upgrade_behemoth_tier stack_upgrade_enderite_tier | Plus de place, et des piles bien plus hautes. | More room, and much taller stacks. | m
+--- dore | goldenwarden:ancient_golden_heart | GOLD | Golden Warden | Golden Warden
+? La cité dorée, tout en bas. Il faut être Maître pour que son sceau réponde.
+! The golden city, far below. You must be a Master for its seal to answer.
+@ns goldenwarden
+- sanctuary_seal | *Le sceau* éveille le gardien. | *The seal* wakes the guardian. | 100, m
+@ ancient_gold_shard*4 ancient_golden_heart ascendant_core resonant_fragment | Ce qu'il laisse. | What it leaves. | l
+@ guardian_helmet guardian_chestplate guardian_leggings guardian_boots | *L'ensemble du sanctuaire* : dégâts et vitesse d'attaque en plus, et une onde sonique tous les cinq coups. | *The sanctuary set*: more damage and attack speed, and a sonic wave every five hits. | l
+- golden_sword | Lente et lourde : 18 dégâts par coup. | Slow and heavy: 18 damage per hit. | m
+- sanctuary_bow | *Sans flèches.* Plus tu le tends, plus son trait est fort : jaune, orange, puis rouge. | *No arrows.* The longer you draw, the stronger the beam: yellow, orange, then red. | l
+- ancient_golden_pickaxe | Mine pour la charger, puis clic droit sur la roche : *un tunnel d'un coup*. | Mine to charge it, then right-click rock: *a tunnel at once*. | l
+- ascendant_chestplate | *Le vol*, tant que tu le portes. | *Flight*, as long as you wear it. | l
+- sovereign_aegis | Absorbe le prochain grand coup, et repousse ceux qui t'entourent. | Absorbs the next big blow, and pushes back those around you. | l
+- singularity_prism | Un tourbillon qui attire monstres et objets. | A vortex that pulls in monsters and items. | l
+- gravity_anchor | En vol : clic droit pour changer d'élan, accroupi pour freiner. | In flight: right-click to change momentum, sneak to brake. | l
+- golden_knight_totem | *La statue du chevalier* : sur neuf blocs d'or ancien, elle accepte ton défi. | *The knight's statue*: on nine blocks of ancient gold, it accepts your challenge. | l
+@ resonance_lamp | La lumière de la cité. | The city's light.
+% goldenwarden:*
+=== b_ciel | explorer | behemothmoon:chronicles_of_behemoon | behemoon | TURQUOISE | §b | Béhémoon, pas à pas | Behemoon, step by step | Vivre, forger et chasser sur la lune | Live, forge and hunt on the moon
+> Ne lis pas ce chapitre trop tôt : il raconte ce qui t'attend *là-haut*.
+> Trois peuples, trois paysages, et leurs propres ateliers. L'*almanach* te dira où tu es.
+< Do not read this chapter too early: it tells what awaits you *up there*.
+< Three peoples, three landscapes, and workshops of their own. The *almanac* will tell you where you are.
+--- arrivee | behemothmoon:selenian_altar | TURQUOISE | Behemoon | Behemoon
+% behemothmoon:behemoon>
+--- metaux | behemothmoon:heliorite | ORANGE | Lunar gear | Lunar gear
+% behemothmoon:equipement>
+--- nature_l | behemothmoon:moon_lily | GREEN | Fields, waters, woods | Fields, waters, woods
+% behemothmoon:nature>
+--- betes_l | behemothmoon:heliorite_sword | SCARLET | Beasts, Legion | Beasts, Legion
+% behemothmoon:faune>
+--- val_l | behemothmoon:comptoir_auberge | GOLD | Val d'Ilun | Val d'Ilun
+% behemothmoon:peuple_du_val>
+--- atelier_l | behemothmoon:enclume_heliorite | SKY | Workshops | Workshops
+? Quatre enclumes, une par métal : chacune sait faire ce que la précédente ne savait pas.
+! Four anvils, one per metal: each can do what the previous one could not.
+@ns behemothmoon
+@ enclume_selenite enclume_argent_lunaire enclume_sanguinite enclume_heliorite | Les enclumes régionales. | The regional anvils. | m
+@ bac_a_scories presse_trempe metier_jade sechoir fumoir_de_campagne sismographe sismographe_portatif saline_de_basalte grainier_ilun | *Tremper* une lame, tisser le jade, sécher, fumer, écouter la terre. | *Quench* a blade, weave jade, dry, smoke, listen to the ground.
+@ palmes_des_criques balise_de_plongee balise_echo grappin_de_plongee harnais_du_croissant plastron_envol_jade carillon_echo sifflet_de_rappel cor_patre appat_des_chenaux | *Voyager là-haut* : planer, plonger, retrouver ses bêtes. | *Travel up there*: glide, dive, find your beasts. | m
+@ canne_du_val canne_des_iles canne_ecarlate | *Une canne par mer.* | *One rod per sea.*
+@ fourneau_auberge billot_auberge table_auberge tireuse_auberge comptoir_auberge abreuvoir mangeoire_croissant fourrage_val fourrage_des_iles | De quoi tenir une auberge, et nourrir le troupeau. | All you need to run an inn, and feed the herd.

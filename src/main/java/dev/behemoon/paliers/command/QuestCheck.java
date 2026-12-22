@@ -1,9 +1,11 @@
 package dev.behemoon.paliers.command;
 
+import io.netty.buffer.Unpooled;
 import net.minecraft.ChatFormatting;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -58,6 +60,7 @@ public final class QuestCheck {
         List<String> missing = new ArrayList<>();
         Set<String> absentMods = new TreeSet<>();
         int[] seen = {0, 0};
+        int size = weight();
         try {
             if (!Files.isDirectory(quests)) {
                 source.sendFailure(Component.translatable("paliers.cmd.quests_none", "config/ftbquests/quests"));
@@ -91,6 +94,7 @@ public final class QuestCheck {
             List<String> out = new ArrayList<>();
             out.add("Quetes : " + seen[0] + " fichiers, " + seen[1] + " references, " + missing.size() + " introuvables dans ce jeu.");
             out.add("Mods absents : " + (absentMods.isEmpty() ? "aucun" : String.join(", ", absentMods)));
+            out.add("Poids du livre envoye a chaque joueur : " + (size < 0 ? "inconnu" : size / 1024 + " Ko sur 1024"));
             out.add("");
             out.addAll(missing);
             Files.write(folder.resolve("quetes_verif.txt"), out, StandardCharsets.UTF_8);
@@ -106,9 +110,33 @@ public final class QuestCheck {
             String line = missing.get(i).replaceAll(" +", " ");
             source.sendSuccess(() -> Component.literal(" - " + line).withStyle(ChatFormatting.GRAY), false);
         }
+        if (size >= 0) {
+            source.sendSuccess(() -> Component.translatable("paliers.cmd.quests_size", size / 1024)
+                    .withStyle(size < 1000 * 1024 ? ChatFormatting.GREEN : ChatFormatting.RED), false);
+        }
         source.sendSuccess(() -> Component.translatable("paliers.cmd.quests_files", "config/paliers/quetes_verif.txt",
                 "config/paliers/ids_du_pack.txt").withStyle(ChatFormatting.AQUA), false);
         return bad;
+    }
+
+    /**
+     * 1.9.0 - FTB Quests sends its whole book in a single message, and the game refuses messages over 1 MiB: the only way
+     * to know the exact size is to have the book written. -1 when FTB Quests is absent or does not answer as expected.
+     */
+    private static int weight() {
+        FriendlyByteBuf buffer = new FriendlyByteBuf(Unpooled.buffer());
+        try {
+            Object file = Class.forName("dev.ftb.mods.ftbquests.quest.ServerQuestFile").getField("INSTANCE").get(null);
+            if (file == null) {
+                return -1;
+            }
+            file.getClass().getMethod("writeNetDataFull", FriendlyByteBuf.class).invoke(file, buffer);
+            return buffer.writerIndex();
+        } catch (Throwable t) {
+            return -1;
+        } finally {
+            buffer.release();
+        }
     }
 
     /** Every (id, kind) named in a quest file. */
