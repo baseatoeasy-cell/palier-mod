@@ -43,6 +43,7 @@ import java.util.Map;
  * <li>paliers:schema/NAME - a drawing of assets/behemoon/schemas/NAME.json: "build" (a structure put together layer after layer),
  * "plan" (seen from above) or "flow" (objects and machines linked by arrows).</li>
  * </ul>
+ * 1.11.0: paliers:title/KEY/RRGGBB - the name of a frame, written in the player's language (a picture of the book cannot be translated).
  * Everything is drawn in a fixed frame ({@link #width} x {@link #height}) then scaled to the place the quest gives it.
  */
 @Mod.EventBusSubscriber(modid = Paliers.MODID, value = Dist.CLIENT)
@@ -91,6 +92,10 @@ public final class Schema {
         }
         // FTB Library only makes a picture of a name ending with .png
         String path = picture.getPath().endsWith(".png") ? picture.getPath().substring(0, picture.getPath().length() - 4) : picture.getPath();
+        if (path.startsWith("title/")) {
+            title(g, path.substring(6), x, y, w, h);
+            return true;
+        }
         boolean recipe = path.startsWith("recipe/");
         if (!recipe && !path.startsWith("schema/")) {
             return false;
@@ -122,6 +127,28 @@ public final class Schema {
             }
         }
         return true;
+    }
+
+    /** "KEY/RRGGBB": bold letters, as tall as the picture unless the text is too long for it. */
+    private static void title(GuiGraphics g, String what, int x, int y, int w, int h) {
+        int cut = what.lastIndexOf('/');
+        if (cut < 0 || w <= 0 || h <= 0) {
+            return;
+        }
+        int color;
+        try {
+            color = 0xFF000000 | Integer.parseInt(what.substring(cut + 1), 16);
+        } catch (NumberFormatException e) {
+            return;
+        }
+        Font font = Minecraft.getInstance().font;
+        Component text = Component.translatable(what.substring(0, cut)).withStyle(net.minecraft.ChatFormatting.BOLD);
+        float scale = Math.min(h / 9F, w / (float) Math.max(1, font.width(text)));
+        g.pose().pushPose();
+        g.pose().translate(x, y + (h - 8 * scale) / 2F, 0);
+        g.pose().scale(scale, scale, 1F);
+        g.drawString(font, text, 0, 0, color, true);
+        g.pose().popPose();
     }
 
     // ------------------------------------------------------------------ files

@@ -222,7 +222,6 @@
 === nainsd | dwarfs_tyranny:mythril_ingot | cavernes | BRASS | §6 | Dwarf's Tyranny | Dwarf's Tyranny | Le peuple sous la montagne | The people under the mountain
 > Des nains, leurs villages, leurs métiers et leur roi. Sois poli.
 < Dwarves, their villages, their trades and their king. Be polite.
-<< v_village.nains
 === piratesm | thieves_tides:ship_wheel | mers | GOLD | §6 | Thieves of the Tides | Thieves of the Tides | Pirates et marine | Pirates and navy
 > Un bateau, un équipage, une prime sur ta tête. *Le pavillon que tu choisis change tes ennemis.*
 < A ship, a crew, a bounty on your head. *The flag you choose changes your enemies.*

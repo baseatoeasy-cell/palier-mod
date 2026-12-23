@@ -94,7 +94,7 @@ public final class QuestCheck {
             List<String> out = new ArrayList<>();
             out.add("Quetes : " + seen[0] + " fichiers, " + seen[1] + " references, " + missing.size() + " introuvables dans ce jeu.");
             out.add("Mods absents : " + (absentMods.isEmpty() ? "aucun" : String.join(", ", absentMods)));
-            out.add("Poids du livre envoye a chaque joueur : " + (size < 0 ? "inconnu" : size / 1024 + " Ko sur 1024"));
+            out.add("Poids du livre envoye a chaque joueur : " + (size < 0 ? "inconnu" : size / 1024 + " Ko sur 8192"));
             out.add("");
             out.addAll(missing);
             Files.write(folder.resolve("quetes_verif.txt"), out, StandardCharsets.UTF_8);
@@ -112,7 +112,7 @@ public final class QuestCheck {
         }
         if (size >= 0) {
             source.sendSuccess(() -> Component.translatable("paliers.cmd.quests_size", size / 1024)
-                    .withStyle(size < 1000 * 1024 ? ChatFormatting.GREEN : ChatFormatting.RED), false);
+                    .withStyle(size < 7000 * 1024 ? ChatFormatting.GREEN : ChatFormatting.RED), false);
         }
         source.sendSuccess(() -> Component.translatable("paliers.cmd.quests_files", "config/paliers/quetes_verif.txt",
                 "config/paliers/ids_du_pack.txt").withStyle(ChatFormatting.AQUA), false);

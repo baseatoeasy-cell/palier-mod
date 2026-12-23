@@ -1,0 +1,271 @@
+# ------------------------------------------------------------------ Sky Lands, Small Ships, Saint's Dragons, Eternal Starlight: everything
++== skyd
+--- archipels | flying_stuff:celestium | SKY | Les quatre archipels | The four archipelagos | chain
+? Quatre sortes d'îles, quatre célestiums, huit clés, et une porte au fond du monde qui les demande toutes.
+! Four kinds of islands, four celestiums, eight keys, and a door at the bottom of the world that asks for all of them.
+* dores | flying_stuff:celestium | Les îles dorées | The golden islands | kill:flying_stuff:sky_automaton*3 | 75
+> Commence ici. Les *automates célestes* laissent du *célestium* vert, leur épée cassée et la *clé dorée 1*. Elle ouvre les coffres dorés de niveau 1.
+< Start here. *Sky automatons* drop green *celestium*, their broken sword and *golden key 1*. It opens level 1 golden chests.
+* bossdore | flying_stuff:celestium_core | Boss : l'automate géant | Boss: the giant automaton | kill:flying_stuff:sky_automaton_boss | 200
+> Il garde le donjon doré. Il laisse la *clé dorée 2* : le coffre de niveau 2 contient un *noyau de célestium*. *Garde ce noyau !*
+< It guards the golden dungeon. It drops *golden key 2*: the level 2 chest holds a *celestium core*. *Keep that core!*
+* arides | flying_stuff:inky_celestium | Les îles arides | The arid islands | kill:flying_stuff:arid_sky_automaton*2 | 75
+> Du sable et des temples. Célestium *d'encre*, et la clé aride 1.
+< Sand and temples. *Inky* celestium, and arid key 1.
+* pharaon | flying_stuff:pharaoh_staff | Boss : le Pharaon du ciel | Boss: the Sky Pharaoh | kill:flying_stuff:sky_pharaoh | 250
+> Il appelle des serviteurs : garde de la place pour reculer. Clé aride 2, puis noyau *d'encre*. Le coffre peut aussi donner son *bâton*.
+< He calls servants: keep room to step back. Arid key 2, then the *inky* core. The chest may also give his *staff*.
+* glace | flying_stuff:amber_celestium | Les îles gelées | The frozen islands | kill:flying_stuff:glaciated_sky_automaton*2 | 75
+> !!Le froid te ralentit et te blesse.!! Emporte des *radis de chaleur* ou une *potion de chaleur* : ils enlèvent le gel. Célestium *d'ambre*.
+< !!The cold slows and hurts you.!! Bring *warmth radishes* or a *warmth potion*: they remove the frost. *Amber* celestium.
+* dragon | flying_stuff:cristalizedice | Boss : le dragon de glace | Boss: the ice dragon | kill:flying_stuff:glaciated_dragon | 300
+> Un arc est presque obligatoire. Il laisse la clé de diamant 2, de la glace cristallisée, et le chemin vers le noyau *d'ambre*.
+< A bow is almost mandatory. It drops diamond key 2, crystallized ice, and the way to the *amber* core.
+* lave | flying_stuff:pale_celestium | Les îles de lave | The lavic islands | kill:flying_stuff:lavic_sky_automaton*2 | 75
+> Potion de *résistance au feu* conseillée. Les *slimes de magma* laissent aussi la clé de lave 1. Célestium *pâle*.
+< *Fire resistance* potion advised. *Magma slimes* also drop lavic key 1. *Pale* celestium.
+* felin | flying_stuff:igneus_laser_blade | Boss : le robot félin | Boss: the robo-feline | kill:flying_stuff:igneo_robo_feline | 350
+> Rapide. Garde un mur dans le dos pour ne pas être poussé dans le vide. Clé de lave 2, puis noyau *pâle*.
+< Fast. Keep a wall behind you so you aren't pushed into the void. Lavic key 2, then the *pale* core.
+* cle | flying_stuff:master_key | La clé maîtresse | The master key | item:flying_stuff:master_key | 500, bag:sac_maitre | big
+> *Quatre noyaux* (un de chaque) + 4 diamants + 2 lingots de netherite. C'est la seule clé de la porte abyssale.
+< *Four cores* (one of each) + 4 diamonds + 2 netherite ingots. It is the only key to the abyssal door.
+* abysse | flying_stuff:lighthouse_block | Sous la bedrock | Below the bedrock | adv:flying_stuff:abyssal_discovery | 500, bag:sac_legende | gear
+> _Explorer's Compass_ → « underground_portal_entrance ». Ouvre la porte avec la clé maîtresse : il y a *un monde sous le monde*, avec une ville et un phare.
+< _Explorer's Compass_ → "underground_portal_entrance". Open the door with the master key: there is *a world under the world*, with a city and a lighthouse.
+--- cles | flying_stuff:arid_level_1_key | GOLD | Toutes les clés | Every key | grid
+? Quelle clé ouvre quoi, et qui la porte.
+! Which key opens what, and who carries it.
+@ns flying_stuff
+- goldenlevel_1_key | *Automate céleste.* Coffres dorés de niveau 1. | *Sky automaton.* Level 1 golden chests. | 25, s
+- golden_level_2_key | *Automate géant.* Coffre doré de niveau 2. | *Giant automaton.* Level 2 golden chest. | 50, m
+- arid_level_1_key | *Automate aride.* Coffres arides de niveau 1. | *Arid automaton.* Level 1 arid chests. | 25, s
+- arid_level_2_key | *Pharaon du ciel.* Coffre aride de niveau 2. | *Sky Pharaoh.* Level 2 arid chest. | 50, m
+- diamond_level_1_key | *Automate gelé.* Coffres gelés de niveau 1. Elle *éteint aussi un bloc de tempête* : clic droit dessus. | *Frozen automaton.* Level 1 frozen chests. It also *shuts down a storm block*: right-click it. | 25, s
+- diamond_level_2key | *Dragon de glace.* Coffre gelé de niveau 2. | *Ice dragon.* Level 2 frozen chest. | 50, m
+- lavic_level_1_key | *Automate de lave* ou slime de magma. Coffres de lave de niveau 1. | *Lavic automaton* or magma slime. Level 1 lavic chests. | 25, s
+- lavic_level_2_key | *Robot félin.* Coffre de lave de niveau 2. | *Robo-feline.* Level 2 lavic chest. | 50, m
+--- armes | flying_stuff:sword_of_the_sky | TURQUOISE | L'arsenal du ciel | The sky's arsenal
+? L'épée du ciel se décline en quatre : une par célestium.
+! The sword of the sky comes in four versions: one per celestium.
+- brocken_sky_automaton_sword | L'épée cassée des automates. | The automatons' broken sword. | 25, s
+- automaton_sword <brocken_sky_automaton_sword | *Répare-la* : épée cassée, 3 célestiums, 1 fer. | *Fix it*: broken sword, 3 celestiums, 1 iron. | 50, m
+- celestine_crystal | Des cristaux qui poussent sur les îles. | Crystals growing on the islands. | 25, s
+- ingot_of_the_sky <celestine_crystal | 8 cristaux autour d'un lingot de netherite. | 8 crystals around a netherite ingot. | 100, m
+- smithing_template_upgrade_of_the_sky | Le modèle, dans les coffres du ciel. | The template, in the sky's chests. | 75, m
+- sword_of_the_sky <ingot_of_the_sky | Épée en netherite + lingot du ciel, à la table de forge. | Netherite sword + ingot of the sky, at the smithing table. | 150, l
+- verdant_sword_of_the_sky <sword_of_the_sky | *Célestium vert.* Chaque coup *flétrit*. | *Green celestium.* Each blow *withers*. | 200, l
+- pearlecent_sword_of_the_sky <sword_of_the_sky | *Célestium d'ambre.* Chaque coup *gèle*. | *Amber celestium.* Each blow *freezes*. | 200, l
+- pale_sword_of_the_sky <sword_of_the_sky | *Célestium pâle.* L'épée du feu. | *Pale celestium.* The sword of fire. | 200, l
+- inky_sword_of_the_sky <sword_of_the_sky | *Célestium d'encre.* L'épée des sables. | *Inky celestium.* The sword of sands. | 200, l
+@ pickaxe_of_the_sky<ingot_of_the_sky axe_of_the_sky<ingot_of_the_sky shovel_of_the_sky<ingot_of_the_sky | Les outils du ciel, au-dessus de la netherite. | The tools of the sky, above netherite. | 100, m
+- ice_bow | *L'arc de glace* : ses flèches gèlent. Coffres gelés. | *The ice bow*: its arrows freeze. Frozen chests. | 75, m
+- igneus_laser_blade | *La lame laser* : elle coupe, et elle tire (clic droit). Îles de lave. | *The laser blade*: it cuts, and it shoots (right-click). Lavic islands. | 100, m
+- pharaoh_staff | *Le bâton du pharaon* appelle des alliés, puis se repose 13 secondes. | *The pharaoh's staff* calls allies, then rests for 13 seconds. | 100, m
+--- machines | flying_stuff:sky_launcher | ORANGE | Trouvailles utiles | Useful things | grid
+? Ce que les îles cachent d'utile, et ce que ça fait.
+! The useful things the islands hide, and what they do.
+- glider | *Le planeur* : tiens-le en main et saute. Une barre montre combien de temps il te porte. Son dessin change avec un modèle. | *The glider*: hold it and jump. A bar shows how long it carries you. A design changes its look. | 75, m
+- sky_launcher | *Le lance-joueur* : de la redstone, et il te projette vers le ciel. La façon la plus rapide de monter d'une île à l'autre. | *The sky launcher*: give it redstone, and it throws you into the sky. The fastest way from island to island. | 75, m
+@ golden_reward_dispencer arid_reward_dispenser glaciated_reward_dispenser lavic_reward_dispenser | *Le distributeur* : clic droit avec le célestium de son île, il donne un lot *au hasard*. C'est là que passe ton surplus. | *The dispenser*: right-click with its island's celestium, it gives a *random* prize. That's where your surplus goes. | 50, m
+- warmth_radish | *Radis de chaleur* : mange-le, le gel disparaît. | *Warmth radish*: eat it, the frost is gone. | 25, s
+- warmth_potion | La même chose, en plus long. | The same, but longer. | 50, m
+- float_grape | *Raisin flottant* : lance-le, la cible s'envole. | *Float grape*: throw it, the target floats away. | 25, s
+- raw_tuc_tuc_wing | Le poulet du ciel. Au fumoir. | The chicken of the sky. Into the smoker. | s
+- cooked_tuc_tuc_wing <raw_tuc_tuc_wing | Un bon repas, sans ferme. | A good meal, without a farm. | s
+- storm_block | *Il crée une tempête* autour de lui. Une clé de diamant 1 l'éteint. | *It makes a storm* around it. A diamond key 1 shuts it down. | 25, s
+- cloud_block | Un nuage solide. | A solid cloud. | s
+- mechanical_geyser | Il souffle de la vapeur vers le haut. | It blows steam upward. | 25, s
+
++== petitsnavires
+--- bateaux | smallships:oak_galleon | BLUE | Tous les navires | Every ship | grid
+? Sept navires, sept usages. Le vent compte : c'est lui qui choisit le bon bateau.
+! Seven ships, seven uses. The wind matters: it picks the right ship.
+@ns smallships
+- oak_cog | *Un mât, 4 canons.* Le premier. Vent *arrière*, eaux *froides*. | *One mast, 4 cannons.* The first one. *Tail* wind, *cold* waters. | 75, m
+- oak_dhow | *Deux mâts, 4 canons.* Le marchand : *plein, il ne ralentit pas*. Vent de côté, eaux *chaudes*. | *Two masts, 4 cannons.* The trader: *fully loaded, it doesn't slow down*. Side wind, *warm* waters. | 75, m
+- oak_caravel | *Deux mâts, 4 canons.* L'explorateur : *il avance contre le vent*. | *Two masts, 4 cannons.* The explorer: *it sails into the wind*. | 100, m
+- oak_brigg | *Deux mâts, 6 canons.* Le corsaire. Vent arrière, eaux froides. | *Two masts, 6 cannons.* The privateer. Tail wind, cold waters. | 125, m
+- oak_galley | *Voile et rames, 2 canons.* Voile repliée, elle rame *par tous les vents*. Elle *éperonne* sans s'abîmer. | *Sail and oars, 2 cannons.* With the sail furled, it rows *in any wind*. It *rams* without damage. | 125, m
+- oak_drakkar | *Voile et rames.* Jusqu'à *dix boucliers* sur ses flancs : chacun réduit les dégâts. | *Sail and oars.* Up to *ten shields* along its sides: each reduces damage. | 125, m
+- oak_galleon | *Trois mâts, 10 canons.* La forteresse : sa vitesse ne change ni avec ses canons, ni avec la mer. | *Three masts, 10 cannons.* The fortress: its speed changes neither with its cannons nor with the sea. | 250, l
+@ dark_oak_cog spruce_cog birch_cog jungle_cog acacia_cog mangrove_cog cherry_cog bamboo_cog crimson_cog warped_cog fishofthieves_coconut_cog | Chaque navire existe *dans tous les bois*. | Every ship exists *in every wood*. | 25, s
+--- chantier | smallships:dockyard | GOLD | Le chantier naval | Dockyard
+? Le chantier naval améliore, répare et décore tout navire à moins de 16 blocs.
+! The dockyard upgrades, repairs and decorates any ship within 16 blocks.
+- dockyard | *Pose-le au bord de l'eau.* L'eau doit être assez profonde et assez large : il te le dit sinon. | *Place it by the water.* The water must be deep and wide enough: it tells you otherwise. | 75, m
+- cotton_sails <dockyard | Des voiles de coton : *plus rapide*. | Cotton sails: *faster*. | 50, m
+- copper_plating <dockyard | Une coque doublée de cuivre. | A hull lined with copper. | 50, m
+- iron_scantlings <dockyard | Une charpente en fer : *plus solide*. | An iron frame: *tougher*. | 75, m
+- cannon <dockyard | Trois blocs de fer, deux bûches, une ficelle. Se monte *au chantier*, ou se pose à terre. | Three iron blocks, two logs, one string. Mounted *at the dockyard*, or placed on land. | 75, m
+- cannon_ball <cannon | Le boulet simple. Emporte aussi de la *poudre à canon*. | The plain ball. Bring *gunpowder* too. | 25, s
+- chained_shot <cannon_ball | *Deux boulets et une chaîne* : moins de dégâts, mais il *déchire les voiles*. Tire-le en premier : l'autre ne peut plus fuir. | *Two balls and a chain*: less damage, but it *tears sails*. Shoot it first: the other can't flee anymore. | 50, m
+- grape_shot <cannon | *Une pluie de clous* : très courte portée, terrible contre l'équipage. | *A rain of nails*: very short range, terrible against crews. | 50, m
+- fine_grain_powder <cannon | Dépensée au chargement : *+50 % de portée*. | Spent on reload: *+50% range*. | 50, m
+
++== saintd
+--- dragons | saintsdragons:draconic_codex | VIOLET | Les huit dragons | Eight dragons | grid
+? Où il vit, ce qu'il mange, comment l'apprivoiser. Tous se montent, et il faut une *selle*.
+! Where it lives, what it eats, how to tame it. All can be ridden, and a *saddle* is needed.
+* stegonaut | saintsdragons:stegonaut_scale | Le Stegonaut | The Stegonaut | adv:saintsdragons:tame_stegonaut | 100
+> *Où ?* Plaines, jungles, forêts fleuries, grottes luxuriantes.
+> *Le premier à prendre* : un seul *poisson* suffit. Il ne vole pas, mais il protège tes autres animaux et toi.
+< *Where?* Plains, jungles, flower forests, lush caves.
+< *The first one to get*: a single *fish* is enough. It doesn't fly, but it protects your other pets and you.
+* cindervane | saintsdragons:cindervane_scale | Le Cindervane | The Cindervane | adv:saintsdragons:tame_cindervane | 150
+> *Où ?* Montagnes, collines, badlands. *Mange* : poulet, morue, saumon.
+> Le transporteur. Il ne se bat presque pas… mais il peut *s'écraser en explosion*.
+< *Where?* Mountains, hills, badlands. *Eats*: chicken, cod, salmon.
+< The carrier. It barely fights… but it can *crash in an explosion*.
+* varasuchus | saintsdragons:varasuchus_scale | Le Varasuchus | The Varasuchus | adv:saintsdragons:tame_varasuchus | 200
+> *Où ?* Plages et marais, dans son nid. *Mange* : bœuf et poissons.
+> S'il dort, réveille-le. Monte dessus et *tiens bon* pendant qu'il se débat. Blessé, il se dresse sur deux pattes : c'est là qu'il devient dangereux.
+< *Where?* Beaches and swamps, in its roost. *Eats*: beef and fish.
+< If it sleeps, wake it. Climb on and *hold tight* while it thrashes. Wounded, it stands on two legs: that is when it gets dangerous.
+* raevyx | saintsdragons:raevyx_scale | Le Raevyx | The Raevyx | adv:saintsdragons:tame_raevyx | 300
+> *Où ?* Prairies d'altitude, cerisiers, collines venteuses. *Mange* : porc, mouton, poissons.
+> *Combats-le d'abord* : quand il est assez faible, il vacille. Nourris-le *vite*, sinon il reprend le combat. La foudre est à lui.
+< *Where?* High meadows, cherry groves, windswept hills. *Eats*: pork, mutton, fish.
+< *Fight it first*: once weak enough, it staggers. Feed it *fast*, or it fights again. Lightning belongs to it.
+* volitans | saintsdragons:volitans_scale | Le Volitans | The Volitans | adv:saintsdragons:tame_volitans | 300
+> *Où ?* Dans tous les océans. *Mange* : tous les poissons. Même méthode : l'affaiblir, puis le nourrir.
+> !!Son souffle empoisonne!! : garde du lait. Il éteint aussi n'importe quel feu.
+< *Where?* In every ocean. *Eats*: every fish. Same method: weaken it, then feed it.
+< !!Its breath poisons!!: keep milk. It also puts out any fire.
+* atroxiia | saintsdragons:atroxiia_scale | L'Atroxiia | The Atroxiia | adv:saintsdragons:tame_atroxiia | 300
+> *Où ?* Plaines enneigées et pics de glace. *Mange* : toutes les viandes, morue, saumon. L'affaiblir, puis le nourrir.
+< *Where?* Snowy plains and ice spikes. *Eats*: every meat, cod, salmon. Weaken it, then feed it.
+* nulljaw | minecraft:chorus_fruit | Le Nulljaw | The Nulljaw | adv:saintsdragons:tame_nulljaw | 250
+> *Où ?* Dans l'End, au-dessus des landes vides. Il dérive en groupe et ne cherche pas la bagarre. *Mange* : des fruits de chorus.
+< *Where?* In the End, above the barrens. It drifts in groups and looks for no fight. *Eats*: chorus fruit.
+* ignivorus | saintsdragons:ignivorus_scale | L'Ignivorus | The Ignivorus | adv:saintsdragons:tame_ignivorus | 500, bag:sac_maitre | gear
+> *Où ?* Dans son nid : déserts, savanes, terres brûlées. *Mange* : bœuf, porc, mouton, poissons.
+> *Le plus fort de tous.* Potion de résistance au feu, meilleure armure. Affaiblis-le, puis nourris-le avant qu'il ne se rallume.
+< *Where?* In its roost: deserts, savannas, scorched lands. *Eats*: beef, pork, mutton, fish.
+< *The strongest of all.* Fire resistance potion, best armor. Weaken it, then feed it before it reignites.
+--- eleveur | saintsdragons:dragon_brush | GREEN | Élever un dragon | Dragon care
+? Garder un dragon : l'œuf, la selle, la brosse, et l'emporter dans sa poche.
+! Keeping a dragon: the egg, the saddle, the brush, and carrying it in your pocket.
+@ns saintsdragons
+- draconic_codex | *Le codex* : la liste de tes dragons, où ils sont, et les amis qu'ils ne doivent pas attaquer (10 au plus). | *The codex*: the list of your dragons, where they are, and the friends they must not attack (10 at most). | 50, m
+- hearty_dragon_meal | *Le repas de dragon* : 5 œufs, 2 morues, 2 saumons donnent 6 repas. *Tous l'aiment*, sauf le Nulljaw. | *The dragon meal*: 5 eggs, 2 cod, 2 salmon give 6 meals. *All love it*, except the Nulljaw. | 50, m
+- dragon_brush | *Brosse ton dragon* : il perd des *écailles* sans avoir mal. Attends, puis recommence. | *Brush your dragon*: it sheds *scales* painlessly. Wait, then do it again. | 50, m
+- golden_dragon_brush <dragon_brush | La même, en mieux. | The same, but better. | 50, m
+- scale_plucker | *La pince* : une écaille tout de suite, mais elle lui fait mal. Jamais sur un petit, jamais s'il est faible. | *The plucker*: a scale right now, but it hurts. Never on a baby, never on a weak one. | 25, s
+@ stegonaut_egg cindervane_egg varasuchus_egg raevyx_egg volitans_egg atroxiia_egg | *Un œuf* : deux dragons apprivoisés, ou une femelle sauvage vaincue. Pose-le et attends. *L'œuf de Raevyx* éclot d'un coup s'il reçoit la foudre. | *An egg*: two tamed dragons, or a defeated wild female. Place it and wait. *A Raevyx egg* hatches at once if lightning strikes it. | 100, m
+- ignivorus_egg | L'œuf d'Ignivorus ne supporte pas le froid : il lui faut son *incubateur*. | The Ignivorus egg can't stand the cold: it needs its *incubator*. | 150, l
+- ignivorus_incubator_block <ignivorus_egg | *L'incubateur* : basalte, magma et un *cœur d'Ignivorus*. | *The incubator*: basalt, magma and an *Ignivorus heart*. | 150, l
+--- creuset | saintsdragons:draconic_crucible | ORANGE | Le creuset draconique | Draconic Crucible
+? Le four des dragons. Tout ce qui est puissant ici passe par lui.
+! The dragons' furnace. Everything powerful here goes through it.
+- ancient_dragonite_fragment | Des éclats d'anciens dragons : dans les coffres et les nids. Il en faut 8. | Shards of ancient dragons: in chests and roosts. 8 are needed. | 50, m
+- draconic_crucible <ancient_dragonite_fragment | *Le creuset* : 8 fragments autour d'un haut fourneau. Trois chaleurs : *1* charbon, *2* poudre de blaze ou charbon ardent, *3* souffle de dragon ou cœur d'Ignivorus. | *The crucible*: 8 fragments around a blast furnace. Three heats: *1* coal, *2* blaze powder or searing coal, *3* dragon's breath or Ignivorus heart. | 150, m
+- searing_coal <draconic_crucible | *Charbon ardent* : 8 écailles de Cindervane et un charbon en donnent 3. | *Searing coal*: 8 Cindervane scales and one coal give 3. | 50, m
+- raw_worldroot | *La racine-monde* : un minerai très profond, dans l'ardoise. | *Worldroot*: a very deep ore, in deepslate. | 50, m
+- worldroot_ingot <raw_worldroot | Au creuset, pas au four. | In the crucible, not in a furnace. | 75, m
+@ worldroot_sword<worldroot_ingot worldroot_pickaxe<worldroot_ingot worldroot_axe<worldroot_ingot worldroot_shovel<worldroot_ingot worldroot_hoe<worldroot_ingot | Les outils en racine-monde. | The worldroot tools. | 50, m
+- dragonheart_chunk | *Le cœur-de-dragon* : un minerai de l'*End*. | *Dragonheart*: an ore from the *End*. | 75, m
+- dragonheart_alloy <worldroot_ingot | 4 morceaux de cœur-de-dragon et 2 lingots de racine-monde. | 4 dragonheart chunks and 2 worldroot ingots. | 100, m
+- dragon_binder_core <worldroot_ingot | *Le noyau de lien* : 4 éclats d'écho, 4 lingots de racine-monde, 1 pierre de sceau. | *The binder core*: 4 echo shards, 4 worldroot ingots, 1 dragon seal stone. | 150, l
+@ stegonaut_binder<dragon_binder_core cindervane_binder<dragon_binder_core varasuchus_binder<dragon_binder_core raevyx_binder<dragon_binder_core volitans_binder<dragon_binder_core atroxiia_binder<dragon_binder_core nulljaw_binder<dragon_binder_core ignivorus_binder<dragon_binder_core | *Ton dragon dans ta poche.* Clic droit sur lui : il entre. Clic droit au sol (ou en l'air) : il sort. Un lien par espèce. | *Your dragon in your pocket.* Right-click it: it goes in. Right-click the ground (or the air): it comes out. One binder per species. | 150, m
+--- heros | saintsdragons:dragonlord_chestplate | SCARLET | Équipement de dragon | Dragon gear | grid
+? Deux armures et deux armes, prises aux deux dragons les plus forts.
+! Two armors and two weapons, taken from the two strongest dragons.
+@ raevyx_wing_hide raevyx_wingtalon | Sur un Raevyx vaincu. | From a defeated Raevyx. | 75, m
+@ ignivorus_tooth ignivorus_wing_hide ignivorus_heart | Sur un Ignivorus vaincu. Les dents tombent aussi pendant le combat. | From a defeated Ignivorus. Teeth also fall during the fight. | 100, m
+@ blood_tempest_helmet blood_tempest_chestplate blood_tempest_leggings blood_tempest_boots | *Tempête de sang* : appuie *deux fois* sur une direction pour esquiver, en laissant ton fantôme derrière toi. | *Blood Tempest*: *double-tap* a direction to dodge, leaving your ghost behind. | 200, l
+- blood_tempest_katana | Le coup *saute sur cinq ennemis*. Touche *R* : une charge qui fend tout. | The blow *jumps to five enemies*. *R* key: a dash that cuts through everything. | 250, l
+@ dragonlord_helmet dragonlord_chestplate dragonlord_leggings dragonlord_boots | *Seigneur-dragon* : deux fois Espace = double saut ; *trois fois Espace = tu voles*. À l'atterrissage, le sol explose. | *Dragonlord*: Space twice = double jump; *Space three times = you fly*. When you land, the ground bursts. | 300, l
+- dragonlord_sword | Touche *R* : *trois piliers de magma* devant toi. | *R* key: *three magma pillars* in front of you. | 300, l
+@ potion_of_tideguard potion_of_searing | *À l'alambic*, sur une potion étrange : une *écaille de Varasuchus*, ou une *dent d'Ignivorus*. | *At the brewing stand*, on an awkward potion: a *Varasuchus scale*, or an *Ignivorus tooth*. | 50, m
+- arrow_of_venom | Des flèches avec une *épine de Volitans*. | Arrows made with a *Volitans spine*. | 25, s
+@ raw_moop raw_mossback | *Moop* : poisson des rivières. *Mossback* : bête des jungles. Les deux se fument. | *Moop*: a river fish. *Mossback*: a jungle beast. Smoke them both. | 25, s
+--- essaim | saintsdragons:draconian_nucleus | MAGENTA | L'essaim draconien | Draconian Swarm | chain
+? Le boss du mod. On le rencontre par hasard… ou on l'appelle.
+! The mod's boss. You meet it by chance… or you call it.
+* rencontre | saintsdragons:draconian_flesh | L'essaim | The swarm | adv:saintsdragons:encounter_draconian_swarm | 100
+> _Explorer's Compass_ → « draconian_nucleus ». Des créatures ailées gardent un *noyau* : elles laissent de la *chair draconienne*.
+< _Explorer's Compass_ → "draconian_nucleus". Winged creatures guard a *nucleus*: they drop *draconian flesh*.
+* habit | saintsdragons:draconian_chestplate | Un des leurs | One of them | item:saintsdragons:draconian_helmet, item:saintsdragons:draconian_chestplate, item:saintsdragons:draconian_leggings, item:saintsdragons:draconian_boots | 200
+> L'armure de chair (24 morceaux) *te protège de leur colère*. Porte-la pour approcher tranquillement.
+< The flesh armor (24 pieces) *protects you from their wrath*. Wear it to approach in peace.
+* appel | saintsdragons:draconian_controller | L'appeler | Call it | adv:saintsdragons:summon_draconian_swarm | 200
+> *Le contrôleur* : 8 chairs et une perle de l'Ender. Clic droit, près d'un noyau.
+< *The controller*: 8 flesh and an ender pearl. Right-click, near a nucleus.
+* vaincre | saintsdragons:draconian_nucleus | Le vaincre | Defeat it | adv:saintsdragons:vanquish_draconian_swarm | 500, bag:sac_maitre | gear
+> Trois phases. Frappe le *noyau* quand il s'ouvre, et ne reste jamais immobile : elles arrivent de partout.
+< Three phases. Hit the *nucleus* when it opens, and never stand still: they come from everywhere.
+* ivy | saintsdragons:ivy_octopus_plushie | Quelqu'un dans les bois | Someone in the woods | adv:saintsdragons:meet_ivy | 100
+> Une maison dans une forêt. *Ivy* y vit. Elle peut te suivre, et sa peluche l'appelle près de toi. _Inutile d'essayer de la renommer._
+< A house in a forest. *Ivy* lives there. She can follow you, and her plushie calls her to you. _Don't bother trying to rename her._
+
++== starld
+--- armement | eternal_starlight:thermal_springstone_ingot | ORANGE | Les matériaux | The materials
+? Des matériaux, chacun avec son pouvoir. Choisis d'après ce que tu vas combattre.
+! Materials, each with its power. Choose by what you will fight.
+@ns eternal_starlight
+- raw_amaramber | *L'ambre amer* : épluche les *bûches de Torreya* à la hache, il en tombe parfois. Pas besoin de mine ! | *Amaramber*: strip *Torreya logs* with an axe, some falls at times. No mine needed! | 25, s
+- amaramber_ingot <raw_amaramber | Le premier métal du monde étoilé : un peu mieux que le fer. | The first metal of the starlit world: a bit better than iron. | 25, s
+@ amaramber_sword<amaramber_ingot amaramber_sickle<amaramber_ingot amaramber_chestplate<amaramber_ingot amaramber_mask<amaramber_ingot | L'équipement d'ambre. Les autres outils suivent la même forme. | The amber gear. Other tools follow the same shape. | 25, s
+- raw_deepsilver | *L'argent profond* : dans la roche, la boue et la glace. | *Deepsilver*: in rock, mud and ice. | 25, s
+- deepsilver_ingot <raw_deepsilver | *Protège des mauvais effets* quand on le porte. Les *Stranghouls* en ont peur. | *Shields from bad effects* when worn. *Stranghouls* fear it. | 50, m
+@ deepsilver_helmet<deepsilver_ingot deepsilver_chestplate<deepsilver_ingot deepsilver_leggings<deepsilver_ingot deepsilver_boots<deepsilver_ingot deepsilver_sword<deepsilver_ingot deepsilver_pickaxe<deepsilver_ingot | L'armure d'argent profond : *immunité à plusieurs effets*. | Deepsilver armor: *immunity to several effects*. | 50, m
+- malarite | *La malarite*, dans la boue des marais. Des armes simples et une *lance*. | *Malarite*, in swamp mud. Simple weapons and a *spear*. | 25, s
+- malarite_spear <malarite | Elle se lance. | It can be thrown. | 25, s
+- starlit_diamond | *Le diamant étoilé* : la mine, tout au fond. | *Starlit diamond*: the mine, at the very bottom. | 50, m
+@ starlit_diamond_helmet<starlit_diamond starlit_diamond_chestplate<starlit_diamond starlit_diamond_leggings<starlit_diamond starlit_diamond_boots<starlit_diamond starlit_diamond_sword<starlit_diamond starlit_diamond_pickaxe<starlit_diamond | L'équipement en diamant étoilé. | The starlit diamond gear. | 75, m
+- glacite_shard | *La glacite* : la glace du Permafrost. | *Glacite*: the ice of the Permafrost. | 50, m
+@ glacite_helmet<glacite_shard glacite_chestplate<glacite_shard glacite_leggings<glacite_shard glacite_boots<glacite_shard glacite_sword<glacite_shard glacite_scythe<glacite_shard glacite_shield<glacite_shard glacite_pickaxe<glacite_shard | *Celui qui te frappe gèle.* | *Whoever hits you freezes.* | 75, m
+--- verre | eternal_starlight:flowglaze | AQUA | Verre et feu d'étoile | Flowglaze, Starfire
+? Les deux améliorations de la table de forge : le verre sur la glacite, le feu d'étoile sur la roche thermale.
+! The two upgrades of the smithing table: glass over glacite, star fire over thermal springstone.
+- starfire_bird_nest | *Le nid* : dans les feuilles des *arbres lunaires*. Mets-y des *graines* : les oiseaux font des petits et laissent du feu d'étoile. | *The nest*: in the leaves of *Lunar trees*. Put *seeds* in it: the birds breed and leave starfire. | 50, m
+- starfire <starfire_bird_nest | *Le feu d'étoile* se lance. Jeté sur le *sable du crépuscule*, il fond en verre. | *Starfire* can be thrown. Tossed on *twilight sand*, it melts into glass. | 75, m
+- raw_flowglaze <starfire | Le verre brut, puis au four. | The raw glass, then the furnace. | 50, m
+- flowglaze <raw_flowglaze | Avec son modèle, il améliore l'équipement en glacite. | With its template, it upgrades glacite gear. | 75, m
+- flowglaze_upgrade_smithing_template | Dans les coffres du monde étoilé. Copie-le avant de l'utiliser. | In the starlit world's chests. Copy it before use. | 75, m
+@ flowglaze_sword<flowglaze flowglaze_scythe<flowglaze | *Frappe la même cible encore et encore* : chaque coup fait plus mal. | *Hit the same target again and again*: each blow hurts more. | 125, m
+@ flowglaze_pickaxe<flowglaze flowglaze_axe<flowglaze flowglaze_shovel<flowglaze flowglaze_hoe<flowglaze | *Insiste* : au bout d'un moment, le bloc casse d'un coup. | *Insist*: after a moment, the block breaks at once. | 100, m
+- flowglaze_bow <flowglaze | *Plus la flèche vole loin, plus elle fait mal.* | *The farther the arrow flies, the more it hurts.* | 125, m
+- flowglaze_shield <flowglaze | *Renvoie les projectiles.* | *Sends projectiles back.* | 125, m
+- starfire_upgrade_smithing_template | L'autre modèle : pour les armes en roche thermale. | The other template: for thermal springstone weapons. | 75, m
+@ starfire_sword<starfire starfire_axe<starfire starfire_scythe<starfire starfire_hammer<starfire starfire_crossbow<starfire starfire_pickaxe<starfire | *Le feu d'étoile se propage* : qui frappe un ennemi en feu blesse aussi ses voisins. | *Star fire spreads*: hitting a burning enemy also hurts its neighbors. | 150, m
+--- secrets | eternal_starlight:dagger_of_hunger | SCARLET | Armes étranges | Odd weapons | grid
+? Les armes qui ne ressemblent à aucune autre, et comment les obtenir.
+! Weapons unlike any other, and how to get them.
+- dagger_of_hunger | Deux dents de *Marcheur assoiffé* (désert cristallisé). *Elle a faim* : plus tu frappes, plus elle coupe. | Two teeth of a *Thirst Walker* (Crystallized Desert). *It is hungry*: the more you hit, the more it cuts. | 100, m
+- shattered_sword | Aux *squelettes de l'étoile seule*. Sa lame se *lance*. | From *lonestar skeletons*. Its blade can be *thrown*. | 75, m
+- energy_sword | L'épée du *Golem stellaire*. | The *Starlight Golem*'s sword. | 200, l
+- golem_steel_greatsword | Quatre lingots d'acier de golem : lourde et large. | Four golem steel ingots: heavy and wide. | 100, m
+@ crystal_greatsword crystal_crossbow mechanical_crossbow | Acier de golem et *cristaux* bleus et rouges. | Golem steel and blue and red *crystals*. | 100, m
+@ rage_of_stars aetherstrike_rocket | *La colère des étoiles* et *la fusée* : elles font tomber des *météores*. | *Rage of stars* and *the rocket*: they bring down *meteors*. | 125, m
+- chain_of_souls | *Un grappin d'âme*, fait avec ce que laisse la Monstruosité lunaire. | *A soul grapple*, made from what the Lunar Monstrosity leaves. | 200, l
+@ moonring_bow glistering_sword glistering_bow glistering_greatsword glistering_morning_star | Les armes des boss : l'arc-anneau de lune et les armes scintillantes. | The bosses' weapons: the moonring bow and the glistering weapons. | 200, l
+- seeds_launcher | *Il tire des graines.* Personne ne sait le fabriquer : *troque-le* avec un Stranghoul. | *It shoots seeds.* Nobody knows how to craft it: *trade it* from a Stranghoul. | 100, m
+@ frozen_bomb sonar_bomb | *À lancer* : l'une gèle, l'autre éclate en onde de son. Douze par recette. | *To throw*: one freezes, the other bursts into a sound wave. Twelve per recipe. | 50, m
+@ aethersent_arrow glacite_arrow malarite_arrow amaramber_arrow air_sac_arrow | Cinq flèches. Celle au *sac d'air* est faite pour tirer sous l'eau. | Five arrows. The *air sac* one is made to shoot underwater. | 25, s
+- galactic_quiver | *Un carquois* en peau de Creteor. | *A quiver* of Creteor hide. | 75, m
+--- bijoux | eternal_starlight:crescent_pendant | GOLD | Les accessoires | Accessories | grid
+? Un accessoire se met *dans* une arme ou une armure, comme on range un objet dans un sac : clic droit dessus, dans l'inventaire.
+! An accessory goes *inside* a weapon or armor, like an item into a bundle: right-click it, in the inventory.
+- butterfly_wings_amulet | *Jette n'importe quel accessoire dans l'éther* : il devient l'amulette du papillon. Elle ronge l'armure de tes ennemis. | *Throw any accessory into ether*: it becomes the butterfly amulet. It eats away your enemies' armor. | 75, m
+- pearl_necklace | *Pêche au-dessus de l'Abysse.* Tout ton souffle revient dès que tu sors de l'eau. | *Fish above the Abyss.* All your breath returns as soon as you leave the water. | 75, m
+- crescent_pendant | *Aucun coup ne peut te retirer plus de 75 % de ta vie.* Il répare aussi les armes lunaires. | *No blow can take more than 75% of your health.* It also repairs lunar weapons. | 150, l
+- battleaxe_pendant | Pour les haches : elles s'usent moins au combat. | For axes: they wear out less in combat. | 50, m
+- fungus_amulet | Tu peux manger les champignons, *même les mauvais*. | You can eat fungus, *even the bad ones*. | 50, m
+--- vivre | eternal_starlight:nocturnal_millet | LIME | Vivre là-bas | Living there | grid
+? Manger, se soigner et se faire des amis sous un ciel sans soleil.
+! Eating, healing and making friends under a sky without a sun.
+@ nocturnal_millet_seeds nocturnal_millet | *Le mil de nuit* : ses graines sont dans la *thioquartz*, au bord de la rivière d'éther. Récolté, il repousse seul. | *Nocturnal millet*: its seeds are in *thioquartz*, by the Ether River. Once harvested, it regrows by itself. | 25, s
+@ crinoa_seeds crinoa crinoa_porridge crinoa_ball | *Le crinoa* : la céréale de base. Bouillie ou boulette. | *Crinoa*: the basic cereal. Porridge or ball. | 25, s
+@ pungency_fruit pungency_stew | *Le fruit piquant* du marais sombre : il fait pleurer. *Son ragoût engage un Stranghoul pour un jour !* | *The pungency fruit* of the Dark Swamp: it makes you cry. *Its stew hires a Stranghoul for a day!* | 50, m
+- silver_pungency_fruit | *Engourdi* : les trois quarts des dégâts attendent… puis tombent d'un coup. À manger juste avant la fin d'un combat. | *Numb*: three quarters of the damage wait… then fall at once. Eat it just before a fight ends. | 75, m
+- bouldershroom_stew | *Colle aux murs* : tu grimpes partout, un peu plus lentement. | *Sticks to walls*: you climb anywhere, a bit slower. | 50, m
+@ lunaris_cactus_fruit carved_lunaris_cactus_fruit | *Le fruit de cactus* sculpté : pose-le sur une *brique de grimstone*, c'est un golem. Sur un *bloc d'éthersent*, un golem qui *abat les météores*. | *The cactus fruit*, carved: place it on a *grimstone brick*, it's a golem. On an *aethersent block*, a golem that *shoots down meteors*. | 50, m
+@ ratlin_meat aurora_deer_steak luminofish luminaris rookfish shadow_snail_meat | Les viandes et poissons d'ici. Tous se cuisent. | The meats and fish from here. All can be cooked. | 15, s
+@ drying_rack rotten_flesh_jerky | *Le séchoir* : sur un feu de camp, il change la *chair pourrie* en viande séchée correcte. | *The drying rack*: over a campfire, it turns *rotten flesh* into decent jerky. | 25, s
+- aurora_deer_antler | *Fais-le charger contre une pierre* : ses bois tombent. Il va bien. | *Make it charge into a stone*: its antlers fall. It is fine. | 50, m
+- etheric_eye | *Te ramène à la surface*, d'où que tu sois sous terre. Garde-en toujours un. | *Brings you back to the surface*, wherever you are underground. Always keep one. | 75, m
+@ alchemist_mask alchemist_robe air_sac_mask air_sac_boots | Des tenues de travail : contre les gaz, et pour l'eau. | Work clothes: against gases, and for water. | 50, m
+@ energy_transmitter accumulator | *Redstone sans fil* : clic sur l'émetteur, puis sur le récepteur. *L'accumulateur* reçoit d'un côté et rend de tous les autres. | *Wireless redstone*: click the emitter, then the receiver. *The accumulator* takes from one side and gives to all others. | 50, m
+- crystalborn_catalyst | *Une machine vorace* : de la redstone, des cristaux, et elle grignote le terrain pour en sortir les ressources. | *A greedy machine*: redstone, crystals, and it nibbles the ground to pull out resources. | 100, m

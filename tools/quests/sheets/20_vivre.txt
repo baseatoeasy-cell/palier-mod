@@ -283,24 +283,6 @@
 * village2 | minecraft:white_banner | Tenir une place | Hold a place | item:minecraft:white_banner, item:minecraft:bell | 50
 > Un village défendu par tes hommes ne craint presque plus les raids.
 < A village defended by your men hardly fears raids any more.
---- nains | dwarfs_tyranny:mythril_ingot | GOLD | Dwarf's Tyranny | Dwarf's Tyranny | chain
-? Acheter à un nain est demandé pour Maître. Avec une bonne réputation, leur mythril et leurs machines sont à toi.
-! Buying from a dwarf is asked for Master. With a good reputation, their mythril and machines are yours.
-* cite | dwarfs_tyranny:lumite | La cité sous la pierre | The city beneath the stone | adv:dwarfs_tyranny:progression/down_where_the_stone_sings | 100
-> Trouve une *cité naine*, loin sous la surface.
-< Find a *dwarf city*, far below the surface.
-* repute | minecraft:gold_ingot | Se faire accepter | Get accepted | adv:dwarfs_tyranny:progression/mind_your_reputation | 75
-> Remplis leurs demandes. !!Voler ou casser!! chez eux fait tomber ta réputation, et sonner l'alarme.
-< Fulfil their requests. !!Stealing or breaking!! in their home drops your reputation, and rings the alarm.
-* contrat | dwarfs_tyranny:geode | Du travail pour moi ? | Got a job for me? | adv:dwarfs_tyranny:progression/got_a_job_for_me | 75
-> Le *chef des nains* confie des quêtes, de facile à épique.
-< The *dwarf chief* hands out quests, from easy to epic.
-* gemme | dwarfs_tyranny:geode_sensor | Ouvrir une géode | Crack a geode | adv:dwarfs_tyranny:progression/crack_it_open | 75
-> Le capteur de géodes les repère. Leurs gemmes valent cher chez les nains.
-< The geode sensor finds them. Their gems are worth a lot to the dwarves.
-* mythril | dwarfs_tyranny:mythril_armor_chestplate | Vêtu de mythril | Clad in mythril | adv:dwarfs_tyranny:progression/clad_in_mythril | 250, bag:sac_expert | gear
-> L'armure de *mythril* : légère, solide, et respectée sous la montagne.
-< *Mythril* armor: light, tough, and respected under the mountain.
 --- gobelins | minecraft:gold_nugget | ORANGE | Goblin Traders | Goblin Traders
 * gobelin | minecraft:carrot | Le marchand gobelin | The goblin merchant | ok | 25
 > Un petit marchand sous terre, et un autre dans le Nether. Leurs prix changent souvent, leurs trouvailles aussi.

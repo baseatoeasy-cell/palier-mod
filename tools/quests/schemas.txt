@@ -372,3 +372,8 @@ C = minecraft:carved_pumpkin
 SSS
 /
 .C.
+@gaz_nain flow 240 74
+[dwarfs_tyranny:air_extractor] | dwarfs_tyranny:mythril_pipe | [dwarfs_tyranny:mythril_tank] | dwarfs_tyranny:mythril_pipe | [dwarfs_tyranny:mythril_furnace]
+dwarfs_tyranny:empty_tank | [dwarfs_tyranny:mythril_tank] | dwarfs_tyranny:gas_tank | dwarfs_tyranny:rc_drill
+@samourai_esprit flow 210 40
+samurai_dynasty:spirit_upgrade_smithing_template samurai_dynasty:katana_netherite samurai_dynasty:oni_horn | [minecraft:smithing_table] | samurai_dynasty:katana_oni

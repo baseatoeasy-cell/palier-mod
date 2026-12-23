@@ -325,6 +325,22 @@ public final class PaliersGameTests {
         h.succeed();
     }
 
+    /** 1.11.0: the text files of the mods, for the author of the quest book. */
+    @GameTest(template = "platform")
+    public static void exportWrites(GameTestHelper h) throws java.io.IOException {
+        java.nio.file.Path folder = java.nio.file.Files.createTempDirectory("export");
+        var r = dev.behemoon.paliers.command.Export.write(folder);
+        h.assertTrue(r.files > 100 && r.parts.size() == 1, "the advancements of Paliers should be in it, got " + r.files);
+        try (var zip = new java.util.zip.ZipFile(folder.resolve(r.parts.get(0)).toFile())) {
+            h.assertTrue(zip.getEntry("assets/paliers/lang/fr_fr.json") != null, "the French names are missing");
+            h.assertTrue(zip.stream().noneMatch(e -> e.getName().endsWith(".png") || e.getName().endsWith(".class")), "only texts are copied");
+        }
+        h.assertTrue(dev.behemoon.paliers.command.Export.wanted("data/a/recipes/b/c.json")
+                && !dev.behemoon.paliers.command.Export.wanted("data/a/advancements/recipes/c.json")
+                && !dev.behemoon.paliers.command.Export.wanted("data/a/loot_tables/blocks/c.json"), "wrong choice of files");
+        h.succeed();
+    }
+
     @GameTest(template = "platform")
     public static void menuTravels(GameTestHelper h) {
         ServerPlayer p = player(h, new BlockPos(1, 2, 1));

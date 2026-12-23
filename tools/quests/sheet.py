@@ -36,36 +36,12 @@ COLORS = {"TURQUOISE": (79, 224, 198), "VIOLET": (181, 123, 255), "SCARLET": (25
           "BRASS": (222, 172, 96), "STEEL": (150, 176, 196), "BLUE": (110, 140, 255), "RED": (240, 80, 90), "LIME": (190, 240, 90),
           "AQUA": (90, 230, 240), "BROWN": (200, 150, 110), "GREY": (170, 170, 185)}
 
-# pictures cannot be translated: a frame whose name differs between French and English shows this neutral name instead
-LABELS = {
-    "t2_expert.compagnons": "Rottweiler, Golem", "t2_expert.savoir": "Ars, Create, RS", "t3_maitre.equipement": "Netherite, Imperium",
-    "t3_maitre.vivant": "Golem, Murk", "t3_maitre.fin": "The End", "t4_legende.mondes": "Dimensions", "t5_ascendant.batailles": "Raids",
-    "t5_ascendant.recoltes": "Behemoth", "t5_ascendant.voyage": "Behemoon", "t6_heros.decouvrir": "Exploration", "t6_heros.vivre": "Val",
-    "t6_heros.forger": "Arsenal", "t6_heros.guerre": "Khar'Zuul", "v_maison.atelier": "Craft", "v_village.villageois": "More Villagers",
-    "e_voyage.trouver": "Compass", "e_voyage.voler": "Immersive Aircraft", "e_nether.entrer": "Nether", "e_cavernes.trouver": "Cave map",
-    "e_end.base": "The End", "c_equip.plus": "Bonus", "c_lunes.alma": "Enhanced Celestials", "c_lunes.behe": "Behemoth Moon",
-    "c_lunes.morts": "Majrusz's Difficulty", "c_lunes.meteores": "Pretty Meteors", "m_ars.debut": "Ars Nouveau I", "m_ars.source": "Ars Nouveau II",
-    "m_ars.amis": "Starbuncle, Wixie", "m_ars.loin": "Ars Nouveau III", "m_sorts.debut": "Iron's Spells", "m_sorts.robes": "Mages",
-    "m_sorts.objets": "Runes", "m_occulte.plus": "Bonus", "m_goety.debut": "Goety I", "m_goety.servir": "Goety II", "m_goety.maitres": "Goety III",
-    "a_create.andesite": "Create I", "a_create.laiton": "Create II", "a_create.grand": "Create III", "a_create.addons": "Create IV",
-    "a_mek.base": "Mekanism I", "a_mek.outils": "Mekanism II", "a_mek.fin": "Mekanism III", "a_energie.produire": "Production",
-    "a_energie.partager": "Ender", "a_draco.draco": "Draconic I", "a_draco.energie": "Draconic II", "a_robots.laser": "Laser",
-    "a_ae2.debut": "AE2 I", "a_ae2.auto": "AE2 II", "a_ae2.loin": "AE2 III", "a_rs.debut": "Refined Storage I", "a_rs.auto": "Refined Storage II",
-    "tombe.mort": "Simple Tombstone", "raxi.betes": "Raxiores I", "raxi.bois": "Raxiores II", "netherd.parcours": "Nether", "b_ciel.parcours": "Behemoon", "alexsc.grottes": "Alex's Caves",  "endd.parcours": "The End", "portes.facile": "I", "portes.moyen": "II", "portes.dur": "III", "legendaires.petits": "Mini-boss",
-    "natural.animaux": "Naturalist", "photo.appareil": "Camerapture", "poche.baton": "Crafting on a stick", "simplew.types": "Simple Weapons I",
-    "simplew.metaux": "Simple Weapons II", "twilight.coins": "Bonus", "chaosb.fetes": "Krampus", "cataclysme.tresor": "Cataclysm: loot", "chippedm.etablis": "Chipped",
-    "comfortsm.dormir": "Comforts", "fetesm.fetes": "Macaw's Holidays", "enigmatique.cadeaux": "Enigmatic Legacy I", "grimoiresc.livres": "Spellbooks",
-    "grimoiresc.tenues": "Bonus", "illagersb.objets": "Bonus", "epicf.rapiere": "Refm", "ae2plus.petits": "Bonus", "bop.monde": "Biomes O' Plenty",
-    "r_mystique.aide": "Mystical II", "r_abeilles.debut": "Productive Bees I", "r_abeilles.loin": "Productive Bees II", "r_monstres.poulets": "Bonus",
-}
-
 STEP = 1.55          # distance between two quests of a section
 COLS = 5
 PANEL_W = COLS * STEP + 0.75
 GAP = 0.7
 
 
-MISSING = set()
 HOW_TITLE = ("À quoi sert ce cadre ?", "What is this frame for?")
 HOW = {
     "path": ("Un parcours : commence par l'hexagone et suis les quêtes dans l'ordre. L'engrenage est la dernière étape.",
@@ -191,7 +167,8 @@ def read(path, registry=None):
             ids, fr, en, rewards = split(line[2:], 4, where)
             shared = "%s.%s.%d" % (ch["key"], sec["key"], sum(1 for q in sec["quests"] if q.get("shared")))
             for token in ids.split():
-                sec["quests"].append(auto(ch, sec, ns, token, fr, en, shared, rewards, where))
+                token, _, parent = token.partition("<")
+                sec["quests"].append(auto(ch, sec, ns, token, fr, en, shared, rewards, where, parent or None))
             texts = None
         elif line.startswith("- "):
             ids, fr, en, rewards = split(line[2:], 4, where)
@@ -353,21 +330,56 @@ def build_path(sec, x0, y0, images, quests, width):
     return height
 
 
+HOW_CLICK = ("§a» Clique : ouvre la première quête du cadre", "§a» Click: opens the first quest of the frame")
+
+
+def cut(text, width):
+    """Lines of at most `width` characters; a color that is still on goes on with the next line."""
+    out, line, size, color = [], "", 0, ""
+    for word in text.split(" "):
+        n = len(re.sub("§.", "", word))
+        if line and size + 1 + n > width:
+            out.append(line)
+            line, size = color + word, n
+        else:
+            line, size = (line + " " + word, size + 1 + n) if line else (word, n)
+        for code in re.findall("§.", word):
+            color = "" if code == "§r" else code
+    return out + [line]
+
+
+def tooltip(pairs, width=46):
+    """A hover text is not wrapped by the game: it is cut here, with as many lines in French as in English."""
+    out = []
+    for n, (fr, en) in enumerate(pairs):
+        w = [width, width]
+        both = [cut(fr, width), cut(en, width)]
+        while len(both[0]) != len(both[1]):
+            i = 0 if len(both[0]) < len(both[1]) else 1
+            w[i] -= 1
+            if w[i] < 12:
+                both[i].append("")
+                continue
+            both[i] = cut((fr, en)[i], w[i])
+        out += [("§7" + a if n else a, "§7" + b if n else b) for a, b in zip(*both)]
+    return out
+
+
 def head(sec, x0, y0, images, width, height):
     """The frame of a section: its color, its big object, its name and the "?" that says why it is advised."""
     color = sec["color"]
     cx, cy = x0 + width / 2, y0 + height / 2
     fr, en = sec["name"]
-    name = fr if fr == en else LABELS.get(sec["full"]) or (sec["key"] == "parcours" and TITLES.get(sec["full"].split(".")[0]))
-    if not name:
-        MISSING.add(sec["full"])
-    images.append({"tex": ("frame", round(width, 2), round(height, 2), color, name or ""), "x": cx, "y": cy, "w": width, "h": height, "order": -5})
+    images.append({"tex": ("frame", round(width, 2), round(height, 2), color, fr if fr == en else ""), "x": cx, "y": cy, "w": width, "h": height, "order": -5})
+    if fr != en:        # a picture cannot be translated: Paliers writes this name in the player's language (client/Schema)
+        images.append({"title": (fr, en), "color": color, "x": x0 + 1.75 + (width - 2.9) / 2, "y": y0 + 0.75, "w": width - 2.9, "h": 0.55, "order": 1})
     if sec["deco"]:
         images.append({"icon": sec["deco"], "x": x0 + 0.95, "y": y0 + 0.72, "w": 1.25, "h": 1.25, "order": 2, "hover": [sec["name"]]})
     # every frame has its "?": what it is for, and how to read it
     kind = "grid" if "grid" in sec["opt"] else "tree" if any(q.get("auto") or q.get("adv") for q in sec["quests"]) else "path" if "chain" in sec["opt"] else "free"
     lines = [HOW_TITLE] + ([(sec["why"][0], sec["why"][1])] if sec["why"][0] else []) + [HOW[kind]]
-    images.append({"tex": ("hint", color), "x": x0 + width - 0.65, "y": y0 + 0.7, "w": 0.75, "h": 0.75, "order": 2, "hover": lines})
+    images.append({"tex": ("hint", color), "x": x0 + width - 0.65, "y": y0 + 0.7, "w": 0.75, "h": 0.75, "order": 2,
+                   "hover": tooltip(lines + [HOW_CLICK]), "quest": sec["quests"][0]["key"]})
 
 
 def build_tree(sec, x0, y0, images, quests, width):
@@ -398,7 +410,6 @@ def build_tree(sec, x0, y0, images, quests, width):
     return height
 
 
-TITLES = {}
 
 
 def layout(ch):
@@ -460,14 +471,11 @@ def layout(ch):
 def load(goals=None):
     out = []
     everything = read_all()
-    TITLES.update({c["key"]: c["title"][0] for c in everything if c["title"][0] == c["title"][1]})
     for ch in everything:
         if goals and ch["key"] in goals:
             ch["goal"] = goals[ch["key"]]
         ch["order"] = 10 + len(out)
         out.append(layout(ch))
-    for name in sorted(MISSING):
-        print("no neutral label for", name)
     return out
 
 

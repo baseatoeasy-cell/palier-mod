@@ -105,6 +105,7 @@ public final class Pictures {
                     for (String id : List.of("crafting_table", "diamond_pickaxe", "iron_ingot", "netherite_sword", "elytra", "enchanting_table")) {
                         drawings.add(new ResourceLocation(Paliers.MODID, "recipe/minecraft/" + id));
                     }
+                    drawings.set(5, new ResourceLocation(Paliers.MODID, "title/paliers.cmd.export_start/ffc94a.png"));    // a frame name
                     mc.getResourceManager().listResources("schemas", r -> r.getNamespace().equals("behemoon") && r.getPath().endsWith(".json")).keySet().stream()
                             .sorted().forEach(r -> drawings.add(new ResourceLocation(Paliers.MODID,
                                     "schema/" + r.getPath().substring(8, r.getPath().length() - 5))));

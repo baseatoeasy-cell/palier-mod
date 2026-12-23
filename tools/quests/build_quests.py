@@ -607,7 +607,11 @@ def main():
         }
         images = []
         for n_im, im in enumerate(ch.get("images", [])):
-            ref = "item:" + im["icon"] if "icon" in im and not im["icon"].startswith("tex:") else tex.make(im["icon"][4:] if "icon" in im else im["tex"])
+            if "title" in im:
+                key = texts.short("t", "%s.%s" % im["title"], texts.once("behemoon.frame.%s" % hex_id("frame", *im["title"]), *im["title"]))[1:-1]
+                ref = "paliers:title/%s/%02x%02x%02x.png" % ((key,) + tuple(c + (255 - c) * 35 // 100 for c in im["color"]))
+            else:
+                ref = "item:" + im["icon"] if "icon" in im and not im["icon"].startswith("tex:") else tex.make(im["icon"][4:] if "icon" in im else im["tex"])
             if "w" not in im:       # the width follows the drawing
                 tw, th = tex.size(ref)
                 im["w"] = min(round(im["h"] * tw / th, 3), 5.0)
@@ -625,6 +629,8 @@ def main():
                                         for k, t in enumerate(im["hover"])])
             if im.get("click"):
                 entry["click"] = "#" + chapter_ids[im["click"]]
+            if im.get("quest"):     # FTB Quests only shows the text of a picture that can be clicked
+                entry["click"] = "#" + quest_ids[im["quest"]]
             if im.get("alpha", 255) != 255:
                 entry["alpha"] = im["alpha"]
             if im.get("order"):
@@ -773,8 +779,8 @@ def prune_and_measure(texts, chapters):
         for value in table.values():
             used.update(re.findall(r"behemoon\.[\w.]+", value))
     texts.prune(used)
-    print("message to the players: %d KB of 1024 (%d of them for the biggest chapter)" % (size / 1024, max(NET) / 1024), "pictures", sum(PICTURES) // 1024)
-    if size > 960 * 1024:
+    print("message to the players: %d KB of 8192 (%d of them for the biggest chapter)" % (size / 1024, max(NET) / 1024), "pictures", sum(PICTURES) // 1024)
+    if size > 3 * 1024 * 1024:      # the game stops at 1 MB, Paliers lifts it to 8 (BigMessageMixin); beyond 3 the login would feel slow
         raise SystemExit("the quest book is too big to be sent")
 
 
