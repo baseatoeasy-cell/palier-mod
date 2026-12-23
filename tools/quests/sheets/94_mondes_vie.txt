@@ -1,0 +1,336 @@
+# ------------------------------------------------------------------ worlds, animals, food and everyday life: everything
++== prehistd
+--- lignees | prehistoricfauna:tyrannosaurus_egg | GREEN | Trois époques | Three ages | grid
+? Quatre-vingt-dix espèces, trois mondes. Voici qui vit où, et comment les élever.
+! Ninety species, three worlds. Here is who lives where, and how to raise them.
+@ns prehistoricfauna
+@ coelophysis_egg herrerasaurus_egg postosuchus_egg placerias_egg desmatosuchus_egg ischigualastia_egg | *Trias.* Les premiers dinosaures sont petits ; les vrais chasseurs sont des cousins des crocodiles. | *Triassic.* The first dinosaurs are small; the real hunters are cousins of crocodiles. | 50, m
+@ allosaurus_egg ceratosaurus_egg camarasaurus_egg dryosaurus_egg dilophosaurus_egg | *Jurassique.* Les géants à long cou, et ceux qui les chassent. | *Jurassic.* The long-necked giants, and those who hunt them. | 75, m
+@ tyrannosaurus_egg triceratops_egg ankylosaurus_egg dakotaraptor_egg edmontosaurus_egg oviraptor_egg protoceratops_egg | *Crétacé.* Les plus célèbres, et les plus dangereux. | *Cretaceous.* The most famous, and the most dangerous. | 100, m
+- oak_feeder | *La mangeoire* : remplis-la de plantes ou de viande. Les bêtes proches se nourrissent seules et ne s'attaquent plus. | *The feeder*: fill it with plants or meat. Nearby beasts feed themselves and stop attacking each other. | 50, m
+- calcium_supplement | *Coquilles d'œufs* en poudre dans une fiole : pour les bêtes qui pondent. | *Eggshells* ground into a bottle: for beasts that lay eggs. | 25, s
+@ eggshells eggshell_powder | Ce qui reste d'un œuf éclos. Rien ne se perd. | What remains of a hatched egg. Nothing is wasted. | 15, s
+--- fouille | prehistoricfauna:geological_hammer | ORANGE | Le paléontologue | The paleontologist
+? Creuser, tamiser, remonter un squelette entier dans ta base.
+! Dig, sift, and rebuild a whole skeleton in your base.
+- geological_hammer | *Le marteau de géologue* : il récolte les pierres à fossiles sans les briser, et les sculpte. | *The geological hammer*: it harvests fossil rocks without breaking them, and carves them. | 50, m
+@ chalk_fossil jurassic_fossil triassic_fossil | *Un fossile par époque*, dans la craie, le siltstone ou le grès. Il en faut un pour chaque totem. | *One fossil per age*, in chalk, siltstone or sandstone. One is needed for each totem. | 50, m
+- fossilized_bones | Des os pris dans la pierre. | Bones caught in stone. | 25, s
+- fossil_crate <fossilized_bones | *La caisse de fossiles.* | *The fossil crate.* | 50, m
+@ small_ammonite_fossil medium_ammonite_fossil large_ammonite_fossil giant_ammonite_fossil_piece_tf | *Les ammonites*, de la petite à la géante. La géante se pose en *quatre morceaux*. | *Ammonites*, from small to giant. The giant one is placed in *four pieces*. | 25, s
+@ tyrannosaurus_skeleton triceratops_skeleton allosaurus_skeleton ankylosaurus_skeleton | *Un squelette complet* pour ton musée. | *A full skeleton* for your museum. | 100, m
+@ tyrannosaurus_skull triceratops_skull allosaurus_skull ceratosaurus_skull dilophosaurus_skull postosuchus_skull | Un crâne à accrocher. | A skull to hang. | 50, m
+@ ancient_journal_page ancient_journal | *Trois pages et du cuir* : le journal d'un voyageur du temps. Les pages sont dans les villages des trois époques. | *Three pages and leather*: a time traveler's journal. Pages are in the villages of the three ages. | 50, m
+--- armesp | prehistoricfauna:thagomizer_pickaxe | SCARLET | Armes et armures | Weapons and armor | grid
+? Tout ce qui pique, coupe ou protège chez un dinosaure.
+! Everything that stings, cuts or protects on a dinosaur.
+- tyrannosaur_tooth_sword | Deux dents de tyrannosaure. | Two tyrannosaur teeth. | 100, m
+- thagomizer_pickaxe | *Les piques de la queue d'un stégosaure.* Une pioche… et une arme. | *The spikes of a stegosaur's tail.* A pickaxe… and a weapon. | 100, m
+- dromaeosaur_claw_scythe | *La griffe du raptor*, en faux. | *The raptor's claw*, as a scythe. | 75, m
+- ankylosaurus_helmet | Le casque de l'ankylosaure : des plaques et deux cornes. | The ankylosaurus helmet: scutes and two horns. | 75, m
+- desmatosuchus_chestplate | Le plastron à épines du desmatosuchus. | The spiked desmatosuchus chestplate. | 75, m
+- eggshell_helmet | Un casque en coquille. *Très* solide. Non. | An eggshell helmet. *Very* tough. No. | 15, s
+--- cuisinep | prehistoricfauna:carnivore_zamites_stew | LIME | Manger il y a 70 millions d'années | Dinner, 70 million years ago | grid
+? Rien n'a le goût de chez toi, mais tout se cuisine.
+! Nothing tastes like home, but everything can be cooked.
+@ cooked_large_theropod_meat cooked_large_sauropod_meat cooked_large_marginocephalian_meat cooked_large_ornithischian_meat cooked_large_thyreophoran_meat | *Les grandes viandes* : une seule bête nourrit une équipe. | *Large meats*: a single beast feeds a team. | 25, s
+@ cooked_small_theropod_meat cooked_small_ornithischian_meat cooked_small_synapsid_meat cooked_small_archosauromorph_meat | Les petites viandes. | Small meats. | 15, s
+@ clubmoss_stew ferny_stew marchantia_stew herbivore_zamites_stew carnivore_zamites_stew sweet_stew | *Les ragoûts* : une plante d'époque, un bol, de la viande. Avec du *sirop*, ils sont renforcés. | *Stews*: a plant of the time, a bowl, meat. With *syrup*, they get stronger. | 25, s
+@ horsetail_tea fermented_drink bottled_syrup bottled_sap | À boire. | To drink. | 25, s
+@ cooked_ginkgo_nuts araucaria_nuts ephedra_berries marmarthia_berries | Baies et noix. | Berries and nuts. | 15, s
+@ crassostrea_oyster crassostrea_oyster_soup | *Des huîtres géantes*, au bord des mers du Crétacé. | *Giant oysters*, by the Cretaceous seas. | 25, s
+
++== bettend
+--- outilsbe | betterend:aeternium_hammer | VIOLET | Forger dans l'End | Smithing in the End
+? Ici, on forge en pièces : une tête, un manche, puis on assemble à la table de forge.
+! Here, you forge in parts: a head, a handle, then assemble at the smithing table.
+@ns betterend
+@ iron_hammer golden_hammer diamond_hammer | *Le marteau* : il casse *trois blocs sur trois*, et sert à frapper les plaques sur l'enclume. | *The hammer*: it breaks *three by three*, and beats plates on the anvil. | 50, m
+- netherite_hammer <diamond_hammer | En netherite. | In netherite. | 100, m
+- thallasium_raw | *Le thallasium*, partout dans l'End. | *Thallasium*, all over the End. | 25, s
+- thallasium_ingot <thallasium_raw | Il remplace le fer. | It replaces iron. | 25, s
+- thallasium_forged_plate <thallasium_ingot | *Une plaque* : lingot sur l'enclume, coup de marteau. Huit font un plastron. | *A plate*: ingot on the anvil, hammer blow. Eight make a chestplate. | 50, m
+@ thallasium_sword_blade<thallasium_ingot thallasium_sword_handle<thallasium_ingot thallasium_pickaxe_head<thallasium_ingot thallasium_axe_head<thallasium_ingot thallasium_shovel_head<thallasium_ingot thallasium_hoe_head<thallasium_ingot | *Les pièces*, à la table de forge avec leur modèle. | *The parts*, at the smithing table with their template. | 25, s
+- tool_assembly_smithing_template | *Le modèle d'assemblage* : tête + manche = outil. | *The assembly template*: head + handle = tool. | 50, m
+- end_stone_smelter <thallasium_ingot | *La fonderie* : elle mélange *deux* matières. Obligatoire pour la terminite. | *The smelter*: it blends *two* materials. Mandatory for terminite. | 75, m
+- terminite_ingot <end_stone_smelter | Thallasium et poussière de l'Ender : au-dessus du diamant. | Thallasium and ender dust: above diamond. | 75, m
+@ terminite_sword_blade<terminite_ingot terminite_sword_handle<terminite_ingot terminite_pickaxe_head<terminite_ingot terminite_hammer<terminite_ingot | Les pièces en terminite. | The terminite parts. | 50, m
+- terminite_forged_plate <terminite_ingot | La plaque. | The plate. | 50, m
+@ leather_stripe leather_wrapped_stick | *Le manche en cuir* : obligatoire pour l'aeternium. | *The leather handle*: mandatory for aeternium. | 25, s
+- aeternium_ingot <terminite_ingot | Terminite et netherite à la fonderie : le sommet. | Terminite and netherite in the smelter: the summit. | 150, l
+@ aeternium_sword_blade<aeternium_ingot aeternium_sword_handle<aeternium_ingot aeternium_pickaxe_head<aeternium_ingot aeternium_hammer_head<aeternium_ingot aeternium_forged_plate<aeternium_ingot | Les pièces en aeternium. | The aeternium parts. | 100, m
+@ thallasium_upgrade_smithing_template terminite_upgrade_smithing_template aeternium_upgrade_smithing_template plate_upgrade_smithing_template handle_attachment_smithing_template leather_handle_attachment_smithing_template | *Les modèles.* Dans les coffres de l'End ; copie chacun avant de l'user. | *The templates.* In the End's chests; copy each before using it. | 50, m
+--- rituels | betterend:infusion_pedestal | PINK | Socles et cristaux | Pedestals and crystals
+? L'infusion : un objet au centre, huit autour. C'est là que naissent les plus belles pièces.
+! Infusion: one object in the middle, eight around. That's where the finest pieces are born.
+- infusion_pedestal | *Le socle central.* | *The central pedestal.* | 75, m
+@ purpur_pedestal<infusion_pedestal quartz_pedestal<infusion_pedestal andesite_pedestal<infusion_pedestal | *Huit socles autour*, de n'importe quelle pierre. | *Eight pedestals around*, of any stone. | 25, s
+@ crystal_shards aurora_crystal | *Le cristal d'aurore* : dans les grottes de cristal. | *Aurora crystal*: in crystal caves. | 50, m
+- eternal_crystal <infusion_pedestal | *Le cristal éternel* : infusion. Il ouvre les portails anciens. | *The eternal crystal*: infusion. It opens ancient portals. | 200, l
+@ crystalite_helmet<infusion_pedestal crystalite_chestplate<infusion_pedestal crystalite_leggings<infusion_pedestal crystalite_boots<infusion_pedestal | *L'armure de cristalite* : infusion d'une armure de terminite. Elle rend plus *rapide*. | *Crystalite armor*: infusion of a terminite armor. It makes you *faster*. | 200, l
+@ elytra_crystalite<infusion_pedestal elytra_armored | *Des élytres améliorés* : en cristal, ou blindés à l'aeternium. | *Upgraded elytra*: in crystal, or armored with aeternium. | 250, l
+- amber_gem | L'ambre, dans la terre des plaines d'ambre. | Amber, in the ground of the amber land. | 25, s
+- respawn_obelisk <aurora_crystal | *Réapparaître dans l'End !* Clic droit avec *6 gemmes d'ambre*. | *Respawn in the End!* Right-click with *6 amber gems*. | 250, l
+--- vivrebe | betterend:shadow_berry_raw | LIME | Vivre dans l'End | Living in the End | grid
+? De quoi manger, s'éclairer et construire sans jamais rentrer.
+! Food, light and building, without ever going home.
+@ shadow_berry_raw shadow_berry_cooked blossom_berry amber_root_raw chorus_mushroom_raw chorus_mushroom_cooked bolux_mushroom_cooked | *À manger* : certaines se mangent mieux cuites. | *To eat*: some are better cooked. | 15, s
+@ end_fish_raw end_fish_cooked bucket_end_fish bucket_cubozoa | Le poisson de l'End, et la *méduse-cube*, qui pique. | The End fish, and the *cubozoa*, which stings. | 25, s
+@ gelatine sweet_berry_jelly shadow_berry_jelly blossom_berry_jelly umbrella_cluster_juice cave_pumpkin_pie | *Gelée* : de la gélatine de méduse, une baie, du sucre. La gelée d'ombre fait *voir dans le noir*. | *Jelly*: jellyfish gelatine, a berry, sugar. Shadow jelly lets you *see in the dark*. | 25, s
+- silk_moth_nest | *Les papillons de soie* : leur nid donne de la fibre, comme une ruche donne du miel. | *Silk moths*: their nest gives fiber, as a hive gives honey. | 50, m
+- silk_fiber | La fibre de soie. | The silk fiber. | 25, s
+@ glowing_bulb iron_chandelier gold_chandelier thallasium_chandelier filalux | De la lumière. | Light. | 15, s
+@ sulphur_crystal crystalline_sulphur hydrothermal_vent | *Les sources de soufre* : !!l'eau y brûle.!! | *Sulphur springs*: !!the water burns.!! | 25, s
+@ dragon_tree_chair lacugrove_taburet tenanea_bar_stool helix_tree_chair | Des meubles dans tous les bois de l'End. | Furniture in every wood of the End. | 15, s
+
++== supplem
+--- redstones | supplementaries:turn_table | RED | Redstone et mécanismes | Redstone and mechanisms | grid
+? De petits blocs qui remplacent dix blocs de redstone.
+! Small blocks that replace ten blocks of redstone.
+@ns supplementaries
+- crank | *La manivelle* : tourne-la à la main, le signal monte de 1 à 15. | *The crank*: turn it by hand, the signal goes from 1 to 15. | 25, s
+- cog_block | *Le rouage* : il porte le signal comme un bloc entier. | *The cog block*: it carries the signal like a full block. | 25, s
+- relayer | *Le relais* : le signal ressort de l'autre côté. | *The relayer*: the signal comes out the other side. | 25, s
+- crystal_display | *L'afficheur* : il écrit la force du signal, en chiffres. | *The display*: it shows the signal's strength, in digits. | 25, s
+- speaker_block | *Le haut-parleur* : une phrase que tout le monde entend quand on l'active. | *The speaker*: a sentence everyone hears when it is powered. | 50, m
+- sconce_lever | *Une torche… qui est un levier.* Pour les passages secrets. | *A torch… that is a lever.* For secret passages. | 25, s
+- wind_vane | *La girouette* : un signal quand il pleut, plus fort quand il y a de l'orage. | *The wind vane*: a signal when it rains, stronger in a storm. | 25, s
+- lock_block | *Le bloc-serrure* : il ne donne un signal qu'à celui qui a la *bonne clé*. | *The lock block*: it only gives a signal to whoever holds the *right key*. | 50, m
+- key | *La clé* : renomme-la à l'enclume. Elle ouvre les serrures et coffres-forts liés au même nom. | *The key*: rename it on an anvil. It opens locks and safes tied to the same name. | 25, s
+- wrench | *La clé anglaise* : tourne n'importe quel bloc. | *The wrench*: turns any block. | 25, s
+- dispenser_minecart | Un distributeur *qui roule*. | A dispenser *on wheels*. | 50, m
+- slidy_block | *Le bloc glissant* : pousse-le, il part tout droit. Pour les énigmes. | *The slidy block*: push it, it goes straight ahead. For puzzles. | 25, s
+--- combats | supplementaries:cannon | ORANGE | Se battre, voyager | Fighting, travelling | grid
+? Canons, bombes, frondes et cordes.
+! Cannons, bombs, slingshots and ropes.
+- cannon | *Le canon* : boulets, bombes… ou toi. Entre dedans pour viser. | *The cannon*: cannonballs, bombs… or you. Get in it to aim. | 100, m
+- cannonball | Le boulet. | The cannonball. | 25, s
+@ bomb bomb_blue bomb_spiky | *Les bombes* : la normale, la bleue (bien plus forte), et celle à pointes. | *Bombs*: the normal one, the blue one (much stronger), and the spiky one. | 50, m
+- slingshot | *La fronde* : elle lance *n'importe quel bloc*, et le pose là où il tombe. | *The slingshot*: it throws *any block*, and places it where it lands. | 50, m
+- bamboo_spikes_tipped | *Des piques trempées* dans une potion : le piège parfait. | *Spikes dipped* in a potion: the perfect trap. | 50, m
+- rope_arrow | *La flèche-corde* : tire en l'air, une corde descend. | *The rope arrow*: shoot up, a rope hangs down. | 25, s
+- lunch_basket | *Le panier-repas* : six plats dans une seule case. | *The lunch basket*: six meals in a single slot. | 50, m
+- altimeter | À quelle hauteur es-tu ? | How high are you? | 25, s
+- slice_map | *La carte par tranche* : elle montre une grotte à *ta hauteur*. | *The slice map*: it shows a cave at *your height*. | 50, m
+- confetti_popper | Pour fêter un boss. | To celebrate a boss. | 15, s
+--- maisons | supplementaries:item_shelf | BROWN | À la maison | At home | grid
+? Décorer, exposer, ranger.
+! Decorate, display, store.
+@ item_shelf pedestal statue hat_stand | *Exposer* : une étagère, un socle, une *statue à ton image*, un mannequin à chapeau. | *Display*: a shelf, a pedestal, a *statue of you*, a hat stand. | 25, s
+@ planter urn doormat awning bunting | *Jardinière, urne, paillasson, auvent, fanions.* Une clé se cache sous le paillasson. | *Planter, urn, doormat, awning, bunting.* A key hides under the doormat. | 15, s
+@ timber_frame timber_brace timber_cross_brace daub_frame | *Les colombages* : pose un cadre, puis clic droit avec n'importe quel bloc pour le remplir. | *Timber frames*: place a frame, then right-click with any block to fill it. | 15, s
+@ sconce_soul sconce_green fire_pit | Des feux de toutes les couleurs. | Fires of every color. | 15, s
+@ goblet present trapped_present | *Un cadeau* : écris le nom de celui qui peut l'ouvrir. Ou piège-le. | *A present*: write the name of who may open it. Or trap it. | 25, s
+- globe_sepia | *Le globe* : il dessine le relief de *ton* monde. | *The globe*: it draws the shape of *your* world. | 50, m
+- antique_ink | *L'encre ancienne* : ton panneau ou ta carte prend l'air très vieux. | *Antique ink*: your sign or map looks very old. | 25, s
+--- fermes2 | supplementaries:flax | LIME | Le lin, le savon, la cage | Flax, soap, cage | grid
+? Petites cultures et petites bêtes.
+! Small crops and small beasts.
+@ flax flax_block | *Le lin* : une culture de deux blocs. Il donne de la *ficelle*, sans araignées. | *Flax*: a two-block-tall crop. It gives *string*, without spiders. | 25, s
+- fodder | *Le fourrage* : les bêtes viennent le manger seules et se reproduisent. | *Fodder*: animals eat it by themselves and breed. | 25, s
+@ soap bubble_blower | *Le savon* enlève la teinture et l'usure des blocs. *Les bulles* : on peut marcher dessus ! | *Soap* removes dye and wear from blocks. *Bubbles*: you can walk on them! | 25, s
+- cage | *La cage* : emporte une bête faible ou apprivoisée. | *The cage*: carry a weak or tamed animal. | 50, m
+- flute | *La flûte* : tes animaux enregistrés reviennent près de toi. | *The flute*: your registered pets come back to you. | 50, m
+@ pancake candy sugar_cube | *Pancakes* (empile-les, ajoute du sirop), bonbons, et un sucre que les *chevaux* adorent. | *Pancakes* (stack them, add syrup), candies, and a sugar cube that *horses* love. | 15, s
+@ lumisene_bottle lumisene_bucket | *La lumisène* : un liquide qui éclaire… et qui prend feu. | *Lumisene*: a liquid that glows… and burns. | 50, m
+
++== lavepeche
+--- poissonsl | netherdepthsupgrade:lava_fishing_rod | ORANGE | Les poissons de lave | The lava fish | grid
+? Chacun donne un effet. Voilà pourquoi pêcher dans la lave.
+! Each gives an effect. That's why you fish in lava.
+@ns netherdepthsupgrade
+- lava_fishing_rod | *La canne à lave* : netherite, bâtons de blaze, chaînes. Une canne normale brûlerait. | *The lava rod*: netherite scrap, blaze rods, chains. A normal rod would burn. | 75, m
+- searing_cod_slice | *La morue ardente* : la plus commune, sert à tout. | *Searing cod*: the most common, good for everything. | 25, s
+- blazefish_slice | *Poisson-blaze* : tes coups font *plus mal*. | *Blazefish*: your blows *hurt more*. | 25, s
+- glowdine_slice | *Lumidine* : tu cours *plus vite*. | *Glowdine*: you run *faster*. | 25, s
+- magmacubefish_slice | *Poisson-magma* : *résistance au feu*. Le plus utile du Nether. | *Magma cube fish*: *fire resistance*. The most useful in the Nether. | 25, s
+- obsidianfish_slice | *Poisson d'obsidienne* : *résistance* aux dégâts, et une potion à lui. | *Obsidianfish*: damage *resistance*, and a potion of its own. | 25, s
+- lava_pufferfish_slice | *Fugu de lave* : *tu vois à travers la lave*. Cru, il empoisonne. | *Lava pufferfish*: *you see through lava*. Raw, it poisons. | 50, m
+- soulsucker_slice | *Suceur d'âmes* : cœurs en plus et minage rapide. | *Soulsucker*: extra hearts and fast mining. | 50, m
+- fortress_grouper_plate | *Le mérou de forteresse* : ses plaques servent au verre de lave. | *The fortress grouper*: its plates make lava glass. | 50, m
+- eyeball | L'œil du poisson-œil. | The eyeball fish's eye. | 25, s
+- lava_glass | *Verre de lave* : on y voit à travers la lave. 32 d'un coup. | *Lava glass*: see through lava with it. 32 at once. | 75, m
+@ soul_sucker_leather soul_sucker_boots | *Les bottes de suceur d'âmes* : le sable des âmes ne te ralentit plus. | *Soulsucker boots*: soul sand no longer slows you. | 75, m
+--- cuisinel | netherdepthsupgrade:nether_rice_roll_medley_block | PINK | La cuisine de lave | Lava cooking | grid
+? Avec Farmer's Delight : trois plats par poisson, l'effet dure plus longtemps à chaque fois.
+! With Farmer's Delight: three dishes per fish, each making the effect last longer.
+@ searing_cod_roll blazefish_roll glowdine_roll magmacubefish_roll obsidianfish_roll lava_pufferfish_roll soulsucker_roll warped_kelp_roll | *Un rouleau* : deux tranches et du *riz cuit*. | *A roll*: two slices and *cooked rice*. | 25, s
+@ grilled_searing_cod grilled_blazefish grilled_glowdine grilled_magmacubefish grilled_obsidianfish grilled_lava_pufferfish grilled_soulsucker | *Grillé* : tranche, baies, chou, oignon, dans un bol. | *Grilled*: slice, berries, cabbage, onion, in a bowl. | 50, m
+@ baked_searing_cod_stew baked_blazefish_stew baked_glowdine_stew baked_magmacubefish_stew baked_obsidianfish_stew baked_lava_pufferfish_stew baked_soulsucker_stew | *Le ragoût*, à la marmite : tranche, pomme de terre, œuf, tomate. Le meilleur. | *The stew*, in the cooking pot: slice, potato, egg, tomato. The best. | 75, m
+- nether_rice_roll_medley_block | *Le grand plateau* : tous les rouleaux, à poser sur la table pour l'équipe. | *The big platter*: every roll, to place on the table for the team. | 125, m
+@ warped_kelp crimson_kelp | Les algues de lave. | Lava kelp. | 15, s
+@ lava_sponge wet_lava_sponge | *L'éponge à lave* : elle boit la lave comme l'autre boit l'eau. | *The lava sponge*: it drinks lava as the other drinks water. | 50, m
+
++== aquatique
+--- betesa | upgrade_aquatic:lionfish | BLUE | Tout ce qui nage | Everything that swims | grid
+? Poissons et méduses : lesquels manger, lesquels éviter.
+! Fish and jellyfish: which to eat, which to avoid.
+@ns upgrade_aquatic
+@ pike_bucket perch_bucket lionfish_bucket nautilus_bucket jellyfish_bucket squid_bucket glow_squid_bucket | *Attrape-les au seau.* Le brochet existe en de nombreuses couleurs. | *Catch them with a bucket.* Pike come in many colors. | 25, s
+@ cooked_perch cooked_lionfish | La perche et la *rascasse volante*, une fois cuites. | Perch and *lionfish*, once cooked. | 15, s
+- lionfish | *À l'alambic* : potion de *répulsion*, elle éloigne ce qui te touche. | *At the brewing stand*: potion of *repellence*, it pushes away what touches you. | 50, m
+- predator_pottery_sherd | Un tesson de poterie, sous le sable. | A pottery sherd, under the sand. | 25, s
+- elder_eye | *L'œil de l'ancien gardien* : posé, il voit passer les créatures et donne un signal. | *The elder guardian's eye*: once placed, it sees creatures pass and gives a signal. | 100, m
+- tooth_block | Neuf dents de Thrasher : des blocs qui ne craignent presque rien. | Nine Thrasher teeth: blocks that fear almost nothing. | 50, m
+--- plantesa | upgrade_aquatic:mulberry | LIME | Rivières et rivages | Rivers and shores | grid
+? Les plantes d'eau, et ce qu'on en cuisine.
+! Water plants, and what to cook with them.
+@ pickerelweed boiled_pickerelweed | *La pontédérie*, fumée : elle *rend de l'air* quand tu la manges sous l'eau. | *Pickerelweed*, smoked: it *gives air back* when eaten underwater. | 25, s
+@ mulberry mulberry_jam_bottle mulberry_bread mulberry_pie mulberry_punnet | *Le mûrier* des rivières : confiture, tartines, tarte. | The river *mulberry*: jam, bread, pie. | 25, s
+@ pink_searocket white_searocket flowering_rush | Les fleurs du bord de mer. | Seaside flowers. | 10, s
+@ river_boards river_bookshelf river_ladder river_chest | Le bois de rivière. | River wood. | 10, s
+@ scute_block scute_shingles scute_pavement | *Les tuiles en écaille* : huit d'un coup. | *Scute shingles*: eight at once. | 15, s
+@ luminous_prismarine prismarine_rod embedded_ammonite | De la prismarine qui éclaire, et une ammonite dans la pierre. | Glowing prismarine, and an ammonite in stone. | 25, s
+@ acan_coral finger_coral star_coral moss_coral petal_coral branch_coral rock_coral pillow_coral silk_coral chrome_coral | *Dix nouveaux coraux.* Aux *cisailles*, et toujours avec de l'eau à côté : sinon, ils meurent. | *Ten new corals.* With *shears*, and always with water nearby: otherwise they die. | 15, s
+@ prismarine_coral elder_prismarine_coral | *Le corail de prismarine*, dans les monuments. | *Prismarine coral*, in monuments. | 25, s
+
++== natural
+--- savane | naturalist:venison | ORANGE | Observer et chasser | Watching and hunting | grid
+? Qui vit où, et ce que chacun donne. Attaque un éléphant à tes risques.
+! Who lives where, and what each gives. Attack an elephant at your own risk.
+@ns naturalist
+* foret | minecraft:spyglass | En forêt | In the forest | kill:naturalist:deer*2 | 25
+> *Cerfs, ours, serpents, escargots, papillons.* L'ours aime le miel et te laisse tranquille… sauf si tu touches à ses petits.
+< *Deer, bears, snakes, snails, butterflies.* The bear loves honey and leaves you alone… unless you touch its cubs.
+* plaine | minecraft:lead | Dans la savane | In the savanna | ok | 25
+> *Lions, éléphants, zèbres, girafes, rhinocéros, vautours.* Les lions chassent la nuit. Le rhinocéros charge. Un zèbre se monte comme un cheval.
+< *Lions, elephants, zebras, giraffes, rhinos, vultures.* Lions hunt at night. The rhino charges. A zebra can be ridden like a horse.
+* eau | naturalist:bass | Au bord de l'eau | By the water | item:naturalist:bass, item:naturalist:catfish | 25
+> *Alligators, hippos, canards, tortues, bars et poissons-chats.* Ne nage pas dans un marais sans regarder.
+< *Alligators, hippos, ducks, tortoises, bass and catfish.* Don't swim in a swamp without looking.
+@ venison cooked_venison bushmeat cooked_bushmeat duck cooked_duck lizard_tail cooked_lizard_tail | Les viandes. Elles se cuisent toutes. | The meats. All can be cooked. | 10, s
+@ cooked_bass cooked_catfish cooked_egg | Du poisson et des œufs au plat. | Fish and fried eggs. | 10, s
+@ alligator_egg tortoise_egg duck_egg snail_eggs | *Des œufs* : laisse-les éclore, ou élève-les chez toi. | *Eggs*: let them hatch, or raise them at home. | 25, s
+@ snail_shell snail_bucket chrysalis | *L'escargot* se transporte au seau ; *la chrysalide* devient papillon. | *The snail* travels in a bucket; *the chrysalis* becomes a butterfly. | 25, s
+@ fur teddy_bear | De la fourrure… et un *ours en peluche*. | Fur… and a *teddy bear*. | 50, m
+@ farmerd_naturalist_compat:venison_strips farmerd_naturalist_compat:deer_jerky farmerd_naturalist_compat:biltong farmerd_naturalist_compat:bushsteak_and_potatoes farmerd_naturalist_compat:bushmeat_strip_sandwich farmerd_naturalist_compat:cooked_duck_cuts | *Avec Farmer's Delight* : lanières, viande séchée, vrais plats. | *With Farmer's Delight*: strips, jerky, real dishes. | 25, s
+
++== betes
+--- toutcnb | cnb:cinder_sword | GREEN | Tout Creatures and Beasts | All of Creatures and Beasts | grid
+? Le reste du mod : lézards, champignons, yétis et une épée qui grandit.
+! The rest of the mod: lizards, mushrooms, yetis and a sword that grows.
+@ns cnb
+@ lizard_item_desert_2 lizard_item_jungle lizard_item_jungle_2 lizard_item_mushroom lizard_egg | *Les lézards* : ramasse-les à la main, pose-les où tu veux. | *Lizards*: pick them up by hand, put them where you like. | 25, s
+@ apple_slice yeti_antler | *Une tranche de pomme* : ce que les petites bêtes préfèrent. *Le bois de yéti* : sur les pics gelés. | *An apple slice*: what small beasts love. *The yeti antler*: on frozen peaks. | 25, s
+@ cindershell_bucket cindershell_shell_shard cinder_furnace | *Le Cindershell* vit dans la lave du Nether. Ses éclats font un *four*, et forgent l'épée. | *The Cindershell* lives in Nether lava. Its shards make a *furnace*, and forge the sword. | 50, m
+@ cinder_sword_1 cinder_sword_2 cinder_sword_3 cinder_sword_4 | *L'épée de braise* se forge en plusieurs fois : chaque étape la rend plus brûlante. | *The cinder sword* is forged in several steps: each makes it hotter. | 75, m
+@ heal_spell_book_1 heal_spell_book_2 heal_spell_book_3 | *Le livre de soin* : il soigne les créatures autour de toi. | *The heal book*: it heals creatures around you. | 75, m
+@ pink_waterlily light_pink_waterlily yellow_waterlily | Des nénuphars en fleur, avec parfois un *Lilytad* caché dessous. | Blooming lily pads, sometimes with a *Lilytad* hiding under. | 15, s
+
++== hedgem
+--- touthedge | hedges_bestiary:murklevolence | VIOLET | Les bêtes de Hedge | Hedge's beasts | grid
+? Dix créatures étranges, dont deux qui ne pardonnent pas.
+! Ten odd creatures, two of which don't forgive.
+@ns hedges_bestiary
+* murk | hedges_bestiary:murk_spike | Le Murk | The Murk | kill:hedges_bestiary:murk | 75
+> Une bête des marais, couverte de piques. Son *œuf* s'élève aussi.
+< A swamp beast covered in spikes. Its *egg* can be raised too.
+* endgel | hedges_bestiary:endgelic_heart | L'Endgel | The Endgel | kill:hedges_bestiary:endgel | 200
+> *Dans l'End.* Un ange de l'Ender qui tire de loin. Il laisse son *cœur*.
+< *In the End.* An ender angel shooting from afar. It drops its *heart*.
+* ferocetus | hedges_bestiary:tearacuda_tooth | Le Ferocetus | The Ferocetus | kill:hedges_bestiary:ferocetus | 250
+> !!Un monstre marin.!! Reste près de la surface, et ne le combats pas dans l'eau si tu peux.
+< !!A sea monster.!! Stay near the surface, and don't fight it in the water if you can.
+@ plain_treat seasoned_treat hearty_treat | *Trois friandises* : ce qui apprivoise et soigne ces bêtes. Plus elle est riche, mieux elle marche. | *Three treats*: they tame and heal these beasts. The richer, the better. | 25, s
+@ chub_bucket gild_glider_bucket skib_bucket skib | Trois poissons, au seau. | Three fish, by bucket. | 25, s
+@ dawn_dove_egg zappet_egg gurk_egg murk_egg | *Des œufs à faire éclore* : la colombe d'aube, le Zappet, le Gurk, le Murk. | *Eggs to hatch*: the dawn dove, the Zappet, the Gurk, the Murk. | 50, m
+@ raw_urkmeat cooked_urkmeat | La viande de Gurk. | Gurk meat. | 15, s
+@ murklevolence endgelic_judgement | *Les deux armes du mod* : celle du marais, celle de l'End. | *The mod's two weapons*: the swamp's, and the End's. | 200, l
+
++== poissons
+--- dixpoissons | fishofthieves:splashtail | AQUA | Dix poissons, cinquante couleurs | Ten fish, fifty colors | grid
+? Chaque poisson a cinq couleurs, dont une très rare. L'appât est la clé.
+! Each fish has five colors, one of them very rare. Bait is the key.
+* appat | fishofthieves:earthworms | L'appât | Bait | item:fishofthieves:earthworms*4, item:fishofthieves:grubs*2, item:fishofthieves:leeches*2 | 50
+> *Vers de terre* (terre), *larves* (sable), *sangsues* (boue des marais) : creuse à la pelle. Garde-les dans l'autre main ou dans ton sac : la canne s'en sert seule.
+< *Earthworms* (dirt), *grubs* (sand), *leeches* (swamp mud): dig with a shovel. Keep them in your other hand or bag: the rod uses them by itself.
+* trophee | fishofthieves:golden_frame_oak_fish_plaque | Un poisson trophée | A trophy fish | adv:fishofthieves:fish_collectors | 200
+> Certains sont *géants*. Attrape-en un de chaque espèce, puis accroche-les sur une *plaque* : bois, cuivre, fer ou or.
+< Some are *giants*. Catch one of each species, then hang them on a *plaque*: wood, copper, iron or gold.
+* banc | minecraft:cod | Un banc de poissons | A shoal | adv:fishofthieves:shoal_hunter | 100
+> L'eau s'agite ? C'est un *banc* : pêche dedans jusqu'à ce qu'il disparaisse.
+< Is the water stirring? It's a *shoal*: fish in it until it disappears.
+* ile | fishofthieves:banana | L'île tropicale | The tropical island | adv:fishofthieves:explore_tropical_island | 150
+> Un biome entier : bananes, mangues, ananas, grenades. !!Une mangue qui tombe fait mal.!!
+< A whole biome: bananas, mangoes, pineapples, pomegranates. !!A falling mango hurts.!!
+@ns fishofthieves
+@ splashtail_bucket pondie_bucket islehopper_bucket ancientscale_bucket plentifin_bucket wildsplash_bucket devilfish_bucket battlegill_bucket wrecker_bucket stormfish_bucket | *Où ?* Pondie : rivières. Islehopper et Wildsplash : côtes. Ancientscale et Plentifin : eaux chaudes. *Devilfish* : grottes. *Battlegill* : pendant les raids ou près des ruines. *Wrecker* : épaves. *Stormfish* : sous l'orage. | *Where?* Pondie: rivers. Islehopper and Wildsplash: coasts. Ancientscale and Plentifin: warm waters. *Devilfish*: caves. *Battlegill*: during raids or near ruins. *Wrecker*: shipwrecks. *Stormfish*: in a thunderstorm. | 25, s
+@ cooked_pondie cooked_plentifin cooked_wildsplash cooked_islehopper cooked_devilfish cooked_battlegill cooked_wrecker cooked_stormfish | Cuits. Les plus rares nourrissent le mieux. | Cooked. The rarest feed you best. | 15, s
+@ banana mango pineapple coconut pomegranate guardian_fruit | *Les fruits de l'île.* Le *fruit du gardien* pousse sur un arbre… au fond de l'eau. | *The island's fruits.* The *guardian fruit* grows on a tree… at the bottom of the water. | 25, s
+@ kraken_pottery_sherd megalodon_pottery_sherd stormfish_pottery_sherd great_mouth_pottery_sherd | *Des tessons* : la légende du kraken et du mégalodon. | *Sherds*: the legend of the kraken and the megalodon. | 50, m
+@ copper_frame_oak_fish_plaque iron_frame_oak_fish_plaque golden_frame_oak_fish_plaque gilded_oak_fish_plaque | *Les plaques*, dans tous les bois. | *Plaques*, in every wood. | 25, s
+
++== undergd
+--- plus_u | undergarden:goo | LIME | Vivre en dessous | Living below | grid
+? Champignons, viandes et blocs : de quoi rester longtemps.
+! Mushrooms, meats and blocks: enough to stay long.
+@ns undergarden
+@ indigo_mushroom veil_mushroom ink_mushroom blood_mushroom | *Quatre champignons géants.* Chacun a son ragoût. | *Four giant mushrooms.* Each has its stew. | 15, s
+@ bloody_stew indigo_stew inky_stew veiled_stew slop_bowl | *Les ragoûts* : lis leur effet, il est différent pour chacun. | *The stews*: read their effect, each is different. | 25, s
+@ underbean_on_a_stick roasted_underbeans blisterberry rotten_blisterberry gloomgourd | *Les cultures* : haricots, baies cloques, courge sombre. !!La baie cloque pourrie explose.!! Lance-la. | *Crops*: beans, blisterberries, gloomgourd. !!The rotten blisterberry explodes.!! Throw it. | 25, s
+@ raw_dweller_meat dweller_steak raw_gwibling cooked_gwibling raw_gloomper_leg gloomper_leg | *Les viandes.* Le *Dweller* se monte avec une selle. | *The meats.* The *Dweller* can be ridden with a saddle. | 15, s
+@ goo_block smog_vent boomgourd | *La glu* ralentit tout, *la bouche de fumée* aveugle, *la courge-bombe* explose. Pour tes pièges. | *Goo* slows everything, *the smog vent* blinds, *the boomgourd* explodes. For your traps. | 25, s
+@ masticator_scales masticated_chestplate | *Le Masticateur* : une grosse bête. Ses écailles font un plastron. | *The Masticator*: a big beast. Its scales make a chestplate. | 125, m
+@ ancient_helmet ancient_chestplate ancient_leggings | *L'armure antique*, dans les coffres des catacombes. | *The ancient armor*, in the catacombs' chests. | 75, m
+@ cloggrum_battleaxe forgotten_battleaxe froststeel_axe utherium_axe | *Les haches* : la grande hache de guerre repousse, l'utherium perce les bêtes d'ici. | *The axes*: the battleaxe pushes back, utherium pierces the beasts of this place. | 75, m
+@ shard_torch ditchbulb shimmerweed | *La torche à éclats* : elle blesse les créatures pourries autour d'elle. | *The shard torch*: it hurts rotten creatures around it. | 25, s
+
++== bumbled
+--- essences | the_bumblezone:essence_radiance | ORANGE | Cinq essences et la cire | Five essences and wax | grid
+? Une essence par sanctuaire. Chacune se tient dans l'autre main et agit toute seule.
+! One essence per sanctum. Each is held in the other hand and works by itself.
+@ns the_bumblezone
+- essence_raging | *Rage* (rouge) : tue ce qu'elle désigne, tu deviens de plus en plus fort. | *Raging* (red): kill what it points at, you grow stronger and stronger. | 150, l
+- essence_knowing | *Savoir* (violette) : elle montre les créatures et les coffres autour de toi. | *Knowing* (purple): it shows creatures and chests around you. | 150, l
+- essence_calming | *Calme* (bleue) : bouge lentement, plus rien ne t'attaque. | *Calming* (blue): move slowly, nothing attacks you. | 150, l
+- essence_life | *Vie* (verte) : elle soigne les alliés et fait pousser les plantes. | *Life* (green): it heals allies and grows plants. | 150, l
+- essence_radiance | *Éclat* (jaune) : au soleil, elle répare ton armure et te rend plus rapide. | *Radiance* (yellow): in the sun, it repairs your armor and makes you faster. | 150, l
+- essence_continuity | *Continuité* : quand tu devrais mourir, tu es ramené à ton lit, vivant. | *Continuity*: when you should die, you are brought back to your bed, alive. | 250, l
+@ honey_crystal honey_crystal_shards | Les cristaux des grottes de miel. | The crystals of honey caves. | 15, s
+@ pile_of_pollen pile_of_pollen_suspicious | *Le pollen* : marche dedans, tu ralentis. *Brosse le tas suspect.* | *Pollen*: walk in it, you slow. *Brush the suspicious pile.* | 25, s
+@ honeycomb_brood_block empty_honeycomb_brood_block | *Le couvain* : donne du miel aux larves, elles deviennent des abeilles. !!Le casser met la ruche en colère.!! | *Brood*: feed honey to the larvae, they become bees. !!Breaking it angers the hive.!! | 25, s
+@ honey_bucket royal_jelly_bucket royal_jelly_block sugar_water_bucket | *Miel, gelée royale, eau sucrée* : trois liquides, à prendre au seau. | *Honey, royal jelly, sugar water*: three liquids, by bucket. | 25, s
+@ honey_cocoon honey_web sticky_honey_residue | *Le cocon* garde des objets et flotte dans l'eau sucrée. | *The cocoon* stores items and floats in sugar water. | 25, s
+@ carvable_wax carvable_wax_diamond carvable_wax_music luminescent_wax_node | *La cire* se taille aux cisailles : clic droit, le motif change. | *Wax* is carved with shears: right-click, the pattern changes. | 15, s
+
++== bop
+--- plantesb | biomesoplenty:lavender | PINK | Fleurs et curiosités | Flowers and curiosities | grid
+? Ce qui ne pousse que là-bas, et les blocs les plus utiles pour bâtir.
+! What only grows there, and the most useful blocks to build with.
+@ns biomesoplenty
+@ lavender tall_lavender blue_hydrangea orange_cosmos pink_daffodil pink_hibiscus violet rose goldenrod | *Champs de lavande, jardins, prairies* : une fleur par biome. | *Lavender fields, gardens, meadows*: a flower per biome. | 10, s
+@ icy_iris wilted_lily burning_blossom endbloom | *Les fleurs des pays durs.* Celle de braise brûle au toucher. | *Flowers of harsh lands.* The burning one hurts to touch. | 15, s
+@ glowshroom glowshroom_block glowing_moss_block glowworm_silk | *La grotte luisante* : un éclairage naturel pour ta base. | *The glowing grotto*: natural lighting for your base. | 25, s
+@ rose_quartz_block rose_quartz_cluster | *Le quartz rose* : dans le Nether de cristal. Sa lumière *soigne un peu*. | *Rose quartz*: in the crystalline Nether. Its light *heals a little*. | 25, s
+@ flesh porous_flesh hair eyebulb pus_bubble | *Le pays de chair* du Nether. Oui, c'est fait exprès. | *The visceral land* of the Nether. Yes, on purpose. | 25, s
+@ spider_egg webbing hanging_cobweb | *Le nid d'araignées* : les œufs s'ouvrent quand tu approches. | *The spider nest*: eggs open when you come close. | 25, s
+@ thermal_calcite thermal_calcite_vent | *Les sources chaudes* : l'eau y soigne. | *Hot springs*: the water heals there. | 25, s
+@ null_block null_plant anomaly | *Le néant*, dans l'End. *L'anomalie* change d'apparence sans arrêt. | *The null*, in the End. *The anomaly* never stops changing. | 50, m
+
++== aetherd
+--- plusda | deep_aether:skyjade | GOLD | Deep Aether : tout | Deep Aether: everything | grid
+? Trois équipements, un donjon, et de quoi vivre dans le ciel.
+! Three gear sets, one dungeon, and a living in the sky.
+@ns deep_aether
+@ skyjade_ore skyjade | *Le jade céleste* : une gemme des îles, entre la zanite et la gravitite. | *Skyjade*: a gem of the islands, between zanite and gravitite. | 50, m
+@ skyjade_helmet skyjade_chestplate skyjade_leggings skyjade_boots skyjade_gloves skyjade_sword skyjade_pickaxe | L'équipement de jade. | The skyjade gear. | 75, m
+@ stratus_smithing_template stratus_helmet stratus_chestplate stratus_leggings stratus_boots stratus_gloves stratus_sword stratus_pickaxe | *Stratus* : la gravitite, améliorée à la table de forge. | *Stratus*: gravitite, upgraded at the smithing table. | 125, m
+@ stormforged_smithing_template stormforged_helmet stormforged_chestplate stormforged_leggings stormforged_boots stormforged_gloves storm_sword storm_bow | *Forgé dans la tempête* : le butin du *donjon de laiton*. | *Stormforged*: the loot of the *brass dungeon*. | 200, l
+@ combiner packed_aether_mud | *Le combineur* : il assemble trois objets en un. | *The combiner*: it assembles three objects into one. | 50, m
+@ floaty_scarf cloud_cape aercloud_necklace skyjade_ring gravitite_ring stratus_ring spooky_ring | *À porter* : écharpe, cape, colliers et anneaux. | *To wear*: scarf, cape, necklaces and rings. | 75, m
+@ afterburner blade_of_luck wind_shield slider_eye medal_of_honor sun_core | *Trésors de donjon.* | *Dungeon treasures.* | 125, m
+@ blue_squash green_squash purple_squash cooked_quail cooked_aerglow_fish quail_egg | *À manger* : trois courges, la caille et le poisson luisant. | *To eat*: three squashes, quail and aerglow fish. | 15, s
+@ moa_fodder skyjade_moa_armor | *Pour ton Moa* : sa nourriture, et une *armure*. | *For your Moa*: its fodder, and *armor*. | 75, m
+@ zephyr_totem moa_totem aerwhale_totem | Des totems du ciel. | Totems of the sky. | 25, s
+--- plusredux | aether_redux:veridium_ingot | VIOLET | Aether: Redux : tout | Aether: Redux: everything | grid
+? Le véridium se recharge à l'ambrosium. Le reste se trouve dans les donjons.
+! Veridium recharges with ambrosium. The rest is found in dungeons.
+@ns aether_redux
+@ raw_veridium veridium_ingot | *Le véridium* : un métal bleu. Au four. | *Veridium*: a blue metal. Into the furnace. | 25, s
+@ veridium_sword veridium_pickaxe veridium_axe veridium_shovel veridium_hoe veridium_dart_shooter | *Clic droit avec de l'ambrosium* : l'outil s'*infuse* et devient bien plus fort, un temps. | *Right-click with ambrosium*: the tool is *infused* and gets much stronger, for a while. | 50, m
+@ infused_veridium_sword infused_veridium_axe infused_veridium_shovel infused_veridium_hoe infused_veridium_dart_shooter | La version infusée. Le poing la recharge avant qu'elle ne s'éteigne. | The infused version. Recharge it before it fades. | 75, m
+@ sentrite_chunk refined_sentrite sentry_chip sentry_ring | *Du donjon de bronze* : la pierre des sentinelles. | *From the bronze dungeon*: the sentries' stone. | 50, m
+@ raw_gravitite gravitite_ingot raw_valkyrum | *Deux métaux du ciel*, pour les équipements avancés. | *Two metals of the sky*, for advanced gear. | 50, m
+@ solar_emblem ring_of_wisdom ring_of_construction shroom_ring vampire_amulet feather_of_warding cockatrice_feather | *À porter* : cherche dans les coffres de donjon. | *To wear*: look in dungeon chests. | 100, m
+@ spear_of_the_blight subzero_crossbow snailshell_shield | Une lance maudite, une arbalète de glace, un bouclier d'escargot. | A cursed spear, an ice crossbow, a snail shield. | 125, m
+@ blueberry_pie wynd_bagel blueberry_bagel oatmeal mouse_ear_soup zanberry golden_swet_jelly | *La cuisine du ciel* : avoine de vent, bagels, gelées de Swet. | *Sky cooking*: wynd oats, bagels, Swet jellies. | 15, s

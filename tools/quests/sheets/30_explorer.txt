@@ -250,14 +250,14 @@
 * carte | alexscaves:cave_map | La carte | The map | item:alexscaves:cave_map | 100 | gear
 > Codex + carte vierge + boussole : elle montre où creuser, et *à quelle profondeur*.
 < Codex + empty map + compass: it shows where to dig, and *how deep*.
---- magnet | alexscaves:scarlet_magnet | RED | Magnetic Caves | Magnetic Caves
+--- magnet | alexscaves:scarlet_magnet | RED | Grottes magnétiques | Magnetic Caves
 * galene | alexscaves:galena_gauntlet | Le gantelet de galène | The galena gauntlet | item:alexscaves:galena_gauntlet | 125
 > Il contrôle à distance une épée ou un outil en métal.
 < It controls a metal sword or tool from a distance.
 * neodyme | alexscaves:azure_neodymium_ingot | Rouge et bleu | Red and blue | item:alexscaves:azure_neodymium_ingot, item:alexscaves:scarlet_neodymium_ingot | 75
 > Deux néodymes : l'un attire, l'autre repousse. Tout le reste en découle.
 < Two neodymiums: one pulls, one pushes. Everything else follows.
---- primo | alexscaves:amber_curiosity | GREEN | Primordial Caves | Primordial Caves
+--- primo | alexscaves:amber_curiosity | GREEN | Grottes primordiales | Primordial Caves
 * oeuf | alexscaves:grottoceratops_egg | Un œuf ancien | An ancient egg | item:alexscaves:grottoceratops_egg | 100
 > Le *Grottoceratops* devient ton compagnon s'il naît près de toi.
 < The *Grottoceratops* becomes your companion if it hatches near you.
@@ -267,7 +267,7 @@
 * luxtr | alexscaves:tectonic_shard | Le Luxtructosaurus | The Luxtructosaurus | kill:alexscaves:luxtructosaurus | 500, bag:sac_maitre | gear
 > Le géant endormi sous le volcan. Une fois debout, toute la grotte brûle.
 < The giant asleep under the volcano. Once it stands, the whole cave burns.
---- toxique | alexscaves:hazmat_mask | LIME | Toxic Caves | Toxic Caves
+--- toxique | alexscaves:hazmat_mask | LIME | Grottes toxiques | Toxic Caves
 * combi | alexscaves:hazmat_chestplate | La combinaison | The hazmat suit | item:alexscaves:hazmat_mask, item:alexscaves:hazmat_chestplate, item:alexscaves:hazmat_leggings, item:alexscaves:hazmat_boots | 100
 > L'acide et les *radiations* traversent les armures ordinaires.
 < Acid and *radiation* go through ordinary armor.
@@ -277,7 +277,7 @@
 * fournaise | alexscaves:nuclear_furnace_component | La fournaise nucléaire | The nuclear furnace | item:alexscaves:nuclear_furnace_component*8 | 200 | gear
 > Huit composants en cube : elle cuit cinq fois plus vite que toutes les autres. Surveille ses déchets.
 < Eight components in a cube: it cooks far faster than any other. Watch its waste.
---- abysse | alexscaves:submarine | BLUE | Abyssal Chasm | Abyssal Chasm
+--- abysse | alexscaves:submarine | BLUE | Gouffre abyssal | Abyssal Chasm
 * plongee | alexscaves:diving_helmet | La tenue de plongée | The diving gear | item:alexscaves:diving_helmet, item:alexscaves:diving_chestplate | 100
 > Elle fait descendre vite et respirer longtemps.
 < It takes you down fast and lets you breathe for long.
@@ -287,7 +287,7 @@
 * perle | alexscaves:pearl | L'autel des abysses | The abyssal altar | item:alexscaves:pearl*4 | 100
 > Les *Deep Ones* respectent celui qui fait des offrandes sur leur autel.
 < The *Deep Ones* respect whoever makes offerings on their altar.
---- forlorn | alexscaves:dreadbow | VIOLET | Forlorn Hollows | Forlorn Hollows
+--- forlorn | alexscaves:dreadbow | VIOLET | Creux abandonnés | Forlorn Hollows
 * tenebres | alexscaves:dark_tatters | Les lambeaux sombres | Dark tatters | item:alexscaves:dark_tatters | 75
 > Ici, le silence te cherche. N'éteins pas ta torche.
 < Here, silence is looking for you. Don't let your torch go out.
@@ -297,7 +297,7 @@
 * arc | alexscaves:dreadbow | Le Dreadbow | The Dreadbow | item:alexscaves:dreadbow | 200 | gear
 > Ses flèches tombent du ciel, sur la cible que tu fixes.
 < Its arrows fall from the sky, onto the target you stare at.
---- bonbon | alexscaves:lollipop_bunch | PINK | Candy Cavity | Candy Cavity
+--- bonbon | alexscaves:lollipop_bunch | PINK | Cavité de bonbons | Candy Cavity
 * sucre | alexscaves:gingerbread_chestplate | En pain d'épices | In gingerbread | item:alexscaves:gingerbread_chestplate | 75
 > Fragile, délicieuse, et étrangement rapide.
 < Fragile, delicious, and strangely fast.

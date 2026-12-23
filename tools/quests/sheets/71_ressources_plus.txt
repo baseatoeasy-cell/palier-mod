@@ -1,5 +1,5 @@
 +== r_mystique
---- autel | mysticalagriculture:infusion_altar | LIME | Infusion altar | Infusion altar
+--- autel | mysticalagriculture:infusion_altar | LIME | L'autel d'infusion | Infusion altar
 ? Le principe : une essence de niveau supérieur, c'est quatre de l'inférieure. Monte les niveaux dans l'ordre.
 ! The idea: one essence of a higher tier is four of the one below. Climb the tiers in order.
 @ns mysticalagriculture
@@ -24,7 +24,7 @@
 @ water_agglomeratio air_agglomeratio earth_agglomeratio fire_agglomeratio nature_agglomeratio nether_agglomeratio dye_agglomeratio coral_agglomeratio honey_agglomeratio prismarine_agglomeratio end_agglomeratio mystical_flower_agglomeratio | *Les agglomérats* remplacent la matière quand la graine donne plusieurs choses. | *Agglomerations* stand in for the material when a seed gives several things.
 - awakening_altar | *Le niveau éveillé* : supremium et quatre essences élémentaires. | *The awakened tier*: supremium and four elemental essences. | 150, l
 @ awakening_pedestal*4 essence_vessel*4 awakened_supremium_essence*4 | Quatre récipients remplis d'eau, de feu, d'air et de terre. | Four vessels filled with water, fire, air and earth. | m
---- fermes | mysticalagriculture:supremium_growth_accelerator | GOLD | Farmland, growth | Farmland, growth
+--- fermes | mysticalagriculture:supremium_growth_accelerator | GOLD | Terres et pousse | Farmland, growth
 @ns mysticalagriculture
 @ inferium_growth_accelerator*4 prudentium_growth_accelerator*4 tertium_growth_accelerator*4 imperium_growth_accelerator*4 supremium_growth_accelerator*4 | *Sous la terre cultivée*, il fait pousser la plante du dessus. Empile-les : chaque niveau porte plus haut. | *Under the farmland*, it grows the plant above. Stack them: each tier reaches higher.
 @ watering_can inferium_watering_can prudentium_watering_can tertium_watering_can imperium_watering_can supremium_watering_can awakened_supremium_watering_can | L'arrosoir. *Accroupi + clic* : il arrose tout seul dans ta main. | The watering can. *Sneak + click*: it waters by itself in your hand.
@@ -45,7 +45,7 @@
 = soul_dague
 - soul_jar*4 | Il se remplit d'une seule sorte de monstre. | It fills with a single kind of monster.
 @ soulium_seed_base*2 soulium_gemstone experience_capsule*2 | La graine vierge des monstres, et la capsule qui garde l'expérience que tu ramasses. | The blank seed for mobs, and the capsule that stores the experience you pick up.
---- tenues | mysticalagriculture:supremium_chestplate | SCARLET | Essence gear | Essence gear
+--- tenues | mysticalagriculture:supremium_chestplate | SCARLET | Équipement d'essence | Essence gear
 ? Cinq équipements complets. Le supremium permet de voler, avec la bonne gemme. L'imperium est une condition de palier.
 ! Five full sets. Supremium lets you fly, with the right augment. Imperium is a tier condition.
 @ns mysticalagriculture
@@ -64,7 +64,7 @@
 @ inferium_apple prudentium_apple tertium_apple imperium_apple supremium_apple insanium_apple | Des pommes qui soignent et renforcent. | Apples that heal and strengthen.
 @ inferium_coal prudentium_coal tertium_coal imperium_coal supremium_coal insanium_coal | Du charbon qui brûle très longtemps. | Coal that burns for ages.
 @ inferium_paxel prudentium_paxel tertium_paxel imperium_paxel supremium_paxel awakened_supremium_paxel | Pioche, hache et pelle en un seul outil. | Pickaxe, axe and shovel in one tool.
---- botany | botanypots:terracotta_hopper_botany_pot | BROWN | Botany Pots+ | Botany Pots+
+--- botany | botanypots:terracotta_hopper_botany_pot | BROWN | Botany Pots : la suite | Botany Pots: more
 @ns botanypots
 - terracotta_botany_pot | *Une terre, une graine*, et il donne pour toujours. Il accepte les graines de Mystical Agriculture. | *One soil, one seed*, and it yields forever. It takes Mystical Agriculture seeds. | 50, m
 - terracotta_hopper_botany_pot | Il *vide ses récoltes* dans le coffre du dessous. | It *drops its harvest* into the chest below. | 50, m

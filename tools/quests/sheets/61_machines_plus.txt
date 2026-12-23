@@ -1,6 +1,6 @@
 # The big trees of the machines. The branches are drawn from the recipes.
 +== a_mek
---- depart | mekanism:metallurgic_infuser | AQUA | Mekanism, base | Mekanism, base
+--- depart | mekanism:metallurgic_infuser | AQUA | Mekanism : la base | Mekanism, base
 @ns mekanism
 - ingot_osmium*8 | Le minerai bleuté des montagnes et des grottes. Tout le mod commence avec lui. | The bluish ore of mountains and caves. The whole mod starts with it. | 25, s
 - metallurgic_infuser | *Première machine.* Elle mélange un métal et une poudre : fer et charbon donnent l'acier, fer et redstone donnent l'alliage infusé. Donne-lui de l'énergie avec un générateur à chaleur collé à elle. | *First machine.* It blends a metal and a powder: iron and coal give steel, iron and redstone give the infused alloy. Power it with a heat generator placed against it. | 50, m
@@ -17,7 +17,7 @@
 - formulaic_assemblicator | Une table d'artisanat automatique : mets une *formule* dedans, elle fabrique en boucle. | An automatic crafting table: put a *formula* inside, it crafts in a loop.
 - energy_tablet*2 | Une pile portable. Elle sert surtout à fabriquer les outils électriques. | A portable battery, mostly used to craft electric tools.
 - teleportation_core | Le cœur des téléporteurs, de la mineuse et du réseau QIO. | The heart of teleporters, of the miner and of the QIO network.
---- alliages | mekanism:alloy_atomic | RED | Alloys, circuits | Alloys, circuits
+--- alliages | mekanism:alloy_atomic | RED | Alliages et circuits | Alloys, circuits
 @ns mekanism
 - enriched_redstone*4 | Un enrichi vaut *huit* poudres dans l'infuseur : passe toujours par la chambre d'enrichissement. | One enriched item is worth *eight* powders in the infuser: always go through the enrichment chamber.
 @ enriched_carbon enriched_diamond enriched_gold enriched_tin enriched_refined_obsidian | Les autres matières concentrées de l'infuseur. | The other concentrated materials of the infuser.
@@ -27,7 +27,7 @@
 - elite_control_circuit | Circuit avancé, entouré d'alliage renforcé. | Advanced circuit surrounded by reinforced alloy.
 - ultimate_control_circuit | Circuit élite, entouré d'alliage atomique. Une condition de palier l'attend. | Elite circuit surrounded by atomic alloy. A tier condition awaits it. | 75, m
 @ ingot_bronze ingot_refined_glowstone ingot_refined_obsidian hdpe_sheet hdpe_rod hdpe_stick ingot_tin ingot_lead ingot_uranium fluorite_gem | Les matériaux de base des machines avancées. Le HDPE, un plastique, sort de la chambre à réaction. | The base materials of advanced machines. HDPE, a plastic, comes from the reaction chamber.
---- usines | mekanism:basic_smelting_factory | GOLD | Factories | Factories
+--- usines | mekanism:basic_smelting_factory | GOLD | Les usines | Factories
 ? Une machine améliorée garde ce qu'elle contient : un installateur suffit, pas besoin de la casser.
 ! An upgraded machine keeps its contents: a tier installer is enough, no need to break it.
 @ns mekanism
@@ -37,7 +37,7 @@
 @ advanced_smelting_factory advanced_enriching_factory advanced_crushing_factory advanced_compressing_factory advanced_combining_factory advanced_purifying_factory advanced_injecting_factory advanced_infusing_factory advanced_sawing_factory | Usine avancée : *5 opérations* en même temps. | Advanced factory: *5 operations* at once.
 @ elite_smelting_factory elite_enriching_factory elite_crushing_factory elite_compressing_factory elite_combining_factory elite_purifying_factory elite_injecting_factory elite_infusing_factory elite_sawing_factory | Usine élite : *7 opérations* en même temps. | Elite factory: *7 operations* at once. | m
 @ ultimate_smelting_factory ultimate_enriching_factory ultimate_crushing_factory ultimate_compressing_factory ultimate_combining_factory ultimate_purifying_factory ultimate_injecting_factory ultimate_infusing_factory ultimate_sawing_factory | Usine ultime : *9 opérations* en même temps. | Ultimate factory: *9 operations* at once. | m
---- minerais | mekanism:chemical_crystallizer | SKY | Ores x2 x3 x4 x5 | Ores x2 x3 x4 x5
+--- minerais | mekanism:chemical_crystallizer | SKY | Minerais x2 x3 x4 x5 | Ores x2 x3 x4 x5
 ? Un minerai peut donner jusqu'à cinq lingots. Monte une étape à la fois : chaque machine se met AVANT la précédente.
 ! One ore can give up to five ingots. Add one step at a time: each machine goes BEFORE the previous one.
 @ns mekanism
@@ -63,7 +63,7 @@
 - solar_neutron_activator | Le soleil change les déchets nucléaires en polonium. | The sun turns nuclear waste into polonium.
 - antiprotonic_nucleosynthesizer | Fabrique la matière la plus rare du mod avec de l'antimatière. | Makes the rarest matter of the mod out of antimatter. | 150, l
 - salt*8 | L'ingrédient de la saumure, donc du chlore. | The ingredient of brine, hence of chlorine.
---- transport | mekanism:logistical_sorter | GREEN | Pipes, tubes, cables | Pipes, tubes, cables
+--- transport | mekanism:logistical_sorter | GREEN | Tuyaux, tubes, câbles | Pipes, tubes, cables
 @ns mekanism
 - basic_universal_cable*8 | *L'énergie.* Les câbles se relient tout seuls. Accroupi avec le configurateur, tu choisis si un côté tire ou pousse. | *Energy.* Cables connect by themselves. Sneak with the configurator to choose whether a side pulls or pushes.
 @ advanced_universal_cable elite_universal_cable ultimate_universal_cable | Le même câble, en plus rapide. Clic droit avec un alliage sur un câble posé suffit à l'améliorer. | The same cable, faster. Right-clicking a placed cable with an alloy is enough to upgrade it.
@@ -83,7 +83,7 @@
 - quantum_entangloporter | Un tuyau *sans tuyau* : tout ce qui entre sort ailleurs, même dans une autre dimension. | A pipe *without a pipe*: whatever goes in comes out elsewhere, even in another dimension. | 75, m
 - upgrade_speed*4 | Accélère une machine. Toujours avec des améliorations d'énergie, sinon elle avale tout ton courant. | Speeds a machine up. Always pair it with energy upgrades, or it eats all your power.
 @ upgrade_energy*4 upgrade_filter upgrade_muffling upgrade_gas upgrade_anchor upgrade_stone_generator | Les autres améliorations : économie, eau lourde, silence, gaz, chargement du terrain. | The other upgrades: savings, heavy water, silence, gas, chunk loading.
---- stock | mekanism:ultimate_energy_cube | BLUE | Storage | Storage
+--- stock | mekanism:ultimate_energy_cube | BLUE | Le stockage | Storage
 @ns mekanism
 - basic_energy_cube | La batterie de ta base. Un côté reçoit, un côté donne : règle-les dans son onglet. | Your base's battery. One side receives, one gives: set them in its tab.
 @ advanced_energy_cube elite_energy_cube ultimate_energy_cube | Quatre fois plus grand à chaque niveau. Améliore celui que tu as : il garde sa charge. | Four times bigger at each tier. Upgrade the one you have: it keeps its charge.
@@ -103,7 +103,7 @@
 - cardboard_box | *Déplace un bloc avec tout son contenu* : coffre, machine, et même un générateur de monstres. | *Moves a block with everything inside*: chest, machine, even a monster spawner.
 - qio_drive_array | Le *QIO*, réseau de stockage sans fil de Mekanism. Il lui faut une fréquence à ton nom. | The *QIO*, Mekanism's wireless storage. It needs a frequency in your name. | 100, m
 @ qio_drive_base qio_dashboard portable_qio_dashboard qio_importer qio_exporter qio_redstone_adapter qio_drive_hyper_dense qio_drive_time_dilating qio_drive_supermassive | Les pièces du réseau QIO : disques, tableau de bord, entrée et sortie. | The parts of the QIO network: drives, dashboard, import and export.
---- outils2 | mekanism:meka_tool | VIOLET | Tools, suits, lasers | Tools, suits, lasers
+--- outils2 | mekanism:meka_tool | VIOLET | Outils, tenues, lasers | Tools, suits, lasers
 @ns mekanism
 - atomic_disassembler | *Un outil pour tout creuser.* Il change de mode : lent, rapide, filon entier. | *One tool to dig everything.* It switches modes: slow, fast, whole vein.
 - jetpack | Remplis-le d'*hydrogène*. Trois modes : vol, stationnaire, arrêt. | Fill it with *hydrogen*. Three modes: fly, hover, off.
@@ -122,7 +122,7 @@
 @ hazmat_gown hazmat_pants hazmat_boots | Il faut *les quatre pièces* pour bloquer les radiations. | *All four pieces* are needed to block radiation.
 @ns mekanism_turrets
 @ basic_laser_turret advanced_laser_turret elite_laser_turret ultimate_laser_turret | Des tourelles laser qui gardent ta base. Elles reconnaissent leur propriétaire. | Laser turrets that guard your base. They know their owner. | m
---- energie | mekanismgenerators:wind_generator | ORANGE | Generators, reactors | Generators, reactors
+--- energie | mekanismgenerators:wind_generator | ORANGE | Générateurs et réacteurs | Generators, reactors
 ? Commence par la chaleur et le vent. La fission est puissante, mais elle pollue pour de vrai.
 ! Start with heat and wind. Fission is powerful, but it really pollutes.
 @ns mekanismgenerators

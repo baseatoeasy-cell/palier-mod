@@ -1,5 +1,5 @@
 +== e_voyage
---- pied | waystones:waystone | VIOLET | Waystones, scrolls | Waystones, scrolls
+--- pied | waystones:waystone | VIOLET | Pierres et parchemins | Waystones, scrolls
 ? Une pierre près de ta base, une dans ton sac : te perdre ne coûte plus rien.
 ! One stone near your base, one in your bag: getting lost costs nothing.
 @ns waystones
@@ -9,7 +9,7 @@
 @ mossy_waystone sandy_waystone blackstone_waystone deepslate_waystone end_stone_waystone | Les mêmes, pour aller avec le décor. | The same, to match the scenery.
 - warp_stone | *La pierre de voyage* : toutes tes pierres dans la poche, avec un temps de recharge. | *The warp stone*: all your waystones in your pocket, with a cooldown. | 100, l
 @ warp_plate*2 attuned_shard sharestone portstone | *Les plaques* envoient même les objets et les bêtes. La *pierre partagée* relie toute une équipe. | *Plates* even send items and beasts. The *sharestone* links a whole team. | m
---- boussoles | explorerscompass:explorerscompass | GREEN | Compasses, maps | Compasses, maps
+--- boussoles | explorerscompass:explorerscompass | GREEN | Boussoles et cartes | Compasses, maps
 @ns naturescompass
 * nature | naturescompass:naturescompass | Trouver un biome | Find a biome | item:naturescompass:naturescompass | 50, m
 > Clic droit, tape un nom ou un mot, choisis, *Rechercher*. L'aiguille et la distance font le reste.
@@ -28,7 +28,7 @@
 < *Right-click* on the map: a waypoint.
 @ns minecraft
 @ recovery_compass spyglass lodestone compass | *Retrouver son corps*, voir loin, pointer un endroit précis. | *Find your body*, see far, point to a precise spot.
---- bagage | minecraft:lantern | ORANGE | Before you leave | Before you leave
+--- bagage | minecraft:lantern | ORANGE | Avant de partir | Before you leave
 ? La liste que tout le monde oublie. Cinq minutes ici en valent trente dans une grotte.
 ! The list everyone forgets. Five minutes here are worth thirty in a cave.
 @ns minecraft
@@ -41,7 +41,7 @@
 < A return scroll, always.
 @ shield bow arrow*32 golden_carrot*8 ender_pearl*4 lead name_tag scaffolding*16 firework_rocket*16 golden_apple totem_of_undying | Le reste du sac, selon la place. | The rest of the bag, depending on room.
 @ oak_boat saddle minecart rail*32 powered_rail*8 elytra | *Avancer plus vite* : sur l'eau, à cheval, sur des rails, puis dans les airs. | *Move faster*: on water, on horseback, on rails, then in the air.
---- ailes | immersive_aircraft:biplane | AQUA | Aircraft | Aircraft
+--- ailes | immersive_aircraft:biplane | AQUA | Les avions | Aircraft
 @ns immersive_aircraft
 - hull*2 | La coque : du bois, du fer. | The hull: wood and iron. | 25, s
 @ engine sail propeller boiler | Les pièces communes. | The common parts.
@@ -52,7 +52,7 @@
 @ enhanced_propeller eco_engine nether_engine steel_boiler industrial_gears sturdy_pipes gyroscope hull_reinforcement improved_landing_gear rotary_cannon bomb_bay telescope heavy_crossbow | *Les améliorations* : économie, vitesse, blindage, et de quoi se défendre. | *Upgrades*: savings, speed, armor, and ways to defend yourself. | m
 @ns man_of_many_planes
 @ scarlet_biplane economy_plane | Deux avions de plus. | Two more planes. | l
---- butin | lootr:lootr_chest | GOLD | Lootr, dungeons | Lootr, dungeons
+--- butin | lootr:lootr_chest | GOLD | Lootr et donjons | Lootr, dungeons
 ? Les coffres de structure sont personnels : chacun a son butin. Personne ne passe avant toi.
 ! Structure chests are personal: everyone gets their own loot. No one gets there before you.
 * lootr | minecraft:chest | À chacun son coffre | A chest for each | ok | 25, s
@@ -62,7 +62,7 @@
 < Do not break them: the next player will open them too.
 % lootr:* betterdungeons:*
 +== e_mondes
---- twi_a | twilightforest:hydra_trophy | GREEN | Twilight Forest: gear | Twilight Forest: gear
+--- twi_a | twilightforest:hydra_trophy | GREEN | Twilight Forest : équipement | Twilight Forest: gear
 ? Les boss se prennent dans l'ordre : Naga, Liche, puis trois chemins. Une barrière te refuse l'entrée si tu te trompes.
 ! Bosses come in order: Naga, Lich, then three paths. A barrier refuses you if you get it wrong.
 @ns twilightforest
@@ -80,7 +80,7 @@
 @ magic_beans giant_pickaxe giant_sword lamp_of_cinders | *Au-dessus des nuages* : les géants, puis la lampe qui brûle les ronces. | *Above the clouds*: the giants, then the lamp that burns the thorns. | l
 @ charm_of_life_1 charm_of_keeping_1 charm_of_life_2 charm_of_keeping_2 charm_of_keeping_3 moonworm_queen peacock_feather_fan crumble_horn cube_of_annihilation time_wood transformation_wood mining_wood sorting_wood | *Les charmes* te sauvent, ou gardent ton sac. Les *arbres magiques* : temps, transformation, mine, tri. | *Charms* save you, or keep your bag. *Magic trees*: time, transformation, mining, sorting. | m
 % twilightforest:*
---- aeth_a | aether:valkyrie_lance | SKY | The Aether: gear | The Aether: gear
+--- aeth_a | aether:valkyrie_lance | SKY | The Aether : équipement | The Aether: gear
 ? Un cadre de pierre lumineuse et un seau d'eau. En tombant de là-haut, tu atterris chez toi : prends un parachute.
 ! A glowstone frame and a water bucket. Falling from up there lands you back home: take a parachute.
 @ns aether
@@ -95,7 +95,7 @@
 @ hammer_of_kingbdogz valkyrie_lance lightning_sword flaming_sword holy_sword cloud_staff phoenix_bow pig_slayer sentry_boots regeneration_stone iron_bubble life_shard invisibility_cloak agility_cape shield_of_repulsion | *Leurs trésors.* | *Their treasures.* | m
 @ valkyrie_helmet valkyrie_chestplate valkyrie_leggings valkyrie_boots neptune_helmet neptune_chestplate phoenix_helmet phoenix_chestplate obsidian_chestplate | L'armure de *Valkyrie* vole un moment ; celle du *phénix* aime la lave. | *Valkyrie* armor flies for a while; *phoenix* armor loves lava. | l
 % aether:*
---- und_a | undergarden:utherium_chestplate | LIME | The Undergarden: gear | The Undergarden: gear
+--- und_a | undergarden:utherium_chestplate | LIME | The Undergarden : équipement | The Undergarden: gear
 @ns undergarden
 - catalyst | *Le catalyseur* : sur un cadre de pierre taillée, comme le portail du Nether. | *The catalyst*: on a frame of stone bricks, like a nether portal. | 50, m
 @ depthrock_pebble*8 slingshot ditchbulb_paste*4 goo_ball*4 gloom_o_lantern underbeans*8 gronglet | *Les débuts* : la fronde et ses cailloux, des lampes, de quoi manger. | *Early days*: the slingshot and its pebbles, lamps, some food.
@@ -103,14 +103,14 @@
 @ froststeel_ingot*4 froststeel_sword froststeel_pickaxe froststeel_helmet froststeel_chestplate froststeel_leggings froststeel_boots | *L'acier de givre* ralentit ce qu'il touche. | *Froststeel* slows what it touches. | m
 @ utherium_crystal*2 utherium_sword utherium_pickaxe utherium_helmet utherium_chestplate utherium_leggings utherium_boots | *L'uthérium* blesse davantage les créatures infectées. | *Utherium* hurts infected creatures more. | m
 @ forgotten_ingot forgotten_sword forgotten_pickaxe forgotten_battleaxe regalium_crystal*4 blisterbomb*4 | *Le métal oublié*, gardé dans les catacombes. | *Forgotten metal*, kept in the catacombs. | l
---- deep_a | deeperdarker:soul_elytra | AQUA | Deeper and Darker: gear | Deeper and Darker: gear
+--- deep_a | deeperdarker:soul_elytra | AQUA | Deeper and Darker : équipement | Deeper and Darker: gear
 @ns deeperdarker
 - heart_of_the_deep | *Le cœur des profondeurs*, sur le Warden : il ouvre le portail de sa cité. | *The heart of the deep*, from the Warden: it opens the portal in its city. | 200, l
 @ warden_carapace*2 reinforced_echo_shard*2 warden_helmet warden_chestplate warden_leggings warden_boots warden_sword warden_pickaxe | *L'armure du Warden* voit dans le noir. | *Warden armor* sees in the dark. | l
 @ resonarium_plate*2 resonarium_helmet resonarium_chestplate resonarium_leggings resonarium_boots resonarium_sword resonarium_pickaxe | Le résonarium de l'Autre Côté. | The Otherside's resonarium. | m
 @ soul_elytra sculk_transmitter sonorous_staff soul_crystal | *Des élytres d'âme* qui poussent sans fusée, un émetteur pour ouvrir un coffre de loin. | *Soul elytra* that boost without rockets, a transmitter to open a chest from afar. | l
 % deeperdarker:*
---- bum_a | the_bumblezone:essence_of_the_bees | GOLD | The Bumblezone: gear | The Bumblezone: gear
+--- bum_a | the_bumblezone:essence_of_the_bees | GOLD | The Bumblezone : équipement | The Bumblezone: gear
 ? Perle de l'End dans une ruche, et tu y es. Ne prends pas leur miel devant elles.
 ! An ender pearl into a beehive, and you are in. Do not take their honey in front of them.
 @ns the_bumblezone
@@ -118,41 +118,41 @@
 @ stinger_spear bee_cannon crystal_cannon honey_crystal_shield bee_stinger*8 | Les armes de la ruche. | The hive's weapons. | m
 @ bumble_bee_chestplate_1 stingless_bee_helmet_1 carpenter_bee_boots_1 honey_bee_leggings_1 flower_headwear | *Le costume d'abeille* : quelques secondes de vol. | *The bee outfit*: a few seconds of flight. | m
 @ essence_of_the_bees buzzing_briefcase | *L'essence des abeilles* : elles ne t'attaquent plus jamais. | *Essence of the bees*: they never attack you again. | l
---- sta_a | eternal_starlight:orb_of_prophecy | BLUE | Eternal Starlight: gear | Eternal Starlight: gear
+--- sta_a | eternal_starlight:orb_of_prophecy | BLUE | Eternal Starlight : équipement | Eternal Starlight: gear
 @ns eternal_starlight
 @ seeking_eye orb_of_prophecy | *L'œil chercheur* mène au portail et aux boss. | *The seeking eye* leads to the portal and the bosses. | m
 @ aethersent_ingot*2 aethersent_hood aethersent_cape aethersent_bottoms aethersent_boots | Le métal tombé avec les étoiles. | The metal fallen with the stars. | m
 @ thermal_springstone_ingot*2 glacite_shard*4 glacite_sword glacite_helmet glacite_chestplate glacite_leggings glacite_boots | La glace, et la pierre des sources chaudes. | Ice, and the stone of hot springs. | m
 @ golem_steel_ingot*4 crescent_spear moonring_greatsword petal_scythe starfall_longbow energy_boomerang | *Les armes des gardiens.* | *The guardians' weapons.* | l
 +== e_cavernes
---- mag_a | alexscaves:galena_gauntlet | RED | Magnetic Caves: gear | Magnetic Caves: gear
+--- mag_a | alexscaves:galena_gauntlet | RED | Grottes magnétiques : équipement | Magnetic Caves: gear
 @ns alexscaves
 @ scarlet_neodymium_ingot*4 azure_neodymium_ingot*4 raw_azure_neodymium telecore | Le néodyme écarlate *attire*, l'azur *repousse*. | Scarlet neodymium *pulls*, azure *pushes*.
 @ scarlet_magnet azure_magnet magnetic_activator magnetic_light magnetic_levitation_rail*8 metal_scaffolding*8 heart_of_iron quarry quarry_smasher*2 | *Des machines magnétiques* : des rails sans contact, et une *carrière* qui creuse. | *Magnetic machines*: levitating rails, and a *quarry* that digs. | m
 @ galena_gauntlet resistor_shield holocoder hologram_projector notor_gizmo | *Le gantelet* lance ton épée et la rappelle. | *The gauntlet* throws your sword and calls it back. | l
---- pri_a | alexscaves:primitive_club | GREEN | Primordial Caves: gear | Primordial Caves: gear
+--- pri_a | alexscaves:primitive_club | GREEN | Grottes primordiales : équipement | Primordial Caves: gear
 @ns alexscaves
 @ heavy_bone*4 tough_hide*2 dinosaur_nugget primitive_club limestone_spear extinction_spear | *La massue assomme.* La lance d'extinction rappelle les fantômes des dinosaures. | *The club stuns.* The extinction spear calls dinosaur ghosts. | m
 @ primordial_helmet primordial_tunic primordial_pants primordial_soup serene_salad seething_stew amber_curiosity | *La tenue primitive*, et les salades qui calment un dinosaure. | *The primitive outfit*, and salads that soothe a dinosaur. | m
---- tox_a | alexscaves:raygun | LIME | Toxic Caves: gear | Toxic Caves: gear
+--- tox_a | alexscaves:raygun | LIME | Grottes toxiques : équipement | Toxic Caves: gear
 @ns alexscaves
 @ hazmat_mask hazmat_chestplate hazmat_leggings hazmat_boots | *D'abord la combinaison.* L'acide ronge, l'uranium irradie. | *Suit up first.* Acid eats, uranium radiates. | m
 @ uranium*2 polymer_plate*4 sulfur_dust*4 rusty_scrap_metal metal_barrel radon_lamp_green nuclear_siren fissile_core nuclear_furnace_component*2 | *Le fourneau nucléaire* : 8 blocs, et des lingots en pagaille. | *The nuclear furnace*: 8 blocks, and ingots galore. | m
 @ raygun nuclear_bomb remote_detonator sack_of_sating | *La bombe* : une seule suffit, crois-moi. | *The bomb*: one is enough, trust me. | l
---- abi_a | alexscaves:sea_staff | BLUE | Abyssal Chasm: gear | Abyssal Chasm: gear
+--- abi_a | alexscaves:sea_staff | BLUE | Gouffre abyssal : équipement | Abyssal Chasm: gear
 @ns alexscaves
 @ diving_helmet diving_chestplate diving_leggings diving_boots submarine floater depth_charge*4 glow_ink_bomb*4 | *Le sous-marin* tient la pression pour toi. | *The submarine* takes the pressure for you. | m
 @ pearl*4 gazing_pearl bioluminesscence*4 enigmatic_engine siren_light sea_staff ortholance magic_conch deep_sea_sushi_roll immortal_embryo beholder | *Les Profonds* échangent des trésors contre des perles. La *conque* les appelle à l'aide. | *The Deep Ones* trade treasures for pearls. The *conch* calls them to help. | l
---- for_a | alexscaves:dreadbow | VIOLET | Forlorn Hollows: gear | Forlorn Hollows: gear
+--- for_a | alexscaves:dreadbow | VIOLET | Creux abandonnés : équipement | Forlorn Hollows: gear
 @ns alexscaves
 @ guanostone*8 moth_ball*4 shadow_silk*4 vesper_wing corrodent_teeth dark_tatters pure_darkness forsaken_idol | L'obscurité *mange les torches*. La naphtaline attire les papillons. | Darkness *eats torches*. Moth balls draw moths. | m
 @ hood_of_darkness cloak_of_darkness dreadbow desolate_dagger totem_of_possession occult_gem | *Un pas dans l'ombre*, un arc qui tire des ténèbres. | *A step into shadow*, a bow that shoots darkness. | l
---- bon_a | alexscaves:sugar_staff | PINK | Candy Cavity: gear | Candy Cavity: gear
+--- bon_a | alexscaves:sugar_staff | PINK | Cavité de bonbons : équipement | Candy Cavity: gear
 @ns alexscaves
 @ sweet_tooth licoroot sharpened_candy_cane peppermint_powder*4 biome_treat confection_oven gelatin_red*4 hot_chocolate_bottle | *Le four à confiserie* mélange deux couleurs de gélatine. | *The confection oven* blends two gelatin colors. | m
 @ gingerbread_helmet gingerbread_chestplate gingerbread_leggings gingerbread_boots rainbounce_boots candy_cane_hook shot_gum frostmint_spear sugar_staff | *L'armure en pain d'épices* court plus vite quand elle s'émiette. | *Gingerbread armor* runs faster as it crumbles. | l
 +== e_end
---- bet_a | betterend:aeternium_chestplate | MAGENTA | Better End: gear | Better End: gear
+--- bet_a | betterend:aeternium_chestplate | MAGENTA | Better End : équipement | Better End: gear
 @ns betterend
 @ thallasium_ingot*4 thallasium_sword thallasium_pickaxe thallasium_helmet thallasium_chestplate thallasium_leggings thallasium_boots | *Le thallasium* : le fer de l'End. | *Thallasium*: the End's iron.
 - end_stone_smelter | *La fonderie* marie deux métaux. | *The smelter* joins two metals. | 50, m
@@ -160,7 +160,7 @@
 @ aeternium_ingot aeternium_anvil aeternium_hammer aeternium_forged_plate aeternium_sword aeternium_pickaxe aeternium_helmet aeternium_chestplate aeternium_leggings aeternium_boots | *L'aeternium* : la Netherite rencontre la terminite. | *Aeternium*: netherite meets terminite. | l
 @ infusion_pedestal eternal_crystal crystalite_helmet crystalite_chestplate crystalite_leggings crystalite_boots elytra_crystalite elytra_armored enchanted_membrane | *Le rituel d'infusion* : un piédestal au centre, huit autour. | *The infusion ritual*: one pedestal in the center, eight around. | l
 +== e_nether
---- neth_a | netherdepthsupgrade:lava_fishing_rod | ORANGE | Nether fishing | Nether fishing
+--- neth_a | netherdepthsupgrade:lava_fishing_rod | ORANGE | Pêcher dans le Nether | Nether fishing
 ? Ces poissons-là vivent dans la lave. Ta canne en bois, elle, n'y vivrait pas longtemps.
 ! These fish live in lava. Your wooden rod would not live there long.
 @ns netherdepthsupgrade

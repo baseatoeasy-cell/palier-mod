@@ -18,7 +18,7 @@
 > Écoute avant d'entrer dans une grotte : un tas d'or qui respire n'est pas un tas d'or.
 < A dragon grows for *a hundred days and more*. Small ones can be hunted; old ones cannot.
 < Listen before entering a cave: a gold pile that breathes is no gold pile.
---- iaf_a | iceandfire:bestiary | RED | Ice and Fire: dragons | Ice and Fire: dragons
+--- iaf_a | iceandfire:bestiary | RED | Ice and Fire : dragons | Ice and Fire: dragons
 ? Le sang de dragon et les écailles servent à tout. Ne gaspille pas un cadavre : il se dépèce au clic droit, morceau par morceau.
 ! Dragon blood and scales are used for everything. Do not waste a corpse: skin it with right-clicks, piece by piece.
 @ns iceandfire
@@ -33,7 +33,7 @@
 - dragonsteel_fire_ingot | *L'acier de dragon* : une forge de briques, un dragon qui souffle dedans. | *Dragonsteel*: a brick forge, and a dragon breathing into it. | 150, l
 @ dragonsteel_ice_ingot dragonsteel_lightning_ingot dragonforge_fire_brick*8 dragonforge_ice_brick*8 dragonforge_lightning_brick*8 | Une forge par élément. | One forge per element. | l
 @ dragonsteel_fire_helmet dragonsteel_fire_chestplate dragonsteel_fire_leggings dragonsteel_fire_boots dragonsteel_fire_sword dragonsteel_ice_sword dragonsteel_lightning_sword | La meilleure armure du mod. | The best armor of the mod. | l
---- iaf_b | iceandfire:gorgon_head | GREEN | Ice and Fire: myths | Ice and Fire: myths
+--- iaf_b | iceandfire:gorgon_head | GREEN | Ice and Fire : mythes | Ice and Fire: myths
 @ns iceandfire
 - blindfold | *Contre la gorgone* : les yeux bandés, son regard ne change plus personne en pierre. | *Against the gorgon*: blindfolded, her gaze turns no one to stone. | 50, s
 @ cockatrice_scepter amphithere_macuahuitl hippogryph_sword hippocampus_slapper deathworm_gauntlet_red deathworm_gauntlet_white deathworm_gauntlet_yellow stymphalian_bird_dagger tide_trident ghost_sword | *Une arme par bête.* | *One weapon per beast.* | m
@@ -41,7 +41,7 @@
 @ sea_serpent_scales_blue sea_serpent_scales_green sea_serpent_scales_bronze sea_serpent_scales_purple sea_serpent_scales_red sea_serpent_scales_teal sea_serpent_scales_deepblue | *Le serpent de mer* : sept robes, et une armure qui respire sous l'eau. | *The sea serpent*: seven coats, and an armor that breathes under water. | m
 @ myrmex_desert_chitin*8 myrmex_jungle_chitin*8 myrmex_desert_helmet myrmex_desert_chestplate myrmex_desert_leggings myrmex_desert_boots myrmex_desert_staff myrmex_jungle_staff | *Les fourmis géantes* : une ruche alliée te vend ses trésors. | *Giant ants*: an allied hive sells you its treasures. | m
 @ forest_troll_leather_helmet forest_troll_leather_chestplate frost_troll_leather_helmet frost_troll_leather_chestplate mountain_troll_leather_helmet mountain_troll_leather_chestplate | *Les trolls* deviennent de pierre au soleil. | *Trolls* turn to stone in the sun. | m
---- iaf_c | iceandfire:dragon_horn | ORANGE | Ice and Fire+ | Ice and Fire+
+--- iaf_c | iceandfire:dragon_horn | ORANGE | Ice and Fire : la suite | Ice and Fire: more
 % iceandfire:*
 --- saint_a | saintsdragons:draconic_crucible | SKY | Saint's Dragons | Saint's Dragons
 @ns saintsdragons
@@ -109,15 +109,15 @@
 < Three peoples, three landscapes, and workshops of their own. The *almanac* will tell you where you are.
 --- arrivee | behemothmoon:selenian_altar | TURQUOISE | Behemoon | Behemoon
 % behemothmoon:behemoon>
---- metaux | behemothmoon:heliorite | ORANGE | Lunar gear | Lunar gear
+--- metaux | behemothmoon:heliorite | ORANGE | Équipement lunaire | Lunar gear
 % behemothmoon:equipement>
---- nature_l | behemothmoon:moon_lily | GREEN | Fields, waters, woods | Fields, waters, woods
+--- nature_l | behemothmoon:moon_lily | GREEN | Champs, eaux et bois | Fields, waters, woods
 % behemothmoon:nature>
---- betes_l | behemothmoon:heliorite_sword | SCARLET | Beasts, Legion | Beasts, Legion
+--- betes_l | behemothmoon:heliorite_sword | SCARLET | Bêtes et Légion | Beasts, Legion
 % behemothmoon:faune>
 --- val_l | behemothmoon:comptoir_auberge | GOLD | Val d'Ilun | Val d'Ilun
 % behemothmoon:peuple_du_val>
---- atelier_l | behemothmoon:enclume_heliorite | SKY | Workshops | Workshops
+--- atelier_l | behemothmoon:enclume_heliorite | SKY | Les ateliers | Workshops
 ? Quatre enclumes, une par métal : chacune sait faire ce que la précédente ne savait pas.
 ! Four anvils, one per metal: each can do what the previous one could not.
 @ns behemothmoon

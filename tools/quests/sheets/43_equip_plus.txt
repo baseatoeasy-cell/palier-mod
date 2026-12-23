@@ -1,5 +1,5 @@
 +== c_equip
---- apo_a | apotheosis:library | VIOLET | Apotheosis: enchanting | Apotheosis: enchanting
+--- apo_a | apotheosis:library | VIOLET | Apotheosis : enchanter | Apotheosis: enchanting
 ? Les bibliothèques ne font plus tout : chaque sorte de rayonnage pousse une jauge. Éterna, quanta, arcana.
 ! Bookshelves no longer do it all: each kind of shelf pushes a gauge. Eterna, quanta, arcana.
 @ns apotheosis
@@ -24,7 +24,7 @@
 - library | *La bibliothèque* range tous tes livres enchantés et te les rend au niveau voulu. | *The library* stores all your enchanted books and gives them back at the level you want. | 100, m
 @ ender_library scrap_tome improved_scrap_tome extraction_tome | *Reprendre* les enchantements d'un objet : la moitié, tous, ou sans le détruire. | *Take back* an item's enchantments: half, all, or without destroying it. | m
 @ obsidian_arrow*8 broadhead_arrow*8 explosive_arrow*4 iron_mining_arrow*4 diamond_mining_arrow*4 inert_trident | *Des flèches qui creusent.* | *Arrows that dig.*
---- apo_b | apotheosis:mythic_material | GOLD | Apotheosis: affixes, gems | Apotheosis: affixes, gems
+--- apo_b | apotheosis:mythic_material | GOLD | Apotheosis : affixes et gemmes | Apotheosis: affixes, gems
 ? Un objet violet n'est pas mieux qu'un bleu si ses bonus ne te servent pas. La table de reforge est là pour ça.
 ! A purple item is no better than a blue one if its bonuses are useless to you. That is what the reforging table is for.
 @ns apotheosis

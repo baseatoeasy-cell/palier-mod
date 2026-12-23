@@ -1,5 +1,5 @@
 +== a_ae2
---- meteore | ae2:meteorite_compass | SKY | Meteorite, crystals | Meteorite, crystals
+--- meteore | ae2:meteorite_compass | SKY | Météorite et cristaux | Meteorite, crystals
 ? Tout commence par une météorite : c'est le seul endroit où trouver les quatre presses.
 ! It all starts with a meteorite: the only place to find the four presses.
 @ns ae2
@@ -19,7 +19,7 @@
 - logic_processor*4 | Or imprimé, silicium imprimé et redstone. | Printed gold, printed silicon and redstone.
 - calculation_processor*4 | Quartz imprimé, silicium imprimé et redstone. | Printed quartz, printed silicon and redstone.
 - engineering_processor*4 | Diamant imprimé, silicium imprimé et redstone. | Printed diamond, printed silicon and redstone.
---- reseau | ae2:controller | VIOLET | ME network | ME network
+--- reseau | ae2:controller | VIOLET | Le réseau ME | ME network
 ? Règle des canaux : un câble en porte 8, un câble dense 32. Chaque appareil en prend un. Sans contrôleur : 8 appareils en tout.
 ! The channel rule: a cable carries 8, a dense cable 32. Each device takes one. Without a controller: 8 devices in total.
 @ns ae2
@@ -38,7 +38,7 @@
 @ level_emitter energy_level_emitter toggle_bus cable_anchor me_p2p_tunnel*2 io_port condenser cell_workbench | Pour régler finement : signal quand le stock baisse, *tunnel P2P* pour faire passer 32 canaux dans un câble, atelier des disques. | For fine control: a signal when stock drops, a *P2P tunnel* to carry 32 channels in one cable, a workbench for disks.
 @ annihilation_plane formation_plane | L'un *casse et aspire*, l'autre *pose* : une ferme en deux plaques. | One *breaks and absorbs*, the other *places*: a farm in two plates.
 @ storage_monitor conversion_monitor light_detector | Un compteur sur le mur, qui te donne l'objet d'un clic. | A counter on the wall that hands you the item with a click.
---- disques | ae2:item_storage_cell_64k | GOLD | Storage cells | Storage cells
+--- disques | ae2:item_storage_cell_64k | GOLD | Cellules de stockage | Storage cells
 @ns ae2
 - item_cell_housing | La coque : garde-la quand tu changes de composant. | The shell: keep it when you change components.
 @ cell_component_1k cell_component_4k cell_component_16k cell_component_64k cell_component_256k | Quatre petits font un grand, avec un processeur. | Four small ones make a bigger one, plus a processor.
@@ -51,7 +51,7 @@
 @ns appmek
 - chemical_cell_housing | *Les gaz de Mekanism dans ton réseau.* | *Mekanism's gases in your network.*
 @ chemical_storage_cell_1k chemical_storage_cell_4k chemical_storage_cell_16k chemical_storage_cell_64k chemical_storage_cell_256k | Hydrogène, oxygène, acide : plus besoin de réservoirs. | Hydrogen, oxygen, acid: no more tanks.
---- fabriquer | ae2:molecular_assembler | GREEN | Autocrafting | Autocrafting
+--- fabriquer | ae2:molecular_assembler | GREEN | Fabrication automatique | Autocrafting
 ? Demande cent pistons, va te promener : le réseau fabrique, étape par étape, tout ce qui manque.
 ! Ask for a hundred pistons and go for a walk: the network crafts, step by step, everything missing.
 @ns ae2
@@ -68,7 +68,7 @@
 @ ex_pattern_provider ex_molecular_assembler ex_drive ex_interface ex_import_bus_part ex_export_bus_part ex_inscriber ex_charger ex_io_port | *ExtendedAE* : les mêmes appareils, en deux à neuf fois plus grand. | *ExtendedAE*: the same devices, two to nine times bigger. | m
 @ tag_storage_bus mod_storage_bus precise_export_bus threshold_level_emitter wireless_connect wireless_tool pattern_modifier ingredient_buffer caner circuit_cutter | Trier par *étiquette* ou par *mod*, relier deux câbles sans fil, multiplier tes modèles d'un clic. | Sort by *tag* or by *mod*, join two cables wirelessly, multiply your patterns in one click. | m
 @ assembler_matrix_frame*4 assembler_matrix_wall assembler_matrix_speed assembler_matrix_pattern assembler_matrix_crafter | *La matrice d'assemblage* : des dizaines d'assembleurs dans un cube. | *The assembler matrix*: dozens of assemblers in one cube. | m
---- loin2 | ae2:quantum_ring | TURQUOISE | Wireless, quantum, spatial | Wireless, quantum, spatial
+--- loin2 | ae2:quantum_ring | TURQUOISE | Sans fil, quantique, spatial | Wireless, quantum, spatial
 @ns ae2
 - wireless_receiver | La puce de tout ce qui est sans fil. | The chip of everything wireless.
 - wireless_access_point | L'antenne de la base. | The base's antenna.
@@ -87,7 +87,7 @@
 @ matter_cannon entropy_manipulator charged_staff color_applicator network_tool memory_card certus_quartz_wrench certus_quartz_cutting_knife | Des outils : un canon à matière, un bâton qui gèle ou fait bouillir, une carte qui copie les réglages. | Tools: a matter cannon, a rod that freezes or boils, a card that copies settings.
 @ fluix_pickaxe fluix_sword fluix_axe fluix_shovel | Des outils qui frappent avec *Fortune* ou *Butin* sans enchantement. | Tools with built-in *Fortune* or *Looting*.
 +== a_rs
---- pieces | refinedstorage:advanced_processor | ORANGE | Processors | Processors
+--- pieces | refinedstorage:advanced_processor | ORANGE | Les processeurs | Processors
 @ns refinedstorage
 - quartz_enriched_iron*16 | Trois fers et un quartz. Le métal de tout le mod. | Three iron and one quartz. The metal of the whole mod.
 - silicon*8 | Du quartz au four. | Quartz in a furnace.
@@ -95,7 +95,7 @@
 @ basic_processor*4 improved_processor*4 advanced_processor*4 | Fer, or, diamant. Fabrique la version crue, puis *passe-la au four*. | Iron, gold, diamond. Craft the raw version, then *smelt it*.
 - machine_casing*4 | Le châssis commun. | The common casing.
 @ construction_core destruction_core | L'un pour poser et sortir, l'autre pour casser et rentrer. | One to place and output, the other to break and input.
---- reseau2 | refinedstorage:controller | SKY | Network | Network
+--- reseau2 | refinedstorage:controller | SKY | Le réseau | Network
 ? Plus simple qu'AE2 : pas de canaux. En échange, chaque appareil consomme de l'énergie.
 ! Simpler than AE2: no channels. In return, every device uses energy.
 @ns refinedstorage
@@ -113,13 +113,13 @@
 @ network_receiver network_card | L'autre bout du lien. | The other end of the link.
 - wireless_transmitter | L'antenne. | The antenna.
 @ wireless_grid wireless_fluid_grid wireless_crafting_monitor | Ton stockage dans la main. | Your storage in your hand. | m
---- disques2 | refinedstorage:64k_storage_disk | GREEN | Disks | Disks
+--- disques2 | refinedstorage:64k_storage_disk | GREEN | Les disques | Disks
 @ns refinedstorage
 - storage_housing | La coque des disques. | The shell of the disks.
 @ 1k_storage_part 4k_storage_part 16k_storage_part 64k_storage_part | Quatre petits font un grand. | Four small ones make a big one.
 @ 1k_storage_disk 4k_storage_disk 16k_storage_disk 64k_storage_disk | Ici, *pas de limite de sortes* : seul le nombre compte. | Here, *no limit on kinds*: only the count matters. | m
 @ 64k_fluid_storage_part 256k_fluid_storage_part 1024k_fluid_storage_part 4096k_fluid_storage_part 64k_fluid_storage_disk 256k_fluid_storage_disk 1024k_fluid_storage_disk 4096k_fluid_storage_disk | Les mêmes, pour les liquides. | The same, for liquids.
---- craft2 | refinedstorage:crafter | GOLD | Autocrafting | Autocrafting
+--- craft2 | refinedstorage:crafter | GOLD | Fabrication automatique | Autocrafting
 @ns refinedstorage
 - pattern*4 | Une recette écrite. | A written recipe.
 - crafter | *Il fabrique tout seul* : mets les modèles dedans, colle-le à une machine si la recette en demande une. | *It crafts by itself*: put patterns in, place it against a machine if the recipe needs one. | 75, m

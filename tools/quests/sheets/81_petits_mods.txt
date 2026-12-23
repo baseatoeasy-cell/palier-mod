@@ -200,7 +200,7 @@
 < All that these bosses gave you, gathered into one weapon.
 
 +== twilight
---- villages | tf_dnv:trader_token | GOLD | Dungeons & Villages | Dungeons & Villages
+--- villages | tf_dnv:trader_token | GOLD | Donjons et villages | Dungeons & Villages
 ? Une extension : des villages et des donjons de haies dans la forêt.
 ! An add-on: villages and hedge dungeons in the forest.
 * jeton | tf_dnv:trader_token | Le marchand du crépuscule | The twilight trader | item:tf_dnv:trader_token | 100
@@ -269,7 +269,7 @@
 < All your storage *and* a workbench, in your pocket.
 
 +== sacsados
---- boire | sbtanintegration:drinking_upgrade | AQUA | Backpacks + Tough As Nails | Backpacks + Tough As Nails
+--- boire | sbtanintegration:drinking_upgrade | AQUA | Sacs à dos et soif | Backpacks + Tough As Nails
 ? Avec elle, tu n'as plus jamais à penser à boire.
 ! With it, you never have to think about drinking again.
 * soif | sbtanintegration:drinking_upgrade | L'amélioration pour boire | The drinking upgrade | item:sbtanintegration:drinking_upgrade | 75
@@ -280,7 +280,7 @@
 < It chooses what to drink, and when.
 
 +== r_mystique
---- encore | mysticalmorecrops:prosperity_crux | PINK | More Crops, Prosperity | More Crops, Prosperity
+--- encore | mysticalmorecrops:prosperity_crux | PINK | More Crops et Prosperity | More Crops, Prosperity
 ? Deux petites extensions : des cultures de très haut niveau, et la prospérité qui se plante.
 ! Two small add-ons: very high-level crops, and prosperity that can be planted.
 * graine | prosperityaddon:prosperity_shard_seed | Planter la prospérité | Plant prosperity | item:prosperityaddon:prosperity_shard_seed | 100

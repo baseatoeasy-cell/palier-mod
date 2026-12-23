@@ -36,7 +36,7 @@
 - charging_station | Robots et fusils s'y rechargent. | Robots and rifles recharge there. | 50, m
 - energy_weapon | Le fusil à énergie. Il se recharge à la station. | The energy rifle. It recharges at the station. | 75, m
 @ dual_laser_turret heavy_laser_turret | *On monte dedans* : vise avec la vue, maintiens Attaquer. La double tire vite, la lourde porte loin. | *You climb in*: aim with your view, hold Attack. The dual one shoots fast, the heavy one reaches far. | 75, m
---- robots_b | behemoon_robotics:arcane_head | SKY | AutonomRobotic+ | AutonomRobotic+
+--- robots_b | behemoon_robotics:arcane_head | SKY | AutonomRobotic : la suite | AutonomRobotic: more
 % behemoon_robotics:*
 --- sent_a | sentinelles:engineer_workbench | GOLD | Sentinelles: arsenal | Sentinelles: arsenal
 @ns sentinelles
@@ -57,10 +57,10 @@
 - support_turret | Elle aide, au lieu de tirer. | It helps instead of shooting. | 75, m
 - blank_module | La base des quatre modules. | The base of the four modules.
 @ damage_module speed_module range_module efficiency_module | Un module dans une tourelle : dégâts, cadence, portée, économie. | A module in a turret: damage, fire rate, range, savings.
---- sent_b | sentinelles:tesla_turret | RED | Sentinelles+ | Sentinelles+
+--- sent_b | sentinelles:tesla_turret | RED | Sentinelles : la suite | Sentinelles: more
 % sentinelles:*
 +== a_logi
---- pipez2 | pipez:universal_pipe | SKY | Pipez+ | Pipez+
+--- pipez2 | pipez:universal_pipe | SKY | Pipez : la suite | Pipez: more
 @ns pipez
 - item_pipe*8 | *Accroupi + clic avec la clé* : ce côté se met à tirer. Sans ça, rien ne bouge. | *Sneak + click with the wrench*: that side starts pulling. Without it, nothing moves.
 @ fluid_pipe*8 energy_pipe*8 gas_pipe*8 | Le même geste pour les liquides, l'énergie et les gaz. | The same gesture for liquids, energy and gases.
@@ -68,7 +68,7 @@
 - wrench | L'outil du mod. | The mod's tool.
 - basic_upgrade | Plus vite, et des filtres. | Faster, with filters.
 @ improved_upgrade advanced_upgrade ultimate_upgrade filter_destination_tool | Une amélioration *par côté qui tire*. L'outil de filtre choisit où va chaque objet. | One upgrade *per pulling side*. The filter tool chooses where each item goes.
---- routeurs2 | modularrouters:modular_router | RED | Modular Routers+ | Modular Routers+
+--- routeurs2 | modularrouters:modular_router | RED | Modular Routers : la suite | Modular Routers: more
 @ns modularrouters
 - modular_router | *Une boîte, neuf modules.* Elle fait passer un objet à la fois dans sa case, et chaque module en fait quelque chose. | *One box, nine modules.* It passes one item at a time through its slot, and each module does something with it. | 50, m
 - blank_module*4 | La base des modules. | The base of modules.
@@ -80,7 +80,7 @@
 - augment_core | La base des ajouts qui vont *dans un module*. | The base of augments that go *into a module*.
 @ stack_augment fast_pickup_augment range_up_augment range_down_augment redstone_augment regulator_augment pickup_delay_augment xp_vacuum_augment mimic_augment filter_round_robin_augment | Portée, quantité, redstone, réserve minimale. | Range, amount, redstone, minimum reserve.
 @ bulk_item_filter mod_filter tag_filter regex_filter inspection_filter | Des filtres plus malins : par mod, par étiquette, par état. | Smarter filters: by mod, by tag, by condition.
---- paquets2 | packagedauto:packager | GOLD | PackagedAuto+ | PackagedAuto+
+--- paquets2 | packagedauto:packager | GOLD | PackagedAuto : la suite | PackagedAuto: more
 @ns packagedauto
 - encoder | *Écris une recette de n'importe quelle taille* : même une fusion draconique. | *Write a recipe of any size*: even a draconic fusion. | 50, m
 - recipe_holder*2 | La recette écrite. | The written recipe.
@@ -89,7 +89,7 @@
 @ distributor crafter fluid_package_filler packager_extension crafting_proxy | Distribuer autour, fabriquer, remplir des liquides. | Distribute around, craft, fill liquids.
 @ns packageddraconic
 @ fusion_crafter marked_draconium_injector marked_wyvern_injector marked_draconic_injector marked_chaotic_injector | *La fusion draconique automatique.* | *Automatic draconic fusion.* | m
---- jets | ironjetpacks:strap | AQUA | Trash, chests, jetpacks | Trash, chests, jetpacks
+--- jets | ironjetpacks:strap | AQUA | Jetpacks, coffres, poubelles | Trash, chests, jetpacks
 @ns dimstorage
 - dimensional_chest | *Le même coffre partout* : choisis un numéro, et tous les coffres du même numéro partagent leur contenu. | *The same chest everywhere*: choose a number, and every chest with it shares its contents. | 50, m
 @ dimensional_tank dimensional_tablet | Pour les liquides, et dans ta main. | For liquids, and in your hand.
@@ -102,7 +102,7 @@
 @ns ironjetpacks
 - strap | La sangle : la première pièce de tous les jetpacks. | The strap: the first part of every jetpack.
 @ cell capacitor thruster jetpack | *Cellule, condensateur, réacteur* : chaque métal a son jetpack, du bois au plus rare. | *Cell, capacitor, thruster*: each metal has its jetpack, from wood to the rarest. | m
---- secu2 | securitycraft:keypad_item | SCARLET | SecurityCraft+ | SecurityCraft+
+--- secu2 | securitycraft:keypad_item | SCARLET | SecurityCraft : la suite | SecurityCraft: more
 ? Sur un serveur, une porte n'arrête personne. Celles-ci, si.
 ! On a server, a door stops no one. These do.
 @ns securitycraft
@@ -114,7 +114,7 @@
 @ laser_block*2 inventory_scanner*2 portable_radar alarm motion_activated_light block_change_detector username_logger projector | Barrières laser, fouille à l'entrée, alarme, projecteur de faux blocs. | Laser gates, searches at the door, alarms, a projector of fake blocks.
 @ mine claymore bouncing_betty track_mine ims remote_access_mine cage_trap floor_trap | *Les pièges.* La cage garde le voleur vivant. | *Traps.* The cage keeps the thief alive.
 @ harming_module whitelist_module blacklist_module disguise_module redstone_module smart_module storage_module | Des modules à glisser dans les blocs : amis, ennemis, déguisement. | Modules to slide into blocks: friends, enemies, disguise.
---- redstone2 | redstonepen:pen | RED | Redstone Pen+ | Redstone Pen+
+--- redstone2 | redstonepen:pen | RED | Redstone Pen : la suite | Redstone Pen: more
 @ns redstonepen
 - pen | *Dessine la redstone* fil par fil, au mur et au plafond. Avec des pointillés, deux fils se croisent sans se mélanger. | *Draw redstone* wire by wire, on walls and ceilings. Wires can cross without mixing.
 @ quill relay inverted_relay pulse_relay bistable_relay bridge_relay basic_lever basic_button control_box | Des relais minuscules, et une *boîte de contrôle* où l'on écrit sa logique. | Tiny relays, and a *control box* where you write your logic.

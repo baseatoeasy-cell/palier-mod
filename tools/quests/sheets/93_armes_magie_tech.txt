@@ -1,0 +1,243 @@
+# ------------------------------------------------------------------ Epic Fight, Simple Weapons, spellbooks, Goety Cataclysm, T.O Magic, AE2 add-ons
++== epicf
+--- competencese | epicfight:skillbook | VIOLET | Les compétences | The skills | chain
+? Epic Fight sans compétences, c'est la moitié du mod. Voici d'où elles viennent et lesquelles prendre.
+! Epic Fight without skills is half the mod. Here is where they come from and which to take.
+* modes | minecraft:iron_sword | Deux modes | Two modes | ok | 25
+> *R* passe du mode *combat* au mode *minage*. En combat : clic gauche pour enchaîner, et ton arme se *charge* à chaque coup.
+< *R* switches between *combat* and *mining* mode. In combat: left-click to chain, and your weapon *charges* with each blow.
+* livre | epicfight:skillbook | Un livre de compétence | A skill book | item:epicfight:skillbook | 75
+> *Où ?* Coffres des donjons, et parfois sur les monstres. *Clic droit* pour l'apprendre, puis choisis-la dans le menu des compétences.
+> Cinq familles : *esquive, garde, déplacement, révélation, passif*.
+< *Where?* Dungeon chests, and sometimes on monsters. *Right-click* to learn it, then pick it in the skill menu.
+< Five families: *dodge, guard, mobility, revelation, passive*.
+* esquive | minecraft:feather | Esquive : roulade ou pas | Dodge: roll or step | ok | 25
+> *Roll* : loin, mais long. *Step* : court, mais rapide. Pendant l'esquive, *rien ne te touche*.
+< *Roll*: far, but long. *Step*: short, but quick. While dodging, *nothing hits you*.
+* garde | minecraft:shield | Garde : bloquer, puis parer | Guard: block, then parry | ok | 25
+> Apprends d'abord *Guard* : clic droit pour bloquer, cela coûte de l'endurance. Ensuite *Parrying* : bloque *au dernier moment*, c'est gratuit et l'ennemi est repoussé.
+> *Impact Guard* bloque même les explosions et la magie.
+< Learn *Guard* first: right-click to block, it costs stamina. Then *Parrying*: block *at the last moment*, it's free and the enemy is pushed away.
+< *Impact Guard* even blocks explosions and magic.
+* bouge | minecraft:rabbit_foot | Se déplacer autrement | Move differently | ok | 25
+> *Phantom Ascent* : un saut de plus en l'air. *Demolition Leap* : un bond énorme… qu'on n'apprend qu'après avoir vaincu le *Dragon de l'Ender*.
+< *Phantom Ascent*: one more jump in the air. *Demolition Leap*: a huge leap… only learned after defeating the *Ender Dragon*.
+* passif | minecraft:nether_star | Les passifs | Passives | ok | 25
+> _Technician_ : esquiver pile à temps rend l'endurance. _Swordmaster_ : tu frappes plus vite. _Berserker_ : moins tu as de vie, plus tu fais mal. _Death Harvest_ : tuer recharge l'arme.
+> Pour débuter : *Technician*, puis *Swordmaster*.
+< _Technician_: dodging just in time gives stamina back. _Swordmaster_: you strike faster. _Berserker_: the less health, the more damage. _Death Harvest_: killing recharges the weapon.
+< To begin: *Technician*, then *Swordmaster*.
+* poids | minecraft:iron_chestplate | Le poids de l'armure | The weight of armor | ok | 25 | gear
+> !!Une armure lourde te ralentit!! et rend les compétences plus chères. Avec une arme rapide, prends du léger. Avec une grosse arme, prends du lourd : tu seras moins souvent sonné.
+< !!Heavy armor slows you!! and makes skills cost more. With a fast weapon, go light. With a big weapon, go heavy: you'll be stunned less often.
+--- armese | epicfight:iron_longsword | STEEL | Les types d'armes | Weapon types
+? Chaque type a son coup spécial, chargé en frappant. Choisis d'après ce coup.
+! Each type has its special move, charged by striking. Choose by that move.
+@ns epicfight
+- iron_dagger | *Dague* : une par main. Spécial : elle *arrache* un coup critique. | *Dagger*: one per hand. Special: it *rips out* a critical hit. | 25, s
+- iron_tachi | *Tachi* : longue et souple. | *Tachi*: long and supple. | 25, s
+- iron_longsword | *Épée longue* : une posture qui *pare tout devant toi* pendant que tu frappes. | *Longsword*: a stance that *deflects everything in front* while you strike. | 25, s
+- iron_spear | *Lance* : *trois coups* très rapides, ou un seul qui attire l'ennemi. | *Spear*: *three* very quick thrusts, or a single one pulling the enemy in. | 25, s
+- iron_greatsword | *Grande épée* : un tourbillon à *charger*. | *Greatsword*: a whirlwind to *charge*. | 25, s
+- glove | *Les poings* : oui, c'est une arme. | *Fists*: yes, it's a weapon. | 25, s
+- uchigatana | *L'uchigatana ne se fabrique pas* : temples du désert et de la jungle. Attends *cinq secondes sans frapper* : elle rentre au fourreau, et le coup suivant est terrible. | *The uchigatana can't be crafted*: desert and jungle temples. Wait *five seconds without striking*: it is sheathed, and the next blow is terrible. | 150, l
+@ diamond_dagger<iron_dagger diamond_tachi<iron_tachi diamond_longsword<iron_longsword diamond_spear<iron_spear diamond_greatsword<iron_greatsword | La version en diamant. | The diamond version. | 50, m
+@ netherite_dagger<diamond_dagger netherite_tachi<diamond_tachi netherite_longsword<diamond_longsword netherite_spear<diamond_spear netherite_greatsword<diamond_greatsword | En netherite, à la table de forge. | In netherite, at the smithing table. | 100, m
+@ stray_hat stray_robe stray_pants | La tenue du vagabond : légère, parfaite pour les armes rapides. | The stray's outfit: light, perfect for fast weapons. | 50, m
+--- womarmes | wom:gesetz | SCARLET | Weapons of Miracles | Weapons of Miracles | grid
+? Une dizaine d'armes uniques, chacune avec sa façon de se battre.
+! About ten unique weapons, each with its own way of fighting.
+@ns wom
+@ iron_greataxe diamond_greataxe netherite_greataxe | *La grande hache* : lente, et rien ne reste debout. | *The great axe*: slow, and nothing stays standing. | 50, m
+@ wooden_staff iron_staff diamond_staff netherite_staff | *Le bâton* : il tourne sans s'arrêter, parfait contre un groupe. | *The staff*: it spins without stopping, perfect against a group. | 50, m
+@ agony ruine tormented_mind satsujin | *Agony* la lance, *Ruine* la grande épée, *Torment* la hache maudite, *Satsujin* le katana. | *Agony* the spear, *Ruine* the greatsword, *Torment* the cursed axe, *Satsujin* the katana. | 150, l
+@ ender_blaster herrscher gesetz moonless | *Ender blaster* : des pistolets qui téléportent. *Herrscher et Gesetz* : l'épée et le bouclier qui vont ensemble. *Moonless* : la lame de lune. | *Ender blaster*: teleporting pistols. *Herrscher and Gesetz*: the sword and shield that go together. *Moonless*: the moon blade. | 150, l
+@ solar napoleon antitheus | *Solar*, *Napoleon* et *Antitheus* : les plus fortes, à garder pour la fin. | *Solar*, *Napoleon* and *Antitheus*: the strongest, to keep for the end. | 250, l
+@ jabberwocky claw evil_tachi hollow_longsword | Prises aux créatures du mod : le *Loup-roi*, le *Lycan* et le *Chevalier creux*. | Taken from the mod's creatures: the *Wolf king*, the *Lycan* and the *Hollow knight*. | 125, m
+@ blackstar nova orbit | Des éclats de ciel, pour fabriquer les armes uniques. | Shards of sky, to craft the unique weapons. | 75, m
+@ demon_seal cursed_mask unholy_cursed_mask fur eternal_fire_arcane | Des matières rares, sur les monstres du mod. | Rare materials, from the mod's monsters. | 50, m
+@ golden_chrono golden_monocle golden_kit golden_mokassin emerald_earrings emerald_tasset emerald_chakra emerald_anklebracelet | *Bijoux d'or et d'émeraude* : endurance, vitesse, esquive. Lis leur effet dessous. | *Gold and emerald jewels*: stamina, speed, dodge. Read their effect below. | 75, m
+@ diamond_crown diamond_armbracelet diamond_legtopseal diamond_legbottomseal netherite_mask netherite_belt netherite_chains netherite_manicle | *Bijoux de diamant et de netherite* : force et résistance, mais plus de poids. | *Diamond and netherite jewels*: strength and toughness, but more weight. | 100, m
+@ celerity_bracelet demon_bracelet obsidian_bracelet | Trois bracelets, trois caractères : vitesse, rage, solidité. | Three bracelets, three tempers: speed, rage, toughness. | 75, m
+
++== simplew
+--- dix | simple_weapons:iron_katana | STEEL | Dix formes | Ten shapes | grid
+? Dix formes, une dizaine de matériaux. Voici ce que change chaque forme.
+! Ten shapes, about ten materials. Here is what each shape changes.
+@ns simple_weapons
+- diamond_dagger | *Dague* : très rapide, très courte. | *Dagger*: very fast, very short. | 25, s
+- diamond_fist | *Poing* : une rafale de petits coups. | *Fist*: a flurry of small blows. | 25, s
+- diamond_sickle | *Faucille* : rapide, une par main. | *Sickle*: fast, one per hand. | 25, s
+- diamond_scimitar | *Cimeterre* : l'équilibre. | *Scimitar*: balance. | 25, s
+- diamond_greatsword | *Grande épée* : lente, elle frappe large. | *Greatsword*: slow, it strikes wide. | 25, s
+- diamond_halberd | *Hallebarde* : longue, elle garde l'ennemi loin. | *Halberd*: long, it keeps the enemy away. | 25, s
+- diamond_scythe | *Faux* : tout ce qui t'entoure. | *Scythe*: everything around you. | 25, s
+@ netherite_dagger netherite_fist netherite_sickle netherite_scimitar netherite_greatsword netherite_halberd netherite_scythe | *En netherite* : la table de forge. | *In netherite*: the smithing table. | 75, m
+@ knightmetal_dagger knightmetal_fist knightmetal_sickle knightmetal_scimitar knightmetal_greatsword knightmetal_scythe knightmetal_spear | *Métal de chevalier* (Forêt crépusculaire) : contre les ennemis en armure. | *Knightmetal* (Twilight Forest): against armored enemies. | 75, m
+@ fiery_dagger fiery_fist fiery_sickle fiery_scimitar fiery_greatsword fiery_scythe fiery_katana fiery_spear | *Métal ardent* (Forêt crépusculaire) : la cible brûle. | *Fiery metal* (Twilight Forest): the target burns. | 100, m
+@ warden_dagger warden_fist warden_sickle warden_scimitar warden_greatsword warden_scythe warden_spear | *Warden* (Deeper and Darker) : les plus fortes de la liste. | *Warden* (Deeper and Darker): the strongest of the list. | 150, l
+
++== grimoiresc
+--- abysse | cataclysm_spellbooks:abyssal_rune | BLUE | L'école des abysses | The abyssal school
+? Une école de magie entière, née du Léviathan : la mer, le vide et les bêtes d'en bas.
+! A whole school of magic, born from the Leviathan: the sea, the void and the beasts below.
+@ns cataclysm_spellbooks
+- abyssal_rune | *La rune des abysses* : une rune vierge et huit objets du Léviathan. | *The abyssal rune*: a blank rune and eight Leviathan objects. | 75, m
+- abyssal_upgrade_orb <abyssal_rune | Huit runes autour d'un orbe : *+ puissance des abysses* sur ton équipement. | Eight runes around an orb: *+ abyssal power* on your gear. | 100, m
+@ abyssal_warlock_helmet<abyssal_rune abyssal_warlock_chestplate<abyssal_rune abyssal_warlock_leggings<abyssal_rune abyssal_warlock_boots<abyssal_rune | *La tenue du sorcier des abysses* : tissu magique et rune. | *The abyssal warlock's outfit*: magic cloth and rune. | 75, m
+- abyssal_warlock_mask <abyssal_warlock_helmet | Le même casque, en masque. | The same helmet, as a mask. | 50, m
+- coral_staff | *Le bâton de corail.* | *The coral staff.* | 100, m
+- void_staff | À l'autel de fusion : une canne et un *noyau du vide*. | At the fusion anvil: a cane and a *void core*. | 200, l
+- leviathans_blessing | *À porter* : les effets des abysses ne te font plus rien. | *To wear*: abyssal effects do nothing to you. | 150, l
+--- techno | cataclysm_spellbooks:technomancy_rune | ORANGE | La technomancie | Technomancy
+? L'école du Harbinger : lasers, drones et missiles, lancés comme des sorts.
+! The Harbinger's school: lasers, drones and missiles, cast like spells.
+@ mechanical_scrap mechanical_weapon_parts | Dans la *fabrique ancienne* et sur ses machines. | In the *ancient factory* and on its machines. | 50, m
+- technomancy_rune | La rune de l'école. | The school's rune. | 75, m
+- technomancy_upgrade_orb <technomancy_rune | Huit runes autour d'un orbe. | Eight runes around an orb. | 100, m
+@ engineer_hood<technomancy_rune engineer_suit<technomancy_rune engineer_leggings<technomancy_rune engineer_boots<technomancy_rune | *La tenue de l'ingénieur.* | *The engineer's outfit.* | 75, m
+@ excel_upgrade_mana<mechanical_scrap excel_upgrade_cooldown<mechanical_scrap excel_upgrade_resistence<mechanical_scrap | *Choisis ta version* : mana, vitesse ou résistance. | *Pick your version*: mana, speed or resistance. | 75, m
+@ excelsius_power_visors<engineer_hood excelsius_speed_visors<engineer_hood excelsius_resist_visors<engineer_hood | *Le viseur d'Excelsius* : une touche *désigne* les ennemis, et tes tirs font le double. | *The Excelsius visors*: a key *marks* enemies, and your shots deal double. | 200, l
+@ excelsius_power_chestplate<engineer_suit excelsius_speed_chestplate<engineer_suit excelsius_resist_chestplate<engineer_suit | *Il vole* : comme des élytres, sans fusée ni limite. | *It flies*: like elytra, with neither rockets nor limits. | 250, l
+- excelsius_leggings <engineer_leggings | Plus aucun dégât de chute. | No fall damage anymore. | 200, l
+- excelsius_greaves <engineer_boots | *Un bond de feu* ; accroupi, tu *restes en l'air*. | *A fiery leap*; crouching, you *hover*. | 200, l
+- engineers_power_glove | Le gant de base : cuir et or. | The base glove: leather and gold. | 50, m
+- gauntlet_of_power <engineers_power_glove | Avec un lingot de *witherite*. | With a *witherite* ingot. | 100, m
+- gauntlet_of_gattling <gauntlet_of_power | *Le gant-mitrailleuse.* | *The gatling gauntlet.* | 150, l
+@ the_berserker<gauntlet_of_gattling the_combuster<gauntlet_of_gattling the_nightstalker<gauntlet_of_gattling | Trois versions : *cursium*, *ignitium* ou *sang*. | Three versions: *cursium*, *ignitium* or *blood*. | 200, l
+@ murasama_blade burst_sheath mechanical_brace | *Murasama* la lame rouge ; le *fourreau* double les dégâts toutes les 15 secondes ; le *brassard* porte un sort. | *Murasama* the red blade; the *sheath* doubles damage every 15 seconds; the *brace* carries a spell. | 200, l
+--- mages | cataclysm_spellbooks:ignis_helmet | SCARLET | Mages du cataclysme | Mages of cataclysm | grid
+? L'armure de mage en netherite, améliorée avec le métal d'un boss.
+! The netherite mage armor, upgraded with a boss's metal.
+@ ignis_helmet ignis_chestplate ignis_leggings ignis_boots | *Ignis* : armure de mage en netherite + *ignitium*. Le feu. | *Ignis*: netherite mage armor + *ignitium*. Fire. | 200, l
+- ignis_chestplate_elytra | Le plastron et des *élytres*. | The chestplate with *elytra*. | 250, l
+@ cursium_mage_circlet cursium_mage_chestplate cursium_mage_skirt cursium_mage_boots | *Maledictus* : la même, avec du *cursium*. La glace et les esprits. | *Maledictus*: the same, with *cursium*. Ice and spirits. | 200, l
+- cursium_mage_elytra | Avec des ailes. | With wings. | 250, l
+@ pharaoh_helmet pharaoh_chestplate pharaoh_leggings pharaoh_greaves | *Le pharaon* : métal ancien, os de kobold et rune de nature. | *The pharaoh*: ancient metal, kobold bone and nature rune. | 125, m
+@ monstrous_wizard_hat monstrous_flamberge | La *corne* de la Monstruosité de netherite, sur un chapeau… ou une épée. | The Netherite Monstrosity's *horn*, on a hat… or a sword. | 150, l
+@ soul_brazier spirit_sunderer | Le bâton de glace, amélioré de deux façons. | The ice staff, upgraded in two ways. | 150, l
+@ burning_knowledge_fragment burning_manuscript frozen_knowledge_fragment frozen_tablet | *Le savoir des boss* : huit fragments et un fragment ancien. Ils apprennent les sorts cachés. | *The bosses' knowledge*: eight fragments and an ancient one. They teach the hidden spells. | 100, m
+
++== goety
+--- cataclysmeg | goety_cataclysm:abyssal_beam_focus | BLUE | Goety Cataclysm : les focus | Goety Cataclysm: the focuses | grid
+? Les pouvoirs des boss de Cataclysm, dans ta baguette. Rituel à l'autel sombre pour la plupart.
+! The powers of Cataclysm's bosses, in your wand. Most are made by ritual at the dark altar.
+@ns goety_cataclysm
+@ cursed_grave_focus cursed_cairn_focus cursed_tomb_focus | *Une armée de Draugr* : simples, d'élite, puis royaux. Accroupi, tu les rappelles. | *An army of Draugr*: plain, elite, then royal. Crouch to call them back. | 100, m
+@ sunken_swell_focus sunken_current_focus sunken_tribune_focus | *Les Deeplings* : pêcheurs, brutes, puis prêtres et sorciers. | *The Deeplings*: anglers, brutes, then priests and warlocks. | 100, m
+@ desert_raid_focus kakourgos_focus kyria_focus polemistis_focus | *Koboletons*, *oursins*, *méduses* et *noyés cavaliers* à ton service. | *Koboletons*, *urchinkins*, *cindarias* and *mounted drowned* at your service. | 100, m
+@ abyssal_beam_focus abyssal_mine_focus abyssal_orb_focus | *Du Léviathan* : un rayon qui suit la cible, des mines, des orbes qui la poursuivent. | *From the Leviathan*: a beam that follows the target, mines, orbs that chase it. | 125, m
+@ flare_bomb_focus ashen_breath_focus extinct_flame_focus | *Du feu* : une bombe de lave, un souffle de cendres qui aveugle, les boules d'Ignis. | *Of fire*: a lava bomb, a blinding ash breath, Ignis' fireballs. | 125, m
+@ void_rune_focus void_vortex_focus | *De l'Ender Guardian* : une rangée de runes du vide, un vortex qui aspire puis explose. | *From the Ender Guardian*: a row of void runes, a vortex that sucks in then explodes. | 125, m
+@ battlefield_focus desert_crush_focus earth_shake_focus amethyst_cluster_focus | *Autour de toi* : hallebardes, stèles qui tombent, secousses, éclats d'améthyste. | *Around you*: halberds, falling steles, quakes, amethyst shards. | 125, m
+@ water_spear_focus lightning_spear_focus storm_serpent_focus thunder_rage_focus | *De Scylla* : lances d'eau et d'éclair, serpents d'orage, puis une tempête entière. | *From Scylla*: water and lightning spears, storm serpents, then a whole tempest. | 150, l
+- death_laser_focus | *Du Harbinger* : un laser qui ne s'arrête pas. | *From the Harbinger*: a laser that doesn't stop. | 200, l
+@ abyss_essence netherite_plating mechanized_iron_block primordial_essence | Les matières du mod. *L'essence primordiale* fait grandir les bébés des boss en *vrais serviteurs*. | The mod's materials. *Primordial essence* grows the bosses' babies into *true servants*. | 75, m
+
++== traveloptic
+--- douze | traveloptics:stellothorn | MAGENTA | Douze armes à éveiller | Twelve weapons to awaken | grid
+? Chaque arme a trois éveils. Chacun demande ce que laisse le boss de son thème.
+! Each weapon has three awakenings. Each asks for what its themed boss drops.
+@ns traveloptics
+- abyssal_tidecaller | *Les marées.* Thème : le *Léviathan*. | *The tides.* Theme: the *Leviathan*. | 150, l
+- flames_of_eldritch | *Le feu interdit.* Thème : *Ignis*. | *Forbidden fire.* Theme: *Ignis*. | 150, l
+- thorns_of_oblivion | *Les épines.* La nature qui se venge. | *The thorns.* Nature's revenge. | 150, l
+- scourge_of_the_sands | *Le sable.* Thème : l'*Ancient Remnant*. | *The sand.* Theme: the *Ancient Remnant*. | 150, l
+- harbingers_wrath | *Les missiles.* Thème : le *Harbinger*. | *The missiles.* Theme: the *Harbinger*. | 150, l
+- voidstrike_reaper | *La faux du vide.* Thème : l'*Ender Guardian*. | *The void scythe.* Theme: the *Ender Guardian*. | 150, l
+- cursed_wraithblade | *La lame maudite.* Thème : *Maledictus*. | *The cursed blade.* Theme: *Maledictus*. | 150, l
+- mechanized_wraithblade | La même lame… passée par une machine. | The same blade… after a machine got to it. | 200, l
+- the_obliterator | *Le marteau.* | *The hammer.* | 150, l
+- gauntlet_of_extinction | *Le gant préhistorique.* Thème : les *grottes d'Alex*. | *The prehistoric gauntlet.* Theme: *Alex's Caves*. | 150, l
+- infernal_devastator | *La hache infernale.* Thème : la *Monstruosité de netherite*. | *The infernal axe.* Theme: the *Netherite Monstrosity*. | 150, l
+- stellothorn | *La faux des étoiles.* Seul le *Gardien de la nuit* la laisse. | *The star scythe.* Only the *Nightwarden* drops it. | 300, l
+@ trident_of_the_eternal_maelstrom reckoning_of_the_eternal_hunger galenic_polarizer charged_sands_level_one | Quatre autres, tout aussi capables. | Four more, just as capable. | 150, l
+@ abyssal_tidecaller_level_one flames_of_eldritch_level_one harbingers_wrath_level_one voidstrike_reaper_level_one cursed_wraithblade_level_one | *Premier éveil* : l'arme gagne son pouvoir. | *First awakening*: the weapon gains its power. | 200, l
+@ abyssal_tidecaller_level_three flames_of_eldritch_level_three harbingers_wrath_level_three voidstrike_reaper_level_three cursed_wraithblade_level_three stellothorn_level_three | *Troisième éveil* : la maîtrise. | *Third awakening*: mastery. | 400, l
+--- tenuesto | traveloptics:abyssal_hide_armor_hat | BLUE | Tenues et lingots | Outfits and ingots | grid
+? Chaque tenue complète a un pouvoir : porte les quatre pièces.
+! Each full outfit has a power: wear all four pieces.
+@ deepling_mage_armor_helmet deepling_mage_armor_robe deepling_mage_armor_leggings deepling_mage_armor_boots | *Mage Deepling* : la première robe, pour l'école de l'eau. | *Deepling mage*: the first robe, for the school of water. | 75, m
+@ abyssal_hide_armor_hat abyssal_hide_armor_robe abyssal_hide_armor_leggings abyssal_hide_armor_boots | *Peau des abysses.* | *Abyssal hide.* | 150, l
+@ primordial_crest_armor_helmet primordial_crest_armor_chestplate primordial_crest_armor_leggings primordial_crest_armor_boots | *Crête primordiale.* | *Primordial crest.* | 150, l
+@ tectonic_crest_armor_helmet tectonic_crest_armor_chestplate tectonic_crest_armor_leggings tectonic_crest_armor_boots | *Crête tectonique* : la même, forgée plus loin avec le *lingot tectonique*. | *Tectonic crest*: the same, forged further with the *tectonic ingot*. | 200, l
+@ cursed_wraithguard_crown cursed_wraithguard_chestplate cursed_wraithguard_spectral_wrapping cursed_wraithguard_boots | *Garde-spectre maudite.* | *Cursed wraithguard.* | 200, l
+@ riptide_sovereign_hat riptide_sovereign_fincloak riptide_sovereign_leggings riptide_sovereign_boots | *Souverain des courants* : le sommet de l'école de l'eau. | *Riptide sovereign*: the summit of the water school. | 250, l
+@ mechanized_exoskeleton_helmet mechanized_exoskeleton_chestplate mechanized_exoskeleton_leggings mechanized_exoskeleton_boots | *L'exosquelette.* | *The exoskeleton.* | 250, l
+@ forlorn_harbinger_hood forlorn_harbinger_robe forlorn_harbinger_leggings forlorn_harbinger_boots | *Le messager oublié.* | *The forlorn harbinger.* | 250, l
+@ pyro_spellweave_ingot cryo_spellweave_ingot lightning_spellweave_ingot verdant_spellweave_ingot void_spellweave_ingot crimson_spellweave_ingot celestial_spellweave_ingot evokated_spellweave_ingot abyssal_spellweave_ingot eldritch_spellweave_ingot | *Un lingot par école de magie.* Il améliore l'équipement de cette école. | *One ingot per school of magic.* It upgrades that school's gear. | 75, m
+@ fire_echo ice_echo lightning_echo nature_echo ender_echo blood_echo holy_echo evocation_echo aqua_echo | *Les échos* : un par école. Cherche le *sanctuaire de l'écho*. | *The echoes*: one per school. Look for the *echo shrine*. | 75, m
+--- bijouxto | traveloptics:energy_unbound_necklace | GOLD | Bijoux, livres et lieux | Jewels, books and places | grid
+? À porter, à lire, à visiter.
+! To wear, to read, to visit.
+@ hydrocharge_bracelet azure_ignition_bracelet cryostorm_bracelet chlorosis_bracelet nightstalkers_band firestorm_ring salted_depths_ring guided_currents_ring | *Un bijou par école* : il change un sort en particulier. Son effet est écrit dessous. | *One jewel per school*: it changes one particular spell. Its effect is written below. | 100, m
+@ energy_unbound_necklace amulet_of_spectral_shift aetherial_despair_ring collar_of_the_turning_tide sigil_of_the_spider_sorcerer necklace_of_trilune_accord | *Les plus rares.* | *The rarest.* | 150, l
+@ codex_of_the_crushing_depths chronicles_of_the_firelord tome_of_abyssal_flora the_accused_codex void_manuscript archive_of_abyssal_secrets the_diamantic_archive | *Les grimoires* : ils portent plus de sorts, et poussent une école. | *The grimoires*: they hold more spells, and boost a school. | 125, m
+@ staff_of_the_storm_empress titanlord_scepter wand_of_final_light | *Trois bâtons* pour lanceurs confirmés. | *Three staves* for seasoned casters. | 200, l
+@ saelune_diary_one saelune_diary_two saelune_diary_three saelune_diary_four saelune_diary_five saelune_diary_six devyns_last_entry | *Le journal de Saelune.* Six carnets, semés dans les structures. Lis-les dans l'ordre. | *Saelune's diary.* Six notebooks, scattered in structures. Read them in order. | 50, m
+@ spectral_spell_slot_upgrade sanctified_spell_slot_upgrade eldritch_upgrade_orb | *Une place de sort de plus*, ou un orbe pour l'école interdite. | *One more spell slot*, or an orb for the forbidden school. | 125, m
+@ pocket_black_hole end_eruption_bomb plasma_power_cell | Un trou noir de poche. Vraiment. | A pocket black hole. Really. | 150, l
+
++== ae2plus
+--- quantique | advanced_ae:quantum_core | VIOLET | L'ordinateur quantique | The quantum computer
+? Un seul bloc remplace des dizaines de processeurs de fabrication.
+! A single block replaces dozens of crafting processors.
+@ns advanced_ae
+- reaction_chamber | *La chambre de réaction* : des objets, un fluide et de l'énergie. *Presque tout passe par elle.* | *The reaction chamber*: items, a fluid and power. *Almost everything goes through it.* | 75, m
+- shattered_singularity <reaction_chamber | *Singularité brisée* : une singularité d'AE2, dans la chambre. | *Shattered singularity*: an AE2 singularity, in the chamber. | 75, m
+- quantum_infused_dust <shattered_singularity | Écrasée en poudre. | Crushed to dust. | 50, m
+- quantum_infusion_bucket <quantum_infused_dust | *Le fluide quantique* : de l'eau et de la poudre, dans la chambre. | *The quantum fluid*: water and dust, in the chamber. | 75, m
+- quantum_alloy <quantum_infusion_bucket | *L'alliage* : du cuivre et le fluide. | *The alloy*: copper and the fluid. | 75, m
+- quantum_processor_press <shattered_singularity | *La presse* : grave les processeurs. Elle ne s'use pas. | *The press*: engraves processors. It doesn't wear out. | 75, m
+- quantum_processor <quantum_processor_press | Le processeur quantique. | The quantum processor. | 100, m
+- quantum_structure | *Le cadre* de l'ordinateur. *Seulement à l'extérieur* du cube. | *The frame* of the computer. *Only on the outside* of the cube. | 50, m
+- quantum_unit <quantum_processor | L'unité de base. | The base unit. | 75, m
+- quantum_storage_component <quantum_processor | Le composant de mémoire. | The memory component. | 75, m
+- quantum_storage_128 <quantum_storage_component | 128 M de mémoire de fabrication. | 128M of crafting memory. | 125, m
+- quantum_storage_256 <quantum_storage_128 | 256 M. | 256M. | 150, l
+- quantum_accelerator <quantum_unit | Des *calculs en parallèle*. | *Parallel* co-processing. | 125, m
+- quantum_core <quantum_accelerator | *Le cœur.* Posé seul, c'est déjà un ordinateur : 256 M. | *The core.* Placed alone, it's already a computer: 256M. | 300, l
+- data_entangler <quantum_core | *Multiplie toute la mémoire.* Limité par ordinateur. | *Multiplies all the memory.* Limited per computer. | 250, l
+- quantum_multi_threader <quantum_core | *Multiplie tous les calculs.* Limité par ordinateur. | *Multiplies all co-processing.* Limited per computer. | 250, l
+- quantum_crafter <quantum_accelerator | *Il fabrique en continu* ce que tu lui demandes, et garde un stock. | *It crafts non-stop* what you ask, and keeps a stock. | 200, l
+- quantum_crafter_terminal <quantum_crafter | Tous tes fabricateurs dans un seul écran. | All your crafters on one screen. | 75, m
+- wireless_quantum_crafter_terminal <quantum_crafter_terminal | Le même, sans fil. | The same, wireless. | 100, m
+--- armureq | advanced_ae:quantum_chestplate | GOLD | L'armure quantique | The quantum armor
+? Une armure branchée à ton réseau : elle vole, te nourrit et range ton inventaire.
+! Armor plugged into your network: it flies, feeds you and tidies your inventory.
+@ quantum_helmet quantum_chestplate quantum_leggings quantum_boots | Netherite + processeurs + point d'accès. *Une touche* ouvre ses réglages. Plus de dégâts de chute. | Netherite + processors + access point. *A key* opens its settings. No more fall damage. | 250, l
+- quantum_upgrade_base | *La carte vierge* : toutes les autres en partent. | *The blank card*: all others start from it. | 75, m
+@ flight_card<quantum_upgrade_base flight_drift_card<quantum_upgrade_base | *Voler* comme en créatif, puis sans glisser. | *Fly* as in creative, then without drifting. | 150, l
+@ recharging_card<quantum_upgrade_base magnet_card<quantum_upgrade_base auto_feeding_card<quantum_upgrade_base auto_stock_card<quantum_upgrade_base | *Se recharger, ramasser, manger, se ravitailler* : tout seul, avec le réseau. | *Recharge, pick up, eat, restock*: by itself, with the network. | 100, m
+@ pick_craft_card<quantum_upgrade_base portable_workbench_card<quantum_upgrade_base | *Vise un bloc, il se fabrique.* | *Aim at a block, it gets crafted.* | 100, m
+@ regeneration_card<quantum_upgrade_base hp_buffer_card<quantum_upgrade_base evasion_card<quantum_upgrade_base lava_immunity_card<quantum_upgrade_base | *Survivre* : se soigner, plus de cœurs, esquiver, ignorer la lave. | *Survive*: heal, more hearts, dodge, ignore lava. | 100, m
+@ strength_card<quantum_upgrade_base attack_speed_card<quantum_upgrade_base luck_card<quantum_upgrade_base reach_card<quantum_upgrade_base | *Combattre et bâtir* : force, vitesse, chance, portée. | *Fight and build*: strength, speed, luck, reach. | 100, m
+@ walk_speed_card<quantum_upgrade_base sprint_speed_card<quantum_upgrade_base step_assist_card<quantum_upgrade_base jump_height_card<quantum_upgrade_base swim_speed_card<quantum_upgrade_base water_breathing_card<quantum_upgrade_base night_vision_card<quantum_upgrade_base | *Bouger* : marcher, courir, grimper les blocs, sauter, nager, respirer, voir dans le noir. | *Move*: walk, run, step up blocks, jump, swim, breathe, see in the dark. | 75, m
+--- modeles | advanced_ae:adv_pattern_provider | TURQUOISE | Modèles et bus avancés | Advanced patterns and buses
+? Pour les machines qui veulent chaque ingrédient par une face précise.
+! For machines that want each ingredient through a given side.
+- small_adv_pattern_provider | *Le fournisseur avancé* : il envoie chaque ingrédient par la *face que tu choisis*. | *The advanced provider*: it sends each ingredient through the *side you choose*. | 75, m
+- adv_pattern_provider <small_adv_pattern_provider | Le même, avec plus de modèles. | The same, with more patterns. | 100, m
+- adv_pattern_encoder | *L'encodeur* : clic droit avec un modèle, puis choisis les faces. | *The encoder*: right-click with a pattern, then choose the sides. | 75, m
+@ adv_pattern_provider_upgrade adv_pattern_provider_capacity_upgrade | *Améliore un fournisseur déjà posé*, sans le casser. | *Upgrades a placed provider*, without breaking it. | 50, m
+@ import_export_bus_part stock_export_bus_part advanced_io_bus_part | *Un seul bus* pour importer et exporter ; un autre qui *garde un stock précis* dans une machine ; un troisième qui fait tout. | *One bus* to import and export; another that *keeps an exact stock* in a machine; a third that does it all. | 75, m
+@ throughput_monitor throughput_monitor_configurator | *Combien par seconde ?* Il affiche ce qui entre et sort. | *How many per second?* It shows what goes in and out. | 50, m
+--- energieae | appflux:fe_1k_cell | SCARLET | Applied Flux : l'énergie dans le réseau | Applied Flux: power in the network
+? Ton réseau garde aussi de l'énergie (FE), et la donne à toutes tes machines.
+! Your network also stores power (FE), and gives it to all your machines.
+@ns appflux
+@ insulating_resin harden_insulating_resin | *La résine isolante* : la base des cellules. | *The insulating resin*: the base of the cells. | 25, s
+- energy_processor_press | La presse à processeurs d'énergie. | The energy processor press. | 50, m
+- energy_processor <energy_processor_press | Le processeur d'énergie. | The energy processor. | 50, m
+- core_1k <energy_processor | Le premier noyau. | The first core. | 25, s
+- fe_1k_cell <core_1k | *La cellule d'énergie* : mets-la dans un lecteur ME, à côté des autres. | *The energy cell*: put it in an ME drive, next to the others. | 50, m
+- core_4k <core_1k | Trois noyaux en font un plus grand. | Three cores make a bigger one. | 25, s
+- fe_4k_cell <core_4k | 4k. | 4k. | 50, m
+- core_16k <core_4k | Et ainsi de suite. | And so on. | 50, m
+- fe_16k_cell <core_16k | 16k. | 16k. | 75, m
+- core_64k <core_16k | 64k. | 64k. | 50, m
+- fe_64k_cell <core_64k | 64k. | 64k. | 75, m
+@ core_1m<core_64k core_4m<core_1m core_16m<core_4m core_64m<core_16m core_256m<core_64m | Les noyaux *méga*. | The *mega* cores. | 100, m
+@ fe_1m_cell<core_1m fe_4m_cell<core_4m fe_16m_cell<core_16m fe_64m_cell<core_64m fe_256m_cell<core_256m | Les cellules *méga* : de quoi alimenter Draconic Evolution. | The *mega* cells: enough to power Draconic Evolution. | 150, l
+- flux_accessor | *L'accès* : pose-le contre une machine, il lui donne l'énergie du réseau. Il en reçoit aussi. | *The accessor*: place it against a machine, it feeds it the network's power. It takes some in too. | 100, m
+- part_flux_accessor <flux_accessor | Le même, plat, sur un câble. | The same, flat, on a cable. | 75, m

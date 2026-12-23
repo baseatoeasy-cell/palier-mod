@@ -1,0 +1,239 @@
+# ------------------------------------------------------------------ the small mods, said in full
++== golemsx
+--- vingt | golems:golem_head | STEEL | Quel bloc pour quel golem ? | Which block for which golem? | grid
+? Près de cent golems existent. Quatre blocs en T, la tête de golem au-dessus : le bloc choisi décide de tout.
+! Nearly a hundred golems exist. Four blocks in a T, the golem head on top: the block decides everything.
+* diamant | minecraft:diamond_block | Les plus solides | The toughest | ok | 25
+> *Netherite* : 145 cœurs. *Diamant* : 110. *Émeraude* : 95. *Obsidienne* : 60. Le golem de fer du jeu en a 50.
+> _Bon marché et déjà fort :_ *ardoise des abîmes*, 33 cœurs.
+< *Netherite*: 145 hearts. *Diamond*: 110. *Emerald*: 95. *Obsidian*: 60. The game's iron golem has 50.
+< _Cheap and already strong:_ *deepslate*, 33 hearts.
+* tireur | minecraft:dispenser | Le tireur | The shooter | ok | 25
+> *Un distributeur* : clic droit pour lui donner des *flèches*, il tire de loin.
+< *A dispenser*: right-click to give it *arrows*, it shoots from afar.
+* lumiere | minecraft:glowstone | La lampe vivante | The living lamp | ok | 25
+> *Glowstone, lanterne marine, lampe de redstone* : ils éclairent là où ils marchent.
+< *Glowstone, sea lantern, redstone lamp*: they light where they walk.
+* utile | minecraft:crafting_table | Les pratiques | The handy ones | ok | 25
+> *Établi* : clic droit, il ouvre un établi. *Four* : donne-lui du charbon, il marche ; sans charbon, il s'arrête. *Éponge* : il assèche l'eau autour de lui. *Pastèque* : il fait pousser des fleurs.
+< *Crafting table*: right-click, it opens a crafting grid. *Furnace*: feed it coal, it walks; without coal, it stops. *Sponge*: it dries water around it. *Melon*: it grows flowers.
+* danger | minecraft:tnt | Les dangereux | The dangerous ones | ok | 25 | gear
+> !!TNT : il explose quand il se bat.!! *Magma* : il fond les blocs et brûle. *Verre* : 4 cœurs, mais il frappe très fort. *Slime* : il renvoie ses ennemis au loin.
+< !!TNT: it explodes when it fights.!! *Magma*: it melts blocks and burns. *Glass*: 4 hearts, but it hits very hard. *Slime*: it bounces enemies away.
+* soin | minecraft:iron_ingot | Le soigner | Heal it | ok | 10
+> Clic droit avec *le matériau dont il est fait*. Le livre de guide du mod les liste tous.
+< Right-click with *the material it is made of*. The mod's guide book lists them all.
+
++== fetesm
+--- decos | mcwholidays:red_ornament | RED | Toutes les fêtes | Every holiday | grid
+? Plus de trois cents décorations. Voici les plus belles, fête par fête.
+! More than three hundred decorations. Here are the finest, holiday by holiday.
+@ns mcwholidays
+@ blue_decorated_christmas_tree_base blue_decorated_christmas_tree_middle blue_decorated_christmas_tree_top | *Le sapin* se monte étage par étage : base, milieu, sommet. | *The tree* is built floor by floor: base, middle, top. | 25, s
+@ big_red_present big_green_present big_yellow_present blue_present | Des cadeaux, petits et grands. | Presents, big and small. | 15, s
+@ blue_string_lights blue_garland_wall_deco_1 blue_ornament blue_stocking candy_cane | Guirlandes, boules, chaussettes et sucres d'orge. | Lights, garlands, ornaments, stockings and candy canes. | 10, s
+@ bat_awake bat_doormat black_balloon | *Halloween* : des chauves-souris au mur et au sol. | *Halloween*: bats on the wall and on the floor. | 10, s
+
++== betterc
+--- lire | minecraft:iron_sword | GOLD | Bien s'en servir | Using it well | grid
+? Better Combat ne rajoute rien à fabriquer : il change la façon dont chaque arme frappe.
+! Better Combat adds nothing to craft: it changes how each weapon strikes.
+* enchainer | minecraft:iron_sword | Enchaîner | Chain blows | ok | 10
+> *Garde le clic gauche enfoncé.* Chaque arme a sa suite de coups : le troisième est souvent le plus large.
+< *Hold left-click.* Each weapon has its own string of blows: the third is often the widest.
+* large | minecraft:iron_axe | Frapper plusieurs ennemis | Hit several enemies | ok | 10
+> Une épée large ou une faux touche *tout ce qui est dans l'arc*. Mets-toi de façon à en avoir trois devant toi.
+< A wide sword or a scythe hits *everything in the arc*. Stand so that three of them are in front of you.
+* deux | minecraft:golden_sword | Deux mains, deux armes | Two hands, two weapons | ok | 10
+> *Une arme dans chaque main* : elles frappent chacune leur tour, plus vite. Une arme *à deux mains* rend l'autre main inutile : pas de bouclier.
+< *A weapon in each hand*: they strike in turn, faster. A *two-handed* weapon disables the other hand: no shield.
+* quand | minecraft:shield | Avec Epic Fight | With Epic Fight | ok | 10
+> *R* bascule dans le mode combat d'Epic Fight, qui prend alors la main. En mode normal, c'est Better Combat qui joue.
+< *R* switches to Epic Fight's combat mode, which then takes over. In normal mode, Better Combat plays.
+
++== competences
+--- huit | minecraft:experience_bottle | GREEN | Huit compétences | Eight skills | grid
+? Chaque niveau coûte de l'expérience et débloque des objets. Un palier du modpack monte toutes tes compétences avec lui.
+! Each level costs experience and unlocks items. A modpack tier raises all your skills with it.
+* force | minecraft:iron_sword | Force | Strength | ok | 10
+> Plus de dégâts au corps à corps. Ouvre les *armes* les plus fortes.
+< More melee damage. Opens the strongest *weapons*.
+* vie | minecraft:apple | Constitution | Constitution | ok | 10
+> Plus de cœurs. *La première à monter.*
+< More hearts. *The first one to raise.*
+* adresse | minecraft:bow | Dextérité | Dexterity | ok | 10
+> Vitesse, arcs et arbalètes.
+< Speed, bows and crossbows.
+* defense | minecraft:iron_chestplate | Défense | Defense | ok | 10
+> Ouvre les *armures* les plus lourdes.
+< Opens the heaviest *armors*.
+* esprit | minecraft:book | Intelligence | Intelligence | ok | 10
+> Enchantements et livres.
+< Enchantments and books.
+* batir | minecraft:iron_pickaxe | Construction | Building | ok | 10
+> *Outils* et portée.
+< *Tools* and reach.
+* magie | minecraft:amethyst_shard | Magie | Magic | ok | 10
+> Baguettes, grimoires, potions.
+< Wands, spellbooks, potions.
+* chance | minecraft:rabbit_foot | Chance | Luck | ok | 10
+> Meilleur butin et coups critiques.
+< Better loot and critical hits.
+@ns justlevelingfork
+- leveling_book | Un niveau offert, sans expérience. | A free level, no experience needed. | 50, m
+- skill_reset_crystal | *Tout recommencer* : tes niveaux reviennent à zéro, à répartir autrement. | *Start over*: your levels go back to zero, to spend differently. | 100, m
+
++== arbres
+--- foret | dynamictrees:oak_seed | GREEN | Une forêt vivante | A living forest | grid
+? Les arbres grandissent pour de vrai : du brin à la branche, puis au géant.
+! Trees really grow: from sprout to branch, then to giant.
+@ns dynamictrees
+- dirt_bucket | *Le seau de terre* : la base de toutes les graines. Pousse d'arbre + seau de terre = *graine*. | *The dirt bucket*: the base of every seed. Sapling + dirt bucket = *seed*. | 15, s
+@ oak_seed birch_seed spruce_seed jungle_seed acacia_seed dark_oak_seed cherry_seed mangrove_seed | *Pose la graine* ou laisse-la tomber : elle se plante seule. Ajoute de la *poudre d'os* à la terre, pas à l'arbre. | *Plant the seed* or let it fall: it plants itself. Put *bone meal* on the soil, not on the tree. | 10, s
+- apple_oak_seed | *Le pommier.* Un vrai. | *The apple tree.* A real one. | 25, s
+- dendro_potion | *La potion des arbres* : selon ce que tu ajoutes, un arbre grandit d'un coup, change d'espèce ou meurt. | *The tree potion*: depending on what you add, a tree grows at once, changes species or dies. | 50, m
+@ mega_spruce_seed mega_jungle_seed | *Les géants.* | *The giants.* | 25, s
+
++== villageoism
+--- metiersv | morevillagers:woodworking_table | ORANGE | More Villagers : huit métiers | More Villagers: eight trades | grid
+? Pose le bloc près d'un villageois sans métier : il prend celui-là.
+! Place the block near a villager without a trade: it takes that one.
+@ns morevillagers
+- woodworking_table | *Le menuisier* : bûches, planches, bateaux. | *The woodworker*: logs, planks, boats. | 25, s
+- mining_bench | *Le mineur* : minerais et pioches. | *The miner*: ores and pickaxes. | 25, s
+- hunting_post | *Le chasseur* : viandes, peaux, butin de monstres. | *The hunter*: meats, hides, monster loot. | 25, s
+- gardening_table | *Le jardinier* : fleurs et pousses. | *The florist*: flowers and saplings. | 25, s
+- oceanography_table | *L'océanographe* : coraux et trésors de mer. | *The oceanographer*: corals and sea treasures. | 25, s
+- blueprint_table | *L'ingénieur* : redstone et rails. | *The engineer*: redstone and rails. | 25, s
+- decayed_workbench | *Le Netherien* : objets du Nether. | *The netherian*: Nether objects. | 50, m
+- purpur_altar | *L'Enderien* : objets de l'End. | *The enderian*: End objects. | 50, m
+
++== enderitem
+--- toutender | enderite:enderite_ingot | VIOLET | Enderite : tout | Enderite: everything
+? Après la netherite : le métal des îles lointaines de l'End.
+! After netherite: the metal of the End's far islands.
+@ns enderite
+- enderite_ore | *Où ?* Sur les îles *lointaines* de l'End, rarement. Pioche en netherite. | *Where?* On the End's *outer* islands, rarely. Netherite pickaxe. | 75, m
+- enderite_scrap <enderite_ore | Fonds-le. | Smelt it. | 75, m
+- enderite_ingot <enderite_scrap | Quatre fragments et de la netherite. | Four scraps and netherite. | 150, l
+- enderite_upgrade_smithing_template | Dans les coffres de l'End. *Copie-le !* | In the End's chests. *Copy it!* | 100, m
+@ enderite_helmet<enderite_ingot enderite_chestplate<enderite_ingot enderite_leggings<enderite_ingot enderite_boots<enderite_ingot | *L'armure* : au-dessus de la netherite. | *The armor*: above netherite. | 150, l
+@ enderite_sword<enderite_ingot enderite_pickaxe<enderite_ingot enderite_axe<enderite_ingot enderite_shovel<enderite_ingot enderite_hoe<enderite_ingot | Les outils. | The tools. | 125, m
+- enderite_elytra_chestplate <enderite_chestplate | *Plastron et élytres* en un. | *Chestplate and elytra* in one. | 250, l
+@ gilded_enderite_helmet<enderite_helmet gilded_enderite_chestplate<enderite_chestplate gilded_enderite_leggings<enderite_leggings gilded_enderite_boots<enderite_boots gilded_enderite_sword<enderite_sword | *La version dorée* : les *piglins* te laissent tranquille. | *The gilded version*: *piglins* leave you alone. | 150, l
+- ender_crystal_shard | *Les cristaux de l'Ender* poussent comme l'améthyste, sur leur bloc bourgeonnant. | *Ender crystals* grow like amethyst, on their budding block. | 50, m
+- end_respawn_anchor <ender_crystal_shard | *Réapparaître dans l'End.* | *Respawn in the End.* | 150, l
+- ender_pearl_staff <ender_crystal_shard | *Un bâton* qui lance des perles de l'Ender sans les perdre une à une. | *A staff* that throws ender pearls without holding them one by one. | 150, l
+
++== mortsb
+--- butinm | majruszsdifficulty:enderium_shard | GREY | Le butin des temps durs | Loot of hard times | grid
+? Le monde devient plus dur, le butin aussi devient meilleur.
+! The world gets harder, and loot gets better too.
+@ns majruszsdifficulty
+@ cloth bandage golden_bandage | *Le tissu* tombe des zombies. *Le bandage* arrête le saignement ; en or, il soigne aussi *un ami*. | *Cloth* drops from zombies. *The bandage* stops bleeding; golden, it also heals *a friend*. | 25, s
+@ undead_army_treasure_bag elder_guardian_treasure_bag pillager_treasure_bag wither_treasure_bag ender_dragon_treasure_bag warden_treasure_bag angler_treasure_bag | *Un sac par exploit* : armée des morts, Ancien gardien, raid, Wither, Dragon, Warden, pêche. Ouvre-les d'un clic droit. | *One bag per feat*: undead army, Elder Guardian, raid, Wither, Dragon, Warden, fishing. Right-click to open. | 75, m
+@ tattered_helmet tattered_chestplate tattered_leggings tattered_boots | *L'armure en lambeaux.* Elle vient des morts. | *The tattered armor.* It comes from the dead. | 50, m
+@ undead_battle_standard soul_jar wither_sword | *L'étendard, la jarre d'âmes, l'épée du Wither* : la jarre donne un bonus au hasard. | *The standard, the soul jar, the Wither's sword*: the jar gives a random bonus. | 100, m
+@ evoker_fang_scroll sonic_boom_scroll | *Deux parchemins* : les crocs de l'Évocateur, et le *cri du Warden*. | *Two scrolls*: the Evoker's fangs, and the *Warden's scream*. | 100, m
+- recall_potion | *Te ramène à ton lit.* | *Brings you back to your bed.* | 50, m
+- ender_pouch | Ton coffre de l'Ender, dans ta main. | Your ender chest, in your hand. | 75, m
+@ infernal_sponge soaked_infernal_sponge | *L'éponge infernale* boit la lave. | *The infernal sponge* drinks lava. | 50, m
+@ enderium_shard_locator enderium_shard | *Le localisateur* montre l'éclat d'endérium le plus proche, dans l'End. | *The locator* points at the nearest enderium shard, in the End. | 75, m
+@ enderium_helmet enderium_chestplate enderium_leggings enderium_boots enderium_sword enderium_pickaxe | *L'endérium* : au-dessus de la netherite. Le bonus de la tenue complète est écrit dessous. | *Enderium*: above netherite. The full set's bonus is written below. | 150, l
+
++== recrue
+--- armeer | recruits:recruit_block | BLUE | Tous les soldats | Every soldier | grid
+? Un bloc, un villageois sans métier, et le soldat se forme.
+! One block, one villager without a trade, and the soldier trains.
+@ns recruits
+- recruit_block | *La recrue* : épée. Le moins cher. | *The recruit*: sword. The cheapest. | 25, s
+- recruit_shield_block | *Le porte-bouclier* : devant, il encaisse. | *The shieldman*: in front, he takes the blows. | 25, s
+- bowman_block | *L'archer* : place-le en hauteur. Donne-lui des flèches. | *The bowman*: place him high. Give him arrows. | 25, s
+- crossbowman_block | *L'arbalétrier* : moins vite, plus fort. | *The crossbowman*: slower, stronger. | 25, s
+- horseman_block | *Le cavalier* : il charge. | *The horseman*: he charges. | 50, m
+- nomad_block | *Le nomade* : un archer à cheval. | *The nomad*: a mounted bowman. | 50, m
+* chef | minecraft:goat_horn | Les officiers | The officers | ok | 50 | gear
+> Un soldat expérimenté peut devenir *messager*, *éclaireur*, *chef de patrouille*, *capitaine* (il commande un navire de Small Ships !) ou *ingénieur de siège*.
+< A seasoned soldier can become *messenger*, *scout*, *patrol leader*, *captain* (he commands a ship from Small Ships!) or *siege engineer*.
+
++== mutants
+--- piecesm | mutantmonsters:mutant_skeleton_chestplate | GREY | Leurs restes | Their remains | grid
+? Chaque mutant laisse une arme ou une pièce qui garde son pouvoir.
+! Each mutant leaves a weapon or a part that keeps its power.
+@ns mutantmonsters
+@ mutant_skeleton_skull mutant_skeleton_chestplate mutant_skeleton_leggings mutant_skeleton_boots | *L'armure du squelette mutant* : tu tires et tu sautes comme lui. Ramasse *tous* ses os. | *The mutant skeleton's armor*: you shoot and leap like it. Pick up *all* its bones. | 125, m
+@ mutant_skeleton_rib mutant_skeleton_rib_cage mutant_skeleton_arms mutant_skeleton_limb mutant_skeleton_pelvis mutant_skeleton_shoulder_pad | Les os, à assembler. | The bones, to assemble. | 25, s
+- hulk_hammer | *Du zombie mutant* : il frappe le sol, tout s'envole. | *From the mutant zombie*: it slams the ground, everything flies. | 125, m
+- creeper_shard | *Du creeper mutant* : il explose au clic droit. | *From the mutant creeper*: it explodes on right-click. | 125, m
+- endersoul_hand | *De l'enderman mutant* : tu ramasses les blocs, et tu te téléportes. | *From the mutant enderman*: you pick up blocks, and teleport. | 150, l
+- creeper_minion_tracker | *Un petit creeper à toi* : le traqueur règle s'il a le droit d'exploser. | *A little creeper of your own*: the tracker sets whether it may explode. | 100, m
+
++== illagersb
+--- secretsi | illagerinvasion:horn_of_sight | VIOLET | Leurs secrets | Their secrets | grid
+? Ce qu'ils gardent dans leurs huttes et leurs tours.
+! What they keep in their huts and towers.
+@ns illagerinvasion
+- horn_of_sight | *La corne* : souffle, les ennemis cachés autour de toi apparaissent. | *The horn*: blow it, hidden enemies around you show up. | 100, m
+- lost_candle | *La bougie perdue* : elle signale les minerais proches. | *The lost candle*: it signals nearby ores. | 75, m
+@ platinum_chunk unusual_dust hallowed_gem primal_essence | Les matières : le platine, la poussière étrange, la gemme bénie et l'essence. | The materials: platinum, unusual dust, hallowed gem and essence. | 50, m
+- magical_fire_charge | Du *Firecaller* : une boule de feu magique. | From the *Firecaller*: a magical fire charge. | 50, m
+- imbuing_table | *Pousse un enchantement au-delà de son maximum.* | *Pushes an enchantment beyond its maximum.* | 150, l
+
++== raxi
+--- jurassic | ror:cooked_tyrannosaurus_thigh_meat | GREEN | Le reste du parc | The rest of the park | grid
+? Plantes, viandes et une bactérie qui fait dormir les géants.
+! Plants, meats and a bacterium that puts giants to sleep.
+@ns ror
+* sept | minecraft:spyglass | Les autres géants | The other giants | ok | 25
+> *Brachiosaure* et *Amargasaure* : paisibles, mais ne reste pas sous leurs pieds. *Giganotosaure* : le plus dangereux. *Alioramus* : petit et rapide.
+< *Brachiosaurus* and *Amargasaurus*: peaceful, but don't stand under their feet. *Giganotosaurus*: the most dangerous. *Alioramus*: small and fast.
+@ cooked_tyrannosaurus_thigh_meat cooked_spinosaurus_sail | Une cuisse nourrit longtemps. | One thigh feeds you for long. | 50, m
+@ flash_bang_bacteria flash_bang_bottle | *La bouteille éclair* : lance-la, elle éblouit. De quoi t'enfuir. | *The flash bang bottle*: throw it, it dazzles. Enough to run away. | 50, m
+@ palmtree pinecorn greathorsetail trillium spizzano streamviolet mushroom_gold | Les plantes anciennes. | The ancient plants. | 10, s
+
++== comfortsm
+--- savoirc | comforts:hammock_blue | BLUE | Bon à savoir | Good to know | grid
+? Trois objets, trois usages différents.
+! Three objects, three different uses.
+* point | comforts:sleeping_bag_blue | Le sac ne change pas ton lit | The bag keeps your bed | ok | 10
+> *Clic droit* : tu dors, et tu réapparaîtras toujours à ton *vrai lit*. Parfait en voyage.
+< *Right-click*: you sleep, and you will still respawn at your *real bed*. Perfect when travelling.
+* jour | comforts:hammock_blue | Le hamac fait dormir le jour | The hammock sleeps by day | ok | 10
+> Il passe *du jour à la nuit* : utile pour la Lune et ses événements.
+< It goes *from day to night*: useful for the Moon and its events.
+* couleurs | minecraft:blue_dye | Seize couleurs | Sixteen colors | item:comforts:sleeping_bag_blue, item:comforts:hammock_blue | 25
+> Avec un colorant.
+< With a dye.
+
++== meublescfm
+--- pieces | cfm:oak_kitchen_counter | ORANGE | Pièce par pièce | Room by room | grid
+? Chaque meuble existe dans tous les bois. Beaucoup servent vraiment à quelque chose.
+! Each piece exists in every wood. Many are actually useful.
+@ns cfm
+@ oak_kitchen_counter oak_kitchen_drawer oak_kitchen_sink_light | *La cuisine* : l'évier garde de l'eau, le tiroir range. | *The kitchen*: the sink holds water, the drawer stores. | 10, s
+- fridge_dark | *Le frigo* garde la nourriture… et le congélateur fait de la glace. | *The fridge* keeps food… and the freezer makes ice. | 25, s
+@ oak_table oak_chair oak_coffee_table | *Le salon* : les tables se collent toutes seules, on s'assoit sur les chaises. | *The living room*: tables join by themselves, you can sit on chairs. | 10, s
+@ oak_desk oak_desk_cabinet oak_bedside_cabinet oak_cabinet | *Bureau et chambre* : ils rangent tous des objets. | *Office and bedroom*: they all store items. | 10, s
+@ oak_blinds oak_park_bench oak_crate | *Stores, banc, caisse* : la caisse garde son contenu quand tu la casses. | *Blinds, bench, crate*: the crate keeps its content when broken. | 10, s
+- oak_mail_box | *La boîte aux lettres* : reçois des colis des autres joueurs, même absent. | *The mailbox*: get parcels from other players, even while away. | 50, m
+- trampoline | *Le trampoline.* Saute. | *The trampoline.* Jump. | 25, s
+
++== bygoned
+--- blocsb | bygonenether:netherite_bell | GREY | Dans les murs | In the walls | grid
+? Ce qui se ramasse dans les citadelles et les catacombes.
+! What can be picked up in citadels and catacombs.
+@ns bygonenether
+@ withered_debris crushed_withered_debris netherite_scrap_nugget netherite_scrap_ingot | *Des débris flétris* : une autre route, plus lente, vers la netherite. | *Withered debris*: another, slower road to netherite. | 50, m
+@ withered_coal_block withered_quartz_block withered_basalt soul_stone | Les blocs des bâtisseurs disparus. | The blocks of the vanished builders. | 25, s
+- warped_ender_pearl | *Une perle plus stable*, laissée par l'enderman tordu. | *A steadier pearl*, dropped by the warped enderman. | 50, m
+
++== othersd
+--- pluso | deeperdarker:resonarium | BLUE | Vivre dans l'Otherside | Living in the Otherside | grid
+? Il y a des forêts, là-dessous. Et de quoi manger.
+! There are forests down there. And food.
+@ns deeperdarker
+@ bloom_berries glowing_flowers blooming_moss_block ice_lily | *Les cavernes en fleur* : la seule lumière naturelle de ce monde. | *The blooming caverns*: this world's only natural light. | 25, s
+@ gloomy_cactus gloomy_sculk gloomy_geyser crystallized_amber | *Le désert sombre* : le geyser te lance en l'air ; l'ambre cache des objets. | *The gloomy wastes*: the geyser throws you up; amber hides items. | 25, s
+@ sculk_jaw infested_sculk sculk_tendrils sculk_gleam | !!La mâchoire de sculk mord qui marche dessus.!! | !!The sculk jaw bites whoever steps on it.!! | 25, s
+@ gloomslate gloomslate_diamond_ore gloomslate_emerald_ore gloomslate_iron_ore soul_dust | *L'ardoise sombre* contient tous les minerais, en plus grand nombre. | *Gloomslate* holds every ore, in greater numbers. | 25, s
+@ warden_upgrade_smithing_template warden_axe warden_shovel warden_hoe | Les autres outils du Warden. | The Warden's other tools. | 100, m

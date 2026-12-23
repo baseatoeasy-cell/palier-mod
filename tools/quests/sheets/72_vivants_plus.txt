@@ -1,5 +1,5 @@
 +== r_abeilles
---- outils_a | productivebees:sturdy_bee_cage | GOLD | Nests, tools | Nests, tools
+--- outils_a | productivebees:sturdy_bee_cage | GOLD | Nids et outils | Nests, tools
 ? Les abeilles donnent presque tous les métaux du jeu. Le chemin est long, mais il tourne tout seul après.
 ! Bees give almost every metal of the game. The road is long, but afterwards it runs by itself.
 @ns productivebees
@@ -17,7 +17,7 @@
 - nest_locator | *Montre le nid le plus proche* du type choisi. | *Points to the nearest nest* of the chosen kind.
 @ oak_wood_nest stone_nest coarse_dirt_nest sand_nest gravel_nest snow_nest sugar_cane_nest slimy_nest bumble_bee_nest | Les nids de l'Overworld : chacun attire ses propres abeilles. | Overworld nests: each draws its own bees.
 @ glowstone_nest soul_sand_nest nether_quartz_nest nether_gold_nest nether_brick_nest obsidian_nest end_stone_nest | Les nids du Nether et de l'End. Celui de *quartz* donne la cristalline, mère du fer et du cuivre. | Nether and End nests. The *quartz* one gives the crystalline bee, mother of iron and copper. | m
---- ruches | productivebees:advanced_oak_beehive | ORANGE | Hives, honey | Hives, honey
+--- ruches | productivebees:advanced_oak_beehive | ORANGE | Ruches et miel | Hives, honey
 @ns productivebees
 - advanced_oak_beehive | *La ruche avancée* : trois abeilles, et leurs rayons tombent dans son coffre. | *The advanced beehive*: three bees, and their combs drop into its chest. | 50, m
 - expansion_box_oak | Pose-la dessus ou à côté : cinq abeilles et plus de place. | Place it on top or beside: five bees and more room.
@@ -26,7 +26,7 @@
 @ powered_centrifuge heated_centrifuge | À l'énergie, puis en chauffe : elle traite les *blocs* de rayons. | Powered, then heated: it handles comb *blocks*. | m
 - bottler | Met le miel, et les gènes, en bouteille. | Bottles honey, and genes.
 @ honey_generator honey_bucket wax*8 | Le miel devient de l'énergie. | Honey becomes energy.
---- genes | productivebees:gene_indexer | PINK | Genes, breeding | Genes, breeding
+--- genes | productivebees:gene_indexer | PINK | Gènes et élevage | Genes, breeding
 ? Une abeille paresseuse le jour, craintive sous la pluie... ça se corrige.
 ! A bee lazy by day, scared of rain... that can be fixed.
 @ns productivebees
@@ -36,24 +36,24 @@
 @ gene_indexer | Il range tous tes gènes. | It sorts all your genes.
 - upgrade_base*4 | La base des améliorations de ruche. | The base of hive upgrades.
 @ upgrade_productivity upgrade_productivity_2 upgrade_productivity_3 upgrade_productivity_4 upgrade_time upgrade_comb_block upgrade_breeding upgrade_bee_sampler upgrade_range upgrade_filter upgrade_anti_teleport upgrade_simulator upgrade_not_babee | Plus de rayons, plus vite, en blocs. Le *simulateur* garde les abeilles dedans : bien mieux pour la fluidité du jeu. | More combs, faster, in blocks. The *simulator* keeps bees inside: much better for the game's smoothness.
---- abeilles_a | productivebees:configurable_honeycomb | GOLD | Bees I | Bees I
+--- abeilles_a | productivebees:configurable_honeycomb | GOLD | Abeilles I | Bees I
 ? L'arbre généalogique : la ligne monte vers l'un des parents. Une quête par rayon, à récolter dans une ruche avancée.
 ! The family tree: the line goes up to one of the parents. One quest per comb, harvested in an advanced beehive.
 - comb:crystalline | *La mère de presque toutes.* Nid de quartz, dans le Nether. | *The mother of almost all.* Quartz nest, in the Nether. | 50, m
 @ comb:iron comb:copper comb:tin comb:gold comb:redstone comb:lapis comb:coal comb:zinc comb:lead comb:silver comb:osmium comb:steel comb:brass comb:bronze comb:electrum comb:mithril comb:quartz_enriched_iron comb:prosperity comb:spacial comb:fluix comb:uraninite comb:radioactive comb:refined_glowstone comb:refined_obsidian | Un rayon à la centrifugeuse donne la matière. | A comb in the centrifuge gives the material.
---- abeilles_b | minecraft:bee_nest | GREEN | Bees II | Bees II
+--- abeilles_b | minecraft:bee_nest | GREEN | Abeilles II | Bees II
 - comb:ender | Nid de pierre de l'End. Croisée avec la lapis, elle donne la *diamant*. | End stone nest. Bred with the lapis bee, it gives the *diamond* bee. | 50, m
 - comb:magmatic | Nid en briques du Nether. | Nether brick nest.
 @ comb:glowing comb:slimy comb:draconic comb:silicon comb:silky comb:zombie comb:skeletal comb:prismarine comb:blazing comb:obsidian comb:sulfur comb:sculk comb:withered comb:frosty | Celles qu'on trouve, et celles qui naissent d'elles. | Those you find, and those born from them.
 - comb:diamond | *Ender et lapis.* Presque toutes les gemmes viennent d'elle, en lui donnant la pierre voulue. | *Ender and lapis.* Almost every gem comes from it, by feeding it the right stone. | 100, l
 @ comb:emerald comb:netherite comb:amethyst comb:fluorite comb:sapphire comb:rose_quartz comb:dark_gem comb:arcane_crystal comb:rune comb:experience comb:hyper_experience comb:etherium_ore comb:arcane_debris | Donne la pierre à l'abeille : elle change de robe. | Give the stone to the bee: it changes coat. | m
 @ comb:red_shroom comb:brown_shroom comb:crimson comb:warped comb:chocolate comb:tea | Les gourmandes. | The greedy ones.
---- abeilles_c | mysticalagriculture:supremium_block | VIOLET | Bees III | Bees III | grid
+--- abeilles_c | mysticalagriculture:supremium_block | VIOLET | Abeilles III | Bees III | grid
 ? Celles des autres mods : elles réclament leur bloc comme fleur, et lui seul.
 ! Those from other mods: they want their own block as a flower, and nothing else.
 @ comb:inferium comb:prudentium comb:tertium comb:imperium comb:supremium comb:awakened_supremium comb:insanium comb:soulium comb:energized_steel comb:blazing_crystal comb:niotic_crystal comb:spirited_crystal comb:nitro_crystal comb:draconium comb:awakened comb:chaos comb:arcane comb:arcane_essence comb:infused_iron comb:tainted_gold comb:sky_ingot comb:deorum comb:stellarite comb:iesnium comb:bloody comb:fire_dragonsteel comb:ice_dragonsteel comb:lightning_dragonsteel | Les plus rares. Clique sur le rayon : JEI montre comment les faire naître. | The rarest. Click the comb: JEI shows how to breed them. | m
 +== r_monstres
---- hnn_a | hostilenetworks:sim_chamber | TURQUOISE | Hostile Networks: A-Z | Hostile Networks: A-Z
+--- hnn_a | hostilenetworks:sim_chamber | TURQUOISE | Hostile Networks : de A à Z | Hostile Networks: A to Z
 ? Du butin de monstres sans monstres : propre, silencieux, et bon pour la fluidité du serveur.
 ! Mob loot without mobs: clean, silent, and good for server performance.
 @ns hostilenetworks
@@ -86,19 +86,19 @@
 < *3.* The chamber → the fabricator: *mob predictions only*, with a filter.
 < *4.* Generic predictions → a separate chest.
 < *5.* The fabricator → your storage. You can go adventuring.
---- mod_ow | hostilenetworks:overworld_prediction | GREEN | Models: Overworld | Models: Overworld | grid
+--- mod_ow | hostilenetworks:overworld_prediction | GREEN | Modèles : surface | Models: Overworld | grid
 ? Un modèle par monstre. Sur chaque quête : tout ce que le fabricateur sait en tirer.
 ! One model per mob. On each quest: everything the fabricator can make from it.
 @ model:zombie model:skeleton model:creeper model:spider model:slime model:witch model:drowned model:phantom model:guardian model:elder_guardian model:vindicator model:evoker model:warden | Les hostiles. Pour débuter : le zombie, l'araignée et le creeper. | The hostile ones. To begin with: zombie, spider and creeper.
 @ model:cow model:pig model:chicken model:sheep model:rabbit model:squid model:glow_squid model:cod model:bat model:mooshroom model:polar_bear model:snow_golem model:iron_golem | Les paisibles : nourriture, laine, cuir, encre et *fer*. | The peaceful ones: food, wool, leather, ink and *iron*.
---- mod_nether | hostilenetworks:nether_prediction | SCARLET | Models: Nether, End | Models: Nether, End | grid
+--- mod_nether | hostilenetworks:nether_prediction | SCARLET | Modèles : Nether, End | Models: Nether, End | grid
 @ model:blaze model:ghast model:magma_cube model:zombified_piglin model:hoglin model:wither_skeleton model:enderman model:shulker | Bâtons de blaze, larmes, perles et carapaces, sans quitter ta base. | Blaze rods, tears, pearls and shells without leaving home. | m
 @ model:wither model:ender_dragon | *Les plus chers en énergie*, et les plus rentables. | *The most energy hungry*, and the most rewarding. | l
---- mod_twi | hostilenetworks:twilight_prediction | SKY | Models: Twilight | Models: Twilight | grid
+--- mod_twi | hostilenetworks:twilight_prediction | SKY | Modèles : crépuscule | Models: Twilight | grid
 @ model:twilightforest/deer model:twilightforest/kobold model:twilightforest/redcap model:twilightforest/skeleton_druid model:twilightforest/fire_beetle model:twilightforest/raven model:twilightforest/wraith model:twilightforest/goblin model:twilightforest/helmet_crab model:twilightforest/minotaur model:twilightforest/towerwood_borer model:twilightforest/winter_wolf model:twilightforest/yeti model:twilightforest/troll model:twilightforest/giant model:twilightforest/death_tome model:twilightforest/carminite_golem model:twilightforest/stable_ice_core | Ceux de la forêt du crépuscule. | Those of the Twilight Forest.
 @ model:twilightforest/naga model:twilightforest/lich model:twilightforest/minoshroom model:twilightforest/hydra model:twilightforest/ur_ghast model:twilightforest/alpha_yeti model:twilightforest/snow_queen | *Ses boss*, à volonté. | *Its bosses*, on demand. | l
 @ model:artifacts/mimic model:ars_nouveau/wilden_mobs | Le mimique et ses *artefacts*, les monstres sauvages d'Ars Nouveau. | The mimic and its *artifacts*, the wilden of Ars Nouveau. | m
---- mgu_a | mob_grinding_utils:saw | RED | Mob Grinding Utils: A-Z | Mob Grinding Utils: A-Z
+--- mgu_a | mob_grinding_utils:saw | RED | Mob Grinding Utils : de A à Z | Mob Grinding Utils: A to Z
 @ns mob_grinding_utils
 * ferme | mob_grinding_utils:fan | Monter une ferme, pas à pas | Building a farm, step by step | item:mob_grinding_utils:fan, item:mob_grinding_utils:saw, item:mob_grinding_utils:absorption_hopper | 100, m | gear
 > *1.* Une salle noire de 9 sur 9, en *terre redoutable* : les monstres y naissent sans arrêt.

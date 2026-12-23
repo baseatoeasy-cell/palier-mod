@@ -1,5 +1,5 @@
 +== m_occulte
---- sang_e | evilcraft:blood_infuser | RED | EvilCraft: A-Z | EvilCraft: A-Z
+--- sang_e | evilcraft:blood_infuser | RED | EvilCraft : de A à Z | EvilCraft: A to Z
 ? Tout tourne autour du sang : celui des monstres qui tombent sur une plaque à pointes, au-dessus d'un réservoir.
 ! It all runs on blood: from monsters that fall on a spiked plate, above a tank.
 @ns evilcraft
@@ -16,7 +16,7 @@
 @ vengeance_ring vengeance_focus piercing_vengeance_focus effortless_ring invigorating_pendant kineticator blood_pearl_of_teleportation mace_of_distortion mace_of_destruction necromancer_staff sceptre_of_thunder spikey_claws eternal_water weather_container potentia_sphere inverted_potentia primed_pendant | *Voir les esprits vengeurs*, attirer les objets, commander la météo. | *See vengeance spirits*, pull items in, command the weather.
 @ broom_part burning_gem_stone lightning_bomb lightning_grenade gem_stone_torch biome_extract | *Le balai volant*, assemblé pièce par pièce. | *The flying broom*, assembled piece by piece.
 +== m_nature
---- aura_a | naturesaura:nature_altar | GREEN | Nature's Aura: A-Z | Nature's Aura: A-Z
+--- aura_a | naturesaura:nature_altar | GREEN | Nature's Aura : de A à Z | Nature's Aura: A to Z
 ? L'aura est l'air que respire la nature. Trop en prendre abîme le terrain ; planter et générer la rend.
 ! Aura is the air nature breathes. Taking too much hurts the land; planting and generating gives it back.
 @ns naturesaura
@@ -42,7 +42,7 @@
 @ sky_helmet sky_chest sky_pants sky_shoes sky_sword sky_pickaxe depth_helmet depth_chest depth_pants depth_shoes depth_sword depth_pickaxe | Le ciel rend léger, les profondeurs rendent solide. | The sky makes you light, the depths make you sturdy. | m
 @ animal_spawner furnace_heater time_changer weather_changer chunk_loader spawn_lamp placer field_creator item_distributor grated_chute blast_furnace_booster snow_creator ender_access rf_converter lower_limiter | *Changer l'heure ou le temps*, faire naître des animaux, chauffer un four sans charbon. | *Change time or weather*, spawn animals, heat a furnace without coal. | m
 @ break_prevention pet_reviver death_ring cave_finder loot_finder fortress_finder outpost_finder end_city_finder netherite_finder light_staff color_changer shockwave_creator bottle_two_the_rebottling mover_cart | *Des trouveurs* pour les coffres, les forteresses et la Netherite, et un anneau qui te rattrape au bord de la mort. | *Finders* for chests, fortresses and netherite, and a ring that catches you at death's door.
---- arcane_a | forbidden_arcanus:hephaestus_forge | MAGENTA | Forbidden Arcanus: A-Z | Forbidden Arcanus: A-Z
+--- arcane_a | forbidden_arcanus:hephaestus_forge | MAGENTA | Forbidden Arcanus : de A à Z | Forbidden Arcanus: A to Z
 @ns forbidden_arcanus
 - arcane_crystal*8 | Le cristal rose des profondeurs. | The pink crystal of the depths. | 25, s
 @ rune*2 dark_rune deorum_ingot*4 dark_nether_star obsidian_ingot xpetrified_orb stellarite_piece*2 darkstone_pedestal*4 | *Le déorum* naît d'or et de poussière d'arcane. L'orbe garde de l'expérience. | *Deorum* is born of gold and arcane dust. The orb stores experience.

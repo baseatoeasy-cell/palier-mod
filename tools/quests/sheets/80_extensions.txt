@@ -63,7 +63,7 @@
 * yama | cdmoveset:yamato | Yamato | Yamato | item:cdmoveset:yamato | 300 | gear
 > La plus rare. Ses coups partent *à distance*.
 < The rarest. Its blows land *from afar*.
---- rapiere | refm:iron_rapier | PINK | Rapiers, bows | Rapiers, bows
+--- rapiere | refm:iron_rapier | PINK | Rapières et arcs | Rapiers, bows
 ? Deux petites extensions : les rapières (Refm) et deux arcs légendaires.
 ! Two small add-ons: rapiers (Refm) and two legendary bows.
 * fer | refm:iron_rapier | La rapière | The rapier | item:refm:iron_rapier | 50

@@ -151,7 +151,7 @@
 * maitre_grottes | alexscaves:cave_tablet | Trois grottes | Three caves | cond:maitre_grottes | 150
 > Visite *3 grottes différentes* d'Alex's Caves. Une tablette de grotte étudiée te donne une carte vers l'une d'elles.
 < Visit *3 different caves* from Alex's Caves. A studied cave tablet gives you a map to one of them.
---- machines | create:precision_mechanism | BRASS | Machines | Machines | plain
+--- machines | create:precision_mechanism | BRASS | Les machines | Machines | plain
 * maitre_robot | behemoon_robotics:mechanical_head | L'automate mécanique | The mechanical automaton | cond:maitre_robot | 200
 > Assemble le robot de *Create*, de bas en haut :
 > _•_ un *carter en andésite*
@@ -208,7 +208,7 @@
 < Every quest on this page is a *condition of the Legend tier*: the summit of your world.
 < ~
 < A Legend can finally follow the light of a Selenian altar, and set foot on *Behemoon*.
---- boss | minecraft:nether_star | SCARLET | Boss | Boss | plain
+--- boss | minecraft:nether_star | SCARLET | Les boss | Bosses | plain
 * legende_wither | minecraft:wither_skeleton_skull | Le Wither | The Wither | cond:legende_wither | 300
 > Trois crânes de Wither squelette sur du sable des âmes, en T. Invoque-le !!loin de ta base!!.
 < Three wither skeleton skulls on soul sand, in a T. Summon it !!far from your base!!.
@@ -277,7 +277,7 @@
 * legende_ars | ars_nouveau:arcanist_robes | Les habits du mage | The mage's robes | cond:legende_ars | 200
 > Un *ensemble complet* d'Ars Nouveau : sorcier, arcaniste ou mage de bataille.
 < A *full set* from Ars Nouveau: sorcerer, arcanist or battlemage.
---- machines | mekanism:ultimate_control_circuit | AQUA | Machines | Machines | plain
+--- machines | mekanism:ultimate_control_circuit | AQUA | Les machines | Machines | plain
 * legende_robot_arcanique | behemoon_robotics:arcane_head | L'automate arcanique | The arcane automaton | cond:legende_robot_arcanique | 250
 > Assemble le robot d'*Ars Nouveau*, de bas en haut :
 > _•_ de la *pierre de Source*
@@ -330,7 +330,7 @@
 < ~
 < There is no button for this tier: it comes by itself, as soon as everything is met.
 < Behemoon is the *last step*: until the other trials are done, the altar's light pushes you back.
---- boss | cataclysm:ignitium_chestplate | SCARLET | Boss | Boss | plain
+--- boss | cataclysm:ignitium_chestplate | SCARLET | Les boss | Bosses | plain
 * ascendant_ignivorus | saintsdragons:ignivorus_heart | Ignivorus | Ignivorus | cond:ascendant_ignivorus | 600
 > Le dragon de feu de Saint's Dragons. Prépare de la résistance au feu et ne reste jamais face à lui.
 < The fire dragon of Saint's Dragons. Bring fire resistance and never stand in front of it.

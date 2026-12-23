@@ -1,0 +1,209 @@
+# ------------------------------------------------------------------ Born in Chaos, Legendary Monsters, Cataclysm, Epic Fight, Simple Weapons
++== chaosb
+--- bestiaire | born_in_chaos_v1:monster_flesh | RED | Le bestiaire | The bestiary | grid
+? Chaque monstre a un point faible. Le connaître vaut mieux qu'une armure.
+! Every monster has a weak point. Knowing it is worth more than armor.
+* demo | born_in_chaos_v1:damned_demomans_hat_helmet | Le squelette démineur | The skeleton demoman | kill:born_in_chaos_v1:skeleton_demoman*3 | 50
+> Presque mort, il s'arrête… et *explose*. Soit tu le finis, soit tu cours. Le soleil ne le brûle pas.
+< Nearly dead, it stops… and *explodes*. Either finish it or run. The sun doesn't burn it.
+* porte | born_in_chaos_v1:trident_hayfork | Le chevalier à porte | The door knight | kill:born_in_chaos_v1:door_knight*3 | 50
+> Il pare tout avec sa porte. *Le feu ou une hache* lui font baisser sa garde. Il laisse parfois une *fourche*.
+< It blocks everything with its door. *Fire or an axe* lowers its guard. It sometimes drops a *hayfork*.
+* clown | born_in_chaos_v1:pumpkin_bullet | Le clown | The clown | kill:born_in_chaos_v1:zombie_clown | 50
+> Lent et résistant. Ses coups ralentissent et empoisonnent ; blessé, il *accélère tous les monstres autour*. Tue-le en premier.
+< Slow and tough. Its hits slow and poison; wounded, it *speeds up every monster around*. Kill it first.
+* bucheron | minecraft:iron_axe | Le bûcheron | The lumberjack | kill:born_in_chaos_v1:zombie_lumberjack | 50
+> !!Il casse un bouclier en bois d'un coup.!! Esquive au lieu de parer.
+< !!It breaks a wooden shield in one blow.!! Dodge instead of blocking.
+* mouches | born_in_chaos_v1:corpse_maggot | L'essaimeur | The swarmer | kill:born_in_chaos_v1:swarmer | 50
+> Chaque coup libère des mouches, et il éclate en mourant. *Un arc* règle tout.
+< Every hit frees flies, and it bursts when dying. *A bow* solves everything.
+* guide | born_in_chaos_v1:spiritual_guide_sombrero_helmet | Le guide des esprits | The spirit guide | kill:born_in_chaos_v1:spirit_guide | 75
+> *Déserts et savanes.* Il épuise ta magie et appelle des aides. Une *Bouteille d'énergie magique* te remet d'aplomb.
+< *Deserts and savannas.* It drains your magic and calls helpers. A *Bottle of Magical Energy* puts you back on your feet.
+* invocateur | born_in_chaos_v1:bonescaller_staff | L'appeleur d'os | The bonescaller | kill:born_in_chaos_v1:bonescaller | 75
+> Il invoque des bébés squelettes sans arrêt. *Mets-le en feu* : il ne peut plus appeler personne.
+< It summons baby skeletons endlessly. *Set it on fire*: it can't call anyone anymore.
+* termites | born_in_chaos_v1:diamond_termite_shard | Les termites de diamant | The diamond termites | kill:born_in_chaos_v1:diamond_termite*3 | 75
+> !!Un diamant qui bouge est infesté.!! En le minant, les termites sortent et te fatiguent. Garde l'épée prête.
+< !!A diamond that moves is infested.!! Mining it frees termites that tire you. Keep your sword ready.
+* mere | born_in_chaos_v1:spider_mandible | La mère araignée | The mother spider | kill:born_in_chaos_v1:mother_spider | 100
+> Dans les grottes. Elle t'enferme dans un cocon et appelle ses petits. Laisse une *mandibule*.
+< In caves. She wraps you in a cocoon and calls her young. Drops a *mandible*.
+* taon | born_in_chaos_v1:bloody_gadfly_eye | Le taon | The gadfly | kill:born_in_chaos_v1:bloody_gadfly | 50
+> Près de l'eau. Sa piqûre te ronge petit à petit : *entre dans l'eau*, c'est fini.
+< Near water. Its sting eats at you little by little: *enter water*, it's over.
+* glouton | born_in_chaos_v1:sea_terror_eye | Le poisson glouton | The glutton fish | kill:born_in_chaos_v1:glutton_fish | 150
+> Un géant des océans. *Pare avec un bouclier* : il est sonné. Son œil rend tout ton air ; son estomac *s'ouvre comme un coffre*.
+< A giant of the oceans. *Block with a shield*: it is stunned. Its eye restores all your air; its stomach *opens like a chest*.
+* meute | born_in_chaos_v1:fangofthe_hound_leader | La meute | The pack | kill:born_in_chaos_v1:dread_hound*3 | 75
+> Les chiens de l'effroi chassent en groupe. *Jette-leur un os* pour les calmer. Leur chef, rare, brise les os et laisse ses crocs.
+< Dread hounds hunt in packs. *Throw them a bone* to calm them. Their rare leader breaks bones and drops its fangs.
+* crabe | born_in_chaos_v1:spiny_shell | Le crabe-épine | The thornshell crab | item:born_in_chaos_v1:spiny_shell | 75
+> *Ne le tape pas* : il renvoie les coups. Donne-lui du poisson pourri ou de la chair pourrie, il offre de la poudre d'os et parfois une *carapace*.
+< *Don't hit it*: it returns blows. Feed it rotten fish or rotten flesh, it offers bone meal and sometimes a *shell*.
+* missionnaire | born_in_chaos_v1:missionary_hat_helmet | Le Missionnaire | The Missionary | kill:born_in_chaos_v1:missioner | 250
+> *Mini-boss, dès le 10e jour.* Il fait pleuvoir, se téléporte et fait sortir des crocs du sol. Il laisse un *charme* au hasard.
+< *Mini-boss, from day 10.* He brings rain, teleports and raises fangs from the ground. He drops a random *charm*.
+* supreme | born_in_chaos_v1:staff_of_magic_arrows | L'Appeleur suprême | The Supreme Bonescaller | kill:born_in_chaos_v1:supreme_bonescaller | 300
+> *En haut de la tour sombre.* Un bouclier d'os arrête les flèches : casse-le à l'épée. Ensuite, il devient plus fort.
+< *At the top of the dark tower.* A bone shield stops arrows: break it with a sword. Then it gets stronger.
+--- metalsombre | born_in_chaos_v1:dark_metal_ingot | STEEL | Le métal sombre | Dark metal
+? Des morceaux ramassés sur les monstres jusqu'à une armure au-dessus de la netherite.
+! From pieces picked off monsters to an armor above netherite.
+@ns born_in_chaos_v1
+- pieceofdarkmetal | *Où ?* Sur les monstres armés et dans les coffres. | *Where?* On armed monsters and in chests. | 25, s
+- pileof_dark_metal <pieceofdarkmetal | Un tas : au four. | A pile: into the furnace. | 25, s
+- dark_metal_ingot <pileof_dark_metal | Le lingot. | The ingot. | 50, m
+- dark_metal_block <dark_metal_ingot | Un *élixir de transmutation* change aussi un bloc de fer en bloc de métal sombre. | A *transmuting elixir* also turns an iron block into dark metal. | 50, m
+- sharpened_dark_metal_sword <dark_metal_ingot | *Contre les morts-vivants* : dégâts en plus. | *Against the undead*: extra damage. | 75, m
+- skullbreaker_hammer <dark_metal_ingot | *Saute et frappe* : la cible est repoussée et sonnée. | *Jump and strike*: the target is pushed and stunned. | 100, m
+- darkwarblade <dark_metal_ingot | *Trop lourde* sans l'effet *Force*. Elle brise les os et empêche de se soigner. | *Too heavy* without *Strength*. It breaks bones and prevents healing. | 125, m
+- armor_plate_from_dark_metal <dark_metal_ingot | La plaque d'armure. | The armor plate. | 50, m
+- dark_upgrade | Le modèle de la table de forge : demandé dans ta version du jeu. | The smithing template: required in your version of the game. | 75, m
+@ dark_metal_armor_helmet<armor_plate_from_dark_metal dark_metal_armor_chestplate<armor_plate_from_dark_metal dark_metal_armor_leggings<armor_plate_from_dark_metal dark_metal_armor_boots<armor_plate_from_dark_metal | Netherite + plaque. *Complète* : le flétrissement ne te fait plus rien, et presque mort, tu entres en *rage*. | Netherite + plate. *Full set*: wither does nothing to you, and near death you go into a *rampage*. | 200, l
+@ dark_rod dark_charge dark_grid | Des pièces du mod : la *tige sombre* tombe du Tourbillon noir. | Parts of the mod: the *dark rod* drops from the Dark Vortex. | 25, s
+--- arsenal | born_in_chaos_v1:great_reaper_axe | ORANGE | L'arsenal du chaos | The chaos arsenal | grid
+? Une arme pour chaque façon de jouer.
+! A weapon for every way of playing.
+- spiritual_sword | *Contre les esprits* (et aussi blazes, ghasts, phantoms, vex). | *Against spirits* (also blazes, ghasts, phantoms, vexes). | 75, m
+- great_reaper_axe | *Chaque mort te rend plus rapide et plus fort*, jusqu'à cinq fois. Enchaîne ! | *Each kill makes you faster and stronger*, up to five times. Keep going! | 150, l
+- soul_cutlass | *Sépare l'âme du corps* : la cible ralentit, puis perd beaucoup de vie. | *Splits soul from body*: the target slows, then loses much health. | 150, l
+- soulbane | L'épée du *Seigneur Pumpkinhead* : l'âme et le feu à la fois. | *Lord Pumpkinhead*'s sword: soul and fire at once. | 250, l
+- dark_ritual_dagger | *Sacrifie un serviteur ou une bête* : tu te soignes. | *Sacrifice a minion or an animal*: you heal. | 75, m
+- intoxicating_dagger | Poison, lenteur, nausée. Rien contre les morts-vivants. | Poison, slowness, nausea. Nothing against the undead. | 50, m
+- shell_mace | *Sous la pluie ou dans l'eau*, elle ignore l'armure. | *In rain or water*, it ignores armor. | 75, m
+- spider_bite_sword | Faite avec les mandibules de la mère araignée. | Made with the mother spider's mandibles. | 75, m
+- frostbitten_blade | La lame de glace. | The blade of ice. | 75, m
+- trident_hayfork | Prise à un chevalier à porte. | Taken from a door knight. | 50, m
+- staff_of_magic_arrows | *Un arc sans flèches.* Tient aussi dans l'autre main. | *A bow without arrows.* Also fits in the other hand. | 125, m
+- bonescaller_staff | *Deux bébés squelettes à ton service*, une minute. | *Two baby skeletons at your service*, for one minute. | 125, m
+- staffof_blindness | Aveugle ta cible. | Blinds your target. | 75, m
+- pumpkinstaffa | Tire des *citrouilles explosives* avec des graines de citrouille. Uniquement sur Sir Pumpkinhead. | Shoots *explosive pumpkins* with pumpkin seeds. Only from Sir Pumpkinhead. | 200, l
+@ intoxicatind_bomb stimulating_bomb phantom_bomb | *À lancer* : elles n'abîment pas les blocs. | *To throw*: they don't damage blocks. | 50, m
+@ hound_trap spiny_shell_trap | *Des pièges* : l'un attrape, l'autre pique, ralentit et empêche de sauter. | *Traps*: one grabs, the other stings, slows and prevents jumping. | 50, m
+@ carrot_sword sweet_sword sweet_axe nut_hammer | Elles ont l'air drôles. Elles font très mal. | They look funny. They hurt a lot. | 75, m
+--- porter | born_in_chaos_v1:charmof_power | GOLD | Charmes et armures | Charms and armor | grid
+? À porter ou à garder sur soi.
+! To wear or to keep on you.
+@ charmof_power charmof_resistance charmof_endurance charmof_fury charmof_stealth | *Un charme*, dans l'emplacement des bijoux. Le Missionnaire en laisse un au hasard. | *A charm*, in the jewelry slot. The Missionary drops a random one. | 75, m
+- death_totem | *Te sauve d'un coup mortel*, contre toute ta faim et ta magie. Ne marche pas si tu es encore épuisé. | *Saves you from a deadly blow*, for all your hunger and magic. Doesn't work while still exhausted. | 150, l
+@ spiny_shell_armor_helmet spiny_shell_armor_chestplate | *Qui te frappe se blesse.* Les deux : les pièges et les crabes ne te font plus rien. | *Whoever hits you gets hurt.* Both: traps and crabs do nothing to you. | 100, m
+@ nightmare_mantleofthe_night_helmet nightmare_mantleofthe_night_leggings nightmare_mantleofthe_night_boots | *Le manteau de la nuit* : peau de monstre, métal sombre et *crâne du Traqueur*. Plus rapide dans le noir. | *The mantle of the night*: monster skin, dark metal and *Stalker skull*. Faster in the dark. | 200, l
+- krampuss_bag | *La hotte de Krampus.* À ouvrir. | *Krampus's bag.* Open it. | 150, l
+- stormcallers_horn | Souffle dedans : l'orage vient. | Blow it: the storm comes. | 75, m
+--- cuisinec | born_in_chaos_v1:transmuting_elixir | LIME | Élixirs et remèdes | Elixirs and cures | grid
+? Le mod te rend malade de dix façons. Voici les remèdes.
+! The mod makes you sick in ten ways. Here are the cures.
+- bottle_of_magical_energy | Retire la *faiblesse* et l'*épuisement magique*. | Removes *weakness* and *magic depletion*. | 50, m
+- river_mint | Pousse au bord de l'eau. | Grows by the water. | 15, s
+- mint_candy | Retire la *puanteur* et la *faim*. | Removes *stink* and *hunger*. | 25, s
+- mint_ice_cream | *Éteint le feu*, même le feu infernal. | *Puts out fire*, even infernal fire. | 50, m
+- transmuting_elixir | *L'objet le plus étrange du mod* : versé sur certains blocs et créatures, il les change. Un bloc de fer devient du métal sombre… et une citrouille infernale réveille un *Seigneur*. | *The strangest object of the mod*: poured on certain blocks and creatures, it changes them. An iron block becomes dark metal… and an infernal pumpkin wakes a *Lord*. | 100, m
+- potion_of_rampage | La rage en bouteille. Elle se cumule. | Rage in a bottle. It stacks. | 75, m
+- elixir_of_vampirism | Tes coups te soignent. | Your blows heal you. | 75, m
+- elixirof_wither_resistance | Le flétrissement n'a plus de prise. | Wither has no grip on you. | 50, m
+- elixirof_insect_protection | Contre les araignées et les mouches. | Against spiders and flies. | 50, m
+- elixirof_ice_barrier | Une barrière de glace. | An ice barrier. | 50, m
+- smoked_flesh | *La chair pourrie, fumée* : mangeable sans risque. | *Rotten flesh, smoked*: safe to eat. | 15, s
+- seedof_chaos | Une graine de chaos. | A seed of chaos. | 50, m
+- ethereal_spirit | *Construis un épouvantail* (bûches, foin, citrouille sculptée) et utilise l'esprit dessus : un *esprit-citrouille* garde ta ferme. | *Build a scarecrow* (logs, hay, carved pumpkin) and use the spirit on it: a *pumpkin spirit* guards your farm. | 100, m
+
++== legendaires
+--- yeux | legendary_monsters:eye_of_moss | GREEN | Les yeux | The eyes | grid
+? Un œil par repaire. Lance-le : il part dans la bonne direction. Suis-le, relance.
+! One eye per lair. Throw it: it flies the right way. Follow, throw again.
+@ns legendary_monsters
+- eye_of_moss | Vers le *Mossy Temple* (jungle) : le Colosse envahi. | To the *Mossy Temple* (jungle): the Overgrown Colossus. | 50, m
+- eye_of_frost | Vers le *Frostbitten Temple* (neige) : le Golem de givre. | To the *Frostbitten Temple* (snow): the Frostbitten Golem. | 50, m
+- eye_of_air | Vers le *Cloudy Temple* (ciel) : le Golem des nuages. | To the *Cloudy Temple* (sky): the Cloud Golem. | 50, m
+- eye_of_sandstorm | Vers la *Ruined Pyramid* (désert) : la Sentinelle des dunes. | To the *Ruined Pyramid* (desert): the Dune Sentinel. | 50, m
+- eye_of_ghost | Vers l'*Ancient Stronghold* : le Paladin possédé. | To the *Ancient Stronghold*: the Possessed Paladin. | 50, m
+- eye_of_magma | *Dans le Nether* : le Mangeur de lave. | *In the Nether*: the Lava Eater. | 50, m
+- eye_of_bones | Vers le *nid* : le Skeletosaurus. | To the *nest*: the Skeletosaurus. | 50, m
+- eye_of_shulker | *Dans l'End*, vers la tour : le Shulker Mimic. | *In the End*, to the tower: the Shulker Mimic. | 50, m
+- eye_of_soul | *Dans le Nether*, vers les ruines : l'Abomination flétrie. | *In the Nether*, to the ruins: the Withered Abomination. | 50, m
+- eye_of_annihilation | *Dans l'End*, vers la station : l'Obliterator. | *In the End*, to the station: the Obliterator. | 100, m
+@ eye_of_many_ribs eye_of_chorus | Deux yeux plus rares, pour les autres repaires du Nether et de l'End. | Two rarer eyes, for the other lairs of the Nether and the End. | 75, m
+--- armesl | legendary_monsters:the_great_frost | SKY | Le butin des boss | The bosses' loot
+? Chaque boss laisse une matière, et chaque matière une arme.
+! Each boss leaves a material, and each material makes a weapon.
+- nature_crystal | Du *Colosse envahi*. | From the *Overgrown Colossus*. | 50, m
+@ mossy_hammer<nature_crystal mossy_chestplate<nature_crystal totem_of_moss<nature_crystal | L'équipement de mousse : lourd et vivant. | The moss gear: heavy and alive. | 125, m
+- primal_ice_shard | Du *Golem de givre*. | From the *Frostbitten Golem*. | 50, m
+@ frozen_rune<primal_ice_shard frostbitten_shield<primal_ice_shard the_great_frost<primal_ice_shard | L'équipement de givre : il ralentit ce qu'il touche. | The frost gear: it slows what it touches. | 125, m
+- air_rune | Du *Golem des nuages*. | From the *Cloud Golem*. | 50, m
+@ cloud_rod<air_rune wand_of_clouds<air_rune axe_of_lightning<air_rune atmospheric_boots<air_rune | L'équipement des nuages : vent, foudre et sauts. | The cloud gear: wind, lightning and jumps. | 125, m
+- crystal_of_sandstorm | De la *Sentinelle des dunes*. | From the *Dune Sentinel*. | 50, m
+@ sand_cannon<crystal_of_sandstorm ancient_spike<crystal_of_sandstorm golden_halbert<crystal_of_sandstorm | L'équipement des dunes. | The dune gear. | 125, m
+- corrupted_soul | Du *Paladin* et des fantômes. | From the *Paladin* and ghosts. | 50, m
+@ knights_sword<corrupted_soul soul_great_sword<corrupted_soul resurrected_javelin<corrupted_soul | Les armes des chevaliers. *L'épée du chevalier se trouve en deux moitiés.* | The knights' weapons. *The knight's sword comes in two halves.* | 150, l
+- somber_key | *La clé sombre* se fabrique avec sa lame et son anneau. Elle ouvre une trappe de la forteresse. | *The somber key* is made from its blade and its ring. It opens a trapdoor of the stronghold. | 100, m
+- lava_eaters_skin | Du *Mangeur de lave*. | From the *Lava Eater*. | 75, m
+- molten_metal_ingot <lava_eaters_skin | Le métal fondu du Nether. | The molten metal of the Nether. | 75, m
+@ fiery_boots<molten_metal_ingot fiery_jaw<molten_metal_ingot | L'équipement du feu. | The fire gear. | 125, m
+- dinosaur_bone | Du *Skeletosaurus*. | From the *Skeletosaurus*. | 50, m
+@ dinosaur_bone_club<dinosaur_bone dinosaur_bone_shield<dinosaur_bone skeletosaurus_egg<dinosaur_bone | Massue, bouclier… et un *œuf*. | Club, shield… and an *egg*. | 150, l
+- large_shulker_shell | Du *Shulker Mimic*. | From the *Shulker Mimic*. | 75, m
+@ shulker_shield<large_shulker_shell shulker_helmet<large_shulker_shell | Une carapace à porter. | A shell to wear. | 150, l
+@ withered_bone withered_ribcage withered_horn withered_scythe | De l'*Abomination flétrie*, jusqu'à sa faux. | From the *Withered Abomination*, up to its scythe. | 200, l
+@ monstrous_anchor ender_anchor shattered_greatsword atom_splitter chorus_blade chorus_cannon | Les armes de l'End et des géants. | The weapons of the End and the giants. | 200, l
+--- enderitium | legendary_monsters:enderitium_ingot | MAGENTA | Enderitium et Annihilateur | Enderitium and Annihilator
+? Le métal de l'End, puis l'armure de l'Obliterator : le bout du mod.
+! The metal of the End, then the Obliterator's armor: the end of the mod.
+- enderitium_ore | Un minerai de l'*End*. | An ore of the *End*. | 50, m
+- enderitium_gem <enderitium_ore | La gemme brute. | The raw gem. | 50, m
+- enderitium_ingot <enderitium_gem | Le lingot. | The ingot. | 75, m
+- enderitium_upgrade_smithing_template | Son modèle. Copie-le avant usage. | Its template. Copy it before use. | 75, m
+@ enderitium_sword<enderitium_ingot enderitium_sickle<enderitium_ingot enderitium_pickaxe<enderitium_ingot enderitium_axe<enderitium_ingot enderitium_shovel<enderitium_ingot enderitium_hoe<enderitium_ingot | Outils et armes d'enderitium. | Enderitium tools and weapons. | 100, m
+- void_gem | *La gemme du vide.* | *The gem of the void.* | 100, m
+@ void_sword<void_gem void_entity_warper<void_gem | L'épée du vide, et de quoi *déplacer une créature*. | The void sword, and a way to *move a creature*. | 150, l
+- annihilator_upgrade_smithing_template | Le modèle de l'Annihilateur, sur l'Obliterator. | The Annihilator template, from the Obliterator. | 200, l
+@ annihilator_helmet<annihilator_upgrade_smithing_template annihilator_chestplate<annihilator_upgrade_smithing_template annihilator_leggings<annihilator_upgrade_smithing_template annihilator_boots<annihilator_upgrade_smithing_template buckler_of_annihilation<annihilator_upgrade_smithing_template | *L'armure de l'Annihilateur.* | *The Annihilator's armor.* | 300, l
+- the_tesseract | L'arme ultime du mod. | The mod's ultimate weapon. | 400, l
+
++== cataclysme
+--- yeuxc | cataclysm:mech_eye | ORANGE | Les yeux du cataclysme | The eyes of cataclysm | grid
+? Huit yeux, huit donjons. Un œil lancé montre la direction. L'autel des boss permet de recommencer un combat.
+! Eight eyes, eight dungeons. A thrown eye shows the way. The boss altar lets you fight again.
+@ns cataclysm
+- mech_eye | Vers l'*Ancient Factory* : le *Harbinger*. | To the *Ancient Factory*: the *Harbinger*. | 50, m
+- flame_eye | *Nether*, vers la *Burning Arena* : *Ignis*. | *Nether*, to the *Burning Arena*: *Ignis*. | 50, m
+- monstrous_eye | *Nether*, vers la *Soul Black Smith* : la *Monstruosité de netherite*. | *Nether*, to the *Soul Black Smith*: the *Netherite Monstrosity*. | 50, m
+- void_eye | *End*, vers la *Ruined Citadel* : l'*Ender Guardian*. | *End*, to the *Ruined Citadel*: the *Ender Guardian*. | 50, m
+- abyss_eye | Au fond de l'océan, vers la *Sunken City* : le *Léviathan*. | At the ocean's bottom, to the *Sunken City*: the *Leviathan*. | 50, m
+- desert_eye | Vers la *Cursed Pyramid* : l'*Ancient Remnant*. | To the *Cursed Pyramid*: the *Ancient Remnant*. | 50, m
+- cursed_eye | Vers le *Frosted Prison* : *Maledictus*. | To the *Frosted Prison*: *Maledictus*. | 50, m
+- storm_eye | Vers l'*Acropolis* : *Scylla*. | To the *Acropolis*: *Scylla*. | 50, m
+- boss_respawner | *Rejoue un boss* : pose-le à la place de l'autel. | *Fight a boss again*: place it where the altar was. | 150, l
+@ altar_of_fire altar_of_void altar_of_abyss altar_of_amethyst | Les autels des boss : c'est là que tu poses l'objet qui les réveille. | The boss altars: that's where you place the object that wakes them. | 50, m
+--- metauxc | cataclysm:witherite_ingot | STEEL | Les métaux du cataclysme | The metals of cataclysm
+? Un métal par boss. Avec eux se font les plus fortes armures du pack avant Béhémoon.
+! One metal per boss. They make the strongest armors of the pack before Behemoon.
+- black_steel_ingot | Fer + charbon : *l'acier noir*, dès le début. | Iron + coal: *black steel*, from the very start. | 25, s
+@ black_steel_sword<black_steel_ingot black_steel_axe<black_steel_ingot black_steel_pickaxe<black_steel_ingot black_steel_shovel<black_steel_ingot black_steel_hoe<black_steel_ingot black_steel_targe<black_steel_ingot | Un peu mieux que le fer. Le petit bouclier est très rapide. | A bit better than iron. The small shield is very fast. | 25, s
+- ancient_metal_ingot | Des kobolds de la *pyramide maudite*. | From the kobolds of the *cursed pyramid*. | 50, m
+@ khopesh<ancient_metal_ingot ancient_spear<ancient_metal_ingot | Les armes de la pyramide. | The pyramid's weapons. | 75, m
+- witherite_ingot | *Du Harbinger.* | *From the Harbinger.* | 100, m
+- witherite_block <witherite_ingot | Neuf lingots. | Nine ingots. | 50, m
+- cursium_ingot | *De Maledictus.* | *From Maledictus.* | 100, m
+- cursium_upgrade_smithing_template | Son modèle, dans la prison. | Its template, in the prison. | 100, m
+@ cursium_helmet<cursium_ingot cursium_chestplate<cursium_ingot cursium_leggings<cursium_ingot cursium_boots<cursium_ingot cursed_bow<cursium_ingot soul_render<cursium_ingot | *L'armure de cursium* et les armes maudites. | *The cursium armor* and the cursed weapons. | 200, l
+- ignitium_ingot | *D'Ignis.* | *From Ignis.* | 100, m
+- ignitium_upgrade_smithing_template | Son modèle, dans l'arène. | Its template, in the arena. | 100, m
+@ ignitium_helmet<ignitium_ingot ignitium_chestplate<ignitium_ingot ignitium_leggings<ignitium_ingot ignitium_boots<ignitium_ingot bulwark_of_the_flame<ignitium_ingot the_immolator<ignitium_ingot | *L'armure d'ignitium* et les armes du feu. | *The ignitium armor* and the weapons of fire. | 200, l
+- ignitium_elytra_chestplate <ignitium_chestplate | *Le plastron ET les élytres*, réunis. | *The chestplate AND the elytra*, joined. | 250, l
+--- tresorsc | cataclysm:gauntlet_of_bulwark | VIOLET | Armes et reliques | Weapons and relics | grid
+? Ce que chaque donjon cache, et à quoi ça sert.
+! What each dungeon hides, and what it does.
+@ meat_shredder wither_assault_shoulder_weapon laser_gatling | *Harbinger et sa fabrique.* La scie, le lance-missiles et la mitrailleuse laser. Elles marchent à l'énergie. | *Harbinger and its factory.* The saw, the missile launcher and the laser gatling. They run on energy. | 150, l
+@ infernal_forge monstrous_helm monstrous_horn lava_power_cell | *Monstruosité de netherite.* Une hache qui fend le sol, un casque qui repousse quand tu vas mourir. | *Netherite Monstrosity.* An axe that splits the ground, a helmet that repels when you're about to die. | 150, l
+@ void_forge gauntlet_of_guard void_core void_jaw void_scatter_arrow | *Ender Guardian et sa citadelle.* Des piques du vide sous les pieds de tes ennemis ; le gant les attire. | *Ender Guardian and its citadel.* Void spikes under your enemies' feet; the gauntlet pulls them in. | 150, l
+@ tidal_claws abyssal_sacrifice void_assault_shoulder_weapon coral_spear coral_bardiche athame | *Léviathan et la cité engloutie.* Les griffes te tirent vers ta cible, comme un grappin. | *Leviathan and the sunken city.* The claws pull you to your target, like a grapple. | 150, l
+@ sandstorm_in_a_bottle necklace_of_the_desert wrath_of_the_desert | *Ancient Remnant.* Le collier *transforme le désert en allié*. | *Ancient Remnant.* The necklace *turns the desert into an ally*. | 150, l
+@ astrape brontes ceraunus essence_of_the_storm azure_sea_shield lacrima | *Scylla et l'Acropole.* Les armes de la foudre et de la mer. | *Scylla and the Acropolis.* The weapons of thunder and sea. | 200, l
+@ gauntlet_of_bulwark gauntlet_of_maelstrom | *Les gantelets* : une charge avec bouclier, ou un tourbillon qui aspire. | *The gauntlets*: a shielded charge, or a whirlpool that pulls in. | 150, l
+@ sticky_gloves sturdy_boots belt_of_beginner belt_of_monstrosity blazing_grips berserker_soul_amulet ring_of_grudged unbreakable_skull chitin_claw | *À porter* dans les emplacements de bijoux : lis leur effet dessous. | *To wear* in the jewelry slots: read their effect below. | 75, m
+@ blessed_amethyst_crab_meat amethyst_crab_shell | *Le crabe d'améthyste*, un boss caché dans les grottes luxuriantes. Sa viande bénie est un vrai remède. | *The amethyst crab*, a boss hidden in lush caves. Its blessed meat is a true remedy. | 100, m
+@ modern_remnant_bucket netherite_ministrosity_bucket abyssal_egg | *Les bébés des boss*, dans un seau. Ils te suivent. | *The bosses' babies*, in a bucket. They follow you. | 200, l
+- vitality_ankh | Un surplus de vie. | Extra life. | 100, m

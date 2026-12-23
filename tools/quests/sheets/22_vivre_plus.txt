@@ -1,5 +1,5 @@
 +== v_table
---- tan_a | toughasnails:thermoregulator | SKY | Tough As Nails: A-Z | Tough As Nails: A-Z
+--- tan_a | toughasnails:thermoregulator | SKY | Tough As Nails : de A à Z | Tough As Nails: A to Z
 ? L'eau sale rend souvent malade. Une gourde remplie d'eau pure règle la question.
 ! Dirty water often makes you sick. A canteen of pure water settles the matter.
 @ns toughasnails
@@ -11,7 +11,7 @@
 @ apple_juice sweet_berry_juice glow_berry_juice melon_juice pumpkin_juice cactus_juice chorus_fruit_juice | *Les jus* désaltèrent bien plus que l'eau. | *Juices* quench far better than water.
 @ wool_helmet wool_chestplate wool_leggings wool_boots leaf_helmet leaf_chestplate leaf_leggings leaf_boots | *La laine* contre le froid, *les feuilles* contre la chaleur. | *Wool* against cold, *leaves* against heat.
 @ thermoregulator ice_cream charc_os | Le *thermorégulateur* rend toute une pièce agréable. | The *thermoregulator* makes a whole room comfortable. | m
---- cuisine_a | farmersdelight:stove | GREEN | Farmer's Delight: A-Z | Farmer's Delight: A-Z
+--- cuisine_a | farmersdelight:stove | GREEN | Farmer's Delight : de A à Z | Farmer's Delight: A to Z
 ? Manger varié et chaud : un bon plat nourrit longtemps et donne des effets.
 ! Varied, warm food: a good meal lasts long and gives effects.
 @ns farmersdelight
@@ -31,7 +31,7 @@
 @ apple_pie sweet_berry_cheesecake chocolate_pie honey_cookie sweet_berry_cookie melon_popsicle glow_berry_custard fruit_salad mixed_salad nether_salad dog_food horse_feed | *Les desserts*, et de quoi gâter chiens et chevaux. | *Desserts*, and treats for dogs and horses.
 % farmersdelight:*
 +== v_maison
---- tonneaux | sophisticatedstorage:controller | BROWN | Barrels, chests, tanks | Barrels, chests, tanks
+--- tonneaux | sophisticatedstorage:controller | BROWN | Barils, coffres, cuves | Barrels, chests, tanks
 ? Un baril limité montre ce qu'il contient, et le contrôleur range tout d'un clic.
 ! A limited barrel shows what it holds, and the controller puts everything away in one click.
 @ns sophisticatedstorage
@@ -46,7 +46,7 @@
 @ storage_link storage_input storage_output storage_io storage_tool | *Un entonnoir sur l'entrée* : toute la réserve se range seule. | *A hopper on the input*: the whole storage sorts itself. | m
 @ upgrade_base*2 stack_upgrade_tier_1 stack_upgrade_tier_2 stack_upgrade_tier_3 stack_upgrade_tier_4 hopper_upgrade compacting_upgrade advanced_compacting_upgrade void_upgrade compression_upgrade filter_upgrade | *Piles plus hautes*, compactage automatique, destruction du trop-plein. | *Taller stacks*, automatic compacting, voiding the overflow.
 @ packing_tape super_packing_tape paintbrush decoration_table shulker_box netherite_shulker_box | *Le ruban* emballe un coffre plein pour le déménager. | *Tape* wraps a full chest so you can move it.
---- sacs | sophisticatedbackpacks:netherite_backpack | ORANGE | Backpack: every upgrade | Backpack: every upgrade
+--- sacs | sophisticatedbackpacks:netherite_backpack | ORANGE | Sac à dos : toutes les améliorations | Backpack: every upgrade
 ? Touche B pour l'ouvrir. Sur le dos, il laisse ton plastron libre.
 ! B opens it. On your back, it leaves your chestplate free.
 @ns sophisticatedbackpacks
@@ -60,7 +60,7 @@
 @ stack_upgrade_starter_tier stack_upgrade_tier_1 stack_upgrade_tier_2 stack_upgrade_tier_3 stack_upgrade_tier_4 stack_upgrade_omega_tier | *Des piles de 128, 256... et au-delà.* | *Stacks of 128, 256... and beyond.* | m
 @ tank_upgrade battery_upgrade pump_upgrade advanced_pump_upgrade xp_pump_upgrade tool_swapper_upgrade advanced_tool_swapper_upgrade jukebox_upgrade advanced_jukebox_upgrade alchemy_upgrade advanced_alchemy_upgrade mob_catcher_upgrade advanced_mob_catcher_upgrade inception_upgrade | Réservoir, batterie, *bon outil au bon moment*, musique, potions, et même un sac dans le sac. | Tank, battery, *the right tool at the right time*, music, potions, even a bag in the bag. | m
 % behemoon_backpacks:*
---- fours | ironfurnaces:netherite_furnace | RED | Furnaces, chests | Furnaces, chests
+--- fours | ironfurnaces:netherite_furnace | RED | Fours et coffres | Furnaces, chests
 @ns ironfurnaces
 - iron_furnace | *Plus rapide que la pierre.* Clic droit avec l'amélioration sur un four posé. | *Faster than stone.* Right-click a placed furnace with the upgrade. | 50, s
 @ copper_furnace silver_furnace gold_furnace diamond_furnace emerald_furnace crystal_furnace obsidian_furnace netherite_furnace million_furnace | Chaque métal double presque la vitesse. | Each metal almost doubles the speed.
@@ -72,7 +72,7 @@
 ? Une table qui voit les coffres autour d'elle : plus besoin de vider ton sac pour fabriquer.
 ! A table that sees the chests around it: no more emptying your bag to craft.
 % linkedcrafting:*
---- salon | cfm:oak_chair | SKY | Furniture | Furniture
+--- salon | cfm:oak_chair | SKY | Les meubles | Furniture
 @ns cfm
 @ oak_chair oak_table oak_coffee_table oak_cabinet oak_desk oak_bedside_cabinet oak_blinds oak_park_bench oak_mail_box | *Le salon.* Toutes les essences de bois existent. La boîte aux lettres reçoit des colis des autres joueurs. | *The living room.* Every wood exists. The mail box receives parcels from other players.
 @ oak_kitchen_counter oak_kitchen_drawer oak_kitchen_sink_light fridge_light red_grill red_cooler | *La cuisine* : l'évier donne de l'eau, le frigo fait de la glace, le barbecue grille. | *The kitchen*: the sink gives water, the fridge makes ice, the grill grills.
@@ -82,13 +82,13 @@
 @ns supplementaries
 @ sack jar safe pulley_block turn_table faucet spring_launcher bellows globe clock_block notice_board blackboard hourglass flax_seeds rope*8 slingshot quiver bamboo_spikes sconce | *Mille détails utiles* : le sac se remplit même par terre, le coffre-fort reconnaît son maître, l'horloge donne l'heure. | *A thousand useful details*: the sack stays full when picked up, the safe knows its master, the clock tells the time.
 +== v_compagnons
---- rott_a | rottweilercompanions:rottweiler_kennel | GOLD | Rottweiler Companions+ | Rottweiler Companions+
+--- rott_a | rottweilercompanions:rottweiler_kennel | GOLD | Rottweiler Companions : la suite | Rottweiler Companions: more
 @ns rottweilercompanions
 - dog_biscuit*4 | *La friandise* : pour l'apprivoiser, le soigner et le faire grandir. | *The treat*: to tame, heal and raise it. | 25, s
 @ rottweiler_kennel rottweiler_collar rage_biscuit lineage_seal | Sa niche, son collier, le *biscuit de rage* des grands soirs, et le sceau de sa lignée. | Its kennel, its collar, the *rage biscuit* for big nights, and the seal of its line. | m
 @ rottweiler_armor_iron rottweiler_armor_diamond rottweiler_armor_netherite | *Une armure à sa taille.* | *Armor made to measure.* | m
 % rottweilercompanions:*
---- vill | easy_villagers:trader | LIME | Easy Villagers, golems | Easy Villagers, golems
+--- vill | easy_villagers:trader | LIME | Easy Villagers et golems | Easy Villagers, golems
 ? Accroupi + clic droit : le villageois se range dans ton sac. Tes couloirs de villageois t'attendent en un seul bloc.
 ! Sneak + right-click: the villager goes in your bag. Your villager halls fit in a single block.
 @ns easy_villagers
@@ -97,7 +97,7 @@
 @ns golems
 @ golem_head | *Le livre des golems* dit quels blocs donnent vie à quoi : il y en a des dizaines. | *The golem book* tells which blocks come to life: there are dozens.
 +== v_mers
---- pir | thieves_tides:ship_wheel | SCARLET | Thieves of the Tides+ | Thieves of the Tides+
+--- pir | thieves_tides:ship_wheel | SCARLET | Thieves of the Tides : la suite | Thieves of the Tides: more
 @ns thieves_tides
 @ captain_saber pirate_saber navy_cutlass great_saber flintlock_pistol musket cannonball*16 pirate_cannon handcuffs logbook rum | *L'attirail du marin* : lames, poudre, fers et carnet de bord. | *A sailor's kit*: blades, powder, irons and a logbook. | m
 @ tavern_table tavern_chair tavern_bench bar_stool piano ship_wheel | *La taverne*, à refaire chez toi. | *The tavern*, to rebuild at home.
@@ -111,7 +111,7 @@
 @ terrible_helmet terrible_chestplate terrible_leggings terrible_boots terrible_sword fin_cutter remnants_saber poisoned_blade poisoned_chakra divider whisper_of_the_abyss maze_rose | *L'équipement terrible* et les lames des profondeurs. | *Terrible gear* and blades of the deep. | m
 @ abyssal_heaume abyssal_brigantine abyssal_leggings abyssal_boots abyssal_tiara abyssal_amethyst | *L'armure abyssale* : après la capitaine Cornelia. | *Abyssal armor*: after Captain Cornelia. | l
 @ sea_casserole sea_stew cooked_spinefish poseidons_breakfast luminescent_lamp treasure_pouch | La table du marin. | The sailor's table.
---- pech | fishofthieves:splashtail | SKY | Fishing | Fishing
+--- pech | fishofthieves:splashtail | SKY | La pêche | Fishing
 ? Cinq robes par poisson : l'heure, la météo, le biome et l'appât décident.
 ! Five coats per fish: the hour, the weather, the biome and the bait decide.
 @ns fishofthieves

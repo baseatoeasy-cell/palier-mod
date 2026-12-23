@@ -1602,7 +1602,7 @@ def summary(chapters):
     """The map of the book: every chapter as a big clickable object, one frame per group."""
     images, w, step = [], 14.6, 1.72
     tops = [0.6, 0.6]                       # two columns of categories
-    heights = [0.3 + 1.8 * -(-sum(c["group"] == g["key"] for c in chapters) // 8) for g in GROUPS]
+    heights = [0.65 + 1.8 * -(-sum(c["group"] == g["key"] for c in chapters) // 8) for g in GROUPS]
     half, done = sum(heights) / 2, 0
     for g, h in zip(GROUPS, heights):
         chs = [c for c in chapters if c["group"] == g["key"]]
@@ -1611,10 +1611,10 @@ def summary(chapters):
         x0, y = (-1 if side == 0 else 1) * (w / 2 + 0.3), tops[side]
         tops[side] += h + 0.55
         images.append({"tex": ("frame", w, h, g["color"]), "x": x0, "y": y + h / 2, "w": w, "h": h, "order": -5})
-        images.append({"tex": ("hint", g["color"]), "x": x0 - w / 2 + 0.1, "y": y + 0.1, "w": 0.8, "h": 0.8, "order": 3, "hover": [g["title"]]})
+        images.append({"title": g["title"], "color": g["color"], "x": x0, "y": y + 0.42, "w": w - 0.7, "h": 0.42, "order": 3})
         for i, c in enumerate(chs):
             row = chs[i - i % 8:i - i % 8 + 8]
-            x, cy = x0 + (i % 8 - (len(row) - 1) / 2) * step, y + 1.05 + i // 8 * 1.8
+            x, cy = x0 + (i % 8 - (len(row) - 1) / 2) * step, y + 1.4 + i // 8 * 1.8
             images.append({"tex": ("halo", c["accent"]), "x": x, "y": cy, "w": 2.0, "h": 2.0, "order": -4, "alpha": 170})
             images.append({"icon": c["icon"], "x": x, "y": cy, "w": 1.15, "h": 1.15, "order": 2, "click": c["key"],
                            "hover": [c["title"], c["subtitle"], T("Clique pour ouvrir ce chapitre", "Click to open this chapter")]})

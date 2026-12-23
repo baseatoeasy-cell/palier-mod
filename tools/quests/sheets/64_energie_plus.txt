@@ -1,5 +1,5 @@
 +== a_energie
---- base2 | powah:energizing_orb | SKY | Powah, base | Powah, base
+--- base2 | powah:energizing_orb | SKY | Powah : la base | Powah, base
 ? Sept niveaux, toujours les mêmes noms. Un niveau au-dessus demande le cristal du niveau : c'est l'orbe qui les fait.
 ! Seven tiers, always the same names. Going up a tier needs that tier's crystal: the orb makes them.
 @ns powah
@@ -17,7 +17,7 @@
 - crystal_spirited*2 | Une émeraude dans l'orbe. | An emerald in the orb. | m
 - crystal_nitro*2 | Étoile du Nether, blocs de redstone et cristal de blaze. Très long : prévois du courant. | Nether star, redstone blocks and a blazing crystal. Very long: plan your power. | 125, l
 @ uraninite*8 dry_ice*4 charged_snowball aerial_pearl wrench book | L'*uraninite* nourrit le réacteur, la *glace sèche* le refroidit. La *perle aérienne* sert aux transmetteurs. | *Uraninite* feeds the reactor, *dry ice* cools it. The *aerial pearl* is for transmitters.
---- produire2 | powah:reactor_niotic | ORANGE | Generators | Generators
+--- produire2 | powah:reactor_niotic | ORANGE | Les générateurs | Generators
 @ns powah
 - furnator_starter | *Brûle du charbon.* Le plus simple. | *Burns coal.* The simplest.
 @ furnator_basic furnator_hardened furnator_blazing furnator_niotic furnator_spirited furnator_nitro | Le même, d'un niveau au-dessus. | The same, one tier up.
@@ -29,7 +29,7 @@
 @ solar_panel_basic solar_panel_hardened solar_panel_blazing solar_panel_niotic solar_panel_spirited solar_panel_nitro | Le même, d'un niveau au-dessus. | The same, one tier up.
 - reactor_starter*36 | *Le réacteur* : 36 blocs d'un coup, il se pose seul en 3 sur 3 sur 4. Uraninite dedans, eau et glace pour le froid, charbon et redstone pour l'aider. | *The reactor*: 36 blocks at once, it places itself 3 by 3 by 4. Uraninite inside, water and ice to cool it, coal and redstone to help. | 125, l
 @ reactor_basic*36 reactor_hardened*36 reactor_blazing*36 reactor_niotic*36 reactor_spirited*36 reactor_nitro*36 | Le même, d'un niveau au-dessus : il double presque à chaque fois. | The same, one tier up: it almost doubles each time. | l
---- stocker2 | powah:energy_cell_niotic | GREEN | Cells, cables, batteries | Cells, cables, batteries
+--- stocker2 | powah:energy_cell_niotic | GREEN | Cellules, câbles, batteries | Cells, cables, batteries
 @ns powah
 - energy_cell_starter | La batterie de la base. | The base's battery.
 @ energy_cell_basic energy_cell_hardened energy_cell_blazing energy_cell_niotic energy_cell_spirited energy_cell_nitro | Elle garde sa charge quand tu la casses. | It keeps its charge when you break it.
@@ -41,7 +41,7 @@
 @ energy_hopper_basic energy_hopper_hardened energy_hopper_blazing energy_hopper_niotic energy_hopper_spirited energy_hopper_nitro | Le même, plus rapide. | The same, faster.
 - energy_discharger_starter | L'inverse : *vide* une batterie dans le réseau. | The opposite: *drains* a battery into the network.
 @ energy_discharger_basic energy_discharger_hardened energy_discharger_blazing energy_discharger_niotic energy_discharger_spirited energy_discharger_nitro | Le même, plus rapide. | The same, faster.
---- ender2 | powah:ender_gate_niotic | VIOLET | Ender, players | Ender, players
+--- ender2 | powah:ender_gate_niotic | VIOLET | Ender et joueurs | Ender, players
 @ns powah
 - ender_core | Un œil de l'End, un condensateur, de la pâte. | An eye of ender, a capacitor, some paste.
 - ender_cell_starter | *Une énergie partagée* : toutes les cellules du même canal ont le même contenu, partout. | *Shared energy*: every cell on the same channel has the same contents, everywhere. | 50, m
@@ -53,7 +53,7 @@
 - player_transmitter_starter | *Recharge tes objets à distance*, où que tu sois. | *Charges your items remotely*, wherever you are. | 75, m
 @ player_transmitter_basic player_transmitter_hardened player_transmitter_blazing player_transmitter_niotic player_transmitter_spirited player_transmitter_nitro | Le même, plus rapide. | The same, faster.
 +== a_draco
---- cores | draconicevolution:awakened_core | ORANGE | Draconium, cores | Draconium, cores
+--- cores | draconicevolution:awakened_core | ORANGE | Draconium et noyaux | Draconium, cores
 ? Le minerai est rare en surface, abondant dans l'End. Rien ici n'est urgent : c'est le bout du chemin.
 ! The ore is rare in the Overworld, plentiful in the End. Nothing here is urgent: it is the end of the road.
 @ns draconicevolution
@@ -69,7 +69,7 @@
 - chaotic_core | Le dernier noyau. | The last core. | 250, l
 - crafting_core | *La table de fusion.* L'objet au milieu, des injecteurs autour, tournés vers elle, à au moins un bloc. | *The fusion table.* The item in the middle, injectors around, facing it, at least one block away. | 100, m
 @ basic_crafting_injector*4 wyvern_crafting_injector*4 awakened_crafting_injector*4 chaotic_crafting_injector*4 | Un injecteur par ingrédient. Leur niveau doit suivre la recette. | One injector per ingredient. Their tier must match the recipe. | m
---- armes | draconicevolution:draconic_staff | SCARLET | Gear, modules | Gear, modules
+--- armes | draconicevolution:draconic_staff | SCARLET | Équipement et modules | Gear, modules
 ? L'équipement est vide au départ : il devient fort avec ses modules, à poser dans sa grille (touche dédiée, ou clic dans l'inventaire).
 ! Gear starts empty: it grows strong through its modules, placed in its grid (dedicated key, or a click in the inventory).
 @ns draconicevolution
@@ -85,7 +85,7 @@
 @ item_wyvern_shield_control item_wyvern_shield_capacity item_wyvern_shield_recovery item_draconic_shield_control item_draconic_shield_capacity item_draconic_shield_recovery item_chaotic_shield_control item_chaotic_shield_capacity item_chaotic_shield_recovery | *Le bouclier* : un contrôleur, de la capacité, de la récupération. | *The shield*: one controller, capacity, recovery.
 @ item_draconium_damage item_wyvern_damage item_draconic_damage item_chaotic_damage item_draconium_speed item_wyvern_speed item_draconic_speed item_chaotic_speed item_draconium_aoe item_wyvern_aoe item_draconic_aoe item_chaotic_aoe | *Dégâts, vitesse, surface* : ce que fait ton arme. | *Damage, speed, area*: what your weapon does.
 @ item_wyvern_flight item_draconic_flight item_chaotic_flight item_draconium_jump item_wyvern_jump item_wyvern_undying item_draconic_undying item_chaotic_undying item_wyvern_night_vision item_wyvern_aqua_adapt item_wyvern_hill_step item_draconium_auto_feed item_wyvern_junk_filter item_draconic_tree_harvest | *Confort* : voler, survivre à la mort, voir la nuit, manger tout seul. | *Comfort*: fly, survive death, see at night, eat by itself.
---- energie3 | draconicevolution:energy_core | VIOLET | Energy, reactor, travel | Energy, reactor, travel
+--- energie3 | draconicevolution:energy_core | VIOLET | Énergie, réacteur, voyage | Energy, reactor, travel
 @ns draconicevolution
 - energy_core | *Le noyau d'énergie* : la plus grosse réserve du jeu. Une sphère, quatre stabilisateurs autour. | *The energy core*: the biggest reserve in the game. A sphere, four stabilizers around. | 150, l
 @ energy_core_stabilizer*4 energy_pylon*2 particle_generator | Quatre stabilisateurs, et un pylône pour entrer, un pour sortir. | Four stabilizers, one pylon in, one pylon out. | m

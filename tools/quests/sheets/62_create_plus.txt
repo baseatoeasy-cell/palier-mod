@@ -1,5 +1,5 @@
 +== a_create
---- moteurs | create:large_water_wheel | SKY | Power | Power
+--- moteurs | create:large_water_wheel | SKY | La force motrice | Motive power
 ? Tout le mod tient en deux mots : la vitesse, et la force. Chaque machine consomme de la force ; si tu dépasses, tout s'arrête.
 ! The whole mod fits in two words: speed, and strength. Every machine uses strength; go over and everything stops.
 @ns create
@@ -17,7 +17,7 @@
 @ stressometer goggles wrench | Le *stressomètre* montre ce qu'il reste de force. Les lunettes montrent tout, la clé démonte sans rien perdre. | The *stressometer* shows the strength left. Goggles show everything, the wrench dismantles without losing anything.
 - rotation_speed_controller | Choisis la vitesse exacte, de 1 à 256. | Choose the exact speed, from 1 to 256. | m
 @ sequenced_gearshift | Une petite suite d'ordres : tourne d'un quart, attends, reviens. | A small list of orders: turn a quarter, wait, come back.
---- traitement | create:mechanical_press | GOLD | Machines | Machines
+--- traitement | create:mechanical_press | GOLD | Les machines | Machines
 @ns create
 - andesite_alloy*16 | Andésite et pépites de fer ou de zinc. Il t'en faudra des centaines. | Andesite and iron or zinc nuggets. You will need hundreds.
 - andesite_casing*4 | Clic droit avec l'alliage sur une *bûche écorcée*. Pas de recette d'établi ! | Right-click a *stripped log* with the alloy. No crafting table recipe!
@@ -37,7 +37,7 @@
 - electron_tube*2 | Du quartz rose poli et une plaque de fer : la base de l'électronique. | Polished rose quartz and an iron sheet: the base of electronics.
 @ rose_quartz*4 polished_rose_quartz*2 sand_paper | Quartz et redstone, puis papier de verre : tiens-le dans l'autre main et garde le clic. | Quartz and redstone, then sandpaper: hold it in the other hand and keep clicking.
 @ zinc_ingot*16 brass_ingot*16 copper_casing brass_casing railway_casing | Les métaux et les châssis de chaque âge du mod. | The metals and casings of each age of the mod.
---- objets2 | create:brass_tunnel | GREEN | Belts, funnels, arms | Belts, funnels, arms
+--- objets2 | create:brass_tunnel | GREEN | Tapis, entonnoirs, bras | Belts, funnels, arms
 @ns create
 - belt_connector*2 | Clique sur un arbre, puis sur un autre : le tapis se tend entre les deux. | Click a shaft, then another: the belt stretches between them.
 - andesite_funnel*2 | Pose-le sur un coffre ou une machine : il charge ou décharge le tapis. | Place it on a chest or machine: it loads or unloads the belt.
@@ -53,7 +53,7 @@
 @ content_observer stockpile_switch display_link display_board nixie_tube | Compter et afficher : combien reste-t-il, à quelle heure, dans quel réservoir. | Count and display: how much is left, at what time, in which tank.
 - packager | *Les colis* : il met en boîte ce que contient un coffre et l'envoie à une adresse. | *Packages*: it boxes what a chest contains and sends it to an address. | m
 @ repackager stock_link stock_ticker redstone_requester factory_gauge package_frogport cardboard*8 | Une vraie boutique : le *gardien de stock* te laisse commander depuis ta chaise. | A real shop: the *stock keeper* lets you order from your chair. | m
---- fluides | create:mechanical_pump | AQUA | Fluids | Fluids
+--- fluides | create:mechanical_pump | AQUA | Les fluides | Fluids
 @ns create
 - fluid_pipe*8 | Les tuyaux de cuivre se relient seuls. | Copper pipes connect by themselves.
 - mechanical_pump | Sans pompe, rien ne coule. La flèche montre le sens. | Without a pump nothing flows. The arrow shows the way.
@@ -64,7 +64,7 @@
 @ns create_enchantment_industry
 - disenchanter | *Reprend l'expérience* des objets enchantés et des joueurs qui montent dessus. | *Takes back the experience* of enchanted items, and of players who stand on it. | m
 @ printer enchanting_guide experience_rotor hyper_experience_bottle | Copier un livre enchanté, ou enchanter à la chaîne avec un blaze savant. | Copy an enchanted book, or enchant in bulk with a learned blaze. | m
---- contraptions | create:mechanical_bearing | VIOLET | Contraptions, trains | Contraptions, trains
+--- contraptions | create:mechanical_bearing | VIOLET | Engins et trains | Contraptions, trains
 @ns create
 - super_glue | *Colle deux coins* et tout le volume devient un seul morceau. | *Click two corners* with it and the whole volume becomes one piece.
 - mechanical_piston | Pousse et tire un morceau de bâtiment. | Pushes and pulls a chunk of building.
@@ -75,14 +75,14 @@
 - track*32 | *Le train.* Clic au départ, clic à l'arrivée : la voie se courbe toute seule. | *The train.* Click the start, click the end: the track curves by itself.
 - track_station | Crée le train, l'assemble, le nomme. | Creates the train, assembles it, names it. | 100, m
 @ controls schedule track_signal*2 track_observer | Un poste de conduite, un horaire à donner au conducteur, des feux pour éviter les accidents. | A driving cab, a schedule to give the conductor, signals to avoid crashes. | m
---- outils3 | create:schematicannon | PINK | Tools, comfort | Tools, comfort
+--- outils3 | create:schematicannon | PINK | Outils et confort | Tools, comfort
 @ns create
 - schematic_table | Dépose un plan que tu as enregistré. | Drop off a blueprint you saved.
 @ schematic_and_quill empty_schematic schematicannon | Copie un bâtiment, et le canon le reconstruit. | Copy a building, and the cannon rebuilds it.
 - extendo_grip | Un bras plus long : pose et frappe de loin. | A longer arm: place and hit from afar.
 @ potato_cannon wand_of_symmetry copper_backtank copper_diving_helmet copper_diving_boots netherite_backtank netherite_diving_helmet netherite_diving_boots linked_controller redstone_link*2 clipboard cuckoo_clock tree_fertilizer | Tirer des pommes de terre, bâtir en miroir, plonger sous l'eau et même *sous la lave*. | Shoot potatoes, build in mirror, dive under water and even *under lava*.
 @ dough bar_of_chocolate sweet_roll chocolate_glazed_berries honeyed_apple builders_tea | La cantine de l'ingénieur : le *thé du bâtisseur* fait travailler plus vite. | The engineer's canteen: *builder's tea* makes you work faster.
---- electricite | createaddition:tesla_coil | ORANGE | Electricity | Electricity
+--- electricite | createaddition:tesla_coil | ORANGE | L'électricité | Electricity
 @ns createaddition
 - rolling_mill | Étire les plaques en *tiges*, et les tiges en *fil*. | Rolls sheets into *rods* and rods into *wire*.
 @ copper_wire*4 gold_wire*2 iron_rod*2 electrum_ingot*4 spool copper_spool gold_spool electrum_spool | Les fils et les bobines : ce qui relie deux connecteurs. | Wires and spools: what links two connectors.
