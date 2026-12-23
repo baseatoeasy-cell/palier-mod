@@ -27,7 +27,7 @@
 * mannequin | dummmmmmy:target_dummy | S'entraîner | Practice | item:dummmmmmy:target_dummy | 50 | gear
 > Le *mannequin* (mod MmmMmmMmmMmm) affiche les dégâts de chaque coup. Essaie toutes tes armes dessus avant un boss.
 < The *dummy* (MmmMmmMmmMmm mod) shows the damage of each hit. Try all your weapons on it before a boss.
---- wom | wom:agony | VIOLET | Weapons of Minecraft | Weapons of Minecraft
+--- wom | wom:agony | VIOLET | Weapons of Miracles : débuter | Weapons of Miracles: first steps
 ? Une extension d'Epic Fight : des armes rares, avec des techniques qu'aucune autre n'a.
 ! An Epic Fight add-on: rare weapons, with moves no other has.
 * baton | wom:iron_staff | Le bâton | The staff | item:wom:iron_staff | 50
@@ -125,8 +125,8 @@
 ? Un masque pour Maître, une armure complète pour Légende.
 ! A mask for Master, a full armor for Legend.
 * minerais | samurai_dynasty:jade | Jade, rubis, onyx | Jade, ruby, onyx | item:samurai_dynasty:jade*4, item:samurai_dynasty:ruby*4 | 50
-> Des pierres nouvelles dans la roche. Le *jade* et le *rubis* font les lames, l'*argent* et l'*onyx* les armures.
-< New stones in the rock. *Jade* and *ruby* make blades, *silver* and *onyx* armors.
+> Entre les couches -64 et 30, à la pioche en fer. Un *rubis* pour les casques en fer et en diamant ; *jade*, *onyx* et *aigue-marine* pour les couleurs et la décoration.
+< Between layers -64 and 30, with an iron pickaxe. A *ruby* for iron and diamond helmets; *jade*, *onyx* and *aquamarine* for colors and decoration.
 * acier | samurai_dynasty:steel_ingot | L'acier | Steel | item:samurai_dynasty:steel_ingot*4 | 50
 > La base des armes. Sa recette est au-dessus.
 < The base of the weapons. Its recipe is above.
@@ -137,8 +137,8 @@
 > *Shurikens* et *kunais* se lancent. La tenue de ninja est plus légère.
 < *Shuriken* and *kunai* are thrown. The ninja outfit is lighter.
 * esprit | samurai_dynasty:spirit_stone | Les esprits | The spirits | kill:samurai_dynasty:enenra*3 | 100
-> L'*Enenra* naît de la fumée. *Oni*, *Kitsune*, *Tanuki*, *Akaname* rôdent la nuit : chacun laisse un morceau de lui.
-< The *Enenra* is born of smoke. *Oni*, *Kitsune*, *Tanuki*, *Akaname* prowl at night: each leaves a piece of itself.
+> L'*Enenra* se cache dans les grottes. L'*Oni* et l'*Akaname* vivent dans le Nether, le *Kitsune* à la surface : chacun laisse un morceau de lui.
+< The *Enenra* hides in caves. The *Oni* and the *Akaname* live in the Nether, the *Kitsune* on the surface: each leaves a piece of itself.
 * sanctuaire | samurai_dynasty:komainu_statue | Le sanctuaire | The shrine | kill:samurai_dynasty:oni | 100
 > _Explorer's Compass_ → « Shrine » et « Torii ». Les lions de pierre à l'entrée ne sont pas toujours en pierre.
 < _Explorer's Compass_ → "Shrine" and "Torii". The stone lions at the entrance are not always stone.
@@ -146,8 +146,8 @@
 > *Condition de Maître.* Un masque donne le pouvoir de l'esprit qu'il représente.
 < *Master condition.* A mask gives the power of the spirit it shows.
 * katana | samurai_dynasty:katana_kitsune | Un katana d'esprit | A spirit katana | item:samurai_dynasty:katana_kitsune | 200
-> Quatre katanas, quatre esprits : renard, démon, araignée, lécheur.
-< Four katanas, four spirits: fox, demon, spider, licker.
+> Cinq katanas : renard, renard bleu, démon, araignée, lécheur.
+< Five katanas: fox, blue fox, demon, spider, licker.
 * complet | samurai_dynasty:diamond_samurai_chestplate | L'armure complète | The full armor | item:samurai_dynasty:diamond_samurai_helmet, item:samurai_dynasty:diamond_samurai_chestplate, item:samurai_dynasty:diamond_samurai_leggings, item:samurai_dynasty:diamond_samurai_boots | 300, bag:sac_expert | gear
 > *Condition de Légende* : une armure de samouraï complète, en diamant ou mieux.
 < *Legend condition*: a full samurai armor, diamond or better.
@@ -239,17 +239,21 @@
 ? Pas envie de vagues de pirates ? Ces bateaux se construisent dès le début, et portent des coffres et des canons.
 ! Not in the mood for pirate waves? These ships can be built from the start, and carry chests and cannons.
 * cogue | smallships:oak_cog | La cogue | The cog | item:smallships:oak_cog | 75
-> Un petit bateau à voile. *Pose-le sur l'eau*, monte, puis *R* pour ouvrir la voile : plus elle est ouverte, plus tu vas vite.
-< A small sailing ship. *Place it on water*, get in, then *R* to open the sail: the wider it opens, the faster you go.
+> *Rien à l'établi !* Fabrique un *chantier naval*, pose-le près d'une eau large et profonde, choisis le navire et le bois.
+> La cogue : 192 planches, 24 laines blanches, 12 ficelles, 48 pépites de fer. *3 minutes* de travail, et elle apparaît sur l'eau. *R* ouvre la voile.
+> _Casse-la pour la mettre dans ton sac._
+< *Nothing at the crafting table!* Craft a *dockyard*, place it near wide, deep water, choose the ship and the wood.
+< The cog: 192 planks, 24 white wool, 12 string, 48 iron nuggets. *3 minutes* of work, and it appears on the water. *R* opens the sail.
+< _Break it to put it in your bag._
 * coffres | minecraft:chest | Des coffres à bord | Chests aboard | ok | 10
 > *Clic droit sur le bateau avec un coffre* : il s'accroche. Accroupi + clic droit : tu ouvres la cale.
 < *Right-click the ship with a chest*: it attaches. Crouch + right-click: you open the hold.
 * drakkar | smallships:oak_drakkar | Le drakkar | The drakkar | item:smallships:oak_drakkar | 125
-> Plus grand et rapide, il passe même sur la glace.
-< Bigger and fast, it even goes over ice.
+> 96 planches, 24 laines, 12 ficelles, 36 pépites de fer : le meilleur marché des navires à rames.
+< 96 planks, 24 wool, 12 string, 36 iron nuggets: the cheapest ship with oars.
 * brick | smallships:oak_brigg | Le brick | The brigg | item:smallships:oak_brigg | 150
-> Plusieurs places, plusieurs coffres.
-< Several seats, several chests.
+> 240 planches, 48 laines, 24 ficelles, 8 lingots de fer. Six canons.
+< 240 planks, 48 wool, 24 string, 8 iron ingots. Six cannons.
 * canon | smallships:cannon | Les canons | The cannons | item:smallships:cannon*2, item:smallships:cannon_ball*16 | 150
 > *Clic droit sur le bateau* pour les monter. *Poudre + boulets* dans la cale, *Espace* pour tirer.
 < *Right-click the ship* to mount them. *Gunpowder + cannonballs* in the hold, *Space* to fire.
@@ -279,9 +283,9 @@
 --- ru | regions_unexplored:prismarite_cluster | TURQUOISE | Regions Unexplored | Regions Unexplored
 ? Un deuxième mod de paysages, avec des forêts géantes et des grottes de cristal.
 ! A second landscape mod, with giant forests and crystal caves.
-* premier | regions_unexplored:mauve_leaves | Première région | First region | adv:regions_unexplored:pioneer | 50
-> _Nature's Compass_ → *regions_unexplored*.
-< _Nature's Compass_ → *regions_unexplored*.
+* premier | regions_unexplored:mauve_leaves | Pionnier | Pioneer | adv:regions_unexplored:pioneer | 300
+> _Nature's Compass_ → *regions_unexplored*. Trouve *tous les biomes de surface* du mod : c'est long, fais-le en voyageant.
+< _Nature's Compass_ → *regions_unexplored*. Find *every surface biome* of the mod: it's long, do it while travelling.
 * prisme | regions_unexplored:prismarite_cluster | La grotte de prisme | The prism cave | item:regions_unexplored:prismarite_cluster | 75
 > De grands cristaux colorés, sous la terre.
 < Tall colored crystals, underground.
@@ -398,8 +402,8 @@
 > « Echo Shrine ». Ses échos améliorent les armes du mod.
 < "Echo Shrine". Its echoes upgrade the mod's weapons.
 * arme | traveloptics:charged_sands | Une arme de boss | A boss weapon | adv:traveloptics:charged_sands | 300
-> Prends le butin d'un boss de Cataclysm et transforme-le en bâton ou en lame de mage. *Trois niveaux* pour chacune.
-< Take a Cataclysm boss' loot and turn it into a mage's staff or blade. *Three levels* for each.
+> Au *forgeron d'armes de Cataclysm*, fusionne *Astrape* (Scylla) et la *lance antique*.
+< At *Cataclysm's weapon fusion*, fuse *Astrape* (Scylla) and the *ancient spear*.
 * cathedrale | traveloptics:dark_gem_of_the_living_void | La cathédrale du vide | The void cathedral | adv:traveloptics:visit_void_cathedral | 300
 > « Void Cathedral ». Quelqu'un y est enfermé.
 < "Void Cathedral". Someone is locked in there.
@@ -489,23 +493,23 @@
 ? Quarante objets de plus, dans le même esprit. Voici les plus utiles.
 ! Forty more items, in the same spirit. Here are the most useful.
 * feuille | enigmaticaddons:revival_leaf | La feuille de renaissance | The revival leaf | item:enigmaticaddons:revival_leaf | 150
-> Elle te relève une fois.
-< It brings you back once.
+> *Sur toi* : soins lents, plus de faim, de poison ni de flétrissement, et tes cultures poussent plus vite. *Actif* : elle soigne tout autour, contre de l'expérience.
+< *On you*: slow healing, no more hunger, poison or withering, and your crops grow faster. *Active*: it heals everything around, for experience.
 * sac | enigmaticaddons:antique_bag | Le sac antique | The antique bag | item:enigmaticaddons:antique_bag | 150
-> Il garde tes livres et reliures, leurs effets restent actifs.
-< It keeps your books, their effects stay active.
+> *Un petit coffre rien que pour les livres* : tout ce qui est dedans agit comme si tu l'avais sur toi.
+< *A small chest just for books*: everything inside works as if you carried it.
 * moteur | enigmaticaddons:lost_engine | Le moteur perdu | The lost engine | item:enigmaticaddons:lost_engine | 200
-> Un peu de mécanique dans tant de magie.
-< A bit of mechanics in so much magic.
+> Plus rapide, plus solide, capacités rechargées 25 % plus vite, aucun dégât de chute. !!Mais la foudre te tue d'un coup!!, et la magie te fait plus mal.
+< Faster, tougher, abilities recharge 25% faster, no fall damage. !!But lightning kills you at once!!, and magic hurts you more.
 * arc | enigmaticaddons:dragon_bow | L'arc du dragon | The dragon bow | item:enigmaticaddons:dragon_bow | 250
-> Il tire le souffle du dragon.
-< It shoots the dragon's breath.
+> *Tête de dragon, souffle de dragon, netherite.* Tu peux y ajouter des potions.
+< *Dragon head, dragon breath, netherite.* You can combine it with potions.
 * benie | enigmaticaddons:bless_ring | L'anneau béni | The blessed ring | item:enigmaticaddons:bless_ring | 250
-> Le contraire des sept malédictions.
-< The opposite of the seven curses.
+> *Pour ceux qui ont porté les sept malédictions.* Une fois rachetées, elles deviennent des bénédictions : plus de butin, plus de fortune, des soins sans fin.
+< *For those who wore the seven curses.* Once redeemed, they become blessings: more loot, more fortune, endless healing.
 * elytres | enigmaticaddons:chaos_elytra | Les élytres du chaos | The chaos elytra | item:enigmaticaddons:chaos_elytra | 500 | gear
-> Le vol, et une explosion à l'atterrissage.
-< Flight, and an explosion on landing.
+> Des élytres qui *te protègent le dos*. Plonge vers le sol : l'impact blesse tout autour.
+< Elytra that *protect your back*. Dive to the ground: the impact hurts everything around.
 
 +== relique
 --- plus | morerelics:king_crimson | RED | More Relics | More Relics

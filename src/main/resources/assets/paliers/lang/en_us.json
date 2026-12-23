@@ -277,6 +277,7 @@
   "paliers.search.hint": "Search a mod…",
   "paliers.search.all": "Every mod, A to Z (%s)",
   "paliers.search.count": "%s results",
+  "paliers.search.one": "1 result",
   "paliers.search.none": "Nothing found. Try a shorter word.",
   "paliers.search.in": "Mod, on the %s page",
   "paliers.search.frame": "Frame, on the %s page",

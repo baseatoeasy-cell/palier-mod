@@ -115,15 +115,14 @@
 @ns enderite
 - enderite_ore | *Où ?* Sur les îles *lointaines* de l'End, rarement. Pioche en netherite. | *Where?* On the End's *outer* islands, rarely. Netherite pickaxe. | 75, m
 - enderite_scrap <enderite_ore | Fonds-le. | Smelt it. | 75, m
-- enderite_ingot <enderite_scrap | Quatre fragments et de la netherite. | Four scraps and netherite. | 150, l
+- enderite_ingot <enderite_scrap | Quatre fragments, deux diamants, deux perles de l'Ender et un cristal. | Four scraps, two diamonds, two ender pearls and a crystal. | 150, l
 - enderite_upgrade_smithing_template | Dans les coffres de l'End. *Copie-le !* | In the End's chests. *Copy it!* | 100, m
 @ enderite_helmet<enderite_ingot enderite_chestplate<enderite_ingot enderite_leggings<enderite_ingot enderite_boots<enderite_ingot | *L'armure* : au-dessus de la netherite. | *The armor*: above netherite. | 150, l
 @ enderite_sword<enderite_ingot enderite_pickaxe<enderite_ingot enderite_axe<enderite_ingot enderite_shovel<enderite_ingot enderite_hoe<enderite_ingot | Les outils. | The tools. | 125, m
 - enderite_elytra_chestplate <enderite_chestplate | *Plastron et élytres* en un. | *Chestplate and elytra* in one. | 250, l
 @ gilded_enderite_helmet<enderite_helmet gilded_enderite_chestplate<enderite_chestplate gilded_enderite_leggings<enderite_leggings gilded_enderite_boots<enderite_boots gilded_enderite_sword<enderite_sword | *La version dorée* : les *piglins* te laissent tranquille. | *The gilded version*: *piglins* leave you alone. | 150, l
 - ender_crystal_shard | *Les cristaux de l'Ender* poussent comme l'améthyste, sur leur bloc bourgeonnant. | *Ender crystals* grow like amethyst, on their budding block. | 50, m
-- end_respawn_anchor <ender_crystal_shard | *Réapparaître dans l'End.* | *Respawn in the End.* | 150, l
-- ender_pearl_staff <ender_crystal_shard | *Un bâton* qui lance des perles de l'Ender sans les perdre une à une. | *A staff* that throws ender pearls without holding them one by one. | 150, l
+- end_respawn_anchor <enderite_ingot | *Réapparaître dans l'End* : 3 lingots, une ancre de réapparition, 2 perles, 3 pierres de l'End. | *Respawn in the End*: 3 ingots, a respawn anchor, 2 pearls, 3 end stones. | 150, l
 
 +== mortsb
 --- butinm | majruszsdifficulty:enderium_shard | GREY | Le butin des temps durs | Loot of hard times | grid
@@ -132,7 +131,7 @@
 @ns majruszsdifficulty
 @ cloth bandage golden_bandage | *Le tissu* tombe des zombies. *Le bandage* arrête le saignement ; en or, il soigne aussi *un ami*. | *Cloth* drops from zombies. *The bandage* stops bleeding; golden, it also heals *a friend*. | 25, s
 @ undead_army_treasure_bag elder_guardian_treasure_bag pillager_treasure_bag wither_treasure_bag ender_dragon_treasure_bag warden_treasure_bag angler_treasure_bag | *Un sac par exploit* : armée des morts, Ancien gardien, raid, Wither, Dragon, Warden, pêche. Ouvre-les d'un clic droit. | *One bag per feat*: undead army, Elder Guardian, raid, Wither, Dragon, Warden, fishing. Right-click to open. | 75, m
-@ tattered_helmet tattered_chestplate tattered_leggings tattered_boots | *L'armure en lambeaux.* Elle vient des morts. | *The tattered armor.* It comes from the dead. | 50, m
+@ tattered_helmet tattered_chestplate tattered_leggings tattered_boots | *L'armure en lambeaux* : du tissu, comme du cuir. | *The tattered armor*: cloth, crafted like leather. | 25, s
 @ undead_battle_standard soul_jar wither_sword | *L'étendard, la jarre d'âmes, l'épée du Wither* : la jarre donne un bonus au hasard. | *The standard, the soul jar, the Wither's sword*: the jar gives a random bonus. | 100, m
 @ evoker_fang_scroll sonic_boom_scroll | *Deux parchemins* : les crocs de l'Évocateur, et le *cri du Warden*. | *Two scrolls*: the Evoker's fangs, and the *Warden's scream*. | 100, m
 - recall_potion | *Te ramène à ton lit.* | *Brings you back to your bed.* | 50, m
@@ -174,8 +173,8 @@
 ! What they keep in their huts and towers.
 @ns illagerinvasion
 - horn_of_sight | *La corne* : souffle, les ennemis cachés autour de toi apparaissent. | *The horn*: blow it, hidden enemies around you show up. | 100, m
-- lost_candle | *La bougie perdue* : elle signale les minerais proches. | *The lost candle*: it signals nearby ores. | 75, m
-@ platinum_chunk unusual_dust hallowed_gem primal_essence | Les matières : le platine, la poussière étrange, la gemme bénie et l'essence. | The materials: platinum, unusual dust, hallowed gem and essence. | 50, m
+- lost_candle | *La bougie perdue* : dans le *labyrinthe* des illageois. Elle signale les minerais proches. | *The lost candle*: in the illagers' *labyrinth*. It signals nearby ores. | 75, m
+@ platinum_chunk unusual_dust hallowed_gem primal_essence | *Platine* : pillards, ravageurs, inquisiteurs. *Poussière étrange* : sorciers. *Essence* : l'Invocateur, leur chef. *Gemme bénie* : à l'établi. | *Platinum*: pillagers, ravagers, inquisitors. *Unusual dust*: sorcerers. *Essence*: the Invoker, their leader. *Hallowed gem*: crafted. | 50, m
 - magical_fire_charge | Du *Firecaller* : une boule de feu magique. | From the *Firecaller*: a magical fire charge. | 50, m
 - imbuing_table | *Pousse un enchantement au-delà de son maximum.* | *Pushes an enchantment beyond its maximum.* | 150, l
 
@@ -189,7 +188,8 @@
 < *Brachiosaurus* and *Amargasaurus*: peaceful, but don't stand under their feet. *Giganotosaurus*: the most dangerous. *Alioramus*: small and fast.
 @ cooked_tyrannosaurus_thigh_meat cooked_spinosaurus_sail | Une cuisse nourrit longtemps. | One thigh feeds you for long. | 50, m
 @ flash_bang_bacteria flash_bang_bottle | *La bouteille éclair* : lance-la, elle éblouit. De quoi t'enfuir. | *The flash bang bottle*: throw it, it dazzles. Enough to run away. | 50, m
-@ palmtree pinecorn greathorsetail trillium spizzano streamviolet mushroom_gold | Les plantes anciennes. | The ancient plants. | 10, s
+@ palmtree pinecorn greathorsetail trillium streamviolet mushroom_gold | Les plantes anciennes. Presque toutes finissent dans la *salade de séquoia*. | The ancient plants. Almost all end up in the *redwood salad*. | 10, s
+@ spizzano t_rax_burger redwood_salad | *Trois plats du parc* : la pizza (corne de tricératops comprise), le burger de T-Rex et la salade. | *Three park dishes*: the pizza (triceratops horn included), the T-Rex burger and the salad. | 50, m
 
 +== comfortsm
 --- savoirc | comforts:hammock_blue | BLUE | Bon à savoir | Good to know | grid

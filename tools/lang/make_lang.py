@@ -351,6 +351,7 @@ add("paliers.cmd.quests_size", "Poids du livre envoyé à chaque joueur : %s Ko 
 add("paliers.search.hint", "Chercher un mod…", "Search a mod…")
 add("paliers.search.all", "Tous les mods, de A à Z (%s)", "Every mod, A to Z (%s)")
 add("paliers.search.count", "%s résultats", "%s results")
+add("paliers.search.one", "1 résultat", "1 result")
 add("paliers.search.none", "Rien trouvé. Essaie un mot plus court.", "Nothing found. Try a shorter word.")
 add("paliers.search.in", "Mod, sur la page %s", "Mod, on the %s page")
 add("paliers.search.frame", "Cadre, sur la page %s", "Frame, on the %s page")

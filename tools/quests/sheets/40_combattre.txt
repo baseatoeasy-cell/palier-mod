@@ -18,7 +18,7 @@
 * livre | epicfight:skillbook | Un livre de technique | A skill book | item:epicfight:skillbook | 75
 > Lis-le pour apprendre une *esquive*, une *garde* ou une passivité. Les monstres en laissent parfois.
 < Read it to learn a *dodge*, a *guard* or a passive. Monsters sometimes drop one.
-* rares | wom:agony | Weapons of Minecraft | Weapons of Minecraft | item:wom:agony | 200 | gear
+* rares | wom:agony | Weapons of Miracles | Weapons of Miracles | item:wom:agony | 200 | gear
 > Des armes aux techniques uniques, comme la lance *Agony*. À réserver aux bons combattants.
 < Weapons with unique techniques, like the *Agony* spear. For good fighters only.
 --- better | minecraft:diamond_axe | ORANGE | Better Combat | Better Combat

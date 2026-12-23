@@ -58,7 +58,6 @@
 - pearlecent_sword_of_the_sky <sword_of_the_sky | *Célestium d'ambre.* Chaque coup *gèle*. | *Amber celestium.* Each blow *freezes*. | 200, l
 - pale_sword_of_the_sky <sword_of_the_sky | *Célestium pâle.* L'épée du feu. | *Pale celestium.* The sword of fire. | 200, l
 - inky_sword_of_the_sky <sword_of_the_sky | *Célestium d'encre.* L'épée des sables. | *Inky celestium.* The sword of sands. | 200, l
-@ pickaxe_of_the_sky<ingot_of_the_sky axe_of_the_sky<ingot_of_the_sky shovel_of_the_sky<ingot_of_the_sky | Les outils du ciel, au-dessus de la netherite. | The tools of the sky, above netherite. | 100, m
 - ice_bow | *L'arc de glace* : ses flèches gèlent. Coffres gelés. | *The ice bow*: its arrows freeze. Frozen chests. | 75, m
 - igneus_laser_blade | *La lame laser* : elle coupe, et elle tire (clic droit). Îles de lave. | *The laser blade*: it cuts, and it shoots (right-click). Lavic islands. | 100, m
 - pharaoh_staff | *Le bâton du pharaon* appelle des alliés, puis se repose 13 secondes. | *The pharaoh's staff* calls allies, then rests for 13 seconds. | 100, m
@@ -79,20 +78,20 @@
 
 +== petitsnavires
 --- bateaux | smallships:oak_galleon | BLUE | Tous les navires | Every ship | grid
-? Sept navires, sept usages. Le vent compte : c'est lui qui choisit le bon bateau.
-! Seven ships, seven uses. The wind matters: it picks the right ship.
+? Sept navires, sept usages, tous *construits au chantier naval*. Le vent compte : c'est lui qui choisit le bon bateau.
+! Seven ships, seven uses, all *built at the dockyard*. The wind matters: it picks the right ship.
 @ns smallships
 - oak_cog | *Un mât, 4 canons.* Le premier. Vent *arrière*, eaux *froides*. | *One mast, 4 cannons.* The first one. *Tail* wind, *cold* waters. | 75, m
-- oak_dhow | *Deux mâts, 4 canons.* Le marchand : *plein, il ne ralentit pas*. Vent de côté, eaux *chaudes*. | *Two masts, 4 cannons.* The trader: *fully loaded, it doesn't slow down*. Side wind, *warm* waters. | 75, m
-- oak_caravel | *Deux mâts, 4 canons.* L'explorateur : *il avance contre le vent*. | *Two masts, 4 cannons.* The explorer: *it sails into the wind*. | 100, m
+- oak_dhow | *Deux mâts, 4 canons.* 96 planches, 48 laines, 48 ficelles. Le marchand : *plein, il ne ralentit pas*. Vent de côté, eaux *chaudes*. | *Two masts, 4 cannons.* 96 planks, 48 wool, 48 string. The trader: *fully loaded, it doesn't slow down*. Side wind, *warm* waters. | 75, m
+- oak_caravel | *Deux mâts, 4 canons.* L'explorateur : *il avance contre le vent*. 120 planches, 48 laines, 24 ficelles, 30 pépites de fer. | *Two masts, 4 cannons.* The explorer: *it sails into the wind*. 120 planks, 48 wool, 24 string, 30 iron nuggets. | 100, m
 - oak_brigg | *Deux mâts, 6 canons.* Le corsaire. Vent arrière, eaux froides. | *Two masts, 6 cannons.* The privateer. Tail wind, cold waters. | 125, m
-- oak_galley | *Voile et rames, 2 canons.* Voile repliée, elle rame *par tous les vents*. Elle *éperonne* sans s'abîmer. | *Sail and oars, 2 cannons.* With the sail furled, it rows *in any wind*. It *rams* without damage. | 125, m
+- oak_galley | *Voile et rames, 2 canons.* Voile repliée, elle rame *par tous les vents*. Elle *éperonne* sans s'abîmer. 96 planches, 24 laines, 12 ficelles, 18 pépites de fer. | *Sail and oars, 2 cannons.* With the sail furled, it rows *in any wind*. It *rams* without damage. 96 planks, 24 wool, 12 string, 18 iron nuggets. | 125, m
 - oak_drakkar | *Voile et rames.* Jusqu'à *dix boucliers* sur ses flancs : chacun réduit les dégâts. | *Sail and oars.* Up to *ten shields* along its sides: each reduces damage. | 125, m
-- oak_galleon | *Trois mâts, 10 canons.* La forteresse : sa vitesse ne change ni avec ses canons, ni avec la mer. | *Three masts, 10 cannons.* The fortress: its speed changes neither with its cannons nor with the sea. | 250, l
+- oak_galleon | *Trois mâts, 10 canons.* La forteresse : sa vitesse ne change ni avec ses canons, ni avec la mer. 336 planches, 72 laines, 36 ficelles, 12 lingots de fer. | *Three masts, 10 cannons.* The fortress: its speed changes neither with its cannons nor with the sea. 336 planks, 72 wool, 36 string, 12 iron ingots. | 250, l
 @ dark_oak_cog spruce_cog birch_cog jungle_cog acacia_cog mangrove_cog cherry_cog bamboo_cog crimson_cog warped_cog fishofthieves_coconut_cog | Chaque navire existe *dans tous les bois*. | Every ship exists *in every wood*. | 25, s
 --- chantier | smallships:dockyard | GOLD | Le chantier naval | Dockyard
-? Le chantier naval améliore, répare et décore tout navire à moins de 16 blocs.
-! The dockyard upgrades, repairs and decorates any ship within 16 blocks.
+? Le chantier naval *construit* les navires, puis améliore, répare et décore ceux qui sont à moins de 16 blocs.
+! The dockyard *builds* ships, then upgrades, repairs and decorates those within 16 blocks.
 - dockyard | *Pose-le au bord de l'eau.* L'eau doit être assez profonde et assez large : il te le dit sinon. | *Place it by the water.* The water must be deep and wide enough: it tells you otherwise. | 75, m
 - cotton_sails <dockyard | Des voiles de coton : *plus rapide*. | Cotton sails: *faster*. | 50, m
 - copper_plating <dockyard | Une coque doublée de cuivre. | A hull lined with copper. | 50, m

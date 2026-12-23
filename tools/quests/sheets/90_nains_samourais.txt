@@ -29,9 +29,9 @@
 < _Don't go too low: keep a point or two to stay friends._
 * contrat | minecraft:golden_helmet | Le roi a du travail | The king has work | adv:dwarfs_tyranny:progression/got_a_job_for_me | 100
 > Parle au *roi des nains*. Il propose des missions : tuer, rapporter, miner tel bloc, trouver tel biome. *Une seule à la fois*, et le jeu compte pour toi.
-> Récompenses : réputation, armure naine, matériaux.
+> _Certaines donnent un *œuf de nain*_ : des pierres pour un villageois, du mossthril pour un aubergiste, du fer pour un forgeron, des diamants pour un joaillier, de la netherite pour un roi. De quoi peupler *ta* colonie.
 < Talk to the *dwarf king*. He offers missions: kill, bring back, mine a given block, find a given biome. *Only one at a time*, and the game keeps count for you.
-< Rewards: reputation, dwarf armor, materials.
+< _Some give a *dwarf egg*_: cobblestone for a villager, mossthril for an innkeeper, iron for a blacksmith, diamonds for a jeweler, netherite for a king. Enough to populate *your* colony.
 * legende | minecraft:nether_star | Un contrat de légende | A legendary contract | adv:dwarfs_tyranny:progression/legendary_contract | 300
 > Les missions vont de facile à *épique*. Choisis la plus dure quand tu es prêt.
 < Missions go from easy to *epic*. Take the hardest when you are ready.
@@ -39,16 +39,16 @@
 > La réputation au plus haut. Toutes les portes te sont ouvertes.
 < The highest reputation. Every door is open to you.
 * tambour | dwarfs_tyranny:colony_drum | Ta propre colonie | Your own colony | adv:dwarfs_tyranny:progression/drums_in_the_deep | 300, bag:sac_expert | gear
-> Le *tambour* est le cœur d'un village : frappe-le, les nains proches se rassemblent autour.
-> Pose un *deuxième tambour* où tu veux : tu déplaces la colonie, ou tu en fondes une chez toi.
-< The *drum* is the heart of a village: strike it, nearby dwarves gather around it.
-< Place a *second drum* where you like: you move the colony, or found one at your place.
+> Six peaux de lapin et trois pierres. *Clic droit* : tous les nains proches se rassemblent et en font le centre de leur village.
+> Pose-le chez toi : tu déplaces la colonie, ou tu en fondes une avec des *œufs de nain*.
+< Six rabbit hides and three stones. *Right-click*: all nearby dwarves gather and make it the center of their village.
+< Place it at your place: you move the colony, or found one with *dwarf eggs*.
 --- geodes | dwarfs_tyranny:geode | VIOLET | Les géodes | Geodes | chain
 ? Les gemmes achètent la confiance des nains, et servent à graver les runes.
 ! Gems buy the dwarves' trust, and are used to engrave runes.
 * capteur | dwarfs_tyranny:geode_sensor | Le capteur | The sensor | item:dwarfs_tyranny:geode_sensor | 50
-> Garde-le en main sous terre : il réagit quand une *pierre suspecte* est proche. C'est elle qui cache les géodes.
-< Hold it underground: it reacts when a *suspicious stone* is near. That is what hides geodes.
+> *Clic droit* : une particule part vers la géode la plus proche. *Suis-la*, creuse, recommence.
+< *Right-click*: a particle flies toward the nearest geode. *Follow it*, dig, try again.
 * geode | dwarfs_tyranny:geode | Une géode | A geode | item:dwarfs_tyranny:geode | 50
 > Mine la pierre suspecte et ramasse la géode. *Ne la jette pas* : elle s'ouvre.
 < Mine the suspicious stone and pick up the geode. *Don't throw it away*: it opens.
@@ -61,14 +61,17 @@
 > Coraz, Eldraz, Ferraz, Kataraz, Paraz, Retraz, Toniraz… *huit gemmes rares* : +2 de réputation chacune.
 < Coraz, Eldraz, Ferraz, Kataraz, Paraz, Retraz, Toniraz… *eight rare gems*: +2 reputation each.
 * epique | dwarfs_tyranny:gravialite | Le trésor des profondeurs | Treasure of the deep | adv:dwarfs_tyranny:progression/treasure_of_the_deep | 250 | gear
-> *Lumite, Gravialite, Nitrolite, Téminite* et le *Cacaillouxe doré* : cinq gemmes épiques. Neuf d'entre elles font un bloc de décoration.
-< *Lumite, Gravialite, Nitrolite, Teminite* and the *Golden Cacaillouxe*: five epic gems. Nine of them make a decorative block.
+> Garde ta première gemme épique : *chaque arme à gaz en demande une*. Lumite, Gravialite, Nitrolite, Téminite : le cadre d'à côté dit laquelle sert à quoi.
+< Keep your first epic gem: *each gas weapon asks for one*. Lumite, Gravialite, Nitrolite, Teminite: the next frame says which does what.
 --- gemmes | dwarfs_tyranny:lumite | PINK | Toutes les gemmes | Every gem | grid
 ? La collection complète. Garde un exemplaire de chacune : un nain te la demandera un jour.
 ! The full collection. Keep one of each: a dwarf will ask you for it some day.
 @ns dwarfs_tyranny
 @ coraz eldraz ferraz kataraz paraz retraz toniraz | *Gemme rare*, dans les géodes (3 chances sur 10). Vaut *+2 de réputation* si un nain la demande. | *Rare gem*, in geodes (3 chances out of 10). Worth *+2 reputation* if a dwarf asks for it. | 25, s
-@ lumite gravialite nitrolite teminite | *Gemme épique*, dans les géodes (1 chance sur 10). Vaut *+3 de réputation*. | *Epic gem*, in geodes (1 chance out of 10). Worth *+3 reputation*. | 50, m
+- lumite | *Épique.* Pour le *lance-foudre* et le pont de lumière. | *Epic.* For the *lightning thrower* and the light bridge. | 50, m
+- gravialite | *Épique.* Pour le *grappin*, la foreuse et les rails magnétiques. | *Epic.* For the *grappler*, the drill and magnetic rails. | 50, m
+- nitrolite | *Épique.* Pour le *lance-flammes* et le séparateur. | *Epic.* For the *flamethrower* and the separator. | 50, m
+- teminite | *Épique.* Pour le *pistolet à clous* et le sablier. | *Epic.* For the *nail gun* and the powerer. | 50, m
 @ lumite_block gravialite_block nitrolite_block teminite_block | Un bloc de gemmes, pour décorer. | A gem block, for decoration. | 25, s
 - cacaillouxe | Une pierre… avec de l'ambition. | A stone… with ambition. | 25, s
 - golden_cacaillouxe | *Clic droit avec elle sur une pierre de compagnie* : elle devient en or. | *Right-click a pet rock with it*: it turns to gold. | 75, m
@@ -93,20 +96,22 @@
 ! An energy of their own: compressed air. No cables, but pipes.
 * extracteur | dwarfs_tyranny:air_extractor | L'extracteur d'air | The air extractor | item:dwarfs_tyranny:air_extractor | 75
 = gaz_nain
-> Il fabrique du *gaz avec l'air*. !!Laisse du vide devant ET derrière lui!!, sinon il ne produit rien. Un seul est lent : mets-en plusieurs.
-< It makes *gas out of air*. !!Leave empty space in front of AND behind it!!, or it makes nothing. One alone is slow: place several.
+> Il fabrique du *gaz avec l'air*. !!Laisse du vide devant ET derrière!! : ce sont ses grilles. Les tuyaux se branchent sur les côtés, en haut ou en bas.
+< It makes *gas out of air*. !!Leave empty space in front AND behind!!: those are its vents. Pipes connect on the sides, top or bottom.
 * tuyau | dwarfs_tyranny:mythril_pipe | Les tuyaux | The pipes | item:dwarfs_tyranny:mythril_pipe*8 | 50
 > Ils portent le gaz dans tous les sens. Deux machines *collées* se le passent sans tuyau.
 < They carry gas in every direction. Two machines *side by side* pass it without a pipe.
 * cuve | dwarfs_tyranny:mythril_tank | La cuve | The tank | item:dwarfs_tyranny:mythril_tank | 75
-> Elle garde beaucoup de gaz. *Empile-les* : elles n'en font plus qu'une grande. Cassée, elle garde son contenu.
-< It holds a lot of gas. *Stack them*: they become one big tank. Broken, it keeps its content.
+> Elle garde beaucoup de gaz. *Empile-les* : elles n'en font plus qu'une. Les tuyaux se branchent *en haut et en bas* seulement.
+< It holds a lot of gas. *Stack them*: they become one. Pipes connect *on top and at the bottom* only.
 * four | dwarfs_tyranny:mythril_furnace | Le four en mythril | The mythril furnace | item:dwarfs_tyranny:mythril_furnace | 100
-> Il brûle du gaz et cuit comme un *haut fourneau*. Trois runes le changent : *Fuel* (moitié moins de gaz), *Blast* (deux fois plus vite), *Smoker* (il cuit la nourriture).
-< It burns gas and smelts like a *blast furnace*. Three runes change it: *Fuel* (half the gas), *Blast* (twice as fast), *Smoker* (it cooks food).
+> Il brûle du gaz et cuit comme un *haut fourneau* : minerais et métaux, pas la nourriture. Le tuyau se branche partout *sauf devant*. Une rune change sa vitesse, sa consommation ou ce qu'il cuit.
+< It burns gas and smelts like a *blast furnace*: ores and metals, not food. The pipe connects anywhere *except the front*. A rune changes its speed, its consumption or what it cooks.
 * bouteille | dwarfs_tyranny:gas_tank | Le gaz à emporter | Gas to go | item:dwarfs_tyranny:gas_tank | 75
-> *Clic droit sur une cuve pleine avec un réservoir vide.* Le réservoir plein alimente les armes et la foreuse.
-< *Right-click a filled tank with an empty tank.* The full one powers weapons and the drill.
+> *1.* Clic droit sur une cuve pleine avec un *réservoir vide*.
+> *2.* Dans ton inventaire, prends le réservoir plein avec la souris, puis *clic droit sur l'arme* : il s'y accroche. Clic droit les mains vides pour le retirer.
+< *1.* Right-click a filled tank with an *empty tank*.
+< *2.* In your inventory, pick the full tank with the mouse, then *right-click the weapon*: it attaches. Right-click with an empty cursor to remove it.
 * propulseur | dwarfs_tyranny:propulser | Le propulseur | The propulsor | item:dwarfs_tyranny:propulser | 75
 > Avec un signal de redstone, il *souffle fort* dans une direction : ascenseur à joueurs, lanceur de wagonnets, porte piégée.
 < With a redstone signal, it *blows hard* in one direction: player elevator, minecart launcher, trapped door.
@@ -133,26 +138,26 @@
 --- runes | dwarfs_tyranny:engraving_table | MAGENTA | Runes | Runes
 ? Une rune change ce que fait un golem, un coffre ou un four.
 ! A rune changes what a golem, a chest or a furnace does.
-- engraving_table | *Graver une rune* : une rune vierge + *quatre gemmes*, n'importe lesquelles. Le résultat est *au hasard* : utilise tes gemmes les plus communes. | *Engrave a rune*: a blank rune + *four gems*, any of them. The result is *random*: use your most common gems. | 100, m
-- blank_rune <engraving_table | La rune vierge. Fais-en plusieurs d'avance. | The blank rune. Make several in advance. | 25, s
+- engraving_table | *Graver une rune* : une rune vierge + *quatre gemmes*. Le résultat est *au hasard* : utilise tes gemmes les plus communes. | *Engrave a rune*: a blank rune + *four gems*. The result is *random*: use your most common gems. | 100, m
+- broken_rune | *Où ?* Dans les coffres des ruines naines. Une rune usée jusqu'au bout se casse aussi. | *Where?* In the chests of dwarven ruins. A rune used to the end breaks too. | 25, s
+- blank_rune <broken_rune | *8 lingots de mythril autour d'une rune cassée.* On la trouve parfois toute faite, dans les coffres. | *8 mythril ingots around a broken rune.* Sometimes found ready-made, in chests. | 50, m
 @ mine_rune<blank_rune collect_rune<blank_rune combat_rune<blank_rune | *Pour le golem-taupe.* Mine : il creuse les minerais proches. Collect : il ramasse les objets. Combat : il te défend. | *For the golem mole.* Mine: it digs nearby ores. Collect: it picks up items. Combat: it defends you. | 50, m
 @ magnetic_rune<blank_rune sorting_rune<blank_rune forging_rune<blank_rune | *Pour le coffre ancien.* Magnetic : il attire les objets. Sorting : il range. Forging : il répare lentement ce qu'il contient. | *For the ancient chest.* Magnetic: it pulls items in. Sorting: it sorts. Forging: it slowly repairs what it holds. | 50, m
-@ fuel_rune<blank_rune blast_rune<blank_rune smoker_rune<blank_rune | *Pour le four en mythril.* Fuel : moitié moins de gaz. Blast : deux fois plus vite. Smoker : il cuit la nourriture. | *For the mythril furnace.* Fuel: half the gas. Blast: twice as fast. Smoker: it cooks food. | 50, m
-- broken_rune <mine_rune | Une rune s'use. Finie, elle se casse : garde les morceaux. | A rune wears out. Once done, it breaks: keep the pieces. | s
-- ancient_shard | Un éclat des vieux nains, dans leurs ruines. | A shard of the old dwarves, in their ruins. | 25, s
-- ancientchest | *Le coffre ancien* : un coffre, plus une case pour une rune. | *The ancient chest*: a chest, plus a slot for a rune. | 75, m
+@ fuel_rune<blank_rune blast_rune<blank_rune smoker_rune<blank_rune | *Pour le four en mythril.* Fuel : moitié moins de gaz. Blast : deux fois plus vite, mais deux fois plus de gaz. Smoker : il cuit *comme un four normal* (nourriture comprise). | *For the mythril furnace.* Fuel: half the gas. Blast: twice as fast, but twice the gas. Smoker: it smelts *like a normal furnace* (food included). | 50, m
+- ancient_shard | Un éclat des vieux nains. 3, 5 ou 7 éclats font un *pot nain*. | A shard of the old dwarves. 3, 5 or 7 shards make a *dwarven pot*. | 25, s
+- ancientchest | *Le coffre ancien* : 8 pierres et un lingot de mythril. Une case à part attend une rune. | *The ancient chest*: 8 stones and a mythril ingot. A separate slot awaits a rune. | 75, m
 --- golem | dwarfs_tyranny:mythril_block | STEEL | Le golem-taupe | The golem mole | chain
 ? Un compagnon qui mine pour toi : le meilleur objet du mod, et le plus oublié.
 ! A companion that mines for you: the best thing in the mod, and the most forgotten.
 * construire | dwarfs_tyranny:mythril_block | Le construire | Build it | adv:dwarfs_tyranny:progression/wake_up_little_guy | 200
-> Des *blocs de mythril* et une *citrouille sculptée* posée en dernier. Le *premier* qui lui fait un clic droit devient son maître.
-< *Mythril blocks* and a *carved pumpkin* placed last. The *first* to right-click it becomes its owner.
+> Pose un *bloc de mythril*, puis une *citrouille sculptée* dessus. Clic droit : il est à toi, et son sac s'ouvre. *Accroupi + clic droit* : tu l'éteins ou tu le rallumes.
+< Place a *mythril block*, then a *carved pumpkin* on top. Right-click: it's yours, and its bag opens. *Crouch + right-click*: turn it off or on.
 * suivre | dwarfs_tyranny:mine_rune | Lui donner un métier | Give it a job | adv:dwarfs_tyranny:progression/runic_companion | 150
 > Il a *12 cases* et une place pour *une rune*. Avec « Mine », il creuse jusqu'au diamant. Trop loin, il se téléporte vers toi.
 < It has *12 slots* and room for *one rune*. With "Mine", it digs up to diamond. Too far, it teleports to you.
 * parfait | minecraft:enchanted_book | Le compagnon parfait | The perfect companion | adv:dwarfs_tyranny:progression/fully_enchanted_companion | 300 | gear
-> Il s'enchante aussi. Donne-lui tout ce que tu as de mieux.
-< It can be enchanted too. Give it the best you have.
+> Essaie *les trois runes* du golem-taupe : Mine, Collect et Combat.
+< Try *all three runes* of the golem mole: Mine, Collect and Combat.
 --- infusion | dwarfs_tyranny:infusion_cauldron | ORANGE | Les infusions | Deepbrew | chain
 ? Le brassage des nains : un seul ingrédient, un jour d'attente, trois bouteilles d'un effet qu'aucune potion ne donne.
 ! Dwarven brewing: a single ingredient, one day of waiting, three bottles of an effect no potion gives.
@@ -216,12 +221,12 @@
 ! Small clever machines, useful in any base.
 @ns dwarfs_tyranny
 - bridger | *Un pont de lumière* : avec un signal de redstone, il s'étend jusqu'à 16 blocs, à condition qu'un bloc solide l'attende en face. Coupe le signal, il disparaît. | *A bridge of light*: with a redstone signal, it extends up to 16 blocks, as long as a solid block awaits it on the other side. Cut the signal, it vanishes. | 100, m
-- magnetic_rail | *Un ascenseur à wagonnets* : empile ces rails à la verticale. | *A minecart elevator*: stack these rails vertically. | 75, m
-- separator | *Défaire un objet* pour récupérer ses ingrédients. Appuie *quand la lumière est verte*. | *Take an item apart* to get its ingredients back. Press *when the light is green*. | 100, m
-- powerer | *Un sablier de redstone* : son signal faiblit avec le temps. Parfait pour une porte qui se referme seule. | *A redstone hourglass*: its signal weakens over time. Perfect for a door closing by itself. | 50, m
+- magnetic_rail | *Un ascenseur à wagonnets* : empile ces rails à la verticale, tous dans le même sens. Un coup de redstone renvoie le wagonnet vide à l'autre bout. | *A minecart elevator*: stack these rails vertically, all facing the same way. A redstone pulse sends the empty cart to the other end. | 75, m
+- separator | *Défaire un objet.* Mets de quoi faire une fabrication, puis clic droit *quand il est allumé, trois fois de suite*. Accroupi : tu reprends l'objet. | *Take an item apart.* Put in enough for one crafting, then right-click *while it is lit, three times in a row*. Crouch: take it back. | 100, m
+- powerer | *Un sablier de redstone* : un clic ou *une flèche* le lance, son signal faiblit peu à peu. Pour une porte qui se referme seule. | *A redstone hourglass*: a click or *an arrow* starts it, its signal slowly fades. For a door that closes by itself. | 50, m
 - training_mannequin | Pour mesurer les dégâts de tes armes. | To measure your weapons' damage. | 25, s
 @ smallpot pot large_pot | *Les pots nains* gardent une pile d'un, deux ou trois objets différents. Un comparateur lit leur contenu. | *Dwarven pots* hold a stack of one, two or three different items. A comparator reads them. | 25, s
-@ andesite_pet_rock diorite_pet_rock granite_pet_rock calcite_pet_rock tuff_pet_rock deepslate_pet_rock netherrack_pet_rock | *Une pierre de compagnie.* Elle ne fait rien. Tu l'aimeras quand même. | *A pet rock.* It does nothing. You will love it anyway. | 15, s
+@ andesite_pet_rock diorite_pet_rock granite_pet_rock calcite_pet_rock tuff_pet_rock deepslate_pet_rock netherrack_pet_rock | *Une pierre de compagnie.* Tu peux *dessiner dessus*, puis la sceller avec un rayon de miel. | *A pet rock.* You can *draw on it*, then seal it with honeycomb. | 15, s
 - gold_pet_rock | La même, touchée par un *Cacaillouxe doré*. | The same, touched by a *Golden Cacaillouxe*. | 75, m
 - mossthril_bale | Une botte de mousse, pour ranger et décorer. | A bale of moss, for storage and decoration. | s
 - empty_tank | Le réservoir vide : à remplir sur une cuve. | The empty tank: fill it on a mythril tank. | 25, s
@@ -234,8 +239,8 @@
 > Un *lingot de fer* dans un *haut fourneau* (pas un four normal) : c'est de l'acier.
 < An *iron ingot* in a *blast furnace* (not a normal furnace): that's steel.
 * manche | samurai_dynasty:katana_handle | Trois manches | Three handles | item:samurai_dynasty:katana_handle, item:samurai_dynasty:spear_handle, item:samurai_dynasty:knive_handle | 25
-> *Manche de katana*, *hampe de lance*, *manche de couteau* : chaque arme commence par l'un des trois.
-< *Katana handle*, *spear handle*, *knife handle*: every weapon starts with one of the three.
+> *Manche de katana* : bâton, cuir, 3 pépites d'or. *Hampe de lance* : ce manche et deux bâtons. *Manche de couteau* : bâton et 3 pépites d'acier.
+< *Katana handle*: stick, leather, 3 gold nuggets. *Spear handle*: that handle and two sticks. *Knife handle*: stick and 3 steel nuggets.
 * katana | samurai_dynasty:katana | Le premier katana | The first katana | item:samurai_dynasty:katana | 75
 > L'arme de base du mod. Garde-la : elle deviendra un katana d'esprit.
 < The mod's basic weapon. Keep it: it will become a spirit katana.
@@ -246,10 +251,8 @@
 > *La nuit.* Chaque yokai laisse un morceau de lui : c'est l'ingrédient d'une arme et d'une seule. Voir le cadre « Yokai ».
 < *At night.* Each yokai leaves a piece of itself: it is the ingredient of one weapon only. See the "Yokai" frame.
 * modele | samurai_dynasty:spirit_upgrade_smithing_template | Le modèle des esprits | The spirit template | item:samurai_dynasty:spirit_upgrade_smithing_template | 150
-> *Où ?* Dans les coffres : bastions et portails en ruine surtout, puis forteresses du Nether, temples et donjons.
-> Tu en as un ? *Copie-le* : le modèle, un diamant et des pierres d'esprit en donnent deux.
-< *Where?* In chests: mostly bastions and ruined portals, then Nether fortresses, temples and dungeons.
-< Got one? *Copy it*: the template, a diamond and spirit stones give two.
+> *Où ?* Dans les coffres des structures. Garde chaque exemplaire : il est dépensé à chaque arme.
+< *Where?* In the chests of structures. Keep every one: each weapon uses one up.
 * esprit | samurai_dynasty:katana_oni | Une arme d'esprit | A spirit weapon | item:samurai_dynasty:katana_oni | 300, bag:sac_maitre | gear
 = samourai_esprit
 > *Modèle + arme en netherite + morceau de yokai*, à la table de forge. L'arme garde ses dégâts et gagne un pouvoir.
@@ -258,23 +261,23 @@
 ? Qui ils sont, comment les battre, et ce qu'ils laissent.
 ! Who they are, how to beat them, and what they leave.
 * oni | samurai_dynasty:oni_horn | L'Oni | The Oni | kill:samurai_dynasty:oni | 100
-> *80 points de vie.* Un géant à massue qui frappe de haut en bas : tourne autour de lui. Laisse une *corne* (arme et masque Oni).
-< *80 health.* A giant with a club who strikes from above: circle around it. Leaves a *horn* (Oni weapon and mask).
+> *Dans le Nether.* 100 points de vie, très lent, très fort : tourne autour de lui. Laisse une *corne* et parfois un rubis.
+< *In the Nether.* 100 health, very slow, very strong: circle around it. Leaves a *horn* and sometimes a ruby.
 * jorogumo | samurai_dynasty:jorogumo_eye | La Jorogumo | The Jorogumo | kill:samurai_dynasty:jorogumo | 75
 > Une femme-araignée. Elle bondit ; sa morsure *empoisonne et ralentit*. Garde du lait. Laisse un *œil*.
 < A spider woman. She leaps; her bite *poisons and slows*. Keep some milk. Leaves an *eye*.
 * akaname | samurai_dynasty:akaname_tongue | L'Akaname | The Akaname | kill:samurai_dynasty:akaname | 50
-> Il fuit le soleil. Le plus facile de tous. Laisse sa *langue*.
-< It flees the sun. The easiest of all. Leaves its *tongue*.
+> *Dans le Nether.* 20 points de vie. Sa langue touche de loin : approche en zigzag. Le plus facile de tous. Laisse sa *langue*.
+< *In the Nether.* 20 health. Its tongue hits from afar: zigzag closer. The easiest of all. Leaves its *tongue*.
 * kitsune | samurai_dynasty:kitsune_tail | Le Kitsune | The Kitsune | kill:samurai_dynasty:kitsune | 100
-> Un grand renard magique : sa morsure te projette, et il appelle des *Onibi*. Tue d'abord les flammes. Laisse sa *queue* ou sa *peau*.
-< A big magic fox: its bite throws you, and it calls *Onibi*. Kill the flames first. Leaves its *tail* or *hide*.
+> *Dans la nature, la nuit.* 100 points de vie. Un grand renard magique : sa morsure te projette, et il appelle des *Onibi*. Tue d'abord les flammes. Laisse sa *queue* ou sa *peau*.
+< *In the wild, at night.* 100 health. A big magic fox: its bite throws you, and it calls *Onibi*. Kill the flames first. Leaves its *tail* or *hide*.
 * onibi | samurai_dynasty:spirit_flame | L'Onibi | The Onibi | kill:samurai_dynasty:onibi | 50
 > Une petite flamme. *Paisible* si tu ne la touches pas. Laisse sa *flamme*.
 < A small flame. *Peaceful* if you don't touch it. Leaves its *flame*.
 * enenra | minecraft:gunpowder | L'Enenra | The Enenra | kill:samurai_dynasty:enenra | 50
-> Un yokai de fumée qui flotte. Il brûle au jour : tiens jusqu'à l'aube. Laisse de la *poudre à canon*.
-< A floating smoke yokai. It burns by day: hold until dawn. Leaves *gunpowder*.
+> *Dans les grottes*, presque invisible dans le noir : allume avant d'avancer. 20 points de vie. Laisse du charbon et de la *poudre à canon*.
+< *In caves*, almost invisible in the dark: light up before moving on. 20 health. Leaves coal and *gunpowder*.
 --- amis | samurai_dynasty:komainu_statue | LIME | Les compagnons | Companions
 ? Quatre bêtes de légende se laissent apprivoiser. L'une d'elles se monte.
 ! Four beasts of legend can be tamed. One of them can be ridden.
@@ -297,48 +300,48 @@
 ! Twelve steel weapons, each with its netherite version. Short = fast; long = slow and strong.
 @ns samurai_dynasty
 - steel_ingot | Du fer au *haut fourneau*. | Iron in a *blast furnace*. | 25, s
-- katana_handle <steel_ingot | Pour les sabres. | For swords. | 15, s
-- spear_handle <steel_ingot | Pour les lances. | For spears. | 15, s
+- katana_handle | Un bâton, du cuir, 3 pépites d'or. *Presque tout part de là.* | A stick, leather, 3 gold nuggets. *Almost everything starts there.* | 15, s
+- spear_handle <katana_handle | Un manche de katana et deux bâtons : la hampe. | A katana handle and two sticks: the shaft. | 15, s
 - knive_handle <steel_ingot | Pour les armes courtes. | For short weapons. | 15, s
 - katana <katana_handle | Équilibré. Le bon choix pour commencer. | Balanced. The right choice to begin. | 50, m
 - wakizashi <katana_handle | Le petit sabre : plus rapide que le katana. | The short sword: faster than the katana. | 50, m
-- odachi <katana_handle | Le très grand sabre : lent, et il coupe tout. | The very long sword: slow, and it cuts everything. | 50, m
-- nagamaki <katana_handle | Long manche, longue lame : entre l'épée et la lance. | Long handle, long blade: between sword and spear. | 50, m
+- odachi <katana | *Un katana qu'on rallonge* : deux lingots d'acier. Lent, et il coupe tout. | *A lengthened katana*: two steel ingots. Slow, and it cuts everything. | 50, m
+- nagamaki <katana | *Un katana au bout d'une hampe* : plus de portée. | *A katana at the end of a shaft*: more reach. | 50, m
 - naginata <spear_handle | Une lame au bout d'une lance : elle fauche de loin. | A blade at the end of a spear: it sweeps from afar. | 50, m
-- tonbukiri <spear_handle | La lance droite : la plus grande portée. | The straight spear: the longest reach. | 50, m
-- kamayari <spear_handle | La lance à crochet. | The hooked spear. | 50, m
-- tetsubo <spear_handle | La massue des Oni. Lourde. | The Oni's club. Heavy. | 50, m
+- tonbukiri <katana_handle | La lance droite : la plus grande portée. | The straight spear: the longest reach. | 50, m
+- kamayari <katana_handle | La lance à crochet. | The hooked spear. | 50, m
+- tetsubo <katana_handle | La massue des Oni. Lourde. | The Oni's club. Heavy. | 50, m
 - sai <knive_handle | Deux petites fourches : une dans chaque main. | Two small forks: one in each hand. | 50, m
 - kama <knive_handle | La faucille, très rapide. | The sickle, very fast. | 50, m
-- shuko <knive_handle | Les griffes : des coups en rafale. | The claws: a flurry of blows. | 50, m
-- kunai <knive_handle | Un couteau *à lancer*. | A *throwing* knife. | 25, s
-- shuriken <knive_handle | L'étoile du ninja, à lancer par poignées. | The ninja's star, thrown by the handful. | 25, s
+- shuko <katana_handle | Les griffes : des coups en rafale. | The claws: a flurry of blows. | 50, m
+- kunai <knive_handle | Au corps à corps ou *à lancer* (clic droit). Il s'use à chaque lancer, sauf avec l'enchantement *Returning Blade*. | In melee or *thrown* (right-click). It wears out with each throw, except with the *Returning Blade* enchantment. | 25, s
+- shuriken <steel_ingot | L'étoile du ninja : *4 lingots d'acier en donnent 8*. Clic droit pour lancer. | The ninja's star: *4 steel ingots give 8*. Right-click to throw. | 25, s
 @ wakizashi_netherite<wakizashi odachi_netherite<odachi nagamaki_netherite<nagamaki naginata_netherite<naginata tonbukiri_netherite<tonbukiri kamayari_netherite<kamayari tetsubo_netherite<tetsubo sai_netherite<sai kama_netherite<kama shuko_netherite<shuko kunai_netherite<kunai katana_netherite<katana | La même en *netherite*, à la table de forge : c'est elle que les esprits acceptent. | The same in *netherite*, at the smithing table: it is the one spirits accept. | 100, l
 --- esprits | samurai_dynasty:katana_kitsune | MAGENTA | Les armes d'esprit | Spirit weapons
 ? Une arme par yokai. Le *modèle des esprits* se trouve dans les coffres, puis se copie.
 ! One weapon per yokai. The *spirit template* is found in chests, then copied.
-- spirit_stone | La pierre des sanctuaires. Il en faut pour copier le modèle. | The stone of shrines. Needed to copy the template. | 25, s
-- spirit_upgrade_smithing_template <spirit_stone | *Copie-le avant de l'utiliser* : modèle + diamant + pierres d'esprit = deux modèles. | *Copy it before using it*: template + diamond + spirit stones = two templates. | 100, m
-- oni_horn | De l'Oni. | From the Oni. | 50, m
+- spirit_flame | *De l'Onibi*, la petite flamme. Il t'en faut pour tout le reste. | *From the Onibi*, the small flame. You need it for everything else. | 50, m
+- spirit_stone <spirit_flame | Une flamme d'esprit et 8 pierres en donnent 8. Au tailleur de pierre, elle devient statues et toits de sanctuaire. | One spirit flame and 8 stones give 8. In the stonecutter, it becomes statues and shrine roofs. | 25, s
+- spirit_upgrade_smithing_template | *Cherche-le dans les coffres.* Il part à chaque arme : regarde dans JEI (touche U) si tu peux le copier. | *Look for it in chests.* It is used up with each weapon: check in JEI (U key) whether you can copy it. | 100, m
+- oni_horn | De l'Oni. *Deux cornes et 4 lingots d'acier font le masque d'Oni.* | From the Oni. *Two horns and 4 steel ingots make the Oni mask.* | 50, m
 - katana_oni <spirit_upgrade_smithing_template | *Corne d'Oni.* Le coup *enflamme et ralentit*. | *Oni horn.* The blow *burns and slows*. | 200, l
 - kitsune_tail | Du Kitsune. | From the Kitsune. | 50, m
 - katana_kitsune <spirit_upgrade_smithing_template | *Queue de Kitsune.* Le coup *enflamme et aveugle*. | *Kitsune tail.* The blow *burns and blinds*. | 200, l
-- kitsune_hide | Du Kitsune aussi. | Also from the Kitsune. | 50, m
-- katana_kitsune_blue <spirit_upgrade_smithing_template | *Peau de Kitsune.* Le coup *affaiblit et fait briller* la cible à travers les murs. | *Kitsune hide.* The blow *weakens the target and makes it glow* through walls. | 200, l
+- kitsune_hide | Du Kitsune aussi : *deux peaux et 4 lingots d'acier font le masque de Kitsune*. | Also from the Kitsune: *two hides and 4 steel ingots make the Kitsune mask*. | 50, m
+- katana_kitsune_blue <spirit_flame | *Flamme d'esprit.* Le renard bleu : il *affaiblit* sa cible et la fait briller à travers les murs. | *Spirit flame.* The blue fox: it *weakens* its target and makes it glow through walls. | 200, l
 - akaname_tongue | De l'Akaname. | From the Akaname. | 50, m
 - katana_akaname <spirit_upgrade_smithing_template | *Langue d'Akaname.* Le coup *empoisonne et ralentit*. | *Akaname tongue.* The blow *poisons and slows*. | 200, l
 - jorogumo_eye | De la Jorogumo. | From the Jorogumo. | 50, m
 - katana_jorogumo <spirit_upgrade_smithing_template | *Œil de Jorogumo.* Le coup *flétrit* et cloue presque sur place. | *Jorogumo eye.* The blow *withers* and almost pins the target. | 200, l
-- spirit_flame | De l'Onibi, la petite flamme. | From the Onibi, the small flame. | 50, m
 --- pierres | samurai_dynasty:jade | GREEN | Les minerais | Ores
 ? Cinq minerais nouveaux. Le jade et le rubis servent aux armures, l'argent et l'onyx aux couleurs sombres.
 ! Five new ores. Jade and ruby go into armors, silver and onyx into the dark colors.
-@ jade ruby onyx aquamarine | *Où ?* Sous terre, comme le diamant : pioche en fer ou mieux. | *Where?* Underground, like diamond: iron pickaxe or better. | 25, s
+@ jade ruby onyx aquamarine | *Où ?* Entre la couche -64 et la couche 30. Pioche en fer. L'Oni laisse aussi des rubis. | *Where?* Between layer -64 and layer 30. Iron pickaxe. The Oni drops rubies too. | 25, s
 @ jade_block<jade ruby_block<ruby onyx_block<onyx aquamarine_block<aquamarine | Neuf pierres en un bloc, pour ranger ou décorer. | Nine stones in one block, to store or decorate. | 15, s
-- raw_silver | L'argent brut : au four. | Raw silver: into the furnace. | 25, s
+- raw_silver | *Où ?* Entre la couche -64 et la couche 30. Au four. | *Where?* Between layer -64 and layer 30. Into the furnace. | 25, s
 - silver_ingot <raw_silver | Le métal clair des armures. | The bright metal of armors. | 25, s
-@ quartz_ingot amethyst_ingot | Un lingot fait avec une pierre : il ouvre une armure à lui. | An ingot made from a stone: it opens an armor of its own. | 25, s
-- cloth | Du tissu : les tenues de ninja et de mage en demandent beaucoup. Les *Komainu* en laissent aussi. | Cloth: ninja and mage outfits need a lot. *Komainu* drop some too. | 15, s
+@ quartz_ingot amethyst_ingot | *À la table de forge* : un lingot d'acier et deux pierres (quartz ou améthyste). | *At the smithing table*: a steel ingot and two stones (quartz or amethyst). | 25, s
+- cloth | *Une laine donne 4 tissus.* Pour les ninjas et le kimono (8 tissus). | *One wool gives 4 cloths.* For ninjas and the kimono (8 cloths). | 15, s
 --- tenues | samurai_dynasty:gold_samurai_chestplate | RED | Armures de samouraï | Samurai armor | grid
 ? Une armure *complète* est demandée pour Légende. Tu peux mélanger les couleurs.
 ! A *full* armor is asked for Legend. You may mix the colors.
@@ -353,12 +356,12 @@
 ? Des armures avec un pouvoir : lis ce qui est écrit sous leur nom, il faut porter les quatre pièces.
 ! Armors with a power: read what is written under their name, you must wear all four pieces.
 @ amethyst_samurai_helmet amethyst_samurai_chestplate amethyst_samurai_leggings amethyst_samurai_boots | L'armure d'améthyste. | The amethyst armor. | 75, m
-@ quartz_samurai_helmet quartz_samurai_chestplate quartz_samurai_leggings quartz_samurai_boots | L'armure de quartz. | The quartz armor. | 75, m
-@ brass_samurai_helmet brass_samurai_chestplate brass_samurai_leggings brass_samurai_boots brass_repair_kit | L'armure en laiton : elle a son propre *kit de réparation*. | The brass armor: it has its own *repair kit*. | 75, m
-@ mage_samurai_helmet mage_samurai_chestplate mage_samurai_leggings mage_samurai_boots | L'armure du mage, pour ceux qui lancent des sorts. | The mage's armor, for spellcasters. | 100, m
-@ sculk_samurai_helmet sculk_samurai_chestplate sculk_samurai_leggings sculk_samurai_boots | L'armure de sculk, sortie des cités antiques. | The sculk armor, out of the ancient cities. | 150, l
-@ draco_samurai_helmet draco_samurai_chestplate draco_samurai_leggings draco_samurai_boots | L'armure du dragon. | The dragon's armor. | 200, l
-@ tyr_samurai_helmet tyr_samurai_chestplate tyr_samurai_leggings tyr_samurai_boots | L'armure de Tyr, la plus rare. | Tyr's armor, the rarest. | 200, l
+@ quartz_samurai_helmet quartz_samurai_chestplate quartz_samurai_leggings quartz_samurai_boots | *L'armure de quartz* : des lingots de quartz… et un *lingot de netherite* par pièce. | *The quartz armor*: quartz ingots… and a *netherite ingot* per piece. | 100, m
+@ brass_samurai_helmet brass_samurai_chestplate brass_samurai_leggings brass_samurai_boots brass_repair_kit | *Avec Create*, aux fabricateurs mécaniques. Le casque montre la *force de tes machines*, comme les lunettes d'ingénieur. Un kit la répare. | *With Create*, in mechanical crafters. The helmet shows your *machines' stress*, like the engineer's goggles. A kit repairs it. | 75, m
+@ mage_samurai_helmet mage_samurai_chestplate mage_samurai_leggings mage_samurai_boots | *Avec Ars Nouveau* : une armure de samouraï en diamant et 4 fibres de fleur de mage, à l'appareil d'enchantement. Elle se teint. | *With Ars Nouveau*: a diamond samurai armor and 4 magebloom fibers, in the enchanting apparatus. It can be dyed. | 100, m
+@ sculk_samurai_helmet sculk_samurai_chestplate sculk_samurai_leggings sculk_samurai_boots | *Avec Deeper and Darker* : l'armure en netherite, un *éclat d'écho renforcé* et le modèle du Warden. | *With Deeper and Darker*: the netherite armor, a *reinforced echo shard* and the Warden template. | 150, l
+@ draco_samurai_helmet draco_samurai_chestplate draco_samurai_leggings draco_samurai_boots | *Avec Forbidden & Arcanus* : des *écailles de dragon* et des lingots d'obsidienne. | *With Forbidden & Arcanus*: *dragon scales* and obsidian ingots. | 200, l
+@ tyr_samurai_helmet tyr_samurai_chestplate tyr_samurai_leggings tyr_samurai_boots | *Avec Forbidden & Arcanus* : écailles de dragon *aquatiques et dorées*. La plus rare. | *With Forbidden & Arcanus*: *aquatic and golden* dragon scales. The rarest. | 200, l
 --- ninja | samurai_dynasty:netherite_ninja_chestplate | GREY | Ninja et tissus | Ninja, cloth | grid
 ? Moins de protection, plus de silence. Et de quoi s'habiller au village.
 ! Less protection, more silence. And something to wear in the village.
@@ -370,4 +373,4 @@
 - ninja_leggings | Le même pantalon va avec toutes les tenues. | The same leggings go with every outfit. | 25, s
 @ steel_helmet steel_chestplate steel_leggings steel_boots | L'armure d'acier simple : un peu mieux que le fer. | Plain steel armor: a bit better than iron. | 25, s
 @ kimono straw_hat | Pour les jours de paix. Les *Tanuki* et les *Kawauso* laissent parfois leur chapeau. | For days of peace. *Tanuki* and *Kawauso* sometimes drop their hat. | 25, s
-@ komainu_statue tanuki_statue kawauso_statue | Une statue pour ton jardin. | A statue for your garden. | 15, s
+@ komainu_statue tanuki_statue kawauso_statue | *Au tailleur de pierre*, avec une pierre d'esprit. | *In the stonecutter*, with a spirit stone. | 15, s

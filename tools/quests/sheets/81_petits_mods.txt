@@ -26,26 +26,26 @@
 ? Chaque biome a son enderman, et chaque enderman a *sa perle*.
 ! Every biome has its enderman, and every enderman has *its pearl*.
 * glace | endermanoverhaul:icy_pearl | La perle glacée | The icy pearl | item:endermanoverhaul:icy_pearl | 75
-> Sur l'enderman des neiges. Son effet est écrit sous son nom : passe la souris dessus.
-< From the snowy enderman. Its effect is written under its name: hover it.
+> Endermen des neiges et des pics de glace. *Elle gèle tout* là où elle tombe.
+< Endermen of the snow and ice spikes. *It freezes everything* where it lands.
 * ame | endermanoverhaul:soul_pearl | La perle d'âme | The soul pearl | item:endermanoverhaul:soul_pearl | 75
-> Sur l'enderman du sable des âmes, dans le Nether. *Essaie-la sur une créature*, pas sur le sol.
-< From the soul sand enderman, in the Nether. *Try it on a creature*, not on the ground.
+> Enderman de la vallée des âmes. *Accroupi + clic droit sur une créature* : elle est liée. Ensuite, la perle téléporte *cette créature* où tu vises.
+< Soul sand valley enderman. *Crouch + right-click a creature*: it is bound. Then the pearl teleports *that creature* where you aim.
 * bulle | endermanoverhaul:bubble_pearl | La perle bulle | The bubble pearl | item:endermanoverhaul:bubble_pearl | 75
-> Sur l'enderman des coraux. Une perle faite pour l'eau.
-< From the coral enderman. A pearl made for water.
+> Enderman des coraux. *Elle vole tout droit*, sans retomber.
+< Coral enderman. *It flies straight*, without falling.
 * ancienne | endermanoverhaul:ancient_pearl | La perle ancienne | The ancient pearl | item:endermanoverhaul:ancient_pearl | 100
-> Celle de l'enderman des grottes : la plus précieuse des perles simples.
-< The cave enderman's: the most precious of the simple pearls.
+> Endermen des *îles de l'End*. Elle appelle un *enderman ami* qui se bat pour toi.
+< Endermen of the *End islands*. It calls a *friendly enderman* that fights for you.
 * dent | endermanoverhaul:enderman_tooth | La dent | The tooth | item:endermanoverhaul:enderman_tooth | 75
-> Elle sert à fabriquer : touche *U* dessus dans JEI pour voir quoi.
-< It is a crafting material: press *U* on it in JEI to see for what.
+> Endermen de l'*End*. Deux dents et un bâton font la lame corrompue.
+< *End* endermen. Two teeth and a stick make the corrupted blade.
 * capuche | endermanoverhaul:snowy_hood | Une capuche | A hood | item:endermanoverhaul:snowy_hood | 100
-> Certains endermen portent une capuche, et la laissent parfois tomber. Elle se porte sur la tête.
-< Some endermen wear a hood, and sometimes drop it. It is worn on the head.
+> Endermen des neiges, de la savane et des badlands. Avec elle, *tu peux regarder les endermen dans les yeux*.
+< Endermen of the snow, savanna and badlands. With it, *you can look endermen in the eyes*.
 * corrompu | endermanoverhaul:corrupted_shield | Lame et bouclier corrompus | Corrupted blade and shield | item:endermanoverhaul:corrupted_shield | 200 | gear
-> Faits de perles corrompues : la recette est au-dessus.
-< Made from corrupted pearls: the recipe is above.
+> La *lame* téléporte ta cible au hasard. Le *bouclier* téléporte celui qui te frappe.
+< The *blade* teleports your target randomly. The *shield* teleports whoever hits you.
 --- creep | minecraft:creeper_head | GREEN | Creeper Overhaul | Creeper Overhaul
 ? Quinze creepers différents. Ils explosent tous, mais pas pareil.
 ! Fifteen different creepers. They all explode, but not the same way.

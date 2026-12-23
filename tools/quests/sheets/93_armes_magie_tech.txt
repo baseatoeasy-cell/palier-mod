@@ -41,7 +41,7 @@
 - iron_greatsword | *Grande épée* : un tourbillon à *charger*. | *Greatsword*: a whirlwind to *charge*. | 25, s
 - glove | *Les poings* : oui, c'est une arme. | *Fists*: yes, it's a weapon. | 25, s
 - uchigatana | *L'uchigatana ne se fabrique pas* : temples du désert et de la jungle. Attends *cinq secondes sans frapper* : elle rentre au fourreau, et le coup suivant est terrible. | *The uchigatana can't be crafted*: desert and jungle temples. Wait *five seconds without striking*: it is sheathed, and the next blow is terrible. | 150, l
-@ diamond_dagger<iron_dagger diamond_tachi<iron_tachi diamond_longsword<iron_longsword diamond_spear<iron_spear diamond_greatsword<iron_greatsword | La version en diamant. | The diamond version. | 50, m
+@ diamond_dagger diamond_tachi diamond_longsword diamond_spear diamond_greatsword | La version en diamant. Elle se fabrique *directement*, sans passer par le fer. | The diamond version. It is crafted *directly*, without the iron one. | 50, m
 @ netherite_dagger<diamond_dagger netherite_tachi<diamond_tachi netherite_longsword<diamond_longsword netherite_spear<diamond_spear netherite_greatsword<diamond_greatsword | En netherite, à la table de forge. | In netherite, at the smithing table. | 100, m
 @ stray_hat stray_robe stray_pants | La tenue du vagabond : légère, parfaite pour les armes rapides. | The stray's outfit: light, perfect for fast weapons. | 50, m
 --- womarmes | wom:gesetz | SCARLET | Weapons of Miracles | Weapons of Miracles | grid
@@ -50,14 +50,14 @@
 @ns wom
 @ iron_greataxe diamond_greataxe netherite_greataxe | *La grande hache* : lente, et rien ne reste debout. | *The great axe*: slow, and nothing stays standing. | 50, m
 @ wooden_staff iron_staff diamond_staff netherite_staff | *Le bâton* : il tourne sans s'arrêter, parfait contre un groupe. | *The staff*: it spins without stopping, perfect against a group. | 50, m
-@ agony ruine tormented_mind satsujin | *Agony* la lance, *Ruine* la grande épée, *Torment* la hache maudite, *Satsujin* le katana. | *Agony* the spear, *Ruine* the greatsword, *Torment* the cursed axe, *Satsujin* the katana. | 150, l
-@ ender_blaster herrscher gesetz moonless | *Ender blaster* : des pistolets qui téléportent. *Herrscher et Gesetz* : l'épée et le bouclier qui vont ensemble. *Moonless* : la lame de lune. | *Ender blaster*: teleporting pistols. *Herrscher and Gesetz*: the sword and shield that go together. *Moonless*: the moon blade. | 150, l
-@ solar napoleon antitheus | *Solar*, *Napoleon* et *Antitheus* : les plus fortes, à garder pour la fin. | *Solar*, *Napoleon* and *Antitheus*: the strongest, to keep for the end. | 250, l
-@ jabberwocky claw evil_tachi hollow_longsword | Prises aux créatures du mod : le *Loup-roi*, le *Lycan* et le *Chevalier creux*. | Taken from the mod's creatures: the *Wolf king*, the *Lycan* and the *Hollow knight*. | 125, m
-@ blackstar nova orbit | Des éclats de ciel, pour fabriquer les armes uniques. | Shards of sky, to craft the unique weapons. | 75, m
+@ agony ruine tormented_mind satsujin | *Agony* la lance qui t'emmène en l'air, *Ruine* la grande épée, *Torment* la hache qui se nourrit de rage. *Satsujin* : une uchigatana et un *sceau de démon*. | *Agony* the spear that takes you into the air, *Ruine* the greatsword, *Torment* the axe that feeds on rage. *Satsujin*: an uchigatana and a *demon seal*. | 150, l
+@ ender_blaster herrscher gesetz moonless | *Ender blaster* : 12 charges, remplies en frappant. *Herrscher et Gesetz* : l'épée et le bouclier *ne valent rien l'un sans l'autre*. *Moonless* : deux jeux de coups, change avec une attaque en course. | *Ender blaster*: 12 charges, filled by striking. *Herrscher and Gesetz*: sword and shield *are nothing without each other*. *Moonless*: two sets of moves, switch with a dash attack. | 150, l
+@ solar napoleon antitheus | *Solar* : 5 netherites et l'*arcane du feu éternel* ; appuie quand le signe apparaît. *Napoleon* : la même chose et un cylindre bien trop grand. *Antitheus* : un sceau de démon et une *étoile du Nether*. | *Solar*: 5 netherite and the *eternal fire arcane*; press when the sign shows. *Napoleon*: the same and a far too large cylinder. *Antitheus*: a demon seal and a *nether star*. | 250, l
+@ jabberwocky evil_tachi hollow_longsword | *Le gant griffu* : 5 fourrures et 2 griffes de *Lycanthe*. Les deux autres se prennent aux créatures qui les portent. | *The clawed gauntlet*: 5 furs and 2 claws of a *Lycanth*. The other two are taken from the creatures that carry them. | 125, m
+@ blackstar nova orbit | *Trois astres.* Ils ne servent pas à fabriquer : ils portent une technique. *Orbit* appelle un rayon venu du ciel. | *Three stars.* They are not for crafting: they carry a move. *Orbit* calls a beam from the sky. | 100, m
 @ demon_seal cursed_mask unholy_cursed_mask fur eternal_fire_arcane | Des matières rares, sur les monstres du mod. | Rare materials, from the mod's monsters. | 50, m
-@ golden_chrono golden_monocle golden_kit golden_mokassin emerald_earrings emerald_tasset emerald_chakra emerald_anklebracelet | *Bijoux d'or et d'émeraude* : endurance, vitesse, esquive. Lis leur effet dessous. | *Gold and emerald jewels*: stamina, speed, dodge. Read their effect below. | 75, m
-@ diamond_crown diamond_armbracelet diamond_legtopseal diamond_legbottomseal netherite_mask netherite_belt netherite_chains netherite_manicle | *Bijoux de diamant et de netherite* : force et résistance, mais plus de poids. | *Diamond and netherite jewels*: strength and toughness, but more weight. | 100, m
+@ golden_chrono golden_monocle golden_kit golden_mokassin emerald_earrings emerald_tasset emerald_chakra emerald_anklebracelet | *Bijoux d'or et d'émeraude* : une *larme de ghast* entourée d'or ou d'émeraudes. endurance, vitesse, esquive. Lis leur effet dessous. | *Gold and emerald jewels*: a *ghast tear* surrounded by gold or emeralds. stamina, speed, dodge. Read their effect below. | 75, m
+@ diamond_crown diamond_armbracelet diamond_legtopseal diamond_legbottomseal netherite_mask netherite_belt netherite_chains netherite_manicle | *Bijoux de diamant et de netherite* : ta pièce d'armure et une larme de ghast, à la table de forge. force et résistance, mais plus de poids. | *Diamond and netherite jewels*: your armor piece and a ghast tear, at the smithing table. strength and toughness, but more weight. | 100, m
 @ celerity_bracelet demon_bracelet obsidian_bracelet | Trois bracelets, trois caractères : vitesse, rage, solidité. | Three bracelets, three tempers: speed, rage, toughness. | 75, m
 
 +== simplew
@@ -136,37 +136,40 @@
 
 +== traveloptic
 --- douze | traveloptics:stellothorn | MAGENTA | Douze armes à éveiller | Twelve weapons to awaken | grid
-? Chaque arme a trois éveils. Chacun demande ce que laisse le boss de son thème.
-! Each weapon has three awakenings. Each asks for what its themed boss drops.
+? Chaque arme a trois éveils. Chacun demande ce que laisse son boss. *Battre le boss suffit parfois* : il donne l'arme toute faite.
+! Each weapon has three awakenings. Each asks for what its boss drops. *Beating the boss is sometimes enough*: it gives the finished weapon.
 @ns traveloptics
-- abyssal_tidecaller | *Les marées.* Thème : le *Léviathan*. | *The tides.* Theme: the *Leviathan*. | 150, l
-- flames_of_eldritch | *Le feu interdit.* Thème : *Ignis*. | *Forbidden fire.* Theme: *Ignis*. | 150, l
-- thorns_of_oblivion | *Les épines.* La nature qui se venge. | *The thorns.* Nature's revenge. | 150, l
-- scourge_of_the_sands | *Le sable.* Thème : l'*Ancient Remnant*. | *The sand.* Theme: the *Ancient Remnant*. | 150, l
-- harbingers_wrath | *Les missiles.* Thème : le *Harbinger*. | *The missiles.* Theme: the *Harbinger*. | 150, l
-- voidstrike_reaper | *La faux du vide.* Thème : l'*Ender Guardian*. | *The void scythe.* Theme: the *Ender Guardian*. | 150, l
-- cursed_wraithblade | *La lame maudite.* Thème : *Maledictus*. | *The cursed blade.* Theme: *Maledictus*. | 150, l
-- mechanized_wraithblade | La même lame… passée par une machine. | The same blade… after a machine got to it. | 200, l
-- the_obliterator | *Le marteau.* | *The hammer.* | 150, l
-- gauntlet_of_extinction | *Le gant préhistorique.* Thème : les *grottes d'Alex*. | *The prehistoric gauntlet.* Theme: *Alex's Caves*. | 150, l
-- infernal_devastator | *La hache infernale.* Thème : la *Monstruosité de netherite*. | *The infernal axe.* Theme: the *Netherite Monstrosity*. | 150, l
-- stellothorn | *La faux des étoiles.* Seul le *Gardien de la nuit* la laisse. | *The star scythe.* Only the *Nightwarden* drops it. | 300, l
-@ trident_of_the_eternal_maelstrom reckoning_of_the_eternal_hunger galenic_polarizer charged_sands_level_one | Quatre autres, tout aussi capables. | Four more, just as capable. | 150, l
-@ abyssal_tidecaller_level_one flames_of_eldritch_level_one harbingers_wrath_level_one voidstrike_reaper_level_one cursed_wraithblade_level_one | *Premier éveil* : l'arme gagne son pouvoir. | *First awakening*: the weapon gains its power. | 200, l
+- abyssal_tidecaller | *Les marées.* Le *Léviathan* la laisse. Sinon : 4 tentacules, taillés dans ses griffes. | *The tides.* The *Leviathan* drops it. Otherwise: 4 tentacles, cut from its claws. | 150, l
+- flames_of_eldritch | *Le feu interdit.* *Ignis* la laisse. Sinon : 4 gardes trempées, tirées d'un lingot d'ignitium. | *Forbidden fire.* *Ignis* drops it. Otherwise: 4 tempered handguards, from one ignitium ingot. | 150, l
+- thorns_of_oblivion | *Les épines.* Fusion du *Fléau des sables* et du *tome de la flore* du crabe d'améthyste. | *The thorns.* Fusion of the *Scourge of the Sands* and the amethyst crab's *flora tome*. | 150, l
+- scourge_of_the_sands | *Le sable.* L'*Ancient Remnant* la laisse. Sinon : 4 joyaux du désert. | *The sand.* The *Ancient Remnant* drops it. Otherwise: 4 desert jewels. | 150, l
+- harbingers_wrath | *Les missiles.* Le *Harbinger* la laisse. Sinon : 4 dernières lueurs, tirées d'un lingot de witherite. | *The missiles.* The *Harbinger* drops it. Otherwise: 4 last glows, from one witherite ingot. | 150, l
+- voidstrike_reaper | *La faux du vide.* L'*Ender Guardian* la laisse. Sinon : 4 lingots du vide, tirés de son gant. | *The void scythe.* The *Ender Guardian* drops it. Otherwise: 4 void ingots, from its gauntlet. | 150, l
+- cursed_wraithblade | *La lame maudite.* *Maledictus* la laisse. Sinon : 4 ailettes d'écho, tirées d'un lingot de cursium. | *The cursed blade.* *Maledictus* drops it. Otherwise: 4 echo winglets, from one cursium ingot. | 150, l
+- mechanized_wraithblade | *La même lame, fusionnée avec la mitrailleuse laser* du Harbinger. | *The same blade, fused with the Harbinger's laser gatling*. | 150, l
+- the_obliterator | *Le marteau.* Fusion de la lame des marées et de *l'Annihilateur* de Cataclysm. | *The hammer.* Fusion of the tidecaller and Cataclysm's *Annihilator*. | 150, l
+- gauntlet_of_extinction | *Le gant préhistorique.* Seul le *Luxtructosaurus* (grottes d'Alex) le laisse. | *The prehistoric gauntlet.* Only the *Luxtructosaurus* (Alex's Caves) drops it. | 150, l
+- infernal_devastator | *La hache infernale.* La *Monstruosité de netherite* la laisse. | *The infernal axe.* The *Netherite Monstrosity* drops it. | 150, l
+- stellothorn | *La faux des étoiles.* Seul le *Nightwarden* la laisse. | *The star scythe.* Only the *Nightwarden* drops it. | 300, l
+- trident_of_the_eternal_maelstrom | *Le trident.* Écailles de *Hullbreaker* (grottes d'Alex) et hallebarde de corail. | *The trident.* *Hullbreaker* scales (Alex's Caves) and the coral bardiche. | 150, l
+- galenic_polarizer | *Les aimants.* Tout vient de la grotte magnétique d'Alex's Caves. | *The magnets.* Everything comes from Alex's Caves' magnetic cave. | 150, l
+- charged_sands_level_one | *Astrape + lance antique*, puis un arc maudit : le sable et la foudre. | *Astrape + ancient spear*, then a cursed bow: sand and lightning. | 200, l
+- reckoning_of_the_eternal_hunger | Ce que laissent les puissances cachées du mod. | What the mod's hidden powers leave. | 200, l
+@ abyssal_tidecaller_level_one flames_of_eldritch_level_one harbingers_wrath_level_one voidstrike_reaper_level_one cursed_wraithblade_level_one | *Premier éveil*, à la table de forge : l'arme, un lingot de son boss et une de ses pièces. | *First awakening*, at the smithing table: the weapon, an ingot from its boss and one of its parts. | 200, l
 @ abyssal_tidecaller_level_three flames_of_eldritch_level_three harbingers_wrath_level_three voidstrike_reaper_level_three cursed_wraithblade_level_three stellothorn_level_three | *Troisième éveil* : la maîtrise. | *Third awakening*: mastery. | 400, l
 --- tenuesto | traveloptics:abyssal_hide_armor_hat | BLUE | Tenues et lingots | Outfits and ingots | grid
 ? Chaque tenue complète a un pouvoir : porte les quatre pièces.
 ! Each full outfit has a power: wear all four pieces.
 @ deepling_mage_armor_helmet deepling_mage_armor_robe deepling_mage_armor_leggings deepling_mage_armor_boots | *Mage Deepling* : la première robe, pour l'école de l'eau. | *Deepling mage*: the first robe, for the school of water. | 75, m
-@ abyssal_hide_armor_hat abyssal_hide_armor_robe abyssal_hide_armor_leggings abyssal_hide_armor_boots | *Peau des abysses.* | *Abyssal hide.* | 150, l
-@ primordial_crest_armor_helmet primordial_crest_armor_chestplate primordial_crest_armor_leggings primordial_crest_armor_boots | *Crête primordiale.* | *Primordial crest.* | 150, l
+@ abyssal_hide_armor_hat abyssal_hide_armor_robe abyssal_hide_armor_leggings abyssal_hide_armor_boots | *Peau des abysses.* Armure de mage en netherite + lingot du *Léviathan*. | *Abyssal hide.* Netherite mage armor + *Leviathan* ingot. | 150, l
+@ primordial_crest_armor_helmet primordial_crest_armor_chestplate primordial_crest_armor_leggings primordial_crest_armor_boots | *Crête primordiale.* Du *cuir épais* des grottes d'Alex et une rune de nature. | *Primordial crest.* *Tough hide* from Alex's Caves and a nature rune. | 150, l
 @ tectonic_crest_armor_helmet tectonic_crest_armor_chestplate tectonic_crest_armor_leggings tectonic_crest_armor_boots | *Crête tectonique* : la même, forgée plus loin avec le *lingot tectonique*. | *Tectonic crest*: the same, forged further with the *tectonic ingot*. | 200, l
-@ cursed_wraithguard_crown cursed_wraithguard_chestplate cursed_wraithguard_spectral_wrapping cursed_wraithguard_boots | *Garde-spectre maudite.* | *Cursed wraithguard.* | 200, l
-@ riptide_sovereign_hat riptide_sovereign_fincloak riptide_sovereign_leggings riptide_sovereign_boots | *Souverain des courants* : le sommet de l'école de l'eau. | *Riptide sovereign*: the summit of the water school. | 250, l
-@ mechanized_exoskeleton_helmet mechanized_exoskeleton_chestplate mechanized_exoskeleton_leggings mechanized_exoskeleton_boots | *L'exosquelette.* | *The exoskeleton.* | 250, l
-@ forlorn_harbinger_hood forlorn_harbinger_robe forlorn_harbinger_leggings forlorn_harbinger_boots | *Le messager oublié.* | *The forlorn harbinger.* | 250, l
+@ cursed_wraithguard_crown cursed_wraithguard_chestplate cursed_wraithguard_spectral_wrapping cursed_wraithguard_boots | *Garde-spectre maudite.* Armure de mage en netherite + *cursium*. | *Cursed wraithguard.* Netherite mage armor + *cursium*. | 200, l
+@ riptide_sovereign_hat riptide_sovereign_fincloak riptide_sovereign_leggings riptide_sovereign_boots | *Souverain des courants* : le sommet de l'école de l'eau. Avec l'essence de *Scylla*. | *Riptide sovereign*: the summit of the water school. With *Scylla*'s essence. | 250, l
+@ mechanized_exoskeleton_helmet mechanized_exoskeleton_chestplate mechanized_exoskeleton_leggings mechanized_exoskeleton_boots | *L'exosquelette.* Armure de mage en netherite + *witherite*. | *The exoskeleton.* Netherite mage armor + *witherite*. | 250, l
+@ forlorn_harbinger_hood forlorn_harbinger_robe forlorn_harbinger_leggings forlorn_harbinger_boots | *Le messager oublié.* Du tissu de ténèbres, tissé avec les ailes des *Vesper* (grottes d'Alex). | *The forlorn harbinger.* Darkness cloth, woven from *Vesper* wings (Alex's Caves). | 250, l
 @ pyro_spellweave_ingot cryo_spellweave_ingot lightning_spellweave_ingot verdant_spellweave_ingot void_spellweave_ingot crimson_spellweave_ingot celestial_spellweave_ingot evokated_spellweave_ingot abyssal_spellweave_ingot eldritch_spellweave_ingot | *Un lingot par école de magie.* Il améliore l'équipement de cette école. | *One ingot per school of magic.* It upgrades that school's gear. | 75, m
-@ fire_echo ice_echo lightning_echo nature_echo ender_echo blood_echo holy_echo evocation_echo aqua_echo | *Les échos* : un par école. Cherche le *sanctuaire de l'écho*. | *The echoes*: one per school. Look for the *echo shrine*. | 75, m
+@ fire_echo ice_echo lightning_echo nature_echo ender_echo blood_echo holy_echo evocation_echo aqua_echo | *Les échos* : un par école. Une rune, 3 ficelles et 5 *débris résonnants* (fonds un écho dont tu ne veux pas). | *The echoes*: one per school. A rune, 3 string and 5 *resonant scraps* (smelt an echo you don't want). | 75, m
 --- bijouxto | traveloptics:energy_unbound_necklace | GOLD | Bijoux, livres et lieux | Jewels, books and places | grid
 ? À porter, à lire, à visiter.
 ! To wear, to read, to visit.
@@ -229,7 +232,7 @@
 @ insulating_resin harden_insulating_resin | *La résine isolante* : la base des cellules. | *The insulating resin*: the base of the cells. | 25, s
 - energy_processor_press | La presse à processeurs d'énergie. | The energy processor press. | 50, m
 - energy_processor <energy_processor_press | Le processeur d'énergie. | The energy processor. | 50, m
-- core_1k <energy_processor | Le premier noyau. | The first core. | 25, s
+- core_1k | Le premier noyau : poussière de certus, *cristal de redstone* et processeur logique. | The first core: certus dust, *redstone crystal* and a logic processor. | 25, s
 - fe_1k_cell <core_1k | *La cellule d'énergie* : mets-la dans un lecteur ME, à côté des autres. | *The energy cell*: put it in an ME drive, next to the others. | 50, m
 - core_4k <core_1k | Trois noyaux en font un plus grand. | Three cores make a bigger one. | 25, s
 - fe_4k_cell <core_4k | 4k. | 4k. | 50, m
@@ -237,7 +240,7 @@
 - fe_16k_cell <core_16k | 16k. | 16k. | 75, m
 - core_64k <core_16k | 64k. | 64k. | 50, m
 - fe_64k_cell <core_64k | 64k. | 64k. | 75, m
-@ core_1m<core_64k core_4m<core_1m core_16m<core_4m core_64m<core_16m core_256m<core_64m | Les noyaux *méga*. | The *mega* cores. | 100, m
-@ fe_1m_cell<core_1m fe_4m_cell<core_4m fe_16m_cell<core_16m fe_64m_cell<core_64m fe_256m_cell<core_256m | Les cellules *méga* : de quoi alimenter Draconic Evolution. | The *mega* cells: enough to power Draconic Evolution. | 150, l
+- core_256k <core_64k | 256k. | 256k. | 75, m
+- fe_256k_cell <core_256k | *La plus grande ici* : les cellules « méga » demandent un mod que le pack n'a pas. | *The largest here*: "mega" cells need a mod the pack doesn't have. | 125, m
 - flux_accessor | *L'accès* : pose-le contre une machine, il lui donne l'énergie du réseau. Il en reçoit aussi. | *The accessor*: place it against a machine, it feeds it the network's power. It takes some in too. | 100, m
 - part_flux_accessor <flux_accessor | Le même, plat, sur un câble. | The same, flat, on a cable. | 75, m

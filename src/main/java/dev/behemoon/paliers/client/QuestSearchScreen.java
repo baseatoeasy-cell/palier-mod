@@ -55,7 +55,6 @@ final class QuestSearchScreen extends Screen {
         box.setBordered(false);
         box.setMaxLength(60);
         box.setTextColor(0xFFFFFFFF);
-        box.setHint(Component.translatable("paliers.search.hint").withStyle(s -> s.withColor(0x8A78B0)));
         box.setValue(text);
         box.moveCursorToEnd();
         box.setHighlightPos(0);
@@ -109,13 +108,15 @@ final class QuestSearchScreen extends Screen {
         g.pose().translate(0F, 0F, 400F);
         g.fill(0, 0, width, height, 0xA0080512);
         QuestSearch.bar(g, left, QuestSearch.BAR_Y, panelW, QuestSearch.BAR_H, true);
-        if (!box.getValue().isEmpty()) {
+        if (box.getValue().isEmpty()) {
+            g.drawString(font, getTitle(), left + 20, QuestSearch.BAR_Y + 4, 0xFF8A78B0, false);
+        } else {
             g.drawString(font, "✕", left + panelW - 12, QuestSearch.BAR_Y + 4, overCross(mouseX, mouseY) ? 0xFFFF7A7A : 0xFF8A78B0, false);
         }
         g.fill(left - 1, top - 1, left + panelW + 1, top + panelH + 1, 0xFF6A3F8F);
         g.fillGradient(left, top, left + panelW, top + panelH, 0xF5190F2A, 0xF50C0716);
         Component count = box.getValue().isBlank() ? Component.translatable("paliers.search.all", found.size())
-                : found.isEmpty() ? Component.translatable("paliers.search.none") : Component.translatable("paliers.search.count", found.size());
+                : found.isEmpty() ? Component.translatable("paliers.search.none") : Component.translatable(found.size() == 1 ? "paliers.search.one" : "paliers.search.count", found.size());
         g.drawString(font, count, left + 6, top + 3, 0xFFB9A7E0, false);
 
         int over = rowAt(mouseX, mouseY);

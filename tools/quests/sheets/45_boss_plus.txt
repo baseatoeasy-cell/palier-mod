@@ -80,30 +80,30 @@
 --- parcours | legendary_monsters:guide_book | GREY | Trouver chaque boss | Finding each boss | chain
 ? L'Abomination, le Shulker Mimic et le Skeletosaurus sont trois conditions d'Ascendant.
 ! The Abomination, the Shulker Mimic and the Skeletosaurus are three Ascendant conditions.
-* livre | legendary_monsters:guide_book | Le guide | The guide | item:legendary_monsters:guide_book | 50
-> Il décrit chaque monstre et son œil. *Les yeux* (JEI : « eye of ») se lancent et montrent le chemin du repaire.
-< It describes each monster and its eye. *Eyes* (JEI: "eye of") are thrown and show the way to the lair.
+* livre | legendary_monsters:guide_book | Les yeux | The eyes | item:legendary_monsters:eye_of_moss | 50
+> Chaque boss a son *œil* : quatre objets de son pays autour d'une *perle de l'Ender*. Lance-le, il montre le chemin du repaire.
+< Each boss has its *eye*: four objects of its land around an *ender pearl*. Throw it, it shows the way to the lair.
 * mousse | legendary_monsters:mossy_hammer | Le Colosse envahi | The Overgrown Colossus | adv:legendary_monsters:defeat_overgrown_colossus | 300
 > *Mossy Temple*, dans la jungle. Œil de mousse. Lent et lourd : le bon premier boss.
 < *Mossy Temple*, in the jungle. Eye of moss. Slow and heavy: the right first boss.
 * gel | legendary_monsters:frostbitten_shield | Le Golem de givre | The Frostbitten Golem | adv:legendary_monsters:defeat_frostbitten_golem | 300
-> *Frostbitten Temple*, dans la neige. Œil de givre. Le feu lui fait mal, le froid te ralentit.
-< *Frostbitten Temple*, in the snow. Eye of frost. Fire hurts it, cold slows you.
+> *Frostbitten Temple*, plaines et taïgas enneigées. Œil de givre. Le feu lui fait mal, le froid te ralentit.
+< *Frostbitten Temple*, snowy plains and taigas. Eye of frost. Fire hurts it, cold slows you.
 * nuage | legendary_monsters:cloud_rod | Le Golem des nuages | The Cloud Golem | adv:legendary_monsters:defeat_cloud_golem | 300
-> *Cloudy Temple*, dans le ciel. Œil de l'air. Il te souffle dans le vide : planeur ou parachute.
-< *Cloudy Temple*, in the sky. Eye of air. It blows you into the void: glider or parachute.
+> *Cloudy Temple*, sur les hautes montagnes et les prairies. Œil de l'air. Il te souffle dans le vide : planeur ou parachute.
+< *Cloudy Temple*, on high mountains and meadows. Eye of air. It blows you into the void: glider or parachute.
 * dune | legendary_monsters:sand_cannon | La Sentinelle des dunes | The Dune Sentinel | adv:legendary_monsters:defeat_dune_sentinel | 300
 > *Ruined Pyramid*, dans le désert. Œil de la tempête de sable.
 < *Ruined Pyramid*, in the desert. Eye of sandstorm.
 * paladin | legendary_monsters:knights_sword | Le Paladin possédé | The Possessed Paladin | adv:legendary_monsters:defeat_posessed_paladin | 400
-> *Ancient Stronghold*. Œil du fantôme. Un chevalier dont l'armure se bat encore : bouclier prêt.
-< *Ancient Stronghold*. Eye of ghost. A knight whose armor still fights: shield ready.
+> *Collapsed Kingdom*, sous les forêts et les plaines. Œil du fantôme. Un chevalier dont l'armure se bat encore, et *qui a deux vies*.
+< *Collapsed Kingdom*, under forests and plains. Eye of ghost. A knight whose armor still fights, and *who has two lives*.
 * lave | legendary_monsters:lava_eaters_skin | Le Mangeur de lave | The Lava Eater | adv:legendary_monsters:defeat_lava_eater | 400
 > *Dans le Nether.* Œil de magma. Il plonge et ressort sous toi : ne reste jamais immobile près de la lave.
 < *In the Nether.* Eye of magma. It dives and comes out under you: never stand still near lava.
 * skeleto | legendary_monsters:dinosaur_bone_club | Le Skeletosaurus | The Skeletosaurus | adv:legendary_monsters:defeat_skeletosaurus | 500
-> *Skeletosaurus Nest*. Œil des os. *Condition d'Ascendant.*
-< *Skeletosaurus Nest*. Eye of bones. *Ascendant condition.*
+> *Dans le Nether, vallée des âmes.* Œil des os. *Condition d'Ascendant* : son œuf (os de dinosaure et basalte) donne un petit que tu peux monter.
+< *In the Nether, soul sand valley.* Eye of bones. *Ascendant condition*: its egg (dinosaur bones and basalt) gives a young one you can ride.
 * mimic | legendary_monsters:shulker_shield | Le Shulker Mimic | The Shulker Mimic | adv:legendary_monsters:defeat_shulker_mimic | 500
 > *Dans l'End, Shulker Tower.* Œil de shulker. *Condition d'Ascendant.* Ses balles te font flotter : reste sous un toit.
 < *In the End, Shulker Tower.* Eye of shulker. *Ascendant condition.* Its bullets make you float: stay under a roof.
@@ -111,20 +111,20 @@
 > *Dans le Nether, Soul Fortress Remains.* Œil des âmes. *Condition d'Ascendant.* Garde du lait contre le flétrissement.
 < *In the Nether, Soul Fortress Remains.* Eye of soul. *Ascendant condition.* Keep milk against withering.
 * obliterator | legendary_monsters:the_tesseract | L'Obliterator | The Obliterator | adv:legendary_monsters:defeat_the_obliterator | 1000, bag:sac_legende | gear
-> *Dans l'End, Space Station.* Œil d'annihilation. Le plus dur : il se dédouble, tire des rayons et change l'arène. Viens à plusieurs.
-< *In the End, Space Station.* Eye of annihilation. The hardest: it duplicates itself, fires beams and changes the arena. Come with friends.
+> *Dans l'End, Space Station.* Œil d'annihilation. Mets un *cristal d'œil* dans la machine à téléporter pour l'appeler. Le plus dur : viens à plusieurs.
+< *In the End, Space Station.* Eye of annihilation. Put an *eye crystal* into the teleport machine to call it. The hardest: come with friends.
 --- petits | legendary_monsters:ender_anchor | VIOLET | Les autres | The others
 ? Moins connus, tout aussi dangereux. Leurs restes font de bonnes armes.
 ! Less famous, just as dangerous. Their remains make good weapons.
 * endersent | legendary_monsters:ender_anchor | L'Endersent | The Endersent | adv:legendary_monsters:defeat_endersent | 200
-> Un Enderman colossal, dans les ruines de l'End.
-< A colossal Enderman, in the End's ruins.
+> Un Enderman colossal, dans les tours en ruine de l'End. *Œil de chorus.*
+< A colossal Enderman, in the End's ruined towers. *Eye of chorus.*
 * fongus | legendary_monsters:warped_mushroom_cap_part | Le Fongus tordu | The Warped Fungussus | adv:legendary_monsters:defeat_warped_fungussus | 200
 > Dans la forêt biscornue du Nether. Ses spores empoisonnent : bats-le de loin.
 < In the Nether's warped forest. Its spores poison: fight it from afar.
 * hante | legendary_monsters:soul_great_sword | Le duo hanté | The haunted duo | adv:legendary_monsters:defeat_haunted_duo | 250
-> Un chevalier et un garde, ensemble. Occupe-toi d'abord de celui qui tire.
-< A knight and a guard, together. Deal first with the one who shoots.
+> Un chevalier *sans tête* et un chevalier *relevé*, dans la forteresse. L'un laisse la lame, l'autre l'anneau de la *clé sombre*.
+< A *beheaded* knight and a *resurrected* one, in the stronghold. One drops the blade, the other the ring of the *somber key*.
 * chorus | legendary_monsters:chorus_blade | La Chorusling | The Chorusling | adv:legendary_monsters:defeat_chorusling | 200
 > Une plante de l'End qui a appris à mordre.
 < A plant of the End that learned to bite.
@@ -142,33 +142,33 @@
 * metal | born_in_chaos_v1:dark_metal_ingot | Le métal sombre | Dark metal | adv:born_in_chaos_v1:dark_metallurgy | 75
 > Il se trouve en *morceaux* sur les monstres et dans les tours sombres. C'est la base de tout le mod.
 < Found as *pieces* on monsters and in dark towers. It is the base of the whole mod.
-* tour | born_in_chaos_v1:dark_atrium | Les tours sombres | The dark towers | adv:born_in_chaos_v1:dark_creator | 100
-> _Explorer's Compass_ → « dark_tower ». Monte étage par étage : des nécromanciens en haut.
-< _Explorer's Compass_ → "dark_tower". Climb floor by floor: necromancers at the top.
+* tour | born_in_chaos_v1:dark_atrium | Les tours sombres | The dark towers | adv:born_in_chaos_v1:dismantledto_bones | 200
+> _Explorer's Compass_ → « dark_tower ». Monte étage par étage. En haut t'attend l'*Appeleur suprême* : bats-le.
+< _Explorer's Compass_ → "dark_tower". Climb floor by floor. At the top awaits the *Supreme Bonescaller*: beat it.
 * charme | born_in_chaos_v1:all_charm | Les charmes | The charms | adv:born_in_chaos_v1:charm_collector | 100
-> Force, résistance, discrétion… À garder dans l'inventaire.
-< Strength, resistance, stealth… Keep them in your inventory.
-* voleur | born_in_chaos_v1:lifestealer_skull | Le voleur de vies | The Lifestealer | adv:born_in_chaos_v1:heart_thief | 200
-> Il se soigne en te frappant. Esquive au lieu d'encaisser.
-< It heals by hitting you. Dodge instead of taking blows.
+> *Les cinq* en même temps dans ton inventaire : puissance, résistance, endurance, fureur, discrétion. Le *Missionnaire* en laisse un à chaque fois.
+< *All five* at once in your inventory: power, resistance, endurance, fury, stealth. The *Missionary* drops one each time.
+* voleur | born_in_chaos_v1:lifestealer_skull | Le voleur de vies | The Lifestealer | adv:born_in_chaos_v1:horror_underthe_mantle | 300
+> Il se soigne en te frappant. Esquive au lieu d'encaisser. _Son crâne, près d'une table d'enchantement, vaut cinq bibliothèques._
+< It heals by hitting you. Dodge instead of taking blows. _Its skull, near an enchanting table, is worth five bookshelves._
 * cauchemar | born_in_chaos_v1:nightmare_claw | Le Traqueur de cauchemar | The Nightmare Stalker | adv:born_in_chaos_v1:fighting_nightmares | 250
 > Il se cache dans le noir : emporte des torches et allume *avant* d'avancer.
 < It hides in the dark: bring torches and light up *before* moving on.
-* chaos | born_in_chaos_v1:chaos_component | Le Chevalier déchu | The Fallen Chaos Knight | adv:born_in_chaos_v1:chaos_knight | 300
-> Un cavalier très rapide. Fais-le descendre de sa monture d'abord.
-< A very fast rider. Bring him down from his mount first.
+* chaos | born_in_chaos_v1:dark_upgrade | Le Chevalier déchu | The Fallen Chaos Knight | kill:born_in_chaos_v1:fallen_chaos_knight | 300
+> C'est lui qui porte le *modèle sombre* : sans lui, pas d'armure de métal sombre.
+< He is the one who carries the *dark template*: without it, no dark metal armor.
 * citrouille | born_in_chaos_v1:lord_pumpkinheads_hat_helmet | Lord Pumpkinhead | Lord Pumpkinhead | adv:born_in_chaos_v1:pumpkin_lord | 500
 > *Le boss.* Il a *plusieurs vies* : à cheval, à pied, puis sans tête. Garde la moitié de tes potions pour la fin.
 < *The boss.* He has *several lives*: riding, on foot, then headless. Keep half of your potions for the end.
-* manteau | born_in_chaos_v1:nightmare_mantleofthe_night_chestplate | Le manteau de la nuit | The mantle of the night | adv:born_in_chaos_v1:horror_underthe_mantle | 400, bag:sac_expert | gear
-> La plus belle armure du mod.
-< The finest armor of the mod.
+* manteau | born_in_chaos_v1:nightmare_mantleofthe_night_chestplate | Le manteau de la nuit | The mantle of the night | adv:born_in_chaos_v1:unitywith_darknessachievement | 400, bag:sac_expert | gear
+> Porte *les quatre pièces* : tu cours plus vite dans le noir, et les armes de magie noire frappent plus fort.
+< Wear *all four pieces*: you run faster in the dark, and dark magic weapons hit harder.
 --- fetes | born_in_chaos_v1:krampus_horn | RED | Selon la saison | Depending on the season
 ? À certaines dates, d'autres monstres arrivent avec leurs cadeaux.
 ! On some dates, other monsters arrive with their gifts.
 * krampus | born_in_chaos_v1:krampus_horn | Krampus | Krampus | adv:born_in_chaos_v1:naughty_child | 200
-> En hiver. Il vole les enfants pas sages ; toi, vole-lui sa hotte.
-< In winter. He steals naughty children; you, steal his bag.
+> En hiver. Fais assez de *bêtises* et il vient te chercher : l'*evilometer* les compte. Bats-le, et vole-lui sa hotte.
+< In winter. Make enough *mischief* and he comes for you: the *evilometer* counts it. Beat him, and steal his bag.
 * chasseur | born_in_chaos_v1:pumpkinhandgun | L'arsenal citrouille | The pumpkin arsenal | item:born_in_chaos_v1:pumpkinhandgun | 100
 > Un pistolet qui tire des pépins. Pas très noble, très efficace.
 < A pistol that shoots seeds. Not very noble, very effective.

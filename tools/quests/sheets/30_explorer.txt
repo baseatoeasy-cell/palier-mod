@@ -360,9 +360,6 @@
 * ailes | enderite:enderite_elytra_chestplate | Plastron et élytres | Chestplate and elytra | item:enderite:enderite_elytra_chestplate | 400
 > Un plastron *et* des ailes dans le même emplacement.
 < A chestplate *and* wings in the same slot.
-* ancre | enderite:end_respawn_anchor | Réapparaître dans l'End | Respawn in the End | item:enderite:end_respawn_anchor | 200
+* ancre | enderite:end_respawn_anchor | Réapparaître dans l'End | Respawn in the End | item:enderite:end_respawn_anchor | 200 | gear
 > Comme l'ancre du Nether, mais pour les îles de l'End. À poser près de ton camp.
 < Like the Nether's anchor, but for the End's islands. Place it near your camp.
-* baton | enderite:ender_pearl_staff | Le bâton de perles | The pearl staff | item:enderite:ender_pearl_staff | 300 | gear
-> Il lance des perles sans fin.
-< It throws endless pearls.

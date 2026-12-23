@@ -212,8 +212,7 @@
 @ns cnb
 @ lizard_item_desert_2 lizard_item_jungle lizard_item_jungle_2 lizard_item_mushroom lizard_egg | *Les lézards* : ramasse-les à la main, pose-les où tu veux. | *Lizards*: pick them up by hand, put them where you like. | 25, s
 @ apple_slice yeti_antler | *Une tranche de pomme* : ce que les petites bêtes préfèrent. *Le bois de yéti* : sur les pics gelés. | *An apple slice*: what small beasts love. *The yeti antler*: on frozen peaks. | 25, s
-@ cindershell_bucket cindershell_shell_shard cinder_furnace | *Le Cindershell* vit dans la lave du Nether. Ses éclats font un *four*, et forgent l'épée. | *The Cindershell* lives in Nether lava. Its shards make a *furnace*, and forge the sword. | 50, m
-@ cinder_sword_1 cinder_sword_2 cinder_sword_3 cinder_sword_4 | *L'épée de braise* se forge en plusieurs fois : chaque étape la rend plus brûlante. | *The cinder sword* is forged in several steps: each makes it hotter. | 75, m
+@ cindershell_bucket cindershell_shell_shard cinder_furnace | *Le Cindershell* vit dans le Nether. Deux éclats font *l'épée de braise*. Un clic droit sur lui avec le *four* : il le porte et cuit pour toi. | *The Cindershell* lives in the Nether. Two shards make *the cinder sword*. Right-click it with the *furnace*: it carries it and cooks for you. | 50, m
 @ heal_spell_book_1 heal_spell_book_2 heal_spell_book_3 | *Le livre de soin* : il soigne les créatures autour de toi. | *The heal book*: it heals creatures around you. | 75, m
 @ pink_waterlily light_pink_waterlily yellow_waterlily | Des nénuphars en fleur, avec parfois un *Lilytad* caché dessous. | Blooming lily pads, sometimes with a *Lilytad* hiding under. | 15, s
 
@@ -235,7 +234,7 @@
 @ chub_bucket gild_glider_bucket skib_bucket skib | Trois poissons, au seau. | Three fish, by bucket. | 25, s
 @ dawn_dove_egg zappet_egg gurk_egg murk_egg | *Des œufs à faire éclore* : la colombe d'aube, le Zappet, le Gurk, le Murk. | *Eggs to hatch*: the dawn dove, the Zappet, the Gurk, the Murk. | 50, m
 @ raw_urkmeat cooked_urkmeat | La viande de Gurk. | Gurk meat. | 15, s
-@ murklevolence endgelic_judgement | *Les deux armes du mod* : celle du marais, celle de l'End. | *The mod's two weapons*: the swamp's, and the End's. | 200, l
+@ murklevolence endgelic_judgement | *Murklevolence* : une hache en diamant, 3 piques de Murk et un cœur de la mer. *Le jugement* : un arc et 3 cœurs d'Endgel. | *Murklevolence*: a diamond axe, 3 Murk spikes and a heart of the sea. *The judgement*: a bow and 3 Endgel hearts. | 200, l
 
 +== poissons
 --- dixpoissons | fishofthieves:splashtail | AQUA | Dix poissons, cinquante couleurs | Ten fish, fifty colors | grid
