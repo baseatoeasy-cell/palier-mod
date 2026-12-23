@@ -370,7 +370,8 @@ def head(sec, x0, y0, images, width, height):
     color = sec["color"]
     cx, cy = x0 + width / 2, y0 + height / 2
     fr, en = sec["name"]
-    images.append({"tex": ("frame", round(width, 2), round(height, 2), color, fr if fr == en else ""), "x": cx, "y": cy, "w": width, "h": height, "order": -5})
+    images.append({"tex": ("frame", round(width, 2), round(height, 2), color, fr if fr == en else ""), "x": cx, "y": cy, "w": width, "h": height, "order": -5,
+                   "frame": {"key": sec["full"], "name": sec["name"], "icon": sec["deco"]}})
     if fr != en:        # a picture cannot be translated: Paliers writes this name in the player's language (client/Schema)
         images.append({"title": (fr, en), "color": color, "x": x0 + 1.75 + (width - 2.9) / 2, "y": y0 + 0.75, "w": width - 2.9, "h": 0.55, "order": 1})
     if sec["deco"]:

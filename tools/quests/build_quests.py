@@ -731,6 +731,7 @@ def main():
     for name, d in DRAWINGS.items():
         with open(os.path.join(folder, name + ".json"), "w", encoding="utf-8") as f:
             json.dump(d, f, ensure_ascii=False, separators=(",", ":"))
+    search_index(chapters, chapter_ids)
     print("%d drawings, not used: %s" % (len(DRAWINGS), " ".join(sorted(set(DRAWINGS) - SEEN)) or "none"))
 
     # textures and theme
@@ -766,6 +767,39 @@ def main():
 
     print("%d chapters, %d quests, %d texts, %d textures, %d condition advancements -> %s"
           % (len(chapters), count, len(texts.lang["fr"]), len(tex.images), len(conditions), OUT))
+
+
+def search_index(chapters, chapter_ids):
+    """What the search bar of Paliers reads (client/QuestSearch): the chapters, their frames and the mods each one speaks of."""
+    groups = {g["key"]: g["title"] for g in content.GROUPS}
+
+    def mods(quests):
+        found = {}
+        for q in quests:
+            names = {str(t.get(k)).partition(":")[0] for t in q["tasks"] for k in ("item", "entity", "advancement", "dimension") if ":" in str(t.get(k) or "")}
+            for ns in names - {"minecraft", "paliers", "behemoon", "ftbquests"}:
+                found[ns] = found.get(ns, 0) + 1
+        return found
+
+    out = []
+    for ch in chapters:
+        if ch["key"] == "sommaire":
+            continue
+        entry = {"id": chapter_ids[ch["key"]], "t": list(ch["title"]), "g": list(groups[ch["group"]]), "c": "%02x%02x%02x" % tuple(ch["accent"]), "f": []}
+        if not ch["icon"].startswith("tex:"):
+            entry["i"] = ch["icon"]
+        entry["m"] = mods(ch["quests"])
+        for im in ch.get("images", []):
+            if "frame" in im:
+                f = im["frame"]
+                frame = {"t": list(f["name"]), "x": round(im["x"], 2), "y": round(im["y"], 2),
+                         "m": mods([q for q in ch["quests"] if q["key"].startswith(f["key"] + ".")])}
+                if f["icon"] and not f["icon"].startswith("tex:"):
+                    frame["i"] = f["icon"]
+                entry["f"].append(frame)
+        out.append(entry)
+    with open(os.path.join(OUT, "kubejs", "assets", "behemoon", "search.json"), "w", encoding="utf-8") as f:
+        json.dump({"chapters": out}, f, ensure_ascii=False, separators=(",", ":"))
 
 
 def prune_and_measure(texts, chapters):

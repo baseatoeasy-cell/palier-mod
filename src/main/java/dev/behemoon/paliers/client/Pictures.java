@@ -125,17 +125,35 @@ public final class Pictures {
                     }
                 }
             }
-            case 5 -> {
+            case 5 -> {                         // the search of the quest book, without the book (FTB Quests is not there)
+                QuestSearchScreen search = new QuestSearchScreen(null, null, QuestSearch.entries(null));
+                mc.setScreen(search);
+                search.ask(SEARCHES[asked]);
+                log("search '" + SEARCHES[asked] + "'");
+                stage = 6;
+                since = now;
+            }
+            case 6 -> {
+                if (now - since > 900) {
+                    shoot(mc, "search_" + asked);
+                    since = now;
+                    stage = ++asked < SEARCHES.length ? 5 : 7;
+                }
+            }
+            case 7 -> {
                 if (now - since > 2000) {
                     log("finished");
                     mc.stop();
-                    stage = 6;
+                    stage = 8;
                 }
             }
             default -> {
             }
         }
     }
+
+    private static final String[] SEARCHES = {"", "nain", "epic", "farmers delight", "samurail dynasty"};
+    private static int asked;
 
     private static final class Page extends Screen {
 

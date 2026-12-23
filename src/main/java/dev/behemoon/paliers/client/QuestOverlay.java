@@ -112,6 +112,15 @@ public final class QuestOverlay {
         return (boolean) call(file(), "canEdit");
     }
 
+    /** For the search: the same, without ever failing. */
+    static int percentOf(Object questObject) {
+        try {
+            return off ? -1 : percent(questObject);
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            return -1;
+        }
+    }
+
     /** 0 to 100, -1 when there is nothing to say. */
     private static int percent(Object questObject) throws ReflectiveOperationException {
         Object file = file();
