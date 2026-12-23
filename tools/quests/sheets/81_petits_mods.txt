@@ -1,0 +1,330 @@
+# ------------------------------------------------------------------ small mods: a page when they deserve one, a frame next to their elder otherwise
++== arbres
+--- parcours | dynamictrees:oak_seed | GREEN | Le parcours | The path | chain
+? Ici un arbre est *vivant* : il pousse branche par branche, et tombe tout entier.
+! Here a tree is *alive*: it grows branch by branch, and falls in one piece.
+* couper | minecraft:iron_axe | Couper un arbre | Cut a tree | ok | 10
+> Frappe le tronc *une seule fois, en bas* : l'arbre entier tombe et donne tout son bois. Un gros tronc est plus long à couper : prends une bonne hache.
+> _Recule : il peut tomber sur toi._
+< Strike the trunk *only once, at the bottom*: the whole tree falls and gives all its wood. A thick trunk takes longer: use a good axe.
+< _Step back: it can fall on you._
+* graine | dynamictrees:oak_seed | Une graine, pas une pousse | A seed, not a sapling | item:dynamictrees:oak_seed | 25
+> Les feuilles laissent des *graines*. Plante-les sur de la terre. Une graine laissée au sol peut pousser toute seule.
+< Leaves drop *seeds*. Plant them on dirt. A seed left on the ground may grow by itself.
+* patience | minecraft:bone_meal | Laisse-lui le temps | Give it time | item:minecraft:bone_meal*8 | 25
+> L'arbre continue de grandir pendant des jours : plus tu attends, plus il donne. La poudre d'os aide un peu.
+< The tree keeps growing for days: the longer you wait, the more it gives. Bone meal helps a little.
+* pot | dynamictrees:dirt_bucket | Le seau de terre | The dirt bucket | item:dynamictrees:dirt_bucket | 50
+> *Seau de terre + graine* donne une vraie *pousse* du jeu, et l'inverse aussi : utile pour les recettes et les pots.
+< *Dirt bucket + seed* gives a real *sapling*, and the other way round: useful for recipes and pots.
+* potion | dynamictrees:dendro_potion | Les potions d'arbre | Tree potions | item:dynamictrees:dendro_potion | 100 | gear
+> Croissance, repos, transformation : elles se versent sur les racines. JEI montre chacune.
+< Growth, rest, transformation: they are poured on the roots. JEI shows each one.
+
++== varietes
+--- ender | endermanoverhaul:ancient_pearl | VIOLET | Enderman Overhaul | Enderman Overhaul
+? Chaque biome a son enderman, et chaque enderman a *sa perle*.
+! Every biome has its enderman, and every enderman has *its pearl*.
+* glace | endermanoverhaul:icy_pearl | La perle glacée | The icy pearl | item:endermanoverhaul:icy_pearl | 75
+> Sur l'enderman des neiges. Son effet est écrit sous son nom : passe la souris dessus.
+< From the snowy enderman. Its effect is written under its name: hover it.
+* ame | endermanoverhaul:soul_pearl | La perle d'âme | The soul pearl | item:endermanoverhaul:soul_pearl | 75
+> Sur l'enderman du sable des âmes, dans le Nether. *Essaie-la sur une créature*, pas sur le sol.
+< From the soul sand enderman, in the Nether. *Try it on a creature*, not on the ground.
+* bulle | endermanoverhaul:bubble_pearl | La perle bulle | The bubble pearl | item:endermanoverhaul:bubble_pearl | 75
+> Sur l'enderman des coraux. Une perle faite pour l'eau.
+< From the coral enderman. A pearl made for water.
+* ancienne | endermanoverhaul:ancient_pearl | La perle ancienne | The ancient pearl | item:endermanoverhaul:ancient_pearl | 100
+> Celle de l'enderman des grottes : la plus précieuse des perles simples.
+< The cave enderman's: the most precious of the simple pearls.
+* dent | endermanoverhaul:enderman_tooth | La dent | The tooth | item:endermanoverhaul:enderman_tooth | 75
+> Elle sert à fabriquer : touche *U* dessus dans JEI pour voir quoi.
+< It is a crafting material: press *U* on it in JEI to see for what.
+* capuche | endermanoverhaul:snowy_hood | Une capuche | A hood | item:endermanoverhaul:snowy_hood | 100
+> Certains endermen portent une capuche, et la laissent parfois tomber. Elle se porte sur la tête.
+< Some endermen wear a hood, and sometimes drop it. It is worn on the head.
+* corrompu | endermanoverhaul:corrupted_shield | Lame et bouclier corrompus | Corrupted blade and shield | item:endermanoverhaul:corrupted_shield | 200 | gear
+> Faits de perles corrompues : la recette est au-dessus.
+< Made from corrupted pearls: the recipe is above.
+--- creep | minecraft:creeper_head | GREEN | Creeper Overhaul | Creeper Overhaul
+? Quinze creepers différents. Ils explosent tous, mais pas pareil.
+! Fifteen different creepers. They all explode, but not the same way.
+* reconnaitre | minecraft:gunpowder | Les reconnaître | Recognize them | kill:creeperoverhaul:cave_creeper*3 | 50
+> Ils ont la couleur de leur biome : pierre dans les grottes, cactus au désert, bambou dans la jungle. *Regarde bien le décor.*
+< They take the color of their biome: stone in caves, cactus in the desert, bamboo in the jungle. *Look closely at the scenery.*
+* mousse | minecraft:shears | Le tondre | Shear it | kill:creeperoverhaul:jungle_creeper | 50
+> Celui de la jungle est couvert de verdure. Essaie les *cisailles* sur lui… si tu oses.
+< The jungle one is covered in greenery. Try *shears* on it… if you dare.
+* neige | minecraft:snowball | Celui des neiges | The snowy one | kill:creeperoverhaul:snowy_creeper | 50 | gear
+> Blanc sur blanc. On l'entend avant de le voir.
+< White on white. You hear it before you see it.
+
++== raxi
+--- betes | ror:triceratops_horn | BROWN | Six géants | Six giants
+? Des dinosaures dans le monde *normal*. Plus gros et plus agressifs que ceux de Prehistoric Fauna.
+! Dinosaurs in the *normal* world. Bigger and more aggressive than Prehistoric Fauna's.
+* corne | ror:triceratops_horn | Le tricératops | The Triceratops | item:ror:triceratops_horn | 100
+> Il mange de l'herbe et ne cherche pas la bagarre. Il charge si tu insistes.
+< It eats grass and doesn't look for a fight. It charges if you insist.
+* rex | ror:raw_tyrannosaurus_thigh_meat | Le tyrannosaure | The Tyrannosaurus | kill:ror:tyrannosaurus | 250
+> !!Il court plus vite que toi.!! Grimpe, ou combats-le depuis un trou de deux blocs. Sa cuisse nourrit pour la journée.
+< !!It runs faster than you.!! Climb, or fight it from a two-block hole. Its thigh feeds you for the day.
+* spino | ror:spinosaurus_sail | Le spinosaure | The Spinosaurus | kill:ror:spinosaurus | 250
+> Près de l'eau. N'y entre pas avec lui.
+< Near water. Don't go in with it.
+* burger | ror:t_rax_burger | Le burger | The burger | item:ror:t_rax_burger | 100 | gear
+> Le trophée du chasseur, et ça se mange.
+< The hunter's trophy, and you can eat it.
+--- bois | ror:redwoodlog | ORANGE | Plantes anciennes | Ancient plants
+? Séquoias, palmiers et fougères géantes, pour bâtir autrement.
+! Redwoods, palms and giant ferns, to build differently.
+* sequoia | ror:redwoodlog | Le séquoia | The redwood | item:ror:redwoodlog*16 | 25
+> Un bois rouge, en planches, portes et clôtures.
+< A red wood, for planks, doors and fences.
+* salade | ror:redwood_salad | Une salade | A salad | item:ror:redwood_salad | 25
+> Un repas simple, servi dans une assiette en bois.
+< A simple meal, served on a wooden plate.
+
++== tombe
+--- mort | minecraft:skeleton_skull | GREY | Après la mort | After death | chain
+? Tu ne perds rien : tes affaires t'attendent dans une tombe.
+! You lose nothing: your things wait for you in a grave.
+* mourir | minecraft:recovery_compass | Ta tombe | Your grave | ok | 10
+> Quand tu meurs, une *tombe* se pose à ta place avec *tout ton inventaire*. Toi seul peux l'ouvrir.
+< When you die, a *grave* takes your place with *your whole inventory*. Only you can open it.
+* cle | simpletomb:grave_key | La clé de la tombe | The grave key | ok | 25
+> Tu réapparais avec une *clé*. Garde-la en main : elle affiche la *direction et la distance*. Elle disparaît quand tu récupères tes affaires.
+< You respawn with a *key*. Hold it in your hand: it shows the *direction and distance*. It vanishes once you get your things back.
+* marcher | minecraft:leather_boots | Récupérer | Get it back | ok | 25 | gear
+> Marche *accroupi* sur la tombe : tout revient dans ton sac, à la bonne place. Prends à manger et une arme avant d'y retourner !
+< *Crouch* on the grave: everything returns to your bag, in the right slots. Take food and a weapon before going back!
+
++== a_mek
+--- outilsm | mekanismtools:osmium_paxel | SKY | Mekanism Tools | Mekanism Tools
+? Des outils et armures dans les métaux de Mekanism. Le *Paxel* est pioche, hache et pelle à la fois.
+! Tools and armor in Mekanism's metals. The *Paxel* is a pickaxe, axe and shovel at once.
+* fer | mekanismtools:iron_paxel | Un paxel en fer | An iron paxel | item:mekanismtools:iron_paxel | 25
+> Trois outils dans une case : à faire dès le premier fer.
+< Three tools in one slot: make it with your first iron.
+* osmium | mekanismtools:osmium_paxel | En osmium | In osmium | item:mekanismtools:osmium_paxel | 50
+> Plus solide que le fer, et l'osmium ne manque pas.
+< Tougher than iron, and osmium is plentiful.
+* bronze | mekanismtools:bronze_chestplate | L'armure en bronze | Bronze armor | item:mekanismtools:bronze_chestplate | 50
+> Entre fer et diamant.
+< Between iron and diamond.
+* glow | mekanismtools:refined_glowstone_chestplate | En pierre lumineuse | In glowstone | item:mekanismtools:refined_glowstone_chestplate | 100
+> S'enchante mieux que l'or, et les piglins t'aiment.
+< Enchants better than gold, and piglins like you.
+* obsi | mekanismtools:refined_obsidian_chestplate | En obsidienne | In obsidian | item:mekanismtools:refined_obsidian_chestplate | 150
+> Bien plus dure que le diamant.
+< Much tougher than diamond.
+* neth | mekanismtools:netherite_paxel | Le paxel en netherite | The netherite paxel | item:mekanismtools:netherite_paxel | 200 | gear
+> Le dernier outil à main dont tu auras besoin avant les machines.
+< The last hand tool you will need before machines.
+
++== fermier
+--- mystik | mysticaldelight:inferium_pie | LIME | Mystical Delight | Mystical Delight
+? Des plats faits avec les essences de Mystical Agriculture : ils nourrissent *et* donnent des effets.
+! Dishes made with Mystical Agriculture's essences: they feed *and* give effects.
+* tarte | mysticaldelight:inferium_pie | La tarte à l'inférium | The inferium pie | item:mysticaldelight:inferium_pie | 50
+> Cinq tartes, cinq niveaux d'essence.
+< Five pies, five levels of essence.
+* couteau | mysticaldelight:inferium_knife | Un couteau en essence | An essence knife | item:mysticaldelight:inferium_knife | 50
+> Il s'use beaucoup moins que celui en fer.
+< It wears out much less than the iron one.
+* ragout | mysticaldelight:quintessence_stew | Le ragoût quintessence | The quintessence stew | item:mysticaldelight:quintessence_stew | 150 | gear
+> Le grand plat du mod.
+< The mod's great dish.
+--- delices | farmerd_naturalist_compat:deer_jerky | BROWN | Naturalist Delight | Naturalist Delight
+? Cuisiner le gibier de Naturalist.
+! Cook Naturalist's game.
+* seche | farmerd_naturalist_compat:deer_jerky | La viande séchée | Jerky | item:farmerd_naturalist_compat:deer_jerky | 25
+> Elle se mange vite : la nourriture du combat.
+< Eaten quickly: food for fights.
+* steak | farmerd_naturalist_compat:bushsteak_and_potatoes | Steak et pommes de terre | Steak and potatoes | item:farmerd_naturalist_compat:bushsteak_and_potatoes | 50
+> Un vrai repas, à la marmite ou au plan de travail.
+< A real meal, in the pot or at the workbench.
+
++== poissons
+--- cannes | iron_fishing_rods:diamond_fishing_rod | STEEL | Iron Fishing Rods | Iron Fishing Rods
+? De meilleures cannes : ça mord plus vite, et ça ne casse plus.
+! Better rods: faster bites, and they stop breaking.
+* fer | iron_fishing_rods:iron_fishing_rod | La canne en fer | The iron rod | item:iron_fishing_rods:iron_fishing_rod | 25
+> Pour les premiers poissons de palier.
+< For the first tier fish.
+* or | iron_fishing_rods:gold_fishing_rod | La canne en or | The gold rod | item:iron_fishing_rods:gold_fishing_rod | 50
+> La plus rapide, la plus fragile.
+< The fastest, the most fragile.
+* diamant | iron_fishing_rods:diamond_fishing_rod | La canne en diamant | The diamond rod | item:iron_fishing_rods:diamond_fishing_rod | 75
+> Un _kit d'amélioration_ transforme ta canne en gardant ses enchantements.
+< An _upgrade kit_ turns your rod while keeping its enchantments.
+* neth | iron_fishing_rods:netherite_fishing_rod | En netherite | In netherite | item:iron_fishing_rods:netherite_fishing_rod | 150 | gear
+> Comme tout ce qui est en netherite, elle flotte sur la lave.
+< Like all netherite items, it floats on lava.
+
++== alexsc
+--- torpilles | alexscaves_torpedoes:torpedo | ORANGE | Stuff & Torpedoes | Stuff & Torpedoes
+? Une extension : des torpilles pour le sous-marin, et de nouveaux objets pour chaque grotte.
+! An add-on: torpedoes for the submarine, and new items for each cave.
+* torpille | alexscaves_torpedoes:torpedo | La torpille | The torpedo | item:alexscaves_torpedoes:torpedo*4 | 100
+> Elle se lance depuis le *sous-marin*. Il existe aussi la version nucléaire… vise loin.
+< Fired from the *submarine*. There is also a nuclear version… aim far.
+* aimant | alexscaves_torpedoes:pocket_magnet | L'aimant de poche | The pocket magnet | item:alexscaves_torpedoes:pocket_magnet | 100
+> Il attire les objets proches.
+< It attracts nearby items.
+* pulsar | alexscaves_torpedoes:pulsargun | Le pistolet pulsar | The pulsar gun | item:alexscaves_torpedoes:pulsargun | 150
+> L'arme de la grotte magnétique.
+< The magnetic caves' weapon.
+* tecto | alexscaves_torpedoes:tectonic_chestplate | L'armure tectonique | The tectonic armor | item:alexscaves_torpedoes:tectonic_chestplate | 250 | gear
+> Faite de l'éclat du Luxtructosaurus.
+< Made from the Luxtructosaurus' shard.
+
++== cataclysme
+--- leger | cataclysm_ut:hammer | STEEL | Cataclysm Apotheosis Lite | Cataclysm Apotheosis Lite
+? Des objets de plus, faits avec le butin des mêmes boss.
+! A few more items, made with the same bosses' loot.
+* canne | cataclysm_ut:superfishingrod | La canne de Cthulhu | Cthulhu's rod | item:cataclysm_ut:superfishingrod | 150
+> On pêche avec, ou on tire un ennemi à soi.
+< Fish with it, or pull an enemy to you.
+* foreuse | cataclysm_ut:mechdrill | La foreuse | The mech drill | item:cataclysm_ut:mechdrill | 250
+> Un outil fait avec les restes du Harbinger.
+< A tool made with the Harbinger's remains.
+* bouclier | cataclysm_ut:shield_r | Le bouclier du Vestige | The Remnant's shield | item:cataclysm_ut:shield_r | 250
+> Taillé dans l'os du Vestige ancien.
+< Carved from the Ancient Remnant's bone.
+* seau | cataclysm_ut:bottomlesslavabucket | Un seau sans fond | A bottomless bucket | item:cataclysm_ut:bottomlesslavabucket | 200
+> De la lave à volonté : pour tes générateurs, ou tes ennemis.
+< Lava at will: for your generators, or your enemies.
+* terminus | cataclysm_ut:the_terminus | Le Terminus | The Terminus | adv:cataclysm_ut:win_terminus | 600 | gear
+> Tout ce que ces boss t'ont donné, réuni en une arme.
+< All that these bosses gave you, gathered into one weapon.
+
++== twilight
+--- villages | tf_dnv:trader_token | GOLD | Dungeons & Villages | Dungeons & Villages
+? Une extension : des villages et des donjons de haies dans la forêt.
+! An add-on: villages and hedge dungeons in the forest.
+* jeton | tf_dnv:trader_token | Le marchand du crépuscule | The twilight trader | item:tf_dnv:trader_token | 100
+> _Explorer's Compass_ → « Twilight Village ». Les *jetons* des donjons s'y échangent.
+< _Explorer's Compass_ → "Twilight Village". *Tokens* from dungeons are traded there.
+* champi | tf_dnv:shroombrella | L'ombrelle-champignon | The shroombrella | item:tf_dnv:shroombrella | 50
+> Un champignon géant en guise de parapluie.
+< A giant mushroom for an umbrella.
+* casque | tf_dnv:miner_helmet | Le casque de mineur | The miner's helmet | item:tf_dnv:miner_helmet | 100 | gear
+> Il éclaire devant toi : pratique dans les collines creuses.
+< It lights your way: handy in the hollow hills.
+
++== othersd
+--- sorts | darkermagic:whisper_staff | VIOLET | Deeper and Darker: Spellbooks | Deeper and Darker: Spellbooks
+? Pour les mages d'Iron's Spells : l'école des échos.
+! For Iron's Spells mages: the school of echoes.
+* journal | darkermagic:mage_journal | Le journal du mage | The mage's journal | item:darkermagic:mage_journal | 75
+> _Explorer's Compass_ → « Old Mage House ». Quelqu'un est venu ici avant toi.
+< _Explorer's Compass_ → "Old Mage House". Someone came here before you.
+* baton | darkermagic:whisper_staff | Le bâton des murmures | The whisper staff | item:darkermagic:whisper_staff | 200
+> Il parle bas et frappe fort.
+< It speaks low and hits hard.
+* tenue | darkermagic:warden_mage_chestplate | Le mage du Warden | The Warden's mage | adv:darkermagic:darkermagic/warden_battlemage_set | 400 | gear
+> Une armure de mage tirée du Warden.
+< A mage's armor taken from the Warden.
+
++== villageoism
+--- end | end_villager_trader:end_villager_trader_block | MAGENTA | End Villager Trader | End Villager Trader
+? Un marchand au milieu du vide.
+! A trader in the middle of the void.
+* bateau | end_villager_trader:end_villager_trader_block | Le marchand de l'End | The End trader | item:end_villager_trader:end_villager_trader_block | 150
+> _Explorer's Compass_, dans l'End → « End Trader Ship ».
+< _Explorer's Compass_, in the End → "End Trader Ship".
+* carapace | end_villager_trader:shulker_armor_chestplate | L'armure de shulker | The shulker armor | item:end_villager_trader:shulker_armor_chestplate | 200 | gear
+> Il la vend, si tu apportes ce qu'il veut.
+< He sells it, if you bring what he wants.
+
++== mowzieb
+--- nectars | mowzie_respawner:frost_nectar | SKY | Mowzie's Mobs Respawner | Mowzie's Mobs Respawner
+? Refaire un boss, pour son objet ou pour un ami.
+! Fight a boss again, for its item or for a friend.
+* nectar | mowzie_respawner:ferrous_nectar | Les nectars | The nectars | item:mowzie_respawner:ferrous_nectar | 100
+> Un *nectar* par boss : il sert à le faire revenir dans son repaire. JEI montre les quatre recettes.
+< One *nectar* per boss: it brings it back in its lair. JEI shows the four recipes.
+
++== netherd
+--- traqueur | nether_stalker:crucifix | GREY | Nether Stalker | Nether Stalker
+? Quelque chose te suit dans le Nether. Voici de quoi le tenir à distance.
+! Something follows you in the Nether. Here is how to keep it away.
+* boite | nether_stalker:spirit_box | La boîte aux esprits | The spirit box | item:nether_stalker:spirit_box | 100
+> Garde-la en main dans le Nether : elle parle quand il approche.
+< Hold it in the Nether: it speaks when it gets close.
+* croix | nether_stalker:crucifix | Le crucifix | The crucifix | item:nether_stalker:crucifix | 100
+> Garde-le sur toi. Et ne te retourne pas trop vite.
+< Keep it on you. And don't turn around too fast.
+* traqueur | minecraft:crying_obsidian | Le Traqueur | The Stalker | kill:nether_stalker:nether_stalker | 300 | gear
+> Oui, il peut mourir. Non, ce n'est pas facile.
+< Yes, it can die. No, it isn't easy.
+
++== a_rs
+--- distance | refinedstorageaddons:wireless_crafting_grid | GREEN | Refined Storage Addons | Refined Storage Addons
+? Une seule chose, mais la meilleure.
+! Only one thing, but the best one.
+* grille | refinedstorageaddons:wireless_crafting_grid | L'établi sans fil | The wireless crafting grid | item:refinedstorageaddons:wireless_crafting_grid | 200 | gear
+> Tout ton stockage *et* un établi, dans ta poche.
+< All your storage *and* a workbench, in your pocket.
+
++== sacsados
+--- boire | sbtanintegration:drinking_upgrade | AQUA | Backpacks + Tough As Nails | Backpacks + Tough As Nails
+? Avec elle, tu n'as plus jamais à penser à boire.
+! With it, you never have to think about drinking again.
+* soif | sbtanintegration:drinking_upgrade | L'amélioration pour boire | The drinking upgrade | item:sbtanintegration:drinking_upgrade | 75
+> Mets-la dans ton sac avec de l'*eau propre* : tu bois tout seul quand tu as soif.
+< Put it in your backpack with *clean water*: you drink by yourself when thirsty.
+* mieux | sbtanintegration:advanced_drinking_upgrade | La version avancée | The advanced one | item:sbtanintegration:advanced_drinking_upgrade | 150 | gear
+> Elle choisit quoi boire, et quand.
+< It chooses what to drink, and when.
+
++== r_mystique
+--- encore | mysticalmorecrops:prosperity_crux | PINK | More Crops, Prosperity | More Crops, Prosperity
+? Deux petites extensions : des cultures de très haut niveau, et la prospérité qui se plante.
+! Two small add-ons: very high-level crops, and prosperity that can be planted.
+* graine | prosperityaddon:prosperity_shard_seed | Planter la prospérité | Plant prosperity | item:prosperityaddon:prosperity_shard_seed | 100
+> Plus besoin de creuser pour les éclats.
+< No more digging for shards.
+* crux | mysticalmorecrops:prosperity_crux | Les crux | The cruxes | item:mysticalmorecrops:prosperity_crux | 200 | gear
+> Un *crux* se place sous la culture : sans lui, les graines de fin de jeu ne poussent pas.
+< A *crux* goes under the crop: without it, end-game seeds don't grow.
+
++== r_abeilles
+--- vite | productive_bees_upgrades:advanced_incubator | SKY | Productive Bees Upgrades | Productive Bees Upgrades
+? Trois machines pour ne plus attendre.
+! Three machines to stop waiting.
+* couveuse | productive_bees_upgrades:advanced_incubator | La couveuse avancée | The advanced incubator | item:productive_bees_upgrades:advanced_incubator | 150
+> Elle fait le même travail, plus vite.
+< It does the same job, faster.
+* repro | productive_bees_upgrades:advanced_breeding_chamber | La chambre avancée | The advanced breeding chamber | item:productive_bees_upgrades:advanced_breeding_chamber | 200 | gear
+> La reproduction, en bien plus rapide.
+< Breeding, much faster.
+
++== soif
+--- jus | tanca:purified_water_bucket | BLUE | Tough As Nails Create Addon | Tough As Nails Create Addon
+? Pour ceux qui ont Create : l'eau propre et les jus à la chaîne.
+! For those who use Create: clean water and juice on an assembly line.
+* pure | tanca:purified_water_bucket | De l'eau pure en tuyaux | Pure water in pipes | item:tanca:purified_water_bucket | 50
+> Un *mélangeur chauffé* purifie l'eau par bassins entiers.
+< A *heated mixer* purifies water by the basin.
+* melon | tanca:melon_juice_bucket | Des jus par seaux | Juice by the bucket | item:tanca:melon_juice_bucket | 75 | gear
+> Une presse, des fruits, un robinet : les gourdes se remplissent toutes seules.
+< A press, fruit, a spout: canteens fill themselves.
+
++== artefactsm
+--- compat | raccompat:vine_ring | LIME | RAC-Compat | RAC-Compat
+? Quatre objets nés d'Alex's Caves.
+! Four items born from Alex's Caves.
+* anneau | raccompat:vine_ring | L'anneau de liane | The vine ring | item:raccompat:vine_ring | 75
+> Tu grimpes comme les bêtes de la grotte primitive.
+< You climb like the beasts of the primordial cave.
+* bottes | raccompat:polar_boot | La botte polaire | The polar boot | item:raccompat:polar_boot | 75
+> Porte-la et lis son effet sous son nom.
+< Wear it and read its effect under its name.
+* acide | raccompat:acid_walker | Marcher sur l'acide | Walk on acid | item:raccompat:acid_walker | 75
+> La grotte toxique sans la combinaison, ou presque.
+< The toxic cave without the suit, or almost.
+* pendentif | raccompat:desolate_pendant | Le pendentif désolé | The desolate pendant | item:raccompat:desolate_pendant | 100 | gear
+> Il vient des creux oubliés.
+< It comes from the forlorn hollows.

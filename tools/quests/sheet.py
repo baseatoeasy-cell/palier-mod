@@ -51,7 +51,7 @@ LABELS = {
     "a_mek.base": "Mekanism I", "a_mek.outils": "Mekanism II", "a_mek.fin": "Mekanism III", "a_energie.produire": "Production",
     "a_energie.partager": "Ender", "a_draco.draco": "Draconic I", "a_draco.energie": "Draconic II", "a_robots.laser": "Laser",
     "a_ae2.debut": "AE2 I", "a_ae2.auto": "AE2 II", "a_ae2.loin": "AE2 III", "a_rs.debut": "Refined Storage I", "a_rs.auto": "Refined Storage II",
-    "netherd.parcours": "Nether", "b_ciel.parcours": "Behemoon", "alexsc.grottes": "Alex's Caves",  "endd.parcours": "The End", "portes.facile": "I", "portes.moyen": "II", "portes.dur": "III", "legendaires.petits": "Mini-boss",
+    "tombe.mort": "Simple Tombstone", "raxi.betes": "Raxiores I", "raxi.bois": "Raxiores II", "netherd.parcours": "Nether", "b_ciel.parcours": "Behemoon", "alexsc.grottes": "Alex's Caves",  "endd.parcours": "The End", "portes.facile": "I", "portes.moyen": "II", "portes.dur": "III", "legendaires.petits": "Mini-boss",
     "natural.animaux": "Naturalist", "photo.appareil": "Camerapture", "poche.baton": "Crafting on a stick", "simplew.types": "Simple Weapons I",
     "simplew.metaux": "Simple Weapons II", "twilight.coins": "Bonus", "chaosb.fetes": "Krampus", "cataclysme.tresor": "Cataclysm: loot", "chippedm.etablis": "Chipped",
     "comfortsm.dormir": "Comforts", "fetesm.fetes": "Macaw's Holidays", "enigmatique.cadeaux": "Enigmatic Legacy I", "grimoiresc.livres": "Spellbooks",
@@ -217,9 +217,9 @@ def read(path, registry=None):
         elif line.startswith("= "):         # a drawing of schemas.txt, above the text of the quest
             (texts if texts is not None else sec["quests"][-1]).setdefault("schemas", []).extend(line[2:].split())
         elif line.startswith("? "):
-            sec["why"][0] = line[2:].strip()
+            sec["why"][0] = style(line[2:].strip())
         elif line.startswith("! "):
-            sec["why"][1] = line[2:].strip()
+            sec["why"][1] = style(line[2:].strip())
         elif line.startswith("* "):
             k, icon, tf, te, tasks, rewards, opt = split(line[2:], 7, where)
             quest = {"key": ch["key"] + "." + (sec["key"] + "." if sec else "") + k, "icon": icon, "title": (tf, te or tf), "tasks": parse_tasks(tasks, (tf, te or tf), where),

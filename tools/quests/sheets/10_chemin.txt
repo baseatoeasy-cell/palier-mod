@@ -16,9 +16,9 @@
 < Modded armor counts, as long as each piece protects as much as diamond.
 * expert_enchante | minecraft:enchanting_table | Tout enchanter | Enchant everything | cond:expert_enchante | 75
 > Il te faut six objets enchantés : *casque, plastron, jambières, bottes, épée et pioche*. N'importe quel enchantement suffit.
-> Apotheosis change la table d'enchantement : regarde le chapitre Équipement pour monter plus haut que le niveau 30.
+> Apotheosis change la table d'enchantement : regarde le chapitre *Apotheosis* pour monter plus haut que le niveau 30.
 < You need six enchanted items: *helmet, chestplate, leggings, boots, sword and pickaxe*. Any enchantment will do.
-< Apotheosis changes the enchanting table: see the Gear chapter to go above level 30.
+< Apotheosis changes the enchanting table: see the *Apotheosis* chapter to go above level 30.
 * expert_monstres | minecraft:zombie_head | 500 monstres | 500 monsters | cond:expert_monstres | 100
 > Tue *500 monstres hostiles*, tous mods confondus.
 > Une ferme à monstres compte si c'est *toi* qui portes le coup.
@@ -42,9 +42,9 @@
 --- exploration | naturescompass:naturescompass | GREEN | Exploration | Exploration | plain
 * expert_dimensions | minecraft:obsidian | Quatre mondes | Four worlds | cond:expert_dimensions | 100
 > Visite *4 dimensions*, dont le *Nether*. Les trois autres sont au choix.
-> Les plus simples : la Forêt du Crépuscule, l'Undergarden, l'Aether et la Bumblezone. Le chapitre Dimensions explique chaque portail.
+> Les plus simples : la Forêt du Crépuscule, l'Undergarden, l'Aether et la Bumblezone. La catégorie *Dimensions* explique chaque portail, avec un dessin.
 < Visit *4 dimensions*, including the *Nether*. The other three are up to you.
-< The easiest: the Twilight Forest, the Undergarden, the Aether and the Bumblezone. The Dimensions chapter explains every portal.
+< The easiest: the Twilight Forest, the Undergarden, the Aether and the Bumblezone. The *Dimensions* category explains every portal, with a drawing.
 * expert_avion | immersive_aircraft:biplane | Prendre l'air | Take to the air | cond:expert_avion | 100
 > Fabrique un *avion* (Immersive Aircraft ou Man of Many Planes).
 > Il faut une coque, un moteur et des hélices, et du combustible pour voler. Le dirigeable est le plus facile à piloter.

@@ -682,7 +682,7 @@
 --- parcours | behemothmoon:chronicles_of_behemoon | TURQUOISE | Le parcours | The path | chain
 ? Tu arrives fort, mais ici tu redeviens faible. Suis ces étapes : chaque région prépare à la suivante.
 ! You arrive strong, but here you become weak again. Follow these steps: each region prepares you for the next.
-* arrivee | behemothmoon:bouquet | De l'autre côté | On the other side | dim:behemothmoon:behemoon | 300
+* arrivee | behemothmoon:crescent_crystal | De l'autre côté | On the other side | dim:behemothmoon:behemoon | 300
 > Tu y es. La lumière t'a posé dans le *Val*, la seule région où rien ne te veut du mal tout de suite.
 > _Regarde le ciel, puis tes pieds. Le reste, personne ne te le dira ici._
 < You are there. The light set you down in the *Vale*, the only region where nothing wants to harm you right away.

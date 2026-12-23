@@ -74,6 +74,12 @@ background: behemoon:textures/quests/wall/village.png
 [5BB0F2917B921C31]
 background: behemoon:textures/quests/wall/mers.png
 
+[7AA8D19DC207EA5A]
+background: behemoon:textures/quests/wall/nature.png
+
+[2A0C0CAE837F25A6]
+background: behemoon:textures/quests/wall/necro.png
+
 [7FD7732918D8CDE8]
 background: behemoon:textures/quests/wall/combat.png
 
@@ -200,6 +206,12 @@ background: behemoon:textures/quests/wall/faune_bef05a.png
 [04D2F1B9EF5E0AD2]
 background: behemoon:textures/quests/wall/mers_5ae6f0.png
 
+[170B428FCE08F369]
+background: behemoon:textures/quests/wall/end_b57bff.png
+
+[48C90A4899EA0CD0]
+background: behemoon:textures/quests/wall/faune_c8966e.png
+
 [756110CADE7B669C]
 background: behemoon:textures/quests/wall/village_7fd35a.png
 
@@ -258,7 +270,7 @@ background: behemoon:textures/quests/wall/boss_b57bff.png
 background: behemoon:textures/quests/wall/boss_aaaab9.png
 
 [4A0CEA19AA9DFC27]
-background: behemoon:textures/quests/wall/necro.png
+background: behemoon:textures/quests/wall/necro_ff96c8.png
 
 [0C2C14B0D196C009]
 background: behemoon:textures/quests/wall/boss_7fd35a.png
@@ -270,7 +282,7 @@ background: behemoon:textures/quests/wall/mers_5ae6f0.png
 background: behemoon:textures/quests/wall/village_96b0c4.png
 
 [509772AC7370EB5F]
-background: behemoon:textures/quests/wall/necro_aaaab9.png
+background: behemoon:textures/quests/wall/necro.png
 
 [6D8B2AE26EB74898]
 background: behemoon:textures/quests/wall/equipement_ffc94a.png

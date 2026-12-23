@@ -26,6 +26,12 @@
 > Des dizaines de poissons, chacun à son endroit et à son heure. Il en faut pour plusieurs paliers.
 < Dozens of fish, each with its place and its time. Several tiers ask for some.
 << v_mers.peche v_mers.pech
+=== arbres | dynamictrees:oak_seed | nature | GREEN | §a | Dynamic Trees | Dynamic Trees | Des arbres vivants | Living trees
+> Oublie les arbres que tu connais : ici, *un coup de hache fait tomber tout l'arbre*.
+< Forget the trees you know: here, *one axe blow brings the whole tree down*.
+=== tombe | simpletomb:grave_key | necro | GREY | §7 | Simple Tombstone | Simple Tombstone | Quand tu meurs | When you die
+> Tu vas mourir, souvent. Voici comment tout récupérer.
+< You will die, often. Here is how to get everything back.
 === competences | minecraft:experience_bottle | combat | GREEN | §a | Just Leveling | Just Leveling | Tes huit compétences | Your eight skills
 > Sans la bonne compétence, une arme ou une armure *refuse de fonctionner*. Voici comment les monter.
 < Without the right skill, a weapon or armor *refuses to work*. Here is how to raise them.
@@ -196,6 +202,12 @@
 > Les océans se remplissent.
 < The oceans fill up.
 << v_mers.faune
+=== varietes | endermanoverhaul:ancient_pearl | end | VIOLET | §d | Endermen et creepers | Endermen and creepers | Enderman Overhaul, Creeper Overhaul | Enderman Overhaul, Creeper Overhaul
+> Deux mods jumeaux : ils changent les endermen et les creepers selon l'endroit où tu les croises.
+< Two twin mods: they change endermen and creepers depending on where you meet them.
+=== raxi | ror:triceratops_horn | faune | BROWN | §6 | Raxiores of Raxiore | Raxiores of Raxiore | Des géants dans le monde | Giants in the world
+> Des dinosaures en liberté dans le monde normal. Garde un œil sur l'horizon.
+< Dinosaurs roaming the normal world. Keep an eye on the horizon.
 === villageoism | minecraft:emerald | village | GREEN | §a | Villageois | Villagers | Commercer | Trading
 > Un échange avec *chaque métier* est demandé pour Légende. Voici les métiers du jeu, ceux de *More Villagers*, et les gobelins marchands.
 < A trade with *every profession* is asked for Legend. Here are the game's professions, those of *More Villagers*, and the goblin merchants.

@@ -49,7 +49,7 @@
 > Tous les boss, sans exception. Il n'y a rien de plus dur dans l'Overworld.
 < Every boss, without exception. There is nothing harder in the Overworld.
 --- tresor | cataclysm:the_incinerator | RED | Leur trésor | Their treasure
-? Chaque boss donne une matière. Le *mécanisme de fusion* (Mechanical Fusion Anvil) les assemble en armes.
+? Chaque boss donne une matière. L'*enclume de fusion* (Mechanical Fusion Anvil) les assemble en armes.
 ! Each boss gives a material. The *Mechanical Fusion Anvil* joins them into weapons.
 * enclume | cataclysm:mechanical_fusion_anvil | L'enclume de fusion | The fusion anvil | item:cataclysm:mechanical_fusion_anvil | 100
 > Pose-la : elle assemble deux objets de boss en une arme unique. JEI montre chaque mariage possible.
