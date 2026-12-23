@@ -303,6 +303,28 @@ public final class PaliersGameTests {
         h.succeed();
     }
 
+    /** 1.10.1: a quest book over 1 MiB forbade every world ("Invalid player data"). */
+    @GameTest(template = "platform")
+    public static void bigBook(GameTestHelper h) throws java.io.IOException {
+        var id = new net.minecraft.resources.ResourceLocation("paliers", "probe");
+        var sent = new net.minecraft.network.protocol.game.ClientboundCustomPayloadPacket(id, new FriendlyByteBuf(Unpooled.wrappedBuffer(new byte[3_000_000])));
+        FriendlyByteBuf wire = new FriendlyByteBuf(Unpooled.buffer());
+        sent.write(wire);
+        var received = new net.minecraft.network.protocol.game.ClientboundCustomPayloadPacket(wire);
+        h.assertTrue(received.getData().readableBytes() == 3_000_000, "a big message should travel whole");
+
+        java.nio.file.Path ftb = java.nio.file.Files.createTempDirectory("paliers");
+        java.nio.file.Path chapters = java.nio.file.Files.createDirectories(ftb.resolve("quests/chapters"));
+        java.nio.file.Files.writeString(chapters.resolve("v_table.snbt"), "{}");
+        java.nio.file.Files.writeString(chapters.resolve("mine.snbt"), "{}");
+        h.assertTrue(dev.behemoon.paliers.compat.OldChapters.putAside(ftb) == 0, "without the new book, nothing moves");
+        java.nio.file.Files.writeString(chapters.resolve("soif.snbt"), "{}");
+        h.assertTrue(dev.behemoon.paliers.compat.OldChapters.putAside(ftb) == 1, "only the old chapter goes");
+        h.assertTrue(java.nio.file.Files.exists(chapters.resolve("mine.snbt")) && java.nio.file.Files.exists(ftb.resolve("anciens_chapitres/v_table.snbt")),
+                "a chapter made by someone else stays, the old one is kept aside");
+        h.succeed();
+    }
+
     @GameTest(template = "platform")
     public static void menuTravels(GameTestHelper h) {
         ServerPlayer p = player(h, new BlockPos(1, 2, 1));

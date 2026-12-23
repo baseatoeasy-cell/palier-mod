@@ -4,6 +4,7 @@
   "package": "dev.behemoon.paliers.mixin",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
+    "BigMessageMixin",
     "MoonSchedulerMixin"
   ],
   "client": [

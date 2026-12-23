@@ -52,6 +52,16 @@ public final class Pictures {
         Screenshot.grab(mc.gameDirectory, name + ".png", mc.getMainRenderTarget(), m -> log(m.getString()));
     }
 
+    /** Joining a world while a message as big as an oversized quest book is sent: this used to forbid the world. */
+    @SubscribeEvent
+    public static void onLogin(net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent event) {
+        if (ON && event.getEntity() instanceof net.minecraft.server.level.ServerPlayer player) {
+            player.connection.send(new net.minecraft.network.protocol.game.ClientboundCustomPayloadPacket(new ResourceLocation("paliers", "probe"),
+                    new net.minecraft.network.FriendlyByteBuf(io.netty.buffer.Unpooled.wrappedBuffer(new byte[1_400_000]))));
+            log("a message of 1.4 MB was sent during the login");
+        }
+    }
+
     @SubscribeEvent
     public static void onRender(TickEvent.RenderTickEvent event) {
         if (!ON || event.phase != TickEvent.Phase.END) {

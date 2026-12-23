@@ -51,8 +51,10 @@ public final class TierAdvancements {
     @SubscribeEvent
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
-            sync(player);
-            ConditionAdvancements.sync(player, Progression.progress(player), true);
+            Paliers.safely("advancements", () -> {
+                sync(player);
+                ConditionAdvancements.sync(player, Progression.progress(player), true);
+            });
         }
     }
 }

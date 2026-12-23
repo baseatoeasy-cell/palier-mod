@@ -495,7 +495,7 @@ public final class GearGate {
     @SubscribeEvent
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
-            sync(player, true);
+            Paliers.safely("gear", () -> sync(player, true));
         }
     }
 

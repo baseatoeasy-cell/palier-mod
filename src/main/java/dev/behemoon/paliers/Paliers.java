@@ -27,7 +27,17 @@ public final class Paliers {
     public Paliers() {
         Net.register();
         PaliersConfig.reload();
+        dev.behemoon.paliers.compat.OldChapters.putAside(net.minecraftforge.fml.loading.FMLPaths.CONFIGDIR.get().resolve("ftbquests"));
         FMLJavaModLoadingContext.get().getModEventBus().addListener(this::setup);
+    }
+
+    /** What Paliers does while a player joins: an error there would forbid the world to them ("Invalid player data"). */
+    public static void safely(String what, Runnable work) {
+        try {
+            work.run();
+        } catch (Throwable t) {
+            LOGGER.error("[Paliers] Login: {} failed, the player joins anyway", what, t);
+        }
     }
 
     private void setup(FMLCommonSetupEvent event) {

@@ -115,6 +115,10 @@ public final class TierBadges {
         if (!(event.getEntity() instanceof ServerPlayer player) || player instanceof FakePlayer) {
             return;
         }
+        Paliers.safely("badges", () -> greet(player));
+    }
+
+    private static void greet(ServerPlayer player) {
         MinecraftServer server = player.server;
         Map<UUID, Integer> all = new HashMap<>();
         for (ServerPlayer other : server.getPlayerList().getPlayers()) {

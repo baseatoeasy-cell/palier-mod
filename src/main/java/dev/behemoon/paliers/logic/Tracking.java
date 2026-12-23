@@ -75,6 +75,10 @@ public final class Tracking {
         if (!(event.getEntity() instanceof ServerPlayer player) || player instanceof FakePlayer) {
             return;
         }
+        Paliers.safely("progress", () -> greet(player));
+    }
+
+    private static void greet(ServerPlayer player) {
         PlayerProgress p = Progression.progress(player);
         boolean first = !p.initialized;
         if (first) {
