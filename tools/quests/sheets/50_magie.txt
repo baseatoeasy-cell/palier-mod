@@ -14,6 +14,7 @@
 > Ouvre-le (*C* par défaut) et écris : _Projectile_ + _Dégâts_.
 < Open it (*C* by default) and write: _Projectile_ + _Harm_.
 * gemme | ars_nouveau:source_gem | La gemme de Source | The source gem | item:ars_nouveau:source_gem*4 | 50
+= ars_imbue
 > Lapis ou améthyste dans une *chambre d'imprégnation*. La Source accélère le tout.
 < Lapis or amethyst in an *imbuement chamber*. Source speeds it up.
 * scribe | ars_nouveau:scribes_table | La table du scribe | The scribe's table | item:ars_nouveau:scribes_table | 75
@@ -27,9 +28,11 @@
 > Il stocke la *Source*, l'énergie de toute magie.
 < It stores *Source*, the energy of all magic.
 * lien | ars_nouveau:agronomic_sourcelink | Un Sourcelink | A sourcelink | item:ars_nouveau:agronomic_sourcelink | 75
+= ars_source
 > L'*agronome* tire la Source des plantes qui poussent. D'autres la tirent du feu, des potions, des morts ou des champignons.
 < The *agronomic* one draws Source from growing plants. Others draw it from fire, potions, death or mushrooms.
 * appareil | ars_nouveau:enchanting_apparatus | L'appareil d'enchantement | The enchanting apparatus | item:ars_nouveau:enchanting_apparatus, item:ars_nouveau:arcane_core | 125
+= ars_appareil
 > Pose-le sur un *cœur arcanique*, des piédestaux autour : c'est là que naissent les objets du mod.
 < Place it on an *arcane core*, with pedestals around: that is where the mod's items are born.
 * parchemin | ars_nouveau:warp_scroll | Le parchemin de voyage | The warp scroll | item:ars_nouveau:warp_scroll | 100 | gear
@@ -129,9 +132,11 @@
 > Tout est dedans : pentacles, offrandes, esprits.
 < Everything is in it: pentacles, offerings, spirits.
 * feu | occultism:spirit_attuned_gem | Le feu des esprits | Spirit fire | item:occultism:spirit_attuned_gem | 75
+= occult_lunettes
 > Jette le *fruit* dans un feu : il devient mauve. Jette-y ensuite un diamant.
 < Throw the *fruit* into a fire: it turns purple. Then throw a diamond in.
 * craie | occultism:chalk_white | La craie | Chalk | item:occultism:chalk_white, item:occultism:sacrificial_bowl*4 | 75
+= occult_craies
 > Craie blanche, bougies et *bols sacrificiels* : de quoi tracer ton premier pentacle.
 < White chalk, candles and *sacrificial bowls*: enough to draw your first pentacle.
 * foliot | occultism:book_of_binding_bound_foliot | Le Foliot | The Foliot | item:occultism:book_of_binding_bound_foliot | 100
@@ -183,6 +188,7 @@
 > Utilise-la sur les *feuilles* d'un arbre : elles deviennent dorées, lentement.
 < Use it on a tree's *leaves*: they slowly turn golden.
 * poudre | naturesaura:gold_powder | La poudre d'or | Gold powder | item:naturesaura:gold_powder*8, item:naturesaura:wood_stand*4 | 75
+= aura_arbre
 > Autour d'une *pousse*, avec des supports en bois : le rituel de la forêt.
 < Around a *sapling*, with wooden stands: the ritual of the forest.
 * oeil | naturesaura:eye | L'œil de l'environnement | The environmental eye | item:naturesaura:eye | 75
@@ -241,6 +247,7 @@
 > Le focus vide devient n'importe quel sort : invocation, projectile, protection.
 < The empty focus becomes any spell: summoning, projectile, protection.
 * autel | goety:dark_altar | L'autel sombre | The dark altar | item:goety:dark_altar, item:goety:cursed_cage | 150, bag:sac_expert | gear
+= goety_autel
 > Une *cage maudite* pleine d'âmes dessous, des piédestaux autour : les vrais rituels commencent.
 < A *cursed cage* full of souls beneath, pedestals around: the real rituals begin.
 --- servir | goety:skull_focus | GREY | Se faire obéir | To be obeyed

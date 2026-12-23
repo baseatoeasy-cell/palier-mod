@@ -113,8 +113,8 @@ add("paliers.menu.banner_promoted", "Nouveau palier atteint !", "New tier reache
 
 # what changes
 add("paliers.change.debutant",
-    "Le début de l'aventure. Seules les lunes classiques se lèvent (lune de sang, de la moisson, bleue). Remplis les conditions du palier suivant dans l'ordre que tu veux : tout ce que tu fais depuis le premier jour est noté. Aucune dimension n'est fermée, sauf l'End.",
-    "The adventure begins. Only the classic moons rise (blood, harvest, blue). Meet the next tier's conditions in any order: everything you do since day one is written down. No dimension is closed, except the End.")
+    "Le début de l'aventure. Seules les lunes classiques se lèvent (lune de sang, de la moisson, bleue). Remplis les conditions du palier suivant dans l'ordre que tu veux : tout ce que tu fais depuis le premier jour est noté. Aucune dimension n'est fermée, sauf l'End, et le passage vers Béhémoon tout à la fin.",
+    "The adventure begins. Only the classic moons rise (blood, harvest, blue). Meet the next tier's conditions in any order: everything you do since day one is written down. No dimension is closed, except the End, and the passage to Behemoon at the very end.")
 add("paliers.change.aventurier",
     "Les monstres montent en niveau : plus de vie, plus de dégâts, et plus d'expérience (+3 % par niveau). Majrusz passe au stade Aventurier. Les lunes restent classiques.",
     "Mobs level up: more health, more damage, and more experience (+3% per level). Majrusz moves to the Adventurer stage. The moons stay classic.")
@@ -399,7 +399,7 @@ help_fr = [
   "• Légende : tout au maximum (apparitions +30 %%, butin double 15 %%, saignements plus forts, 8 mini-creepers).\n"
   "• L'Armée des morts-vivants se lève quand tu tues 25 morts-vivants (puis 100) : ses vagues suivent ton palier."),
  ("Les dimensions et l'End",
-  "• Aucune dimension n'est fermée, sauf l'End. Elles comptent toutes, dans n'importe quel ordre.\n"
+  "• Aucune dimension n'est fermée, sauf l'End, et Béhémoon tout à la fin. Elles comptent toutes, dans n'importe quel ordre.\n"
   "• L'End s'ouvre quand toutes les autres conditions du palier %1$s sont remplies. Au portail, le menu te demande ton accord.\n"
   "• Tue ensuite l'Ender Dragon (à moins de %2$s blocs) pour devenir %1$s. S'il est déjà mort, fais-le revenir avec 4 cristaux de l'End."),
  ("En multijoueur",
@@ -446,7 +446,7 @@ help_en = [
   "• Legend: everything maxed (spawns +30%%, double loot 15%%, stronger bleeding, 8 creeperlings).\n"
   "• The Undead Army rises when you kill 25 undead (then 100): its waves follow your tier."),
  ("Dimensions and the End",
-  "• No dimension is closed, except the End. They all count, in any order.\n"
+  "• No dimension is closed, except the End, and Behemoon at the very end. They all count, in any order.\n"
   "• The End opens once every other condition of the %1$s tier is met. At the portal, the menu asks for your consent.\n"
   "• Then kill the Ender Dragon (within %2$s blocks) to become %1$s. If it is already dead, bring it back with 4 End crystals."),
  ("Multiplayer",

@@ -1,0 +1,297 @@
+# ------------------------------------------------------------------ bosses, one mod per chapter
++== cataclysme
+--- parcours | cataclysm:void_eye | ORANGE | Trouver chaque boss | Finding each boss | chain
+? Trois boss pour Légende, cinq pour Ascendant. Fais-les dans cet ordre : du plus simple au plus dur.
+! Three bosses for Legend, five for Ascendant. Do them in this order: from the easiest to the hardest.
+* yeux | cataclysm:void_eye | Les yeux qui guident | The guiding eyes | ok | 25
+> Chaque boss a son *œil* à fabriquer (JEI : « eye », mod cataclysm). *Lance-le* dans la bonne dimension : il vole vers le repaire, comme un œil de l'Ender.
+> L'_Explorer's Compass_ marche aussi. Le nom du lieu à chercher est écrit dans chaque quête.
+< Each boss has its own *eye* to craft (JEI: "eye", cataclysm mod). *Throw it* in the right dimension: it flies towards the lair, like an eye of ender.
+< The _Explorer's Compass_ works too. The name of the place to look for is written in each quest.
+* golem | cataclysm:void_stone | Échauffement : le Golem de l'Ender | Warm-up: the Ender Golem | adv:cataclysm:kill_ender_golem | 150
+> *Dans l'End, Ruined Citadel.* Des golems gardent les couloirs. Lents : frappe, recule.
+< *In the End, Ruined Citadel.* Golems guard the corridors. Slow: hit, step back.
+* gardien | cataclysm:gauntlet_of_guard | Le Gardien de l'Ender | The Ender Guardian | adv:cataclysm:kill_ender_guardian | 400
+> *Au fond de la même citadelle.* Il t'attire avec ses poings, puis frappe le sol : *saute* au moment du choc. Casse son casque, il devient plus rapide mais plus fragile.
+> Son _gantelet_ attire tes ennemis à toi.
+< *At the bottom of the same citadel.* It pulls you with its fists, then smashes the ground: *jump* at the impact. Break its helmet: it gets faster but weaker.
+< Its _gauntlet_ pulls enemies to you.
+* monstruosite | cataclysm:infernal_forge | La Monstruosité de netherite | The Netherite Monstrosity | adv:cataclysm:kill_monstrosity | 400
+> *Dans le Nether, Soul Black Smith* : une forge géante au niveau de la lave.
+> Résistance au feu *obligatoire*. Elle crache de la lave : tourne autour d'elle, frappe dans le dos. Elle se soigne dans la lave, ne la laisse pas y aller.
+< *In the Nether, Soul Black Smith*: a giant forge at lava level.
+< Fire resistance is a *must*. It spits lava: circle around it, hit its back. It heals in lava, keep it away.
+* ignis | cataclysm:ignitium_ingot | Ignis | Ignis | adv:cataclysm:kill_ignis | 500
+> *Dans le Nether, Burning Arena.* Le vrai examen. Ses coups te *marquent* : plus tu en prends, plus tu brûles.
+> Son bouclier pare tout : attends qu'il attaque, esquive, frappe. À la moitié de sa vie, son épée devient bleue et tout va plus vite.
+> Son métal, l'*ignitium*, fait la meilleure armure de feu.
+< *In the Nether, Burning Arena.* The real exam. Its blows *mark* you: the more you take, the more you burn.
+< Its shield parries everything: wait for its attack, dodge, hit. At half health its sword turns blue and everything goes faster.
+< Its metal, *ignitium*, makes the best fire armor.
+* harbinger | cataclysm:witherite_ingot | Le Harbinger | The Harbinger | adv:cataclysm:kill_harbinger | 500
+> *Dans le monde normal, Ancient Factory.* Une machine de guerre faite d'un Wither. Missiles et lasers : combats *près d'un pilier* pour te cacher.
+< *In the normal world, Ancient Factory.* A war machine made from a Wither. Missiles and lasers: fight *near a pillar* to hide.
+* leviathan | cataclysm:tidal_claws | Le Léviathan | The Leviathan | adv:cataclysm:kill_leviathan | 600
+> *Au fond de l'océan, Sunken City.* Respiration aquatique et vision nocturne *avant tout*. Il se réveille avec un sacrifice posé sur l'autel.
+> Il t'aspire puis crache un rayon : nage *sur le côté*, jamais en arrière.
+< *At the bottom of the ocean, Sunken City.* Water breathing and night vision *first of all*. It wakes with a sacrifice placed on the altar.
+< It sucks you in then spits a beam: swim *sideways*, never backwards.
+* remnant | cataclysm:sandstorm_in_a_bottle | Le Vestige ancien | The Ancient Remnant | adv:cataclysm:kill_remnant | 600
+> *Dans le désert, Cursed Pyramid.* Pièges partout : lance un objet devant toi avant d'avancer. Un collier du désert réveille le squelette géant.
+< *In the desert, Cursed Pyramid.* Traps everywhere: throw an item ahead before stepping. A desert necklace wakes the giant skeleton.
+* maledictus | cataclysm:cursium_ingot | Maledictus | Maledictus | adv:cataclysm:kill_maledictus | 700
+> *Dans les terres gelées, Frosted Prison.* Un roi viking maudit. Il change d'arme sans prévenir : regarde ses mains.
+< *In the frozen lands, Frosted Prison.* A cursed viking king. He switches weapons without warning: watch his hands.
+* scylla | cataclysm:essence_of_the_storm | Scylla | Scylla | adv:cataclysm:kill_scylla | 700
+> *Au milieu de l'océan, Acropolis.* La foudre et les vagues. Reste au sec : l'eau conduit ses éclairs.
+< *In the middle of the ocean, Acropolis.* Lightning and waves. Stay dry: water carries her bolts.
+* tous | cataclysm:ignitium_chestplate | Le Cataclysme | The Cataclysm | adv:cataclysm:kill_all_bosses | 1000, bag:sac_legende | gear
+> Tous les boss, sans exception. Il n'y a rien de plus dur dans l'Overworld.
+< Every boss, without exception. There is nothing harder in the Overworld.
+--- tresor | cataclysm:the_incinerator | RED | Leur trésor | Their treasure
+? Chaque boss donne une matière. Le *mécanisme de fusion* (Mechanical Fusion Anvil) les assemble en armes.
+! Each boss gives a material. The *Mechanical Fusion Anvil* joins them into weapons.
+* enclume | cataclysm:mechanical_fusion_anvil | L'enclume de fusion | The fusion anvil | item:cataclysm:mechanical_fusion_anvil | 100
+> Pose-la : elle assemble deux objets de boss en une arme unique. JEI montre chaque mariage possible.
+< Place it: it joins two boss items into a unique weapon. JEI shows every possible pair.
+* acier | cataclysm:black_steel_ingot | L'acier noir | Black steel | item:cataclysm:black_steel_ingot*4 | 50
+> Le métal des ruines, entre fer et diamant. Fais le *bouclier rond* (Targe) : léger et solide.
+< The metal of the ruins, between iron and diamond. Make the *round shield* (Targe): light and tough.
+* incinerateur | cataclysm:the_incinerator | L'Incinérateur | The Incinerator | item:cataclysm:the_incinerator | 300
+> L'épée d'Ignis. *Reste appuyé* (clic droit) pour lever des colonnes de feu.
+< Ignis' sword. *Hold* right-click to raise pillars of fire.
+* annihilateur | cataclysm:the_annihilator | L'Annihilateur | The Annihilator | item:cataclysm:the_annihilator | 300
+> Les deux masses de Maledictus, une dans chaque main.
+< Maledictus' two maces, one in each hand.
+* griffes | cataclysm:tidal_claws | Les griffes des marées | The tidal claws | item:cataclysm:tidal_claws | 300
+> Elles t'*accrochent* aux murs et te tirent vers tes ennemis.
+< They *hook* onto walls and pull you to your enemies.
+* laser | cataclysm:laser_gatling | La gatling laser | The laser gatling | item:cataclysm:laser_gatling | 300
+> Elle se nourrit de *poudre de redstone*.
+< It feeds on *redstone dust*.
+* colere | cataclysm:wrath_of_the_desert | La colère du désert | Wrath of the desert | item:cataclysm:wrath_of_the_desert | 300
+> Un arc dont les flèches tournent vers leur cible.
+< A bow whose arrows turn towards their target.
+* bebe | cataclysm:the_baby_leviathan_bucket | Un léviathan de poche | A pocket leviathan | item:cataclysm:the_baby_leviathan_bucket | 300 | gear
+> L'*œuf abyssal* éclot dans l'eau. Oui, tu peux l'élever.
+< The *abyssal egg* hatches in water. Yes, you can raise it.
+
++== legendaires
+--- parcours | legendary_monsters:guide_book | GREY | Trouver chaque boss | Finding each boss | chain
+? L'Abomination, le Shulker Mimic et le Skeletosaurus sont trois conditions d'Ascendant.
+! The Abomination, the Shulker Mimic and the Skeletosaurus are three Ascendant conditions.
+* livre | legendary_monsters:guide_book | Le guide | The guide | item:legendary_monsters:guide_book | 50
+> Il décrit chaque monstre et son œil. *Les yeux* (JEI : « eye of ») se lancent et montrent le chemin du repaire.
+< It describes each monster and its eye. *Eyes* (JEI: "eye of") are thrown and show the way to the lair.
+* mousse | legendary_monsters:mossy_hammer | Le Colosse envahi | The Overgrown Colossus | adv:legendary_monsters:defeat_overgrown_colossus | 300
+> *Mossy Temple*, dans la jungle. Œil de mousse. Lent et lourd : le bon premier boss.
+< *Mossy Temple*, in the jungle. Eye of moss. Slow and heavy: the right first boss.
+* gel | legendary_monsters:frostbitten_shield | Le Golem de givre | The Frostbitten Golem | adv:legendary_monsters:defeat_frostbitten_golem | 300
+> *Frostbitten Temple*, dans la neige. Œil de givre. Le feu lui fait mal, le froid te ralentit.
+< *Frostbitten Temple*, in the snow. Eye of frost. Fire hurts it, cold slows you.
+* nuage | legendary_monsters:cloud_rod | Le Golem des nuages | The Cloud Golem | adv:legendary_monsters:defeat_cloud_golem | 300
+> *Cloudy Temple*, dans le ciel. Œil de l'air. Il te souffle dans le vide : planeur ou parachute.
+< *Cloudy Temple*, in the sky. Eye of air. It blows you into the void: glider or parachute.
+* dune | legendary_monsters:sand_cannon | La Sentinelle des dunes | The Dune Sentinel | adv:legendary_monsters:defeat_dune_sentinel | 300
+> *Ruined Pyramid*, dans le désert. Œil de la tempête de sable.
+< *Ruined Pyramid*, in the desert. Eye of sandstorm.
+* paladin | legendary_monsters:knights_sword | Le Paladin possédé | The Possessed Paladin | adv:legendary_monsters:defeat_posessed_paladin | 400
+> *Ancient Stronghold*. Œil du fantôme. Un chevalier dont l'armure se bat encore : bouclier prêt.
+< *Ancient Stronghold*. Eye of ghost. A knight whose armor still fights: shield ready.
+* lave | legendary_monsters:lava_eaters_skin | Le Mangeur de lave | The Lava Eater | adv:legendary_monsters:defeat_lava_eater | 400
+> *Dans le Nether.* Œil de magma. Il plonge et ressort sous toi : ne reste jamais immobile près de la lave.
+< *In the Nether.* Eye of magma. It dives and comes out under you: never stand still near lava.
+* skeleto | legendary_monsters:dinosaur_bone_club | Le Skeletosaurus | The Skeletosaurus | adv:legendary_monsters:defeat_skeletosaurus | 500
+> *Skeletosaurus Nest*. Œil des os. *Condition d'Ascendant.*
+< *Skeletosaurus Nest*. Eye of bones. *Ascendant condition.*
+* mimic | legendary_monsters:shulker_shield | Le Shulker Mimic | The Shulker Mimic | adv:legendary_monsters:defeat_shulker_mimic | 500
+> *Dans l'End, Shulker Tower.* Œil de shulker. *Condition d'Ascendant.* Ses balles te font flotter : reste sous un toit.
+< *In the End, Shulker Tower.* Eye of shulker. *Ascendant condition.* Its bullets make you float: stay under a roof.
+* abomination | legendary_monsters:withered_scythe | L'Abomination flétrie | The Withered Abomination | adv:legendary_monsters:defeat_withered_abomination | 600
+> *Dans le Nether, Soul Fortress Remains.* Œil des âmes. *Condition d'Ascendant.* Garde du lait contre le flétrissement.
+< *In the Nether, Soul Fortress Remains.* Eye of soul. *Ascendant condition.* Keep milk against withering.
+* obliterator | legendary_monsters:the_tesseract | L'Obliterator | The Obliterator | adv:legendary_monsters:defeat_the_obliterator | 1000, bag:sac_legende | gear
+> *Dans l'End, Space Station.* Œil d'annihilation. Le plus dur : il se dédouble, tire des rayons et change l'arène. Viens à plusieurs.
+< *In the End, Space Station.* Eye of annihilation. The hardest: it duplicates itself, fires beams and changes the arena. Come with friends.
+--- petits | legendary_monsters:ender_anchor | VIOLET | Les autres | The others
+? Moins connus, tout aussi dangereux. Leurs restes font de bonnes armes.
+! Less famous, just as dangerous. Their remains make good weapons.
+* endersent | legendary_monsters:ender_anchor | L'Endersent | The Endersent | adv:legendary_monsters:defeat_endersent | 200
+> Un Enderman colossal, dans les ruines de l'End.
+< A colossal Enderman, in the End's ruins.
+* fongus | legendary_monsters:warped_mushroom_cap_part | Le Fongus tordu | The Warped Fungussus | adv:legendary_monsters:defeat_warped_fungussus | 200
+> Dans la forêt biscornue du Nether. Ses spores empoisonnent : bats-le de loin.
+< In the Nether's warped forest. Its spores poison: fight it from afar.
+* hante | legendary_monsters:soul_great_sword | Le duo hanté | The haunted duo | adv:legendary_monsters:defeat_haunted_duo | 250
+> Un chevalier et un garde, ensemble. Occupe-toi d'abord de celui qui tire.
+< A knight and a guard, together. Deal first with the one who shoots.
+* chorus | legendary_monsters:chorus_blade | La Chorusling | The Chorusling | adv:legendary_monsters:defeat_chorusling | 200
+> Une plante de l'End qui a appris à mordre.
+< A plant of the End that learned to bite.
+* oeil | legendary_monsters:eye_crystal | L'Œil errant | The Wandering Eye | adv:legendary_monsters:defeat_wandering_eye | 200
+> Il te regarde avant de tirer : change de place à ce moment-là.
+< It stares at you before shooting: move at that moment.
+
++== chaosb
+--- parcours | born_in_chaos_v1:dark_metal_ingot | PINK | Le parcours | The path | chain
+? La nuit devient plus dangereuse, mais chaque monstre laisse de quoi fabriquer de vraies armes.
+! The night gets more dangerous, but every monster leaves something to craft real weapons.
+* nuit | born_in_chaos_v1:bundle_of_bones | La nuit prend vie | The night comes alive | kill:born_in_chaos_v1:decaying_zombie*10, kill:born_in_chaos_v1:door_knight*3 | 100
+> Zombies pourrissants, *chevaliers à porte*, chiens de l'effroi : ils sortent partout la nuit. Dors tôt tant que tu n'as pas d'armure en fer.
+< Decaying zombies, *door knights*, dread hounds: they come out everywhere at night. Sleep early until you have iron armor.
+* metal | born_in_chaos_v1:dark_metal_ingot | Le métal sombre | Dark metal | adv:born_in_chaos_v1:dark_metallurgy | 75
+> Il se trouve en *morceaux* sur les monstres et dans les tours sombres. C'est la base de tout le mod.
+< Found as *pieces* on monsters and in dark towers. It is the base of the whole mod.
+* tour | born_in_chaos_v1:dark_atrium | Les tours sombres | The dark towers | adv:born_in_chaos_v1:dark_creator | 100
+> _Explorer's Compass_ → « dark_tower ». Monte étage par étage : des nécromanciens en haut.
+< _Explorer's Compass_ → "dark_tower". Climb floor by floor: necromancers at the top.
+* charme | born_in_chaos_v1:all_charm | Les charmes | The charms | adv:born_in_chaos_v1:charm_collector | 100
+> Force, résistance, discrétion… À garder dans l'inventaire.
+< Strength, resistance, stealth… Keep them in your inventory.
+* voleur | born_in_chaos_v1:lifestealer_skull | Le voleur de vies | The Lifestealer | adv:born_in_chaos_v1:heart_thief | 200
+> Il se soigne en te frappant. Esquive au lieu d'encaisser.
+< It heals by hitting you. Dodge instead of taking blows.
+* cauchemar | born_in_chaos_v1:nightmare_claw | Le Traqueur de cauchemar | The Nightmare Stalker | adv:born_in_chaos_v1:fighting_nightmares | 250
+> Il se cache dans le noir : emporte des torches et allume *avant* d'avancer.
+< It hides in the dark: bring torches and light up *before* moving on.
+* chaos | born_in_chaos_v1:chaos_component | Le Chevalier déchu | The Fallen Chaos Knight | adv:born_in_chaos_v1:chaos_knight | 300
+> Un cavalier très rapide. Fais-le descendre de sa monture d'abord.
+< A very fast rider. Bring him down from his mount first.
+* citrouille | born_in_chaos_v1:lord_pumpkinheads_hat_helmet | Lord Pumpkinhead | Lord Pumpkinhead | adv:born_in_chaos_v1:pumpkin_lord | 500
+> *Le boss.* Il a *plusieurs vies* : à cheval, à pied, puis sans tête. Garde la moitié de tes potions pour la fin.
+< *The boss.* He has *several lives*: riding, on foot, then headless. Keep half of your potions for the end.
+* manteau | born_in_chaos_v1:nightmare_mantleofthe_night_chestplate | Le manteau de la nuit | The mantle of the night | adv:born_in_chaos_v1:horror_underthe_mantle | 400, bag:sac_expert | gear
+> La plus belle armure du mod.
+< The finest armor of the mod.
+--- fetes | born_in_chaos_v1:krampus_horn | RED | Selon la saison | Depending on the season
+? À certaines dates, d'autres monstres arrivent avec leurs cadeaux.
+! On some dates, other monsters arrive with their gifts.
+* krampus | born_in_chaos_v1:krampus_horn | Krampus | Krampus | adv:born_in_chaos_v1:naughty_child | 200
+> En hiver. Il vole les enfants pas sages ; toi, vole-lui sa hotte.
+< In winter. He steals naughty children; you, steal his bag.
+* chasseur | born_in_chaos_v1:pumpkinhandgun | L'arsenal citrouille | The pumpkin arsenal | item:born_in_chaos_v1:pumpkinhandgun | 100
+> Un pistolet qui tire des pépins. Pas très noble, très efficace.
+< A pistol that shoots seeds. Not very noble, very effective.
+* bonbons | born_in_chaos_v1:bagof_candy | Des bonbons | Candies | adv:born_in_chaos_v1:trickor_treat | 50
+> Chaque bonbon donne un petit effet.
+< Each candy gives a small effect.
+
++== mowzieb
+--- parcours | mowziesmobs:wrought_helmet | LIME | Le parcours | The path | chain
+? Quatre combats où il faut *regarder* avant de frapper. Leurs objets servent toute la partie.
+! Four fights where you must *watch* before striking. Their items serve the whole game.
+* foliaath | mowziesmobs:foliaath_seed | Le Foliaath | The Foliaath | adv:mowziesmobs:kill_foliaath | 75
+> Une fleur dans la jungle. Trop près, elle mord. Sa graine en plante une chez toi : un bon gardien.
+< A flower in the jungle. Too close, it bites. Its seed plants one at your place: a good guard.
+* grottol | mowziesmobs:captured_grottol | Le Grottol | The Grottol | adv:mowziesmobs:kill_grottol | 75
+> Un crabe avec des *diamants* sur le dos, dans les grottes. Il fuit : bloque-lui le passage, casse-le à la *pioche*.
+< A crab with *diamonds* on its back, in caves. It runs: block its way, break it with a *pickaxe*.
+* wrought | mowziesmobs:wrought_axe | Le Wroughtnaut | The Wroughtnaut | adv:mowziesmobs:kill_ferrous_wroughtnaut | 250
+> *Wrought Chamber*, sous la terre. Une armure vide qui dort.
+> *De face, il est invincible.* Attends que sa hache se plante dans le sol, passe *derrière* et frappe son dos ouvert.
+< *Wrought Chamber*, underground. An empty armor, asleep.
+< *From the front, it is invincible.* Wait until its axe is stuck in the ground, go *behind* and hit its open back.
+* frost | mowziesmobs:ice_crystal | Le Frostmaw | The Frostmaw | adv:mowziesmobs:kill_frostmaw | 300
+> *Frostmaw Spawn*, dans la neige. Il dort avec un cristal. *Vole-le sans bruit* (accroupi) ou bats-le : quand il l'a perdu, il ne souffle plus de glace.
+< *Frostmaw Spawn*, in the snow. It sleeps with a crystal. *Steal it quietly* (crouched) or beat it: once it has lost it, it no longer breathes ice.
+* umvuthi | mowziesmobs:sol_visage | Umvuthi | Umvuthi | adv:mowziesmobs:kill_umvuthi | 300
+> *Umvuthana Grove*, dans la savane. L'oiseau du soleil et sa tribu. Tue d'abord ceux qui le soignent.
+> _Ou fais la paix_ : offre-lui un *bloc d'or*, il te donne la bénédiction du soleil.
+< *Umvuthana Grove*, in the savanna. The sun bird and its tribe. Kill the healers first.
+< _Or make peace_: offer it a *gold block*, it gives you the sun's blessing.
+* naga | mowziesmobs:naga_fang | Le Naga | The Naga | adv:mowziesmobs:kill_naga | 150
+> Un serpent volant au-dessus des falaises. *Une flèche* le fait tomber : finis-le au sol.
+< A flying snake above the cliffs. *An arrow* makes it fall: finish it on the ground.
+* sculpteur | mowziesmobs:earthrend_gauntlet | L'épreuve du sculpteur | The sculptor's trial | adv:mowziesmobs:sculptor_challenge | 400, bag:sac_expert | gear
+> *Monastery*, tout en haut d'une montagne. Donne-lui ce qu'il demande : un pilier monte, tu dois *grimper* pendant qu'il t'envoie des rochers.
+> Tu gagnes le gantelet qui commande à la pierre.
+< *Monastery*, at the top of a mountain. Give him what he asks for: a pillar rises, you must *climb* while he throws rocks at you.
+< You win the gauntlet that commands stone.
+
++== illagersb
+--- parcours | minecraft:iron_axe | STEEL | Les repaires | The lairs | chain
+? Neuf nouveaux illageois. Leurs raids sont plus durs : ne tue pas de capitaine à bannière avant Expert.
+! Nine new illagers. Their raids are harder: don't kill a captain with a banner before Expert.
+* fort | minecraft:dark_oak_log | Le fort | The fort | kill:illagerinvasion:marauder*3, kill:illagerinvasion:basher*2 | 150
+> _Explorer's Compass_ → « Illager Fort ». Les *Bashers* ont un bouclier : casse-le à la hache.
+< _Explorer's Compass_ → "Illager Fort". *Bashers* carry a shield: break it with an axe.
+* sorcier | illagerinvasion:illusionary_dust | La tour des sorciers | The sorcerers' tower | kill:illagerinvasion:sorcerer*2, kill:illagerinvasion:archivist*2 | 150
+> « Sorcerer Hut » et « Illusioner Tower ». Tue d'abord ceux qui lancent des sorts.
+< "Sorcerer Hut" and "Illusioner Tower". Kill the spellcasters first.
+* feu | minecraft:magma_block | Le Firecaller | The Firecaller | kill:illagerinvasion:firecaller | 150
+> « Firecaller Hut ». Sa magie met le feu à tout : pas de combat près de ta maison.
+< "Firecaller Hut". His magic burns everything: no fight near your house.
+* necro | minecraft:skeleton_skull | Le Nécromancien | The Necromancer | kill:illagerinvasion:necromancer | 200
+> Il relève les morts. Cours sur lui, ignore ses zombies.
+< He raises the dead. Run at him, ignore his zombies.
+* labyrinthe | illagerinvasion:primal_essence | L'Invocateur | The Invoker | kill:illagerinvasion:invoker | 500, bag:sac_expert | gear
+> *Le chef.* « Labyrinth », très profond. Il vole, se téléporte et se protège : tire ses vex d'abord, puis lui, sans arrêt.
+< *The chief.* "Labyrinth", very deep. He flies, teleports and shields himself: shoot his vexes first, then him, without a pause.
+--- objets | illagerinvasion:platinum_infused_hatchet | GOLD | Leur butin | Their loot
+? Leurs coffres et leurs chefs donnent de quoi renforcer tes armes.
+! Their chests and chiefs give what it takes to strengthen your weapons.
+* platine | illagerinvasion:platinum_sheet | Le platine | Platinum | item:illagerinvasion:platinum_sheet | 100
+> Quatre morceaux font une feuille. Elle sert à la hachette et à la table d'imprégnation.
+< Chunks make a sheet. It is used for the hatchet and the imbuing table.
+* hachette | illagerinvasion:platinum_infused_hatchet | La hachette | The hatchet | item:illagerinvasion:platinum_infused_hatchet | 100
+> Elle se lance, et elle revient.
+< You throw it, and it comes back.
+* table | illagerinvasion:imbuing_table | La table d'imprégnation | The imbuing table | item:illagerinvasion:imbuing_table | 150
+> Elle pousse un enchantement *au-delà de son niveau maximum*. Un seul enchantement par livre.
+< It pushes an enchantment *beyond its maximum level*. One enchantment per book.
+
++== mortsb
+--- parcours | minecraft:rotten_flesh | GREY | Quand le monde durcit | When the world hardens | chain
+? Ce mod rend les monstres plus forts à chaque palier. Voici ce qui change pour toi.
+! This mod makes monsters stronger at each tier. Here is what changes for you.
+* etapes | minecraft:clock | Les étapes | The stages | ok | 10
+> Le monde a un *stade* qui suit ton palier : Débutant, Aventurier, Expert, Maître. Plus il monte, plus les monstres ont d'attaques.
+< The world has a *stage* that follows your tier: Beginner, Adventurer, Expert, Master. The higher it is, the more attacks monsters have.
+* saigner | majruszsdifficulty:bandage | Le saignement | Bleeding | adv:majruszsdifficulty:bleeding_healed | 50
+> Certains coups font *saigner* : ta vie baisse goutte à goutte. Un *bandage* l'arrête aussitôt. Garde-en trois sur toi, toujours.
+< Some blows make you *bleed*: your health drops little by little. A *bandage* stops it at once. Always keep three on you.
+* maudite | minecraft:chainmail_chestplate | L'armure maudite | The cursed armor | kill:majruszsdifficulty:cursed_armor*2 | 100
+> Dans les coffres et les donjons : une armure se lève toute seule. Son contenu est pour toi.
+< In chests and dungeons: an armor stands up by itself. What it holds is yours.
+* geant | minecraft:zombie_head | Le Géant et le Tank | The Giant and the Tank | kill:majruszsdifficulty:giant, kill:majruszsdifficulty:tank | 200
+> Deux gros morceaux des grottes et de la nuit. Garde tes distances.
+< Two big ones, from the caves and the night. Keep your distance.
+* armee | majruszsdifficulty:undead_army_treasure_bag | L'armée des morts | The undead army | adv:majruszsdifficulty:undead_army | 300
+> Tue assez de morts-vivants et une *armée* marche sur toi, par vagues. Une barre en haut de l'écran montre combien il en reste.
+> Fais-le exprès, sur un terrain plat et éclairé, avec un *golem* à côté.
+< Kill enough undead and an *army* marches on you, in waves. A bar at the top of the screen shows how many remain.
+< Do it on purpose, on flat, lit ground, with a *golem* by your side.
+* cerbere | majruszsdifficulty:cerberus_fang | Le Cerbère | The Cerberus | kill:majruszsdifficulty:cerberus | 200
+> Trois têtes, dans le Nether. Il transforme les blessures en flétrissement.
+< Three heads, in the Nether. It turns wounds into withering.
+* sacs | majruszsdifficulty:wither_treasure_bag | Les sacs au trésor | The treasure bags | adv:majruszsdifficulty:wither_treasure_bag | 200
+> Chaque boss laisse un *sac par joueur* : clic droit pour l'ouvrir. Personne ne vole le butin d'un autre.
+< Each boss leaves *one bag per player*: right-click to open it. Nobody steals another's loot.
+* enderium | majruszsdifficulty:enderium_ingot | L'endérium | Enderium | adv:majruszsdifficulty:enderium_ingot | 300, bag:sac_maitre | gear
+> Le métal de l'End de ce mod : à la table de forge, sur le meilleur de tes équipements.
+< This mod's End metal: at the smithing table, on the best of your gear.
+
++== maraisb
+--- parcours | aquamirae:ship_graveyard_echo | AQUA | Le Labyrinthe de glace | The Ice Maze | chain
+? Un cimetière de bateaux dans l'océan gelé, et sa capitaine. Compte parmi les boss d'eau.
+! A ship graveyard in the frozen ocean, and its captain. One of the water bosses.
+* trouver | minecraft:blue_ice | Trouver le labyrinthe | Find the maze | adv:aquamirae:adventure/find_ice_maze | 100
+> *Où ?* Dans un *océan gelé profond*. La _Nature's Compass_ : « Deep Frozen Ocean », puis cherche les hauts murs de glace.
+> L'eau y est mortelle de froid : ne nage pas. Un bateau, une armure chaude.
+< *Where?* In a *deep frozen ocean*. _Nature's Compass_: "Deep Frozen Ocean", then look for the high ice walls.
+< The water there is deadly cold: don't swim. A boat, warm armor.
+* armure | aquamirae:three_bolt_suit | La tenue de plongée | The diving suit | adv:aquamirae:adventure/three_bolt_armor | 100
+> Dans les coffres des épaves. Elle permet de rester dans cette eau.
+< In the wrecks' chests. It lets you stay in this water.
+* cle | aquamirae:frozen_key | La clé gelée | The frozen key | adv:aquamirae:adventure/obtain_frozen_key | 100
+> Les *coffres gelés* du labyrinthe s'ouvrent avec elle. Les monstres du lieu la portent.
+< The maze's *frozen chests* open with it. The monsters of the place carry it.
+* cor | aquamirae:shell_horn | Le cor de coquillage | The shell horn | adv:aquamirae:adventure/obtain_shell_horn | 150
+> *C'est lui qui appelle la capitaine.* Prépare le combat avant de souffler.
+< *This is what calls the captain.* Get ready before you blow it.
+* cornelia | aquamirae:captain_cornelia_spawn_egg | La Capitaine Cornelia | Captain Cornelia | kill:aquamirae:captain_cornelia | 500
+> *Le boss.* Souffle dans le cor au milieu de la glace. Elle charge, puis fait tomber la foudre. Construis une plateforme de blocs : dans l'eau, elle gagne.
+< *The boss.* Blow the horn in the middle of the ice. She charges, then calls lightning. Build a block platform: in the water, she wins.
+* abysse | aquamirae:abyssal_tiara | L'armure abyssale | The abyssal armor | adv:aquamirae:adventure/abyssal_armor | 300, bag:sac_expert | gear
+> Faite de ce que la capitaine laisse. Tu respires et tu te bats sous l'eau.
+< Made from what the captain leaves. You breathe and fight underwater.

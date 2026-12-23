@@ -66,7 +66,7 @@
 @ earthdive_spear charged_ender_pearl brimstone_nectar mob_ward | Ce qu'on forge avec leurs restes. | What you forge from their remains. | m
 --- mutant | mutantmonsters:hulk_hammer | GREY | Mutant Monsters | Mutant Monsters
 @ns mutantmonsters
-@ hulk_hammer creeper_shard endersoul_hand mutant_skeleton_chestplate mutant_skeleton_skull mutant_skeleton_leggings mutant_skeleton_boots chemical_x | Les monstres mutants laissent *un morceau d'eux-mêmes*. Le produit X en crée un, à tes risques. | Mutant monsters leave *a part of themselves*. Chemical X creates one, at your own risk. | m
+@ hulk_hammer creeper_shard endersoul_hand mutant_skeleton_chestplate mutant_skeleton_skull mutant_skeleton_leggings mutant_skeleton_boots | Les monstres mutants laissent *un morceau d'eux-mêmes*. Ce sont des armes et une armure. | Mutant monsters leave *a part of themselves*. They are weapons and an armor. | m
 === b_lune | combattre | behemothmoon:behemoth_sword | lunes | SCARLET | §c | La Lune Béhémoth, de près | The Behemoth Moon, up close | Tout ce que cette nuit peut t'apprendre | Everything that night can teach you
 > Le chapitre *Lunes et invasions* explique la nuit. Celui-ci dit tout ce que l'on peut y gagner, étape par étape.
 > L'*Almanach lunaire* reste ton meilleur ami : il annonce ce qui vient.

@@ -66,12 +66,18 @@ TIER_COLORS = {"debutant": GREEN, "aventurier": SKY, "expert": MAGENTA, "maitre"
 GROUPS = [
     {"key": "comprendre", "title": T("Comprendre", "Understand"), "color": TURQUOISE},
     {"key": "chemin", "title": T("Le chemin de la Lune", "The Path to the Moon"), "color": VIOLET},
-    {"key": "vivre", "title": T("Vivre", "Living"), "color": GREEN},
-    {"key": "explorer", "title": T("Explorer", "Exploring"), "color": SKY},
-    {"key": "combattre", "title": T("Combattre", "Fighting"), "color": SCARLET},
-    {"key": "magie", "title": T("Magie", "Magic"), "color": MAGENTA},
+    {"key": "survivre", "title": T("Survivre", "Surviving"), "color": GREEN},
+    {"key": "maison", "title": T("Maison et rangement", "Home and storage"), "color": GOLD},
+    {"key": "voyager", "title": T("Voyager", "Travelling"), "color": SKY},
+    {"key": "dimensions", "title": T("Dimensions", "Dimensions"), "color": MAGENTA},
+    {"key": "creatures", "title": T("Créatures et alliés", "Creatures and allies"), "color": (190, 240, 90)},
+    {"key": "combattre", "title": T("Styles de combat", "Fighting styles"), "color": (255, 150, 70)},
+    {"key": "boss", "title": T("Boss et invasions", "Bosses and invasions"), "color": SCARLET},
+    {"key": "equipement", "title": T("Équipement", "Gear"), "color": GOLD},
+    {"key": "magie", "title": T("Magie", "Magic"), "color": VIOLET},
     {"key": "machines", "title": T("Machines", "Machines"), "color": (222, 172, 96)},
-    {"key": "ressources", "title": T("Ressources", "Resources"), "color": GOLD},
+    {"key": "reseaux", "title": T("Réseaux et logistique", "Networks and logistics"), "color": SKY},
+    {"key": "ressources", "title": T("Ressources infinies", "Endless resources"), "color": GREEN},
 ]
 
 TABLES = [
@@ -1588,36 +1594,40 @@ GOALS = {
 
 def summary(chapters):
     """The map of the book: every chapter as a big clickable object, one frame per group."""
-    images, y = [], 0.6
-    for g in GROUPS:
+    images, w, step = [], 14.6, 1.72
+    tops = [0.6, 0.6]                       # two columns of categories
+    heights = [0.3 + 1.8 * -(-sum(c["group"] == g["key"] for c in chapters) // 8) for g in GROUPS]
+    half, done = sum(heights) / 2, 0
+    for g, h in zip(GROUPS, heights):
         chs = [c for c in chapters if c["group"] == g["key"]]
-        w, step = 15.4, 1.72
-        rows = [chs[i:i + 8] for i in range(0, len(chs), 8)]
-        h = 0.3 + 1.8 * len(rows)
-        images.append({"tex": ("frame", w, h, g["color"]), "x": 0, "y": y + h / 2, "w": w, "h": h, "order": -5})
-        for r, c in [(r, c) for r, row in enumerate(rows) for c in row]:
-            if c is rows[r][0]:
-                x = -(len(rows[r]) - 1) * step / 2
-                y += 1.8 if r else 0
-            images.append({"tex": ("halo", c["accent"]), "x": x, "y": y + 1.05, "w": 2.0, "h": 2.0, "order": -4, "alpha": 170})
-            images.append({"icon": c["icon"], "x": x, "y": y + 1.05, "w": 1.15, "h": 1.15, "order": 2, "click": c["key"],
+        side = 0 if done + h / 2 < half else 1
+        done += h
+        x0, y = (-1 if side == 0 else 1) * (w / 2 + 0.3), tops[side]
+        tops[side] += h + 0.55
+        images.append({"tex": ("frame", w, h, g["color"]), "x": x0, "y": y + h / 2, "w": w, "h": h, "order": -5})
+        images.append({"tex": ("hint", g["color"]), "x": x0 - w / 2 + 0.1, "y": y + 0.1, "w": 0.8, "h": 0.8, "order": 3, "hover": [g["title"]]})
+        for i, c in enumerate(chs):
+            row = chs[i - i % 8:i - i % 8 + 8]
+            x, cy = x0 + (i % 8 - (len(row) - 1) / 2) * step, y + 1.05 + i // 8 * 1.8
+            images.append({"tex": ("halo", c["accent"]), "x": x, "y": cy, "w": 2.0, "h": 2.0, "order": -4, "alpha": 170})
+            images.append({"icon": c["icon"], "x": x, "y": cy, "w": 1.15, "h": 1.15, "order": 2, "click": c["key"],
                            "hover": [c["title"], c["subtitle"], T("Clique pour ouvrir ce chapitre", "Click to open this chapter")]})
-            x += step
-        y += 2.45
     images.append({"tex": ("halo", TURQUOISE), "x": 0, "y": -1.4, "w": 4.0, "h": 4.0, "order": -3})
     q = {"key": "sommaire.intro", "x": 0, "y": -1.4, "shape": "diamond", "size": 2.2, "bold": True, "icon": "minecraft:compass", "color": TURQUOISE,
          "title": T("Le sommaire", "The contents"), "desc": D([
              "Chaque objet de cette page ouvre un chapitre : §eclique dessus§r. Passe la souris pour lire son nom.", "",
              "§6Le chemin de la Lune§r est le fil principal : une page par palier, avec ses conditions.",
-             "Les autres pages expliquent les mods, un cadre par mod. Va où tu veux, dans l'ordre que tu veux.", "",
-             "§d?§r dans un cadre : ce mod est conseillé. Passe la souris dessus pour savoir pourquoi.",
+             "Ensuite, §eun chapitre = un mod§r, rangé par catégorie. Va où tu veux, dans l'ordre que tu veux.",
+             "Tu ne sais pas où aller ? Ouvre §bPar où commencer§r, dans Dimensions.", "",
+             "§d?§r dans le coin d'un cadre : passe la souris dessus, il explique à quoi sert ce cadre et comment le lire.",
              "§eHexagone§r : par où commencer. §eEngrenage§r : la maîtrise, avec une meilleure récompense.",
              "Une ligne entre deux quêtes : fais la première d'abord.",
          ], [
              "Every object on this page opens a chapter: §eclick it§r. Hover it to read its name.", "",
              "§6The Path to the Moon§r is the main thread: one page per tier, with its conditions.",
-             "The other pages explain the mods, one frame per mod. Go where you want, in any order.", "",
-             "§d?§r in a frame: this mod is advised. Hover it to know why.",
+             "After it, §eone chapter = one mod§r, sorted by category. Go where you want, in any order.",
+             "Don't know where to go? Open §bWhere to start§r, in Dimensions.", "",
+             "§d?§r in the corner of a frame: hover it, it explains what the frame is for and how to read it.",
              "§eHexagon§r: where to start. §eGear§r: mastery, with a better reward.",
              "A line between two quests: do the first one first.",
          ]), "tasks": [check(T("Compris", "Got it"))], "rewards": [xp(10)]}

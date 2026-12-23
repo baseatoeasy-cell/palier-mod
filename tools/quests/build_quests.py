@@ -27,6 +27,7 @@ import content  # noqa: E402
 import art  # noqa: E402
 import loot  # noqa: E402
 import tree  # noqa: E402
+import schemas  # noqa: E402
 import sheet  # noqa: E402
 import walls  # noqa: E402
 
@@ -118,9 +119,28 @@ def colored(key, color, bold=False):
     return json.dumps(j, ensure_ascii=False)
 
 
+def named(frame, label, w, halo):
+    """The light behind the object and the name of the frame, drawn on the frame itself (one picture less to send)."""
+    scale = frame.size[0] / w
+    out = frame.copy()
+    side = round(2.2 * scale)
+    light = halo.convert("RGBA").resize((side, side), 1)
+    light.putalpha(light.getchannel("A").point(lambda a: a * 150 // 255))
+    x, y = round((0.95 - 1.1) * scale), round((0.75 - 1.1) * scale)
+    light = light.crop((-x, -y, side, side))
+    out.alpha_composite(light.crop((0, 0, min(light.size[0], out.size[0]), min(light.size[1], out.size[1]))), (0, 0))
+    if label:
+        room_w, tall = (w - 2.9) * scale, 0.62 * scale
+        k = min(tall / label.size[1], room_w / label.size[0])
+        label = label.resize((max(1, round(label.size[0] * k)), max(1, round(label.size[1] * k))), 0 if k >= 1 else 1)
+        out.alpha_composite(label, (round(1.75 * scale), round(0.75 * scale - label.size[1] / 2)))
+    return out
+
+
 class Textures:
     def __init__(self):
         self.images = {}
+        self.short = {}
 
     def add(self, name, img):
         self.images[name] = img
@@ -132,51 +152,40 @@ class Textures:
             if spec not in self.images:
                 raise SystemExit("unknown texture " + spec)
             return "behemoon:textures/quests/%s.png" % spec
-        kind = spec[0]
-        if kind == "frame":
-            _, w, h, rgb = spec
-            name = "frame_%s_%s_%02x%02x%02x" % (str(w).replace(".", "_"), str(h).replace(".", "_"), *rgb)
-            if name not in self.images:
-                self.images[name] = art.frame(w, h, rgb)
-        elif kind == "halo":
-            name = "halo_%02x%02x%02x" % spec[1]
-            if name not in self.images:
+        # the name of each picture travels with the book: as short as possible
+        n = int(hashlib.sha1(repr(spec).encode()).hexdigest(), 16)
+        name = "~" + "".join("0123456789abcdefghijklmnopqrstuvwxyz"[n // 36 ** k % 36] for k in range(5))
+        if self.short.setdefault(name, spec) != spec:
+            raise SystemExit("two pictures share the name " + name)
+        if name not in self.images:
+            kind = spec[0]
+            if kind == "frame":
+                self.images[name] = art.frame(*spec[1:4])
+                if len(spec) > 4:
+                    self.images[name] = named(self.images[name], art.label(spec[4], spec[3]) if spec[4] else None, spec[1], art.halo(spec[3]))
+            elif kind == "halo":
                 self.images[name] = art.halo(spec[1])
-        elif kind == "arrow":
-            _, w, h, rgb = spec
-            name = "arrow_%s_%s_%02x%02x%02x" % (str(w).replace(".", "_"), str(h).replace(".", "_"), *rgb)
-            if name not in self.images:
-                self.images[name] = art.arrow(w, h, rgb)
-        elif kind == "line":
-            _, w, rgb = spec
-            name = "line_%s_%02x%02x%02x" % (str(w).replace(".", "_"), *rgb)
-            if name not in self.images:
-                self.images[name] = art.divider(w, rgb, diamond=False)
-        elif kind == "divider":
-            _, w, rgb = spec
-            name = "divider_%s_%02x%02x%02x" % (str(w).replace(".", "_"), *rgb)
-            if name not in self.images:
-                self.images[name] = art.divider(w, rgb)
-        elif kind == "label":
-            _, text, rgb = spec
-            name = "label/" + "".join(c if c.isalnum() else "_" for c in text.lower()) + "_%02x%02x%02x" % rgb
-            if name not in self.images:
-                self.images[name] = art.label(text, rgb)
-        elif kind == "hint":
-            name = "hint_%02x%02x%02x" % spec[1]
-            if name not in self.images:
+            elif kind == "arrow":
+                self.images[name] = art.arrow(*spec[1:])
+            elif kind == "line":
+                self.images[name] = art.divider(spec[1], spec[2], diamond=False)
+            elif kind == "divider":
+                self.images[name] = art.divider(spec[1], spec[2])
+            elif kind == "label":
+                self.images[name] = art.label(spec[1], spec[2])
+            elif kind == "hint":
                 self.images[name] = art.hint(spec[1])
-        else:
-            raise SystemExit("unknown texture kind " + kind)
-        return "behemoon:textures/quests/%s.png" % name
+            else:
+                raise SystemExit("unknown texture kind " + kind)
+        return "behemoon:q/%s.png" % name[1:]
 
     def size(self, ref):
-        return self.images[ref[len("behemoon:textures/quests/"):-4]].size
+        return self.images["~" + ref[len("behemoon:q/"):-4] if ref.startswith("behemoon:q/") else ref[len("behemoon:textures/quests/"):-4]].size
 
     def save(self, folder):
         os.makedirs(folder, exist_ok=True)
         for name, img in self.images.items():
-            path = os.path.join(folder, name + ".png")
+            path = os.path.join(folder, "..", "..", "q", name[1:] + ".png") if name[0] == "~" else os.path.join(folder, name + ".png")
             os.makedirs(os.path.dirname(path), exist_ok=True)
             img.save(path)
 
@@ -273,6 +282,18 @@ class Texts:
 def colored_text(text, color):
     """The same as colored(), for a text that goes through a language file."""
     return "§" + color + text
+
+
+DRAWINGS = schemas.read()
+SEEN = set()
+
+
+def recipe_of(q):
+    """The object whose recipe is drawn above the text: the one the quest asks for, when it asks for a single kind."""
+    items = [t["item"] for t in q["tasks"] if t["type"] == "item"]
+    if len(q["tasks"]) != 1 or len(items) != 1 or "tag" in tree.DATA["items"].get(items[0], {}) or items[0].startswith(("comb:", "model:")):
+        return None
+    return items[0] if "norecipe" not in q.get("opt", ()) else None
 
 
 SMALL = 0.86      # size of the objects at the end of a branch: the usual one
@@ -462,6 +483,7 @@ def main():
     title = json.dumps(["", {"text": "Behe", "color": art.hexc(art.TURQUOISE), "bold": True},
                         {"text": "mo", "color": art.hexc(art.VIOLET), "bold": True},
                         {"text": "on", "color": art.hexc(art.SCARLET), "bold": True}])
+    walls_of = {}
     data = {
         "default_autoclaim_rewards": "disabled",
         "default_consume_items": False,
@@ -544,6 +566,17 @@ def main():
         groups.append({"id": gid, "title": colored(key, art.hexc(g["color"]), True)})
     write(os.path.join(QUESTS, "chapter_groups.snbt"), {"chapter_groups": groups})
 
+    # one wallpaper per chapter: the same landscape seen in another light when several mods share it
+    first = {}
+    for ch in chapters:
+        if "wall" in ch:
+            name = "wall/" + ch["wall"]
+            if first.setdefault(name, ch["accent"]) != ch["accent"]:
+                name = "%s_%02x%02x%02x" % (name, *ch["accent"])
+                if name not in tex.images:
+                    tex.add(name, art.tinted(tex.images["wall/" + ch["wall"]], ch["accent"]))
+            walls_of[ch["key"]] = tex.make(name)
+
     # chapters
     quest_ids = {}
     for ch in chapters:
@@ -608,7 +641,7 @@ def main():
                 "x": float(q["x"]),
                 "y": float(q["y"]),
                 "tasks": [build_task(t, qkey, i, texts) for i, t in enumerate(q["tasks"])],
-                "rewards": [build_reward(r, qkey, i, tables, ckey) for i, r in enumerate(with_find(q.get("rewards", [])))],
+                "rewards": [build_reward(r, qkey, i, tables, qkey.split(".")[0]) for i, r in enumerate(with_find(q.get("rewards", [])))],
             }
             if q["title"]:
                 texts.put("behemoon.quest.%s.title" % qkey, *q["title"])
@@ -632,6 +665,15 @@ def main():
                 desc += shot_line(q["shot"], color, tex)
             if q.get("banner"):
                 desc += ["{image:%s width:240 height:84 align:center}" % tex.make("banner/" + q["banner"]), ""]
+            elif q.get("schemas") or recipe_of(q):
+                for name in q.get("schemas") or ():
+                    if name not in DRAWINGS:
+                        raise SystemExit("%s: unknown drawing %s" % (qkey, name))
+                    d = DRAWINGS[name]
+                    desc += ["{image:paliers:schema/%s.png width:%d height:%d align:center}" % (name, d["w"], d["h"]), ""]
+                    SEEN.add(name)
+                if recipe_of(q):
+                    desc += ["{image:paliers:recipe/%s.png width:150 height:62 align:center}" % recipe_of(q).replace(":", "/", 1), ""]
             elif q.get("deco") and not q["deco"].startswith(("tex:", "comb:", "model:")):
                 desc += ["{image:item:%s width:40 height:40 align:center}" % q["deco"], ""]
             tier = next((t["advancement"].split("/")[1].split("_")[0] for t in q["tasks"]
@@ -677,6 +719,14 @@ def main():
             json.dump(texts.lang[lang], f, ensure_ascii=False, indent=2, sort_keys=True)
             f.write("\n")
 
+    # the drawings, drawn in the game by Paliers with the real objects
+    folder = os.path.join(OUT, "kubejs", "assets", "behemoon", "schemas")
+    os.makedirs(folder)
+    for name, d in DRAWINGS.items():
+        with open(os.path.join(folder, name + ".json"), "w", encoding="utf-8") as f:
+            json.dump(d, f, ensure_ascii=False, separators=(",", ":"))
+    print("%d drawings, not used: %s" % (len(DRAWINGS), " ".join(sorted(set(DRAWINGS) - SEEN)) or "none"))
+
     # textures and theme
     tex.save(TEX)
     os.makedirs(os.path.dirname(THEME), exist_ok=True)
@@ -685,7 +735,7 @@ def main():
     theme += "\n// one wallpaper per chapter\n"
     for ch in chapters:
         if "wall" in ch:
-            theme += "[%s]\nbackground: %s\n\n" % (hex_id("chapter", ch["key"]), tex.make("wall/" + ch["wall"]))
+            theme += "[%s]\nbackground: %s\n\n" % (hex_id("chapter", ch["key"]), walls_of[ch["key"]])
     for path in (THEME, THEME_PACK):
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w", encoding="utf-8") as f:
@@ -724,7 +774,7 @@ def prune_and_measure(texts, chapters):
             used.update(re.findall(r"behemoon\.[\w.]+", value))
     texts.prune(used)
     print("message to the players: %d KB of 1024 (%d of them for the biggest chapter)" % (size / 1024, max(NET) / 1024), "pictures", sum(PICTURES) // 1024)
-    if size > 920 * 1024:
+    if size > 960 * 1024:
         raise SystemExit("the quest book is too big to be sent")
 
 

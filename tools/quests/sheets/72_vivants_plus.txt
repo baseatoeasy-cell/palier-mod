@@ -33,7 +33,7 @@
 - breeding_chamber | *Croise deux abeilles dans leurs cages* sans courir après. | *Breeds two bees in their cages* without chasing them. | 75, m
 - incubator | Fait grandir un bébé, ou change un œuf en abeille. | Grows a baby, or turns an egg into a bee. | m
 - catcher | Aspire les abeilles devant lui dans des cages. | Sucks bees ahead of it into cages.
-@ gene_indexer cryo_stasis | Range tous tes gènes, et garde les abeilles au frais. | Sorts all your genes, and keeps bees on ice.
+@ gene_indexer | Il range tous tes gènes. | It sorts all your genes.
 - upgrade_base*4 | La base des améliorations de ruche. | The base of hive upgrades.
 @ upgrade_productivity upgrade_productivity_2 upgrade_productivity_3 upgrade_productivity_4 upgrade_time upgrade_comb_block upgrade_breeding upgrade_bee_sampler upgrade_range upgrade_filter upgrade_anti_teleport upgrade_simulator upgrade_not_babee | Plus de rayons, plus vite, en blocs. Le *simulateur* garde les abeilles dedans : bien mieux pour la fluidité du jeu. | More combs, faster, in blocks. The *simulator* keeps bees inside: much better for the game's smoothness.
 --- abeilles_a | productivebees:configurable_honeycomb | GOLD | Bees I | Bees I

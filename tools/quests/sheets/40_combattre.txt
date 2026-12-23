@@ -80,6 +80,7 @@
 > Deux gemmes identiques et de la poudre : une gemme plus pure.
 < Two identical gems and some dust: a purer gem.
 * etagere | apotheosis:hellshelf | Au-delà du niveau 30 | Beyond level 30 | item:apotheosis:hellshelf, item:apotheosis:seashelf | 100
+= table_enchant
 > De nouvelles *étagères* montent la table jusqu'au niveau 100. Le survol explique Eterna, Quanta et Arcana.
 < New *shelves* take the table up to level 100. Hovering explains Eterna, Quanta and Arcana.
 * biblio | apotheosis:library | La bibliothèque | The library | item:apotheosis:library | 200, bag:sac_expert | gear
@@ -110,17 +111,9 @@
 --- enigma | enigmaticlegacy:enigmatic_amulet | MAGENTA | Enigmatic Legacy | Enigmatic Legacy
 ? L'anneau maudit rend tout plus dur, pour toujours, contre des objets introuvables autrement. À toi de voir.
 ! The cursed ring makes everything harder, forever, for items found nowhere else. It is up to you.
-* amulette | enigmaticlegacy:enigmatic_amulet | L'amulette | The amulet | item:enigmaticlegacy:enigmatic_amulet | 25
-> Un cadeau du premier jour : sa couleur décide de son pouvoir.
-< A gift from day one: its color decides its power.
 * aimant | enigmaticlegacy:magnet_ring | L'anneau aimanté | The magnet ring | item:enigmaticlegacy:magnet_ring | 50
 > Tout ce qui traîne vient à toi.
 < Whatever lies around comes to you.
-* anneau | enigmaticlegacy:cursed_ring | L'anneau des sept malédictions | The Ring of Seven Curses | ok | 50 | opt
-> !!On ne le retire plus.!! Les monstres frappent plus fort, le feu ne s'éteint pas, le sommeil te fuit.
-> En échange, certains objets ne s'ouvrent qu'à ceux qui le portent.
-< !!It cannot be taken off.!! Monsters hit harder, fire doesn't go out, sleep flees you.
-< In return, some items only open to those who wear it.
 * etherium | enigmaticlegacy:etherium_ingot | L'éthérium | Etherium | item:enigmaticlegacy:etherium_ingot | 200 | gear
 > Un métal de l'End aux outils immenses.
 < A metal of the End with huge tools.
@@ -171,7 +164,7 @@
 * remnant | minecraft:chiseled_sandstone | Le Vestige ancien | The Ancient Remnant | kill:cataclysm:ancient_remnant | 600, bag:sac_legende | gear
 > Sous le désert, dans la pyramide maudite.
 < Under the desert, in the cursed pyramid.
---- iaf | iceandfire:bestiary | SKY | Ice and Fire | Ice and Fire
+--- iaf | iceandfire:bestiary | SKY | Ice and Fire | Ice and Fire | chain
 ? Ne réveille pas un dragon avant le diamant. Un œuf volé est un allié pour toute la partie.
 ! Don't wake a dragon before diamond. A stolen egg is an ally for the whole game.
 * bestiaire | iceandfire:bestiary | Le bestiaire | The bestiary | item:iceandfire:bestiary | 50
@@ -192,7 +185,7 @@
 * acier | iceandfire:dragonsteel_ice_ingot | L'acier de dragon | Dragonsteel | item:iceandfire:dragonsteel_fire_ingot | 500, bag:sac_legende | gear
 > Une forge, le souffle d'un dragon adulte, et du sang. Le meilleur métal du mod.
 < A forge, the breath of an adult dragon, and blood. The best metal of the mod.
---- saint | saintsdragons:draconic_codex | GOLD | Saint's Dragons | Saint's Dragons
+--- saint | saintsdragons:draconic_codex | GOLD | Saint's Dragons | Saint's Dragons | chain
 ? Un dragon pour Légende, Ignivorus pour Ascendant : ce sont les plus grands du pack.
 ! One dragon for Legend, Ignivorus for Ascendant: they are the biggest of the pack.
 * codex | saintsdragons:draconic_codex | Le Codex draconique | The Draconic Codex | item:saintsdragons:draconic_codex | 50
@@ -214,7 +207,7 @@
 * umvuthi | mowziesmobs:grant_suns_blessing | Umvuthi | Umvuthi | kill:mowziesmobs:umvuthi | 250
 > L'oiseau du soleil. Vaincs-le, ou fais-lui une offrande d'or.
 < The sun bird. Defeat it, or offer it gold.
---- bomd | bosses_of_mass_destruction:obsidian_heart | VIOLET | Bosses of Mass Destruction | Bosses of Mass Destruction
+--- bomd | bosses_of_mass_destruction:obsidian_heart | VIOLET | Bosses of Mass Destruction | Bosses of Mass Destruction | chain
 * liche | bosses_of_mass_destruction:ancient_anima | La Liche de la nuit | The Night Lich | kill:bosses_of_mass_destruction:lich | 350
 > Dans les terres gelées, au sommet de sa tour. Une *étoile des âmes* t'y mène.
 < In the frozen lands, atop its tower. A *soul star* leads you there.
@@ -262,6 +255,7 @@
 > Il entend l'or tinter.
 < It hears gold clinking.
 * chevalier | goldenwarden:golden_knight_totem | Le serment du chevalier | The knight's oath | kill:goldenwarden:golden_knight | 800
+= chevalier_or
 > Pose sa statue sur un socle de *neuf blocs d'or ancien*.
 < Place his statue on a base of *nine ancient gold blocks*.
 * ascendant | goldenwarden:ascendant_chestplate | Le manteau du souverain | The sovereign's mantle | item:goldenwarden:ascendant_chestplate | 1000, bag:sac_legende | gear
@@ -273,7 +267,7 @@
 > Les lunes avancées ne se lèvent que si un joueur *Expert* ou plus est connecté.
 < Some nights are not like the others. The *lunar almanac* announces them: always keep it with you.
 < Advanced moons only rise if an *Expert* player or higher is online.
---- alma | behemothmoon:lunar_almanac | VIOLET | Lire le ciel | Read the sky
+--- alma | behemothmoon:lunar_almanac | VIOLET | Lire le ciel | Read the sky | chain
 ? L'almanach est ton guide jusqu'à la fin : lunes, sceaux, Présences, et plus tard le chemin de Béhémoon.
 ! The almanac is your guide until the end: moons, seals, Presences, and later the way to Behemoon.
 * almanach | behemothmoon:lunar_almanac | L'almanach | The almanac | adv:behemothmoon:lunar_almanac | 50
@@ -333,6 +327,7 @@
 > Une traînée, un grondement, un cratère. *Pretty Meteors* : va voir avant les autres joueurs.
 < A trail, a rumble, a crater. *Pretty Meteors*: go look before the other players.
 * phare | behemothmoon:meteor_beacon | Le Phare météore | The Meteor Beacon | adv:behemothmoon:meteor_beacon | 400
+= phare
 > Il change une nuit de lune en nuit presque calme.
 < It turns a moon night into an almost quiet one.
 * entier | minecraft:netherite_block | À pleine puissance | At full power | adv:behemothmoon:meteor_beacon_full | 500 | gear

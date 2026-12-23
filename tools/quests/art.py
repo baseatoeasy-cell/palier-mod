@@ -678,3 +678,13 @@ def mystery_icon(main, light, dark):
                         po[x, y] = dark + (255,)
                         break
     return out
+
+
+def tinted(img, rgb, strength=0.42):
+    """The same landscape in the light of another color."""
+    import numpy as np
+    a = np.asarray(img.convert("RGB")).astype("float32")
+    light = a @ np.array([0.3, 0.59, 0.11], dtype="float32")
+    target = light[..., None] * np.array(rgb, dtype="float32") / max(1.0, 0.3 * rgb[0] + 0.59 * rgb[1] + 0.11 * rgb[2])
+    out = a * (1 - strength) + target * strength
+    return Image.fromarray(np.clip(out, 0, 255).astype("uint8"), "RGB")

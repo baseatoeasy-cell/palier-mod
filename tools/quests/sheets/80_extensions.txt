@@ -1,0 +1,638 @@
+# ------------------------------------------------------------------ mods that had no page of their own
++== epicf
+--- parcours | epicfight:uchigatana | SCARLET | Le parcours | The path | chain
+? Esquive et garde sauvent la vie contre les boss : apprends-les avant le palier Expert.
+! Dodging and guarding save your life against bosses: learn them before the Expert tier.
+* mode | epicfight:iron_longsword | Le mode combat | Battle mode | ok | 25
+> Appuie sur *R* : ta barre change, tu es en *mode combat*. Appuie encore : mode minage, le jeu normal.
+> !!R ne fait rien ?!! Un autre mod prend la touche. *Options → Contrôles*, cherche « Epic Fight », choisis une touche libre.
+< Press *R*: your bar changes, you are in *battle mode*. Press again: mining mode, the normal game.
+< !!R does nothing?!! Another mod takes the key. *Options → Controls*, search "Epic Fight", choose a free key.
+* coups | epicfight:iron_greatsword | Les enchaînements | Combos | ok | 10
+> *Clic gauche plusieurs fois* : un enchaînement. *Cours puis clique* : une charge. *Saute puis clique* : une attaque aérienne.
+> *Clic gauche maintenu* : l'attaque spéciale, quand son icône (en bas à droite) est pleine.
+< *Left-click several times*: a combo. *Run then click*: a charge. *Jump then click*: an aerial attack.
+< *Hold left-click*: the special attack, when its icon (bottom right) is full.
+* livre | epicfight:skillbook | Apprendre une technique | Learn a skill | item:epicfight:skillbook | 75
+> Un *livre de technique* se trouve sur les monstres et dans les coffres. *Clic droit* pour l'apprendre. La touche *K* ouvre tes techniques.
+< A *skill book* is found on monsters and in chests. *Right-click* to learn it. The *K* key opens your skills.
+* esquive | minecraft:feather | L'esquive et la garde | Dodge and guard | ok | 25
+> *Esquive* (Alt gauche) : une roulade, tu ne prends *aucun dégât* pendant. *Garde* (clic droit, l'épée en main) : juste avant le coup, elle le renvoie.
+> La barre jaune est ton *endurance* : vide, tu ne peux plus esquiver. Recule et respire.
+< *Dodge* (left Alt): a roll, you take *no damage* during it. *Guard* (right-click, sword in hand): just before the blow, it parries.
+< The yellow bar is your *stamina*: empty, you can't dodge. Step back and breathe.
+* armes | epicfight:uchigatana | À chacun son arme | To each their weapon | item:epicfight:uchigatana, item:epicfight:iron_greatsword, item:epicfight:iron_spear | 100
+> *Uchigatana* : vive et précise. *Grande épée* : lente, écrase les groupes. *Lance* : longue portée, avec un bouclier. *Dagues* : une dans chaque main.
+< *Uchigatana*: quick and precise. *Greatsword*: slow, crushes groups. *Spear*: long reach, with a shield. *Daggers*: one in each hand.
+* mannequin | dummmmmmy:target_dummy | S'entraîner | Practice | item:dummmmmmy:target_dummy | 50 | gear
+> Le *mannequin* (mod MmmMmmMmmMmm) affiche les dégâts de chaque coup. Essaie toutes tes armes dessus avant un boss.
+< The *dummy* (MmmMmmMmmMmm mod) shows the damage of each hit. Try all your weapons on it before a boss.
+--- wom | wom:agony | VIOLET | Weapons of Minecraft | Weapons of Minecraft
+? Une extension d'Epic Fight : des armes rares, avec des techniques qu'aucune autre n'a.
+! An Epic Fight add-on: rare weapons, with moves no other has.
+* baton | wom:iron_staff | Le bâton | The staff | item:wom:iron_staff | 50
+> Il tourne et repousse tout ce qui t'entoure. Facile à fabriquer : commence par lui.
+< It spins and pushes back all around you. Easy to craft: start with it.
+* hache | wom:iron_greataxe | La grande hache | The greataxe | item:wom:iron_greataxe | 50
+> Très lente. Un seul coup suffit souvent.
+< Very slow. One blow is often enough.
+* agony | wom:agony | Agony | Agony | item:wom:agony | 200
+> Une lance qui frappe en tournoyant dans les airs.
+< A spear that strikes while whirling in the air.
+* ruine | wom:ruine | Ruine | Ruine | item:wom:ruine | 200
+> Une épée géante qui vole la vie de ce qu'elle touche.
+< A giant sword that steals life from what it hits.
+* satsujin | wom:satsujin | Satsujin | Satsujin | item:wom:satsujin | 200
+> Un katana qu'on dégaine en un éclair.
+< A katana drawn in a flash.
+* blaster | wom:ender_blaster | L'Ender Blaster | The Ender Blaster | item:wom:ender_blaster | 200
+> Des pistolets, oui. On se bat avec comme avec des poings.
+< Pistols, yes. You fight with them as with fists.
+* solar | wom:solar | Solar et Moonless | Solar and Moonless | item:wom:solar | 300 | gear
+> Deux lames contraires : l'une brûle, l'autre coupe la nuit.
+< Two opposite blades: one burns, the other cuts the night.
+--- yamato | cdmoveset:yamato | BLUE | Corrupt Moveset | Corrupt Moveset
+? Un autre ajout pour Epic Fight : les épées de tous les jours gagnent de nouveaux enchaînements.
+! Another Epic Fight add-on: everyday swords gain new combos.
+* katana | cdmoveset:katana | Le katana | The katana | item:cdmoveset:katana | 100
+> Il frappe en rentrant au fourreau.
+< It strikes as it returns to its sheath.
+* tachi | cdmoveset:great_tachi | Le grand tachi | The great tachi | item:cdmoveset:great_tachi | 150
+> Une lame plus longue que toi.
+< A blade longer than you.
+* yama | cdmoveset:yamato | Yamato | Yamato | item:cdmoveset:yamato | 300 | gear
+> La plus rare. Ses coups partent *à distance*.
+< The rarest. Its blows land *from afar*.
+--- rapiere | refm:iron_rapier | PINK | Rapiers, bows | Rapiers, bows
+? Deux petites extensions : les rapières (Refm) et deux arcs légendaires.
+! Two small add-ons: rapiers (Refm) and two legendary bows.
+* fer | refm:iron_rapier | La rapière | The rapier | item:refm:iron_rapier | 50
+> Elle pique : rapide, longue, parfaite contre une seule cible.
+< It stabs: quick, long, perfect against a single target.
+* neth | refm:netherite_rapier | En netherite | In netherite | item:refm:netherite_rapier | 150
+> Elle s'améliore ensuite de trois façons : *Wither*, *Océan* ou *End*, à la table de forge.
+< It then upgrades in three ways: *Wither*, *Ocean* or *End*, at the smithing table.
+* arc | p1nero_bow:mortis | Mortis et Oblivionis | Mortis and Oblivionis | item:p1nero_bow:mortis | 250 | gear
+> Deux arcs qui se manient en mode combat.
+< Two bows wielded in battle mode.
+
++== simplew
+--- types | simple_weapons:iron_katana | STEEL | Huit armes | Eight weapons
+? Ces armes existent dans presque tous les métaux du pack. Choisis *d'abord la forme*, puis le métal.
+! These weapons exist in almost every metal of the pack. Choose *the shape first*, then the metal.
+* dague | simple_weapons:iron_dagger | La dague | The dagger | item:simple_weapons:iron_dagger | 25
+> Très rapide, très courte. Une dans chaque main.
+< Very fast, very short. One in each hand.
+* poing | simple_weapons:iron_fist | Le poing | The fist | item:simple_weapons:iron_fist | 25
+> Pour ceux qui aiment être tout près.
+< For those who like it up close.
+* cimeterre | simple_weapons:iron_scimitar | Le cimeterre | The scimitar | item:simple_weapons:iron_scimitar | 25
+> Une épée courbe, un peu plus rapide.
+< A curved sword, a bit faster.
+* katana | simple_weapons:iron_katana | Le katana | The katana | item:simple_weapons:iron_katana | 25
+> Équilibré : le bon choix si tu hésites.
+< Balanced: the right choice if you hesitate.
+* faucille | simple_weapons:iron_sickle | La faucille | The sickle | item:simple_weapons:iron_sickle | 25
+> Petite et rapide.
+< Small and fast.
+* faux | simple_weapons:iron_scythe | La faux | The scythe | item:simple_weapons:iron_scythe | 25
+> Elle fauche *tout devant toi* : parfaite contre les groupes.
+< It mows *everything in front of you*: perfect against groups.
+* lance | simple_weapons:iron_spear | La lance | The spear | item:simple_weapons:iron_spear | 25
+> La plus longue portée.
+< The longest reach.
+* espadon | simple_weapons:iron_greatsword | L'espadon | The greatsword | item:simple_weapons:iron_greatsword | 25
+> Lent, à deux mains, dévastateur.
+< Slow, two-handed, devastating.
+--- metaux | simple_weapons:netherite_katana | GOLD | De mieux en mieux | Better and better
+? Le même katana, du diamant aux métaux des autres dimensions.
+! The same katana, from diamond to the metals of other dimensions.
+* diamant | simple_weapons:diamond_katana | En diamant | In diamond | item:simple_weapons:diamond_katana | 75
+> Le minimum pour Expert.
+< The minimum for Expert.
+* bois | simple_weapons:knightmetal_katana | De la Twilight Forest | From the Twilight Forest | item:simple_weapons:knightmetal_katana | 100
+> Fer-bois, feuille d'acier, métal des chevaliers, ardent : les métaux de la Twilight Forest marchent aussi.
+< Ironwood, steeleaf, knightmetal, fiery: the Twilight Forest's metals work too.
+* neth | simple_weapons:netherite_katana | En netherite | In netherite | item:simple_weapons:netherite_katana | 200
+> À la table de forge, comme une épée.
+< At the smithing table, like a sword.
+* warden | simple_weapons:warden_katana | Du Warden | From the Warden | item:simple_weapons:warden_katana | 300 | gear
+> L'équipement de Deeper and Darker, en katana.
+< Deeper and Darker's gear, as a katana.
+
++== samourai
+--- parcours | samurai_dynasty:diamond_samurai_chestplate | RED | Le parcours | The path | chain
+? Un masque pour Maître, une armure complète pour Légende.
+! A mask for Master, a full armor for Legend.
+* minerais | samurai_dynasty:jade | Jade, rubis, onyx | Jade, ruby, onyx | item:samurai_dynasty:jade*4, item:samurai_dynasty:ruby*4 | 50
+> Des pierres nouvelles dans la roche. Le *jade* et le *rubis* font les lames, l'*argent* et l'*onyx* les armures.
+< New stones in the rock. *Jade* and *ruby* make blades, *silver* and *onyx* armors.
+* acier | samurai_dynasty:steel_ingot | L'acier | Steel | item:samurai_dynasty:steel_ingot*4 | 50
+> La base des armes. Sa recette est au-dessus.
+< The base of the weapons. Its recipe is above.
+* armure | samurai_dynasty:gold_samurai_chestplate | La voie du guerrier | The warrior's way | item:samurai_dynasty:gold_samurai_chestplate | 75
+> L'armure existe en *léger*, *normal* et *maître*, et dans toutes les couleurs.
+< The armor exists in *light*, *normal* and *master*, and in every color.
+* ninja | samurai_dynasty:shuriken | L'autre voie | The other way | item:samurai_dynasty:shuriken*8 | 50
+> *Shurikens* et *kunais* se lancent. La tenue de ninja est plus légère.
+< *Shuriken* and *kunai* are thrown. The ninja outfit is lighter.
+* esprit | samurai_dynasty:spirit_stone | Les esprits | The spirits | kill:samurai_dynasty:enenra*3 | 100
+> L'*Enenra* naît de la fumée. *Oni*, *Kitsune*, *Tanuki*, *Akaname* rôdent la nuit : chacun laisse un morceau de lui.
+< The *Enenra* is born of smoke. *Oni*, *Kitsune*, *Tanuki*, *Akaname* prowl at night: each leaves a piece of itself.
+* sanctuaire | samurai_dynasty:komainu_statue | Le sanctuaire | The shrine | kill:samurai_dynasty:oni | 100
+> _Explorer's Compass_ → « Shrine » et « Torii ». Les lions de pierre à l'entrée ne sont pas toujours en pierre.
+< _Explorer's Compass_ → "Shrine" and "Torii". The stone lions at the entrance are not always stone.
+* masque | samurai_dynasty:kitsune_mask | Le masque | The mask | item:samurai_dynasty:kitsune_mask | 150
+> *Condition de Maître.* Un masque donne le pouvoir de l'esprit qu'il représente.
+< *Master condition.* A mask gives the power of the spirit it shows.
+* katana | samurai_dynasty:katana_kitsune | Un katana d'esprit | A spirit katana | item:samurai_dynasty:katana_kitsune | 200
+> Quatre katanas, quatre esprits : renard, démon, araignée, lécheur.
+< Four katanas, four spirits: fox, demon, spider, licker.
+* complet | samurai_dynasty:diamond_samurai_chestplate | L'armure complète | The full armor | item:samurai_dynasty:diamond_samurai_helmet, item:samurai_dynasty:diamond_samurai_chestplate, item:samurai_dynasty:diamond_samurai_leggings, item:samurai_dynasty:diamond_samurai_boots | 300, bag:sac_expert | gear
+> *Condition de Légende* : une armure de samouraï complète, en diamant ou mieux.
+< *Legend condition*: a full samurai armor, diamond or better.
+
++== chippedm
+--- etablis | chipped:mason_table | GOLD | Les établis | The workbenches
+? Chaque bloc du jeu existe en des dizaines de dessins. *Aucun coût* : un bloc donne un bloc.
+! Every block of the game exists in dozens of designs. *No cost*: one block gives one block.
+* macon | chipped:mason_table | La table du maçon | The mason's table | item:chipped:mason_table | 50
+> Pose-la, *clic droit*, mets une pierre à gauche : tous ses dessins s'affichent. Clique celui que tu veux.
+< Place it, *right-click*, put a stone on the left: all its designs appear. Click the one you want.
+* menuisier | chipped:carpenters_table | La table du menuisier | The carpenter's table | item:chipped:carpenters_table | 25
+> Planches, portes, trappes.
+< Planks, doors, trapdoors.
+* botaniste | chipped:botanist_workbench | L'établi du botaniste | The botanist's workbench | item:chipped:botanist_workbench | 25
+> Feuilles, fleurs, champignons, lianes.
+< Leaves, flowers, mushrooms, vines.
+* metier | chipped:loom_table | Le métier à tisser | The loom table | item:chipped:loom_table | 25
+> Laines et tapis.
+< Wool and carpets.
+* alchimie | chipped:alchemy_bench | La table d'alchimie | The alchemy bench | item:chipped:alchemy_bench | 25
+> Bibliothèques, obsidienne, redstone, minerais.
+< Bookshelves, obsidian, redstone, ores.
+* bricolage | chipped:tinkering_table | La table de bricolage | The tinkering table | item:chipped:tinkering_table | 25
+> Lanternes, torches et rails.
+< Lanterns, torches and rails.
+--- ciseau | rechiseled:chisel | STEEL | Rechiseled | Rechiseled
+? La même idée avec un seul outil, et des blocs qui *se rejoignent* en grands motifs.
+! The same idea with a single tool, and blocks that *join* into large patterns.
+* ciseau | rechiseled:chisel | Le ciseau | The chisel | item:rechiseled:chisel | 50
+> *Clic droit* avec le ciseau, mets une pile de pierres dedans, choisis le motif. Le bouton « connecting » fait se rejoindre les blocs.
+< *Right-click* with the chisel, put a stack of stones in it, choose the pattern. The "connecting" button joins the blocks.
+
++== comfortsm
+--- dormir | comforts:sleeping_bag_red | GREEN | Dormir partout | Sleep anywhere
+? En voyage, un sac de couchage passe la nuit *sans changer ton point de réapparition*.
+! On the road, a sleeping bag passes the night *without changing your spawn point*.
+* sac | comforts:sleeping_bag_red | Le sac de couchage | The sleeping bag | item:comforts:sleeping_bag_red | 25
+> Clic droit au sol : tu dors, et au matin il est déjà rangé.
+< Right-click the ground: you sleep, and in the morning it is already packed.
+* corde | comforts:rope_and_nail | Corde et clou | Rope and nail | item:comforts:rope_and_nail*2 | 25
+> Deux attaches face à face, à trois blocs l'une de l'autre.
+< Two anchors facing each other, three blocks apart.
+* hamac | comforts:hammock_red | Le hamac | The hammock | item:comforts:hammock_red | 50 | gear
+> Entre deux attaches. On y dort *le jour* : tu te réveilles *la nuit*, pratique pour chasser la lune.
+< Between two anchors. You sleep in it *by day* and wake up *at night*, handy for moon hunters.
+
++== poche
+--- baton | crafting_on_a_stick:crafting_table | BRASS | Un établi dans la poche | A workbench in your pocket
+? Fini de poser un établi à chaque arrêt.
+! No more placing a workbench at every stop.
+* etabli | crafting_on_a_stick:crafting_table | L'établi au bâton | Crafting on a stick | item:crafting_on_a_stick:crafting_table | 25
+> Un bâton + un établi. *Clic droit en main* : il s'ouvre, où que tu sois.
+< A stick + a crafting table. *Right-click in hand*: it opens, wherever you are.
+* autres | crafting_on_a_stick:smithing_table | Les autres | The others | item:crafting_on_a_stick:smithing_table, item:crafting_on_a_stick:stonecutter | 25
+> Enclume, meule, métier, table de forge, scie, cartographie : la même recette avec chaque bloc.
+< Anvil, grindstone, loom, smithing table, stonecutter, cartography: the same recipe with each block.
+* ender | ender_chest_on_a_stick:ender_chest_on_a_stick | Le coffre de l'Ender | The ender chest | item:ender_chest_on_a_stick:ender_chest_on_a_stick | 100 | gear
+> Ton coffre de l'Ender, partout avec toi.
+< Your ender chest, everywhere with you.
+
++== photo
+--- appareil | camerapture:camera | WHITE | Prendre une photo | Take a picture | chain
+? Une vraie photo de ton écran, à accrocher au mur. Il en faut une pour Légende.
+! A real picture of your screen, to hang on the wall. Legend asks for one.
+* appareil | camerapture:camera | L'appareil photo | The camera | item:camerapture:camera | 50
+> Garde aussi du *papier* dans ton inventaire : une feuille par photo.
+< Also keep *paper* in your inventory: one sheet per picture.
+* cliche | camerapture:picture | Le cliché | The shot | adv:camerapture:shutterbug | 50
+> *Clic droit* pour viser, *clic gauche* pour prendre. La molette zoome. La photo arrive dans ton inventaire : pose-la sur un mur.
+< *Right-click* to aim, *left-click* to shoot. The wheel zooms. The picture lands in your inventory: place it on a wall.
+* album | camerapture:album | L'album | The album | item:camerapture:album | 50 | gear
+> Un livre pour toutes tes photos.
+< A book for all your pictures.
+
++== fetesm
+--- fetes | mcwholidays:snowman | RED | Selon la fête | For each feast
+? Rien que de la décoration : 300 objets pour Noël et Halloween. Tape *@mcwholidays* dans JEI.
+! Nothing but decoration: 300 objects for Christmas and Halloween. Type *@mcwholidays* in JEI.
+* noel | mcwholidays:snowman | Bonhommes et sapins | Snowmen and trees | item:mcwholidays:snowman | 25
+> Des guirlandes lumineuses, des cadeaux, des chaussettes pour la cheminée.
+< Light strings, presents, stockings for the fireplace.
+* halloween | mcwholidays:carved_evil_pumpkin | Citrouilles | Pumpkins | item:mcwholidays:carved_evil_pumpkin | 25
+> Des citrouilles à visages, des chauves-souris, des ballons.
+< Pumpkins with faces, bats, balloons.
+
++== petitsnavires
+--- parcours | smallships:oak_cog | AQUA | Le parcours | The path | chain
+? Pas envie de vagues de pirates ? Ces bateaux se construisent dès le début, et portent des coffres et des canons.
+! Not in the mood for pirate waves? These ships can be built from the start, and carry chests and cannons.
+* cogue | smallships:oak_cog | La cogue | The cog | item:smallships:oak_cog | 75
+> Un petit bateau à voile. *Pose-le sur l'eau*, monte, puis *R* pour ouvrir la voile : plus elle est ouverte, plus tu vas vite.
+< A small sailing ship. *Place it on water*, get in, then *R* to open the sail: the wider it opens, the faster you go.
+* coffres | minecraft:chest | Des coffres à bord | Chests aboard | ok | 10
+> *Clic droit sur le bateau avec un coffre* : il s'accroche. Accroupi + clic droit : tu ouvres la cale.
+< *Right-click the ship with a chest*: it attaches. Crouch + right-click: you open the hold.
+* drakkar | smallships:oak_drakkar | Le drakkar | The drakkar | item:smallships:oak_drakkar | 125
+> Plus grand et rapide, il passe même sur la glace.
+< Bigger and fast, it even goes over ice.
+* brick | smallships:oak_brigg | Le brick | The brigg | item:smallships:oak_brigg | 150
+> Plusieurs places, plusieurs coffres.
+< Several seats, several chests.
+* canon | smallships:cannon | Les canons | The cannons | item:smallships:cannon*2, item:smallships:cannon_ball*16 | 150
+> *Clic droit sur le bateau* pour les monter. *Poudre + boulets* dans la cale, *Espace* pour tirer.
+< *Right-click the ship* to mount them. *Gunpowder + cannonballs* in the hold, *Space* to fire.
+* ameliorer | smallships_upgrades:speed_upgrade | Améliorer | Upgrade | item:smallships_upgrades:speed_upgrade | 200 | gear
+> Vitesse, solidité, cale plus grande.
+< Speed, sturdiness, a bigger hold.
+
++== bop
+--- monde | biomesoplenty:rose_quartz_chunk | GREEN | Biomes O' Plenty | Biomes O' Plenty
+? Rien à fabriquer d'obligatoire : ce mod change les paysages. Voici ce qui vaut le détour.
+! Nothing mandatory to craft: this mod changes the landscapes. Here is what is worth the trip.
+* voir | naturescompass:naturescompass | Choisir où aller | Choose where to go | ok | 10
+> _Nature's Compass_, puis tape *biomesoplenty* : plus de cinquante biomes. Clique « Chercher ».
+< _Nature's Compass_, then type *biomesoplenty*: more than fifty biomes. Click "Search".
+* quartz | biomesoplenty:rose_quartz_chunk | Le quartz rose | Rose quartz | item:biomesoplenty:rose_quartz_chunk*4 | 75
+> Dans une grotte lumineuse du Nether. Ses cristaux *soignent*.
+< In a glowing cave of the Nether. Its crystals *heal*.
+* sang | biomesoplenty:blood_bucket | Le sang | Blood | item:biomesoplenty:blood_bucket | 75
+> Dans le Nether vivant (Visceral Heap). N'y tombe pas : ce n'est pas de l'eau.
+< In the living Nether (Visceral Heap). Don't fall in: it is not water.
+* neant | biomesoplenty:liquid_null_bucket | Le néant liquide | Liquid null | item:biomesoplenty:liquid_null_bucket | 100
+> Dans les îles sombres de l'End.
+< In the dark islands of the End.
+* tous | biomesoplenty:origin_grass_block | Tous les biomes | Every biome | adv:biomesoplenty:biomesoplenty/all_biomes | 500, bag:sac_expert | gear
+> Le défi du mod. Commence par ceux du monde normal.
+< The mod's challenge. Start with those of the normal world.
+--- ru | regions_unexplored:prismarite_cluster | TURQUOISE | Regions Unexplored | Regions Unexplored
+? Un deuxième mod de paysages, avec des forêts géantes et des grottes de cristal.
+! A second landscape mod, with giant forests and crystal caves.
+* premier | regions_unexplored:mauve_leaves | Première région | First region | adv:regions_unexplored:pioneer | 50
+> _Nature's Compass_ → *regions_unexplored*.
+< _Nature's Compass_ → *regions_unexplored*.
+* prisme | regions_unexplored:prismarite_cluster | La grotte de prisme | The prism cave | item:regions_unexplored:prismarite_cluster | 75
+> De grands cristaux colorés, sous la terre.
+< Tall colored crystals, underground.
+* bois | regions_unexplored:redwood_log | Tous les bois | Every wood | adv:regions_unexplored:got_wood | 150
+> Une bûche de chaque arbre.
+< One log of each tree.
+* expedition | regions_unexplored:blackwood_log | L'expédition | The expedition | adv:regions_unexplored:regions_explored | 500, bag:sac_expert | gear
+> Toutes les régions visitées.
+< Every region visited.
+
++== natural
+--- animaux | naturalist:bug_net | GREEN | La faune | The wildlife
+? Trente animaux de plus. Certains rendent service, d'autres mordent.
+! Thirty more animals. Some are useful, others bite.
+* filet | naturalist:bug_net | Le filet | The bug net | item:naturalist:bug_net | 25
+> Attrape papillons et chenilles *sans les blesser*, à relâcher dans ton jardin.
+< Catches butterflies and caterpillars *without hurting them*, to release in your garden.
+* lucioles | naturalist:glow_goop | Les lucioles | Fireflies | item:naturalist:glow_goop | 25
+> Elles brillent la nuit et laissent une pâte lumineuse.
+< They glow at night and leave a glowing paste.
+* bois | naturalist:antler | Les bois de cerf | Antlers | item:naturalist:antler | 25
+> Un cerf perd ses bois tout seul : pas besoin de le tuer.
+< A deer sheds its antlers by itself: no need to kill it.
+* ours | minecraft:honeycomb | L'ours | The bear | adv:naturalist:husbandry/feed_bear_honeycomb | 75
+> Donne-lui un *rayon de miel* : il te laisse tranquille.
+< Give it a *honeycomb*: it leaves you alone.
+* hippo | minecraft:melon | L'hippopotame | The hippo | adv:naturalist:husbandry/feed_hippo_melon | 75
+> Une pastèque entière, d'un coup. Reste loin de sa bouche.
+< A whole melon, in one bite. Stay away from its mouth.
+* girafe | minecraft:filled_map | La girafe | The giraffe | adv:naturalist:husbandry/ride_giraffe_with_map | 100 | gear
+> Monte dessus avec une carte : tu vois loin.
+< Ride it with a map: you see far.
+
++== betes
+--- parcours | cnb:sporeling_backpack | LIME | Les rencontres | The encounters
+? De petites créatures étranges. La plupart se laissent apprivoiser.
+! Small strange creatures. Most can be tamed.
+* lezard | cnb:lizard_item_desert | Le lézard | The lizard | item:cnb:lizard_item_desert | 50
+> Il se ramasse à la main et se pose sur ton épaule.
+< It is picked up by hand and sits on your shoulder.
+* spore | cnb:sporeling_backpack | Le Sporeling | The Sporeling | item:cnb:sporeling_backpack | 100
+> Un petit champignon qui marche. Apprivoisé, il monte dans ton *sac à dos* et te défend.
+< A small walking mushroom. Tamed, it climbs into your *backpack* and defends you.
+* yeti | cnb:yeti_hide | Le yéti | The yeti | item:cnb:yeti_hide | 75
+> Dans la neige. *Gentil*, sauf si tu touches à son petit.
+< In the snow. *Kind*, unless you touch its young.
+* braise | cnb:cinder_sword | L'épée de braise | The cinder sword | item:cnb:cinder_sword | 100
+> Faite avec les éclats du *Cindershell*, une tortue du Nether. Elle s'embrase quand tu frappes.
+< Made with the shards of the *Cindershell*, a Nether turtle. It ignites as you strike.
+* cactus | cnb:cactem_spear | Les Cactems | The Cactems | item:cnb:cactem_spear | 75
+> Un village de petits cactus armés. Laisse-les tranquilles ou prends leur lance.
+< A village of small armed cacti. Leave them alone or take their spear.
+* baleine | cnb:entity_net | La baleine de l'End | The end whale | item:cnb:entity_net | 100 | gear
+> Elle nage dans le vide, et elle accepte un cavalier. Le *filet* transporte n'importe quelle petite bête.
+< It swims in the void, and it accepts a rider. The *net* carries any small creature.
+
++== aquatique
+--- parcours | upgrade_aquatic:pike | AQUA | Sous l'eau | Underwater
+? Coraux, méduses, brochets, et un requin qui fait peur : le Thrasher.
+! Corals, jellyfish, pikes, and a scary shark: the Thrasher.
+* brochet | upgrade_aquatic:pike | Le brochet | The pike | item:upgrade_aquatic:pike | 50
+> Dans les rivières et marais. Il vole l'objet que tu laisses tomber.
+< In rivers and swamps. It steals the item you drop.
+* meduse | upgrade_aquatic:blue_jelly_torch | Les méduses | The jellyfish | item:upgrade_aquatic:blue_jelly_torch*4 | 50
+> Elles piquent. Leur gelée fait des *torches qui brûlent sous l'eau*.
+< They sting. Their jelly makes *torches that burn underwater*.
+* sommeil | upgrade_aquatic:bedroll | Dormir sous l'eau | Sleep underwater | adv:upgrade_aquatic:adventure/sleep_underwater | 75
+> Un *sac de couchage* se pose partout, même au fond.
+< A *bedroll* goes anywhere, even at the bottom.
+* dent | upgrade_aquatic:thrasher_tooth | Le Thrasher | The Thrasher | item:upgrade_aquatic:thrasher_tooth | 100
+> Dans les océans froids et profonds. Il t'attrape et t'emporte : frappe-le sans arrêt.
+< In deep cold oceans. It grabs you and carries you away: keep hitting it.
+* grand | upgrade_aquatic:tooth_bricks | Le Grand Thrasher | The Great Thrasher | adv:upgrade_aquatic:adventure/kill_great_thrasher | 250 | gear
+> Le même, en trois fois plus grand.
+< The same, three times bigger.
+
++== recrue
+--- parcours | minecraft:shield | STEEL | Le parcours | The path | chain
+? Une recrue suffit pour Aventurier. À plusieurs, elles tiennent une base.
+! One recruit is enough for Adventurer. Several can hold a base.
+* village | recruits:recruit_block | Les trouver | Find them | ok | 10
+> Dans les villages, des villageois en armure attendent un chef. Tu peux aussi poser le *bloc de recrue* : un villageois sans métier le prend.
+< In villages, armored villagers wait for a leader. You can also place the *recruit block*: a jobless villager takes it.
+* engager | minecraft:emerald | Engager | Hire | item:minecraft:emerald*16 | 50
+> *Clic droit*, puis *Hire* : il coûte quelques émeraudes. Il te suit aussitôt.
+< *Right-click*, then *Hire*: it costs a few emeralds. It follows you at once.
+* ordres | minecraft:goat_horn | Donner des ordres | Give orders | ok | 25
+> La touche *R* (« Recruits » dans Contrôles) ouvre les ordres : *suis-moi, reste ici, garde ce lieu, attaque*.
+< The *R* key ("Recruits" in Controls) opens the orders: *follow me, stay here, guard this place, attack*.
+* nourrir | minecraft:bread | Les nourrir | Feed them | item:minecraft:bread*32 | 25
+> Une recrue qui a faim perd le moral, et finit par partir. Donne-lui à manger et de l'équipement : *clic droit*, comme un coffre.
+< A hungry recruit loses morale, and ends up leaving. Give it food and gear: *right-click*, like a chest.
+* types | recruits:bowman_block | Chacun son métier | To each their trade | item:recruits:bowman_block, item:recruits:recruit_shield_block | 100
+> *Archer*, *arbalétrier*, *porteur de bouclier*, *cavalier*, *nomade* : un bloc pour chacun. Bouclier devant, archers derrière.
+< *Bowman*, *crossbowman*, *shieldman*, *horseman*, *nomad*: one block for each. Shields in front, bowmen behind.
+* patrouille | minecraft:crossbow | Les patrouilles | The patrols | kill:minecraft:pillager*10 | 100 | gear
+> Ta petite armée est prête : emmène-la au premier raid.
+< Your little army is ready: take it to the first raid.
+
++== traveloptic
+--- parcours | traveloptics:aqua_rune | AQUA | Le parcours | The path | chain
+? Une extension d'Iron's Spells : une nouvelle école, l'*eau*, et des armes tirées des boss.
+! An Iron's Spells add-on: a new school, *water*, and weapons taken from bosses.
+* tour | traveloptics:aqua_rune | La tour du mage d'eau | The water mage's tower | item:traveloptics:aqua_rune | 100
+> _Explorer's Compass_ → « Aqua Mage Tower ». Bats les *Aquamanciens* pour leurs parchemins et leur rune.
+< _Explorer's Compass_ → "Aqua Mage Tower". Beat the *Aquamancers* for their scrolls and rune.
+* orbe | traveloptics:aqua_upgrade_orb | L'orbe d'eau | The water orb | item:traveloptics:aqua_upgrade_orb | 150
+> À la *table de forge*, sur un équipement de mage : tes sorts d'eau frappent plus fort.
+< At the *smithing table*, on mage gear: your water spells hit harder.
+* labo | traveloptics:catalytic_weapon_parts | Le vieux laboratoire | The old laboratory | adv:traveloptics:visit_ancient_laboratory | 150
+> « Ancient Laboratory », sous terre. Un *ordinateur* y marche encore.
+< "Ancient Laboratory", underground. A *computer* still works there.
+* sanctuaire | traveloptics:eldritch_echo | Le sanctuaire des échos | The echo shrine | adv:traveloptics:discover_echo_shrine | 150
+> « Echo Shrine ». Ses échos améliorent les armes du mod.
+< "Echo Shrine". Its echoes upgrade the mod's weapons.
+* arme | traveloptics:charged_sands | Une arme de boss | A boss weapon | adv:traveloptics:charged_sands | 300
+> Prends le butin d'un boss de Cataclysm et transforme-le en bâton ou en lame de mage. *Trois niveaux* pour chacune.
+< Take a Cataclysm boss' loot and turn it into a mage's staff or blade. *Three levels* for each.
+* cathedrale | traveloptics:dark_gem_of_the_living_void | La cathédrale du vide | The void cathedral | adv:traveloptics:visit_void_cathedral | 300
+> « Void Cathedral ». Quelqu'un y est enfermé.
+< "Void Cathedral". Someone is locked in there.
+* nuit | traveloptics:lament_of_the_moon | Le Nightwarden | The Nightwarden | adv:traveloptics:free_the_nightwarden | 600, bag:sac_legende | gear
+> Le combat final du mod. Viens avec ta meilleure école de magie et des potions de mana.
+< The mod's final fight. Come with your best school of magic and mana potions.
+
++== grimoiresc
+--- livres | cataclysm_spellbooks:ignis_spell_book | ORANGE | Les grimoires des boss | The bosses' spellbooks
+? Chaque boss de Cataclysm donne aussi de quoi faire un *mage* : livre, robe et sorts.
+! Each Cataclysm boss also gives enough to make a *mage*: book, robe and spells.
+* ignis | cataclysm_spellbooks:ignis_spell_book | Le grimoire d'Ignis | Ignis' spellbook | item:cataclysm_spellbooks:ignis_spell_book | 250
+> Pour l'école du *feu*. Battre Ignis d'abord.
+< For the *fire* school. Beat Ignis first.
+* abysse | cataclysm_spellbooks:abyss_spell_book | Le grimoire des abysses | The abyss spellbook | item:cataclysm_spellbooks:abyss_spell_book | 250
+> Du Léviathan : l'école des *abysses*.
+< From the Leviathan: the *abyssal* school.
+* desert | cataclysm_spellbooks:desert_spell_book | Le grimoire du désert | The desert spellbook | item:cataclysm_spellbooks:desert_spell_book | 250
+> Du Vestige ancien.
+< From the Ancient Remnant.
+* malice | cataclysm_spellbooks:codex_of_malice_spell_book | Le codex de malice | The codex of malice | item:cataclysm_spellbooks:codex_of_malice_spell_book | 250
+> De Maledictus.
+< From Maledictus.
+--- tenues | cataclysm_spellbooks:ignis_chestplate | VIOLET | Tenues et armes | Robes and weapons
+? Une tenue complète renforce *une seule école*. Choisis la tienne avant de fabriquer.
+! A full outfit strengthens *a single school*. Choose yours before crafting.
+* feu | cataclysm_spellbooks:ignis_chestplate | La tenue d'Ignis | Ignis' outfit | item:cataclysm_spellbooks:ignis_chestplate | 200
+> Feu.
+< Fire.
+* ingenieur | cataclysm_spellbooks:engineer_suit | L'ingénieur | The engineer | item:cataclysm_spellbooks:engineer_suit | 200
+> *Technomancie* : des sorts de machine, avec le butin du Harbinger.
+< *Technomancy*: machine spells, with the Harbinger's loot.
+* abyssal | cataclysm_spellbooks:abyssal_warlock_chestplate | Le sorcier des abysses | The abyssal warlock | item:cataclysm_spellbooks:abyssal_warlock_chestplate | 200
+> Abysses.
+< Abyss.
+* pharaon | cataclysm_spellbooks:pharaoh_chestplate | Le pharaon | The pharaoh | item:cataclysm_spellbooks:pharaoh_chestplate | 200
+> Désert.
+< Desert.
+* lame | cataclysm_spellbooks:murasama_blade | Murasama | Murasama | item:cataclysm_spellbooks:murasama_blade | 300 | gear
+> Une lame rouge qui chante.
+< A red blade that sings.
+
++== goety
+--- gcata | goety_cataclysm:fabricator | ORANGE | Goety Cataclysm | Goety Cataclysm
+? Pour les nécromanciens qui ont déjà battu les boss de Cataclysm : ils se mettent à ton service.
+! For necromancers who already beat Cataclysm's bosses: they enter your service.
+* fabrique | goety_cataclysm:fabricator | Le fabricateur | The fabricator | adv:goety_cataclysm:craft_fabricator | 200
+> Il donne corps aux machines et aux golems.
+< It gives bodies to machines and golems.
+* appel | goety_cataclysm:ender_golem_skull | Un golem de l'Ender à toi | An ender golem of your own | adv:goety_cataclysm:summon_ender_golem | 250
+> Assemble son crâne et ses blocs de vide.
+< Assemble its skull and its void blocks.
+* desert | goety_cataclysm:sandstorm_focus | Les foyers des boss | The bosses' focuses | item:goety_cataclysm:sandstorm_focus | 200
+> Les attaques des boss dans ton bâton : tempête de sable, rayon abyssal, foudre.
+< The bosses' attacks in your staff: sandstorm, abyssal beam, lightning.
+* monstre | goety_cataclysm:netherite_monstrosity_head | La Monstruosité, à ton service | The Monstrosity, at your service | adv:goety_cataclysm:summon_netherite_monstrosity | 500 | gear
+> Tu l'as battue. Maintenant, reconstruis-la.
+< You beat it. Now, rebuild it.
+
++== enigmatique
+--- cadeaux | enigmaticlegacy:enigmatic_amulet | VIOLET | Commencer ici | Start here | chain
+? L'anneau et l'amulette de ce mod *n'ont pas de recette* : c'est cette page qui te les donne.
+! This mod's ring and amulet *have no recipe*: this page gives them to you.
+* amulette | enigmaticlegacy:enigmatic_amulet | L'amulette énigmatique | The enigmatic amulet | item:minecraft:ender_eye, item:minecraft:lapis_lazuli*16 | +enigmaticlegacy:enigmatic_amulet
+> Montre un *œil de l'Ender* et *16 lapis* (tu les gardes) : la récompense de cette quête est l'*amulette*. Sa couleur dépend de toi, et elle décide de son petit pouvoir.
+> Elle se porte autour du *cou* : ouvre l'inventaire, bouton des accessoires (Curios).
+< Show an *eye of ender* and *16 lapis* (you keep them): the reward of this quest is the *amulet*. Its color depends on you, and decides its small power.
+< It is worn around the *neck*: open your inventory, accessories button (Curios).
+* carnet | enigmaticlegacy:the_acknowledgment | Le livre du mod | The mod's book | item:enigmaticlegacy:the_acknowledgment | 50
+> *L'Aveu* (The Acknowledgment) explique chaque objet. Il brûle aussi ce qu'il frappe.
+< *The Acknowledgment* explains every item. It also burns what it hits.
+* avertir | minecraft:wither_rose | Avant de prendre l'anneau | Before you take the ring | ok | 10
+> !!L'Anneau des Sept Malédictions ne s'enlève JAMAIS.!! Une fois au doigt :
+> • tu prends *deux fois plus de dégâts* ; • les bêtes neutres t'attaquent ; • ton armure protège moins ; • tes coups sont plus faibles ;
+> • tu brûles sans t'arrêter ; • tu dors mal ; • ton âme se brise à chaque mort.
+> En échange : *plus de butin, plus d'expérience, plus de chance*, et des objets interdits aux autres.
+< !!The Ring of the Seven Curses can NEVER be removed.!! Once on your finger:
+< • you take *twice the damage*; • neutral beasts attack you; • your armor protects less; • your blows are weaker;
+< • you burn without end; • you sleep badly; • your soul breaks at each death.
+< In exchange: *more loot, more experience, more luck*, and items forbidden to others.
+* anneau | enigmaticlegacy:cursed_ring | L'Anneau des Sept Malédictions | The Ring of the Seven Curses | item:minecraft:wither_skeleton_skull | +enigmaticlegacy:cursed_ring | opt
+> *Facultatif.* Si tu l'acceptes en connaissance de cause : montre un *crâne de Wither squelette* et prends la récompense.
+> Garde l'anneau dans un coffre tant que tu hésites.
+< *Optional.* If you accept it knowingly: show a *wither skeleton skull* and take the reward.
+< Keep the ring in a chest while you hesitate.
+--- addons | enigmaticaddons:chaos_elytra | PINK | Enigmatic Addons | Enigmatic Addons
+? Quarante objets de plus, dans le même esprit. Voici les plus utiles.
+! Forty more items, in the same spirit. Here are the most useful.
+* feuille | enigmaticaddons:revival_leaf | La feuille de renaissance | The revival leaf | item:enigmaticaddons:revival_leaf | 150
+> Elle te relève une fois.
+< It brings you back once.
+* sac | enigmaticaddons:antique_bag | Le sac antique | The antique bag | item:enigmaticaddons:antique_bag | 150
+> Il garde tes livres et reliures, leurs effets restent actifs.
+< It keeps your books, their effects stay active.
+* moteur | enigmaticaddons:lost_engine | Le moteur perdu | The lost engine | item:enigmaticaddons:lost_engine | 200
+> Un peu de mécanique dans tant de magie.
+< A bit of mechanics in so much magic.
+* arc | enigmaticaddons:dragon_bow | L'arc du dragon | The dragon bow | item:enigmaticaddons:dragon_bow | 250
+> Il tire le souffle du dragon.
+< It shoots the dragon's breath.
+* benie | enigmaticaddons:bless_ring | L'anneau béni | The blessed ring | item:enigmaticaddons:bless_ring | 250
+> Le contraire des sept malédictions.
+< The opposite of the seven curses.
+* elytres | enigmaticaddons:chaos_elytra | Les élytres du chaos | The chaos elytra | item:enigmaticaddons:chaos_elytra | 500 | gear
+> Le vol, et une explosion à l'atterrissage.
+< Flight, and an explosion on landing.
+
++== relique
+--- plus | morerelics:king_crimson | RED | More Relics | More Relics
+? Vingt-huit reliques de plus. Elles montent de niveau comme les autres, à la table du chercheur.
+! Twenty-eight more relics. They level up like the others, at the researcher's table.
+* gant | morerelics:gravitum_glove | Le gant de gravité | The gravitum glove | item:morerelics:gravitum_glove | 150
+> Il attrape ce qui est loin et le renvoie.
+< It grabs what is far and throws it back.
+* oeil | morerelics:bionic_eye | L'œil bionique | The bionic eye | item:morerelics:bionic_eye | 150
+> Il voit les faiblesses.
+< It sees weaknesses.
+* cape | morerelics:shieldweave_cape | La cape-bouclier | The shieldweave cape | item:morerelics:shieldweave_cape | 150
+> Elle encaisse à ta place.
+< It takes blows for you.
+* roi | morerelics:king_crimson | King Crimson | King Crimson | item:morerelics:king_crimson | 300 | gear
+> Il efface un instant du temps.
+< It erases a moment of time.
+
++== apotheosem
+--- additions | apotheotic_additions:void_shelf | VIOLET | Apotheotic Additions | Apotheotic Additions
+? Pour aller *au-delà* : de nouvelles bibliothèques et deux raretés au-dessus de mythique.
+! To go *beyond*: new shelves and two rarities above mythic.
+* etagere | apotheotic_additions:terra_shelf | Des bibliothèques plus fortes | Stronger shelves | item:apotheotic_additions:terra_shelf | 200
+> Elles poussent l'*Eterna* plus haut que les bibliothèques d'Apotheosis.
+< They push *Eterna* higher than Apotheosis' shelves.
+* vide | apotheotic_additions:void_shelf | L'étagère du vide | The void shelf | item:apotheotic_additions:void_shelf | 400
+> Le sommet de l'enchantement.
+< The top of enchanting.
+* piece | apotheotic_additions:ascended_coin | Les pièces | The coins | item:apotheotic_additions:ascended_coin | 200
+> Elles montent la rareté d'un objet.
+< They raise an item's rarity.
+* anneau | apotheotic_additions:mythicalband | L'anneau mythique | The mythical band | item:apotheotic_additions:mythicalband | 400 | gear
+> Un anneau à châsses.
+< A ring with sockets.
+* retirer | disenchanting_table:disenchanting_table | Récupérer un enchantement | Get an enchantment back | item:disenchanting_table:disenchanting_table | 100
+> Le *Disenchanting Table* remet un enchantement sur un livre, au lieu de le perdre.
+< The *Disenchanting Table* puts an enchantment back on a book, instead of losing it.
+
++== ae2plus
+--- avance | advanced_ae:quantum_crafter | VIOLET | Advanced AE | Advanced AE | chain
+? Quand ta base dépasse le million d'objets : des ordinateurs quantiques et une armure énergétique.
+! When your base passes a million items: quantum computers and an energy armor.
+* chambre | advanced_ae:reaction_chamber | La chambre de réaction | The reaction chamber | item:advanced_ae:reaction_chamber | 150
+> Elle fabrique les matières du mod, à partir d'eau, d'énergie et de fluix.
+< It makes the mod's materials, from water, energy and fluix.
+* alliage | advanced_ae:quantum_alloy | L'alliage quantique | Quantum alloy | item:advanced_ae:quantum_alloy*4 | 150
+> La base de tout ce qui suit.
+< The base of all that follows.
+* processeur | advanced_ae:quantum_processor | Le processeur quantique | The quantum processor | item:advanced_ae:quantum_processor*4 | 200
+> Sa presse, puis l'inscripteur, comme les autres.
+< Its press, then the inscriber, like the others.
+* fournisseur | advanced_ae:adv_pattern_provider | Le fournisseur avancé | The advanced provider | item:advanced_ae:adv_pattern_provider | 200
+> Il choisit *par quelle face* entre chaque ingrédient : une seule machine, un seul bloc.
+< It chooses *through which side* each ingredient goes in: one machine, one block.
+* ordinateur | advanced_ae:quantum_core | L'ordinateur quantique | The quantum computer | item:advanced_ae:quantum_core | 400
+> Un seul cube qui lance *autant de fabrications que tu veux*.
+< A single cube that runs *as many crafts as you want*.
+* armure | advanced_ae:quantum_chestplate | L'armure quantique | The quantum armor | item:advanced_ae:quantum_chestplate | 600, bag:sac_legende | gear
+> Des cartes la règlent : vol, force, aimant, vision. L'*établi portable* s'ouvre depuis l'armure.
+< Cards tune it: flight, strength, magnet, vision. The *portable workbench* opens from the armor.
+--- flux | appflux:fe_1k_cell | GOLD | Applied Flux | Applied Flux
+? L'*énergie* entre dans le réseau comme un objet.
+! *Energy* enters the network like an item.
+* cellule | appflux:fe_1k_cell | La cellule d'énergie | The energy cell | item:appflux:fe_1k_cell | 150
+> Dans un lecteur ME : elle stocke des FE. De 1k à 256M.
+< In an ME drive: it stores FE. From 1k to 256M.
+* acces | appflux:flux_accessor | L'accès au flux | The flux accessor | item:appflux:flux_accessor | 200
+> Il échange l'énergie du réseau avec toutes les machines qui le touchent.
+< It exchanges the network's energy with every machine touching it.
+* carte | appflux:induction_card | La carte d'induction | The induction card | item:appflux:induction_card | 200 | gear
+> Dans un fournisseur de patrons : il *alimente* aussi la machine. Plus un seul câble.
+< In a pattern provider: it also *powers* the machine. Not a single cable left.
+--- source | arseng:me_source_jar | MAGENTA | Ars Énergistique | Ars Énergistique
+? La *Source* d'Ars Nouveau dans le réseau ME.
+! Ars Nouveau's *Source* in the ME network.
+* cellule | arseng:source_storage_cell_1k | La cellule de Source | The source cell | item:arseng:source_storage_cell_1k | 150
+> Elle garde la Source sans rangées de bocaux.
+< It keeps Source without rows of jars.
+* accepteur | arseng:source_acceptor | L'accepteur | The acceptor | item:arseng:source_acceptor | 150
+> Il *alimente ton réseau* avec de la Source.
+< It *powers your network* with Source.
+* bocal | arseng:me_source_jar | Le bocal ME | The ME source jar | item:arseng:me_source_jar | 200 | gear
+> Un bocal relié au réseau : tes autels puisent directement dedans.
+< A jar linked to the network: your altars draw straight from it.
+--- petits | merequester:requester | SKY | Les petits utiles | The useful little ones
+? Quatre mini-mods pour AE2, une quête chacun.
+! Four mini-mods for AE2, one quest each.
+* garde | merequester:requester | ME Requester | ME Requester | item:merequester:requester | 200
+> Choisis un objet et une quantité : il en *refabrique tout seul* dès qu'il en manque.
+< Choose an item and an amount: it *crafts more by itself* as soon as some is missing.
+* cristaux | ae2growthtiers:advanced_growth_accelerator | Pousse plus rapide | Faster growth | item:ae2growthtiers:advanced_growth_accelerator | 150
+> Quatre niveaux d'accélérateurs pour les cristaux de certus.
+< Four levels of accelerators for certus crystals.
+* infini | aeinfinitybooster:infinity_card | La carte infinie | The infinity card | item:aeinfinitybooster:infinity_card | 400
+> Dans un point d'accès sans fil : *aucune limite de distance*. L'autre carte passe les dimensions.
+< In a wireless access point: *no distance limit*. The other card crosses dimensions.
+* cartes | ae2insertexportcard:insert_card | Insérer, exporter | Insert, export | item:ae2insertexportcard:insert_card, item:ae2insertexportcard:export_card | 150
+> Dans le terminal sans fil : ton inventaire se vide et se remplit tout seul depuis le réseau.
+< In the wireless terminal: your inventory empties and refills by itself from the network.
+
++== a_rs
+--- extra | extrastorage:block_1024k | AQUA | Extra Storage | Extra Storage
+? Des disques géants et des fabricateurs plus rapides pour Refined Storage.
+! Giant disks and faster crafters for Refined Storage.
+* neuronal | extrastorage:neural_processor | Le processeur neuronal | The neural processor | item:extrastorage:neural_processor | 150
+> Il en faut pour chaque machine de ce mod.
+< Needed for every machine of this mod.
+* disque | extrastorage:disk_256k | Le disque 256k | The 256k disk | item:extrastorage:disk_256k | 200
+> Puis 1 024k, 4 096k, 16 384k.
+< Then 1,024k, 4,096k, 16,384k.
+* fabricateur | extrastorage:iron_crafter | De meilleurs fabricateurs | Better crafters | item:extrastorage:iron_crafter | 150
+> Fer, or, diamant, netherite : plus de patrons, plus de vitesse dans un seul bloc.
+< Iron, gold, diamond, netherite: more patterns, more speed in a single block.
+* netherite | extrastorage:netherite_crafter | En netherite | In netherite | item:extrastorage:netherite_crafter | 400 | gear
+> Tout ton atelier dans un cube.
+< Your whole workshop in one cube.
+
++== arsn
+--- technica | ars_technica:source_engine | BRASS | Ars Technica | Ars Technica
+? Le pont entre *Create* et *Ars Nouveau*.
+! The bridge between *Create* and *Ars Nouveau*.
+* moteur | ars_technica:source_engine | Le moteur de Source | The source engine | item:ars_technica:source_engine | 200
+> Il change la *Source* en *rotation* pour Create.
+< It turns *Source* into *rotation* for Create.
+* glyphes | ars_technica:glyph_press | Des sorts de mécanicien | A mechanic's spells | item:ars_technica:glyph_press | 150
+> Presser, polir, emballer, chauffer : les machines de Create en glyphes.
+< Press, polish, pack, heat: Create's machines as glyphs.
+* tenue | ars_technica:technomancer_chestplate | Le technomancien | The technomancer | item:ars_technica:technomancer_chestplate | 250 | gear
+> Une robe pour ceux qui aiment les engrenages.
+< A robe for those who love gears.

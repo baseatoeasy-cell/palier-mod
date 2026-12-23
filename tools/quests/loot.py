@@ -225,6 +225,15 @@ THEME_OF = {"v_table": "table", "v_maison": "maison", "v_stockage": "maison", "v
             "e_nether": "nether", "e_end": "end", "c_combat": "combat", "c_equip": "equip", "c_reliques": "equip", "c_boss": "boss", "c_dragons": "boss", "c_lunes": "lune", "b_lune": "lune", "b_ciel": "lune", "m_ars": "ars",
             "m_sorts": "sorts", "m_occulte": "occulte", "m_evil": "occulte", "m_nature": "aura", "m_goety": "goety", "a_create": "create", "a_mek": "mekanism", "a_energie": "energie", "a_draco": "draco",
             "a_robots": "robots", "a_logi": "logi", "a_secu": "logi", "a_ae2": "ae2", "a_rs": "rs", "r_mystique": "mystique", "r_graines": "mystique", "r_abeilles": "abeilles", "r_monstres": "monstres"}
+THEME_OF.update({k: t for t, ks in {
+    "table": "soif saisonsm fermier poissons", "village": "marchem villageoism easyv recrue illagersb nainsd", "chemin": "competences portes",
+    "maison": "stockage sacsados fours coffresfer linked meublescfm supplem chippedm comfortsm poche photo fetesm",
+    "explorer": "boussolesm waystonesm ruines avions petitsnavires bop skyd alexsc prehistd undergd aetherd twilight othersd starld", "energie": "jetpacks mekgen elec",
+    "nether": "netherd bygoned lavepeche", "abeilles": "bumbled", "end": "endd bettend enderitem", "nature": "rottw golemsx hedgem natural betes",
+    "mers": "aquatique piratesm maraisb", "combat": "epicf betterc simplew samourai", "equip": "lunaired renfo apotheosem relique artefactsm enigmatique reliquairem coeursb",
+    "boss": "doreb cataclysme dragonsiaf saintd mowzieb massif legendaires mutants", "monstres": "chaosb mortsb reseauxn fermesm", "ars": "arsn", "sorts": "traveloptic grimoiresc",
+    "occulte": "occultm evilc", "aura": "auram arcanusm", "goety": "goety", "robots": "tourelles", "logi": "pipezm routeursm paquetsm dimsto poubelles securite redpen",
+    "ae2": "ae2plus", "mystique": "potsb"}.items() for k in ks.split()})
 SIZES = {"s": ("", ""), "m": (" (belle)", " (good)"), "l": (" (rare)", " (rare)")}
 
 

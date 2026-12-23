@@ -1,0 +1,466 @@
+# The book: one mod per chapter, sorted in categories, in this order. See read_book() in sheet.py.
+#   << chapter.section             brings a whole frame of the sheets
+#   << chapter.section@mod,mod     only its quests about these mods
+#   << chapter.section="Name"      under another name
+#   -- chapter.section             an old frame that a better one replaces
+@@ survivre
+=== soif | toughasnails:empty_leather_canteen | cuisine | AQUA | §b | Tough As Nails | Tough As Nails | Soif, chaud et froid | Thirst, heat and cold
+> Ici tu as *soif*, *froid* et *chaud*. C'est le premier danger du pack : commence par cette page.
+> Deux barres à surveiller : les gouttes (ta soif) et le thermomètre (ta température).
+< Here you get *thirsty*, *cold* and *hot*. It is the pack's first danger: start with this page.
+< Two gauges to watch: the drops (your thirst) and the thermometer (your temperature).
+<< v_table.tan v_table.tan_a
+=== saisonsm | sereneseasons:calendar | nature | GREEN | §a | Serene Seasons | Serene Seasons | Le temps qui passe | Passing time
+> Quatre saisons. L'hiver, *presque rien ne pousse* et l'eau gèle : fais des réserves en automne.
+< Four seasons. In winter, *almost nothing grows* and water freezes: stock up in autumn.
+<< v_table.saisons
+=== fermier | farmersdelight:cooking_pot | cuisine | ORANGE | §6 | Farmer's Delight | Farmer's Delight | La cuisine | Cooking
+> Un bon plat nourrit longtemps et donne des bonus. Un *feu*, une *marmite*, une *planche* : c'est tout ce qu'il faut.
+< A good meal feeds you for long and gives bonuses. A *fire*, a *pot*, a *board*: that's all you need.
+<< v_table.farmers v_table.cuisine_a
+=== marchem | farmingforblockheads:market | village | LIME | §a | Farming for Blockheads | Farming for Blockheads | Le marché aux graines | The seed market
+> Il te manque une graine ou une pousse ? Le *marché* les vend toutes contre des émeraudes.
+< Missing a seed or a sapling? The *market* sells them all for emeralds.
+<< v_table.marche
+=== poissons | fishofthieves:splashtail | mers | SKY | §b | Fish of Thieves | Fish of Thieves | La pêche | Fishing
+> Des dizaines de poissons, chacun à son endroit et à son heure. Il en faut pour plusieurs paliers.
+< Dozens of fish, each with its place and its time. Several tiers ask for some.
+<< v_mers.peche v_mers.pech
+=== competences | minecraft:experience_bottle | combat | GREEN | §a | Just Leveling | Just Leveling | Tes huit compétences | Your eight skills
+> Sans la bonne compétence, une arme ou une armure *refuse de fonctionner*. Voici comment les monter.
+< Without the right skill, a weapon or armor *refuses to work*. Here is how to raise them.
+<< c_combat.jlf
+
+@@ maison
+=== stockage | sophisticatedstorage:chest | maison | GOLD | §6 | Sophisticated Storage | Sophisticated Storage | Coffres et tonneaux | Chests and barrels
+> Des coffres qui *s'améliorent sans se vider* et qui rangent tout seuls.
+< Chests that *upgrade without being emptied* and sort by themselves.
+<< v_maison.sstorage v_maison.tonneaux
+=== sacsados | sophisticatedbackpacks:backpack | maison | BROWN | §6 | Sophisticated Backpacks | Sophisticated Backpacks | Ton sac à dos | Your backpack
+> Le meilleur ami du voyageur : un coffre sur le dos, avec des *améliorations*. Fais-en un dès le premier jour.
+< The traveller's best friend: a chest on your back, with *upgrades*. Make one on the first day.
+<< v_maison.sac v_maison.sacs
+=== fours | ironfurnaces:iron_furnace | maison | STEEL | §7 | Iron Furnaces | Iron Furnaces | Cuire plus vite | Smelt faster
+> Du fer à la netherite, chaque four cuit plus vite que le précédent. *Tu gardes ce qu'il y a dedans* en l'améliorant.
+< From iron to netherite, each furnace smelts faster than the last. *You keep what is inside* when upgrading.
+<< v_maison.fours@ironfurnaces v_maison.atelier@ironfurnaces
+=== coffresfer | ironchest:iron_chest | logistique | STEEL | §7 | Iron Chests | Iron Chests | De grands coffres | Big chests
+> Des coffres simples et très grands. Le modèle en cristal montre ce qu'il contient.
+< Simple and very big chests. The crystal one shows what it holds.
+<< v_maison.fours@ironchest v_maison.atelier@ironchest
+=== linked | linkedcrafting:linked_crafting_table | maison | VIOLET | §d | Linked Crafting | Linked Crafting | L'établi qui voit tes coffres | The workbench that sees your chests
+> Un établi relié à *tous les coffres autour de lui* : tu fabriques sans rien chercher.
+< A workbench linked to *every chest around it*: you craft without looking for anything.
+<< v_maison.lien v_maison.atelier@linkedcrafting
+=== meublescfm | cfm:oak_chair | maison | ORANGE | §6 | MrCrayfish's Furniture | MrCrayfish's Furniture | Meubler | Furnish
+> Une vraie maison : cuisine, salon, salle de bains, boîte aux lettres qui *marchent pour de vrai*.
+< A real house: kitchen, living room, bathroom, mailbox that *really work*.
+<< v_maison.meubles v_maison.salon@cfm
+=== supplem | supplementaries:sconce | maison | BRASS | §6 | Supplementaries | Supplementaries | Les petits détails | Small details
+> Bocaux, panneaux, girouettes, poulies… De petits blocs, presque tous utiles.
+< Jars, signs, weathervanes, pulleys… Small blocks, almost all useful.
+<< v_maison.suppl v_maison.salon@supplementaries
+=== chippedm | chipped:mason_table | maison | GOLD | §6 | Chipped | Chipped | Mille blocs à bâtir | A thousand building blocks
+> Pour les bâtisseurs : chaque bloc a des dizaines d'apparences. Rechiseled, son petit frère, est sur cette page aussi.
+< For builders: every block has dozens of looks. Rechiseled, its little brother, is on this page too.
+=== comfortsm | comforts:sleeping_bag_red | maison | PINK | §d | Comforts | Comforts | Dormir en voyage | Sleeping on the road
+> Le sac de couchage et le hamac.
+< The sleeping bag and the hammock.
+<< v_maison.salon@comforts v_maison.atelier@comforts
+=== poche | crafting_on_a_stick:crafting_table | maison | BRASS | §6 | Crafting on a stick | Crafting on a stick | L'atelier de poche | The pocket workshop
+> Tous les établis, au bout d'un bâton.
+< Every workbench, at the end of a stick.
+=== photo | camerapture:camera | maison | WHITE | §f | Camerapture | Camerapture | Garder un souvenir | Keep a memory
+> Prends de vraies photos et accroche-les.
+< Take real pictures and hang them.
+=== fetesm | mcwholidays:snowman | maison | RED | §c | Macaw's Holidays | Macaw's Holidays | Décorer pour les fêtes | Decorate for the holidays
+> Pour ceux qui aiment que leur base change avec les saisons.
+< For those who like their base to change with the seasons.
+
+@@ voyager
+=== boussolesm | naturescompass:naturescompass | exploration | GREEN | §a | Boussoles et cartes | Compasses and maps | Trouver n'importe quoi | Find anything
+> *Nature's Compass* trouve les *biomes*. *Explorer's Compass* trouve les *lieux* : donjons, temples, repaires de boss.
+> Tout le livre s'en sert. Fais les deux avant de partir.
+< *Nature's Compass* finds *biomes*. *Explorer's Compass* finds *places*: dungeons, temples, boss lairs.
+< The whole book uses them. Make both before you leave.
+<< e_voyage.trouver e_voyage.boussoles
+=== waystonesm | waystones:waystone | exploration | VIOLET | §d | Waystones | Waystones | Rentrer en un clic | Home in one click
+> Des pierres qui te téléportent de l'une à l'autre. *Touche chacune de celles que tu croises.*
+< Stones that teleport you from one to another. *Touch each one you meet.*
+<< e_voyage.aller e_voyage.pied
+=== ruines | minecraft:mossy_stone_bricks | exploration | GOLD | §6 | Donjons et ruines | Dungeons and ruins | Le sac et le butin | The bag and the loot
+> Ce qu'il faut mettre dans ton sac, puis les lieux du monde normal à visiter, du plus simple au plus dur.
+< What to put in your bag, then the places of the normal world to visit, from the easiest to the hardest.
+<< e_voyage.bagage e_voyage.structures e_voyage.butin
+=== avions | immersive_aircraft:biplane | exploration | SKY | §b | Immersive Aircraft | Immersive Aircraft | Voler | Flying
+> Dirigeables et avions. Un avion est demandé pour *Expert*, un planeur pour *Maître*.
+< Airships and planes. An aircraft is asked for *Expert*, a glider for *Master*.
+<< e_voyage.voler@immersive_aircraft e_voyage.ailes
+=== jetpacks | ironjetpacks:jetpack | energie | STEEL | §7 | Iron Jetpacks | Iron Jetpacks | Voler sans avion | Fly without a plane
+> Un jetpack par métal. Il se *charge en énergie*, comme une machine.
+< One jetpack per metal. It *charges with energy*, like a machine.
+<< e_voyage.voler@ironjetpacks a_logi.jets@ironjetpacks
+=== petitsnavires | smallships:oak_cog | mers | AQUA | §b | Small Ships | Small Ships | Naviguer simplement | Simple sailing
+> Des bateaux à voile, sans magie ni quête.
+< Sailing ships, without magic or quests.
+=== bop | biomesoplenty:rose_quartz_chunk | nature | GREEN | §a | Biomes O' Plenty | Biomes O' Plenty | Les paysages | The landscapes
+> Les deux mods qui dessinent le monde : *Biomes O' Plenty* et *Regions Unexplored*.
+< The two mods that draw the world: *Biomes O' Plenty* and *Regions Unexplored*.
+
+@@ dimensions
+=== portes | minecraft:ender_eye | dimensions | VIOLET | §d | Par où commencer ? | Where to start? | Toutes les dimensions, dans l'ordre | Every dimension, in order
+> Treize mondes. *Quatre* suffisent pour Expert ; il les faut *tous* pour Légende.
+> Chaque monde a sa page, avec son *parcours* : fais les quêtes l'une après l'autre, tu ne peux pas te perdre.
+< Thirteen worlds. *Four* are enough for Expert; you need *all of them* for Legend.
+< Each world has its page, with its *path*: do the quests one after the other, you can't get lost.
+=== netherd | minecraft:netherrack | nether | SCARLET | §c | Le Nether | The Nether | Le premier autre monde | The first other world
+> Plus chaud, plus grand et plus peuplé qu'avant. *Emporte de l'eau et une pièce en or.*
+< Hotter, bigger and more crowded than before. *Bring water and a gold piece.*
+=== bygoned | bygonenether:netherite_bell | nether | GREY | §7 | Bygone Nether | Bygone Nether | Le Nether oublié | The forgotten Nether
+> De vieilles structures dans le Nether, avec des ennemis en armure et des prisonniers à sauver.
+< Old structures in the Nether, with armored enemies and prisoners to save.
+=== lavepeche | netherdepthsupgrade:lava_fishing_rod | nether | ORANGE | §6 | Nether Depths Upgrade | Nether Depths Upgrade | Pêcher dans la lave | Fishing in lava
+> La lave aussi a ses poissons. Expert en demande dix, Ascendant vingt-cinq.
+< Lava has its fish too. Expert asks for ten, Ascendant for twenty-five.
+<< e_nether.peche e_nether.neth_a
+=== bumbled | the_bumblezone:honey_compass | abeilles | GOLD | §6 | The Bumblezone | The Bumblezone | Le monde des abeilles | The world of bees
+> Un monde de miel. On y entre en lançant une perle sur une ruche.
+< A world of honey. You enter by throwing a pearl at a hive.
+<< e_mondes.bum_a
+=== twilight | twilightforest:hydra_trophy | nature | LIME | §a | Twilight Forest | Twilight Forest | La forêt du crépuscule | The forest of dusk
+> Une forêt immense et dix boss, *dans un ordre obligatoire*. La meilleure deuxième dimension.
+> Suis le cadre « Le parcours » : il te dit quoi prendre, où aller et comment gagner.
+< A huge forest and ten bosses, *in a mandatory order*. The best second dimension.
+< Follow the "The path" frame: it tells you what to bring, where to go and how to win.
+<< e_mondes.twi_a
+=== undergd | undergarden:catalyst | cavernes | GREEN | §a | The Undergarden | The Undergarden | Le jardin d'en bas | The garden below
+> Un monde sous le monde. Sombre, mais facile d'accès.
+< A world under the world. Dark, but easy to reach.
+<< e_mondes.und_a
+=== aetherd | aether:valkyrie_lance | sorts | SKY | §b | The Aether | The Aether | Les îles du ciel | The islands of the sky
+> Un monde d'îles au-dessus des nuages, trois donjons à faire *dans l'ordre*, et trois extensions.
+< A world of islands above the clouds, three dungeons to do *in order*, and three add-ons.
+<< e_mondes.aeth_a
+=== prehistd | prehistoricfauna:cretaceous_time_totem | faune | ORANGE | §6 | Prehistoric Fauna | Prehistoric Fauna | Trois voyages dans le temps | Three journeys through time
+> Le Trias, le Jurassique et le Crétacé : *trois dimensions* avec une seule machine.
+< The Triassic, the Jurassic and the Cretaceous: *three dimensions* with a single machine.
+=== starld | eternal_starlight:orb_of_prophecy | lunes | BLUE | §9 | Eternal Starlight | Eternal Starlight | La nuit sans fin | The endless night
+> Un monde toujours nocturne, gardé par quelqu'un qu'il faut d'abord *battre*.
+< A world where it is always night, kept by someone you must first *beat*.
+<< e_mondes.sta_a
+=== othersd | deeperdarker:heart_of_the_deep | cavernes | TURQUOISE | §b | Deeper and Darker | Deeper and Darker | L'Otherside | The Otherside
+> Derrière le grand cadre des cités antiques. La clé est le cœur d'un Warden.
+< Behind the great frame of the ancient cities. The key is a Warden's heart.
+<< e_mondes.deep_a
+=== skyd | flying_stuff:celestium | exploration | SKY | §b | Sky Lands | Sky Lands | Les terres du ciel | The lands of the sky
+> Quatre archipels flottants, quatre donjons de robots.
+< Four floating archipelagos, four robot dungeons.
+=== alexsc | alexscaves:cave_tablet | cavernes | GREEN | §a | Alex's Caves | Alex's Caves | Six mondes sous tes pieds | Six worlds beneath your feet
+> Pas de portail : six grottes *géantes* cachées dans le monde normal, chacune avec ses bêtes et son boss.
+< No portal: six *giant* caves hidden in the normal world, each with its beasts and its boss.
+<< e_cavernes.trouver e_cavernes.magnet e_cavernes.primo e_cavernes.toxique e_cavernes.abysse e_cavernes.forlorn e_cavernes.bonbon
+<< e_cavernes.mag_a e_cavernes.pri_a e_cavernes.tox_a e_cavernes.abi_a e_cavernes.for_a e_cavernes.bon_a
+=== endd | minecraft:dragon_egg | end | MAGENTA | §d | L'End | The End | Le dragon, puis les îles | The dragon, then the islands
+> Scellé avant le palier *Maître*. Voici tout, de la première perle jusqu'aux élytres.
+< Sealed before the *Master* tier. Here is everything, from the first pearl to the elytra.
+=== bettend | betterend:infusion_pedestal | end | PINK | §d | Better End | Better End | Après le dragon | After the dragon
+> Les îles lointaines ont des forêts, des lacs et des villages. Et leurs propres métaux.
+< The far islands have forests, lakes and villages. And their own metals.
+<< e_end.bet_a
+=== b_ciel | behemothmoon:chronicles_of_behemoon | behemoon | TURQUOISE | §b | Béhémoon | Behemoon | De l'autre côté de la lune | The other side of the moon
+> La dernière porte. Elle reste fermée tant que *les dix-huit autres épreuves* d'Ascendant ne sont pas finies.
+> Ceux qui en reviennent ne parlent que d'une chose : le livre qu'ils avaient avec eux.
+< The last door. It stays shut until *the eighteen other trials* of the Ascendant are done.
+< Those who return speak of only one thing: the book they had with them.
+
+@@ creatures
+=== rottw | rottweilercompanions:rottweiler_collar | faune | ORANGE | §6 | Rottweiler Companions | Rottweiler Companions | Ton chien | Your dog
+> Un compagnon qui apprend, se bat et t'attend. Plusieurs paliers parlent de lui.
+< A companion who learns, fights and waits for you. Several tiers speak of him.
+<< v_compagnons.rott v_compagnons.rott_a
+=== golemsx | golems:guide_book | village | STEEL | §7 | Extra Golems | Extra Golems | Des gardiens en tout genre | Guardians of all kinds
+> Presque chaque bloc fait un golem différent. Ils gardent ta base jour et nuit.
+< Almost every block makes a different golem. They guard your base day and night.
+<< v_compagnons.golems v_compagnons.vill@golems
+=== hedgem | hedges_bestiary:murklevolence | faune | VIOLET | §d | Hedge's Bestiary | Hedge's Bestiary | Des bêtes à dresser | Beasts to tame
+> Neuf créatures étranges. Le *Murk* se dresse, et Maître en demande un.
+< Nine strange creatures. The *Murk* can be tamed, and Master asks for one.
+<< v_compagnons.hedge
+=== natural | naturalist:butterfly | nature | GREEN | §a | Naturalist | Naturalist | La vraie faune | Real wildlife
+> Ours, lions, girafes, papillons : la nature est moins vide.
+< Bears, lions, giraffes, butterflies: nature is less empty.
+=== betes | cnb:sporeling_backpack | faune | LIME | §a | Creatures and Beasts | Creatures and Beasts | De petits alliés | Small allies
+> De drôles de bêtes, presque toutes gentilles.
+< Funny beasts, almost all kind.
+=== aquatique | upgrade_aquatic:pike | mers | AQUA | §b | Upgrade Aquatic | Upgrade Aquatic | La vie sous l'eau | Life underwater
+> Les océans se remplissent.
+< The oceans fill up.
+<< v_mers.faune
+=== villageoism | minecraft:emerald | village | GREEN | §a | Villageois | Villagers | Commercer | Trading
+> Un échange avec *chaque métier* est demandé pour Légende. Voici les métiers du jeu, ceux de *More Villagers*, et les gobelins marchands.
+< A trade with *every profession* is asked for Legend. Here are the game's professions, those of *More Villagers*, and the goblin merchants.
+<< v_village.villageois@minecraft,morevillagers v_village.gobelins
+=== easyv | easy_villagers:villager | village | LIME | §a | Easy Villagers | Easy Villagers | Des villageois dans des boîtes | Villagers in boxes
+> Un villageois se *porte à la main* et travaille dans un bloc. Plus de portes, plus de lits.
+< A villager is *carried by hand* and works inside a block. No more doors, no more beds.
+<< v_compagnons.vill@easy_villagers v_village.villageois@easy_villagers r_monstres.mgu_a@easy_villagers
+=== recrue | recruits:recruit_block | combat | STEEL | §7 | Villager Recruits | Villager Recruits | Ta petite armée | Your little army
+> Des villageois qui se battent pour toi.
+< Villagers who fight for you.
+=== nainsd | dwarfs_tyranny:mythril_ingot | cavernes | BRASS | §6 | Dwarf's Tyranny | Dwarf's Tyranny | Le peuple sous la montagne | The people under the mountain
+> Des nains, leurs villages, leurs métiers et leur roi. Sois poli.
+< Dwarves, their villages, their trades and their king. Be polite.
+<< v_village.nains
+=== piratesm | thieves_tides:ship_wheel | mers | GOLD | §6 | Thieves of the Tides | Thieves of the Tides | Pirates et marine | Pirates and navy
+> Un bateau, un équipage, une prime sur ta tête. *Le pavillon que tu choisis change tes ennemis.*
+< A ship, a crew, a bounty on your head. *The flag you choose changes your enemies.*
+<< v_mers.tides v_mers.pir
+
+@@ combattre
+=== epicf | epicfight:uchigatana | combat | SCARLET | §c | Epic Fight | Epic Fight | Apprendre à se battre | Learn to fight
+> *R* : tu passes en mode combat. Tout ce qu'il faut savoir est dans le premier cadre.
+< *R*: you enter battle mode. Everything you need to know is in the first frame.
+=== betterc | minecraft:diamond_axe | combat | ORANGE | §6 | Better Combat | Better Combat | L'autre façon de frapper | The other way to strike
+> Hors du mode combat d'Epic Fight, c'est lui qui anime tes coups.
+< Outside Epic Fight's battle mode, this one animates your blows.
+<< c_combat.better
+=== simplew | simple_weapons:iron_katana | combat | STEEL | §7 | Simple Weapons | Simple Weapons | Huit formes, tous les métaux | Eight shapes, every metal
+> Choisis une arme qui te ressemble.
+< Choose a weapon that looks like you.
+=== samourai | samurai_dynasty:diamond_samurai_chestplate | combat | RED | §c | Samurai Dynasty | Samurai Dynasty | La voie du guerrier | The warrior's way
+> Armures, katanas et esprits du Japon.
+< Armors, katanas and spirits of Japan.
+=== lunaired | lunardynasty:behemoth_katana | equipement | VIOLET | §d | Lunar Dynasty | Lunar Dynasty | Au-dessus de tout | Above all
+> L'armure la plus forte du pack. Elle demande le butin de nombreux boss.
+< The strongest armor of the pack. It asks for the loot of many bosses.
+<< c_combat.samurai
+=== renfo | renforceur:reinforcer | equipement | GOLD | §6 | Renforceur | Renforceur | Aller au-delà | Going beyond
+> Il pousse une arme ou une armure un peu plus loin à chaque fois. Le risque augmente aussi.
+< It pushes a weapon or armor a little further each time. So does the risk.
+<< c_combat.forge c_equip.plus@renforceur
+
+@@ boss
+=== b_lune | behemothmoon:behemoth_sword | lunes | SCARLET | §c | Behemoth Moon | Behemoth Moon | Les nuits qu'il faut tenir | The nights you must hold
+> Certaines lunes changent la nuit. La pire porte le nom du pack.
+> L'*Almanach lunaire* te prévient : ne pars pas sans lui.
+< Some moons change the night. The worst one bears the pack's name.
+< The *Lunar Almanac* warns you: don't leave without it.
+<< c_lunes.alma c_lunes.behe c_lunes.meteores b_lune.nuit b_lune.objets_l
+=== doreb | goldenwarden:ancient_golden_heart | boss | GOLD | §6 | Golden Warden | Golden Warden | L'or qui écoute | The gold that listens
+> Le seul boss demandé *par son nom* pour Légende.
+< The only boss asked *by name* for Legend.
+<< c_boss.gold b_lune.dore
+=== cataclysme | cataclysm:ignitium_helmet | boss | ORANGE | §6 | L'Ender's Cataclysm | L'Ender's Cataclysm | Neuf boss, neuf lieux | Nine bosses, nine places
+> Les boss les plus travaillés du pack. Un parcours, du plus simple au plus dur.
+< The most elaborate bosses of the pack. One path, from the easiest to the hardest.
+=== dragonsiaf | iceandfire:dragon_skull_fire | draconique | SKY | §b | Ice and Fire | Ice and Fire | Dragons et mythes | Dragons and myths
+> Un dragon adulte tue un joueur en fer d'un souffle. *Observe, prépare, reviens.*
+< An adult dragon kills an iron player in one breath. *Watch, prepare, come back.*
+<< c_boss.iaf c_dragons.iaf_a c_dragons.iaf_b c_dragons.iaf_c
+=== saintd | saintsdragons:draconic_codex | draconique | GOLD | §6 | Saint's Dragons | Saint's Dragons | Les plus grands | The greatest
+> Neuf dragons géants. On peut en *monter* un : Légende et Ascendant le demandent.
+< Nine giant dragons. You can *ride* one: Legend and Ascendant ask for it.
+<< c_boss.saint c_dragons.saint_a
+=== mowzieb | mowziesmobs:sol_visage | boss | LIME | §a | Mowzie's Mobs | Mowzie's Mobs | Regarder, puis frapper | Watch, then strike
+> Chaque combat est une énigme : comprends-le et tu gagnes, même en fer.
+< Each fight is a riddle: understand it and you win, even in iron.
+<< c_dragons.mowz
+=== massif | bosses_of_mass_destruction:obsidian_heart | boss | VIOLET | §d | Bosses of Mass Destruction | Bosses of Mass Destruction | Quatre boss, quatre mondes | Four bosses, four worlds
+> Un dans la neige, un dans le Nether, un dans les grottes, un dans l'End.
+< One in the snow, one in the Nether, one in the caves, one in the End.
+<< c_boss.bomd c_dragons.bmd
+=== legendaires | legendary_monsters:frostbitten_shield | boss | GREY | §7 | Legendary Monsters | Legendary Monsters | Onze légendes | Eleven legends
+> Trois d'entre eux sont des conditions d'Ascendant.
+< Three of them are Ascendant conditions.
+=== chaosb | born_in_chaos_v1:nightmare_scythe | necro | PINK | §d | Born in Chaos | Born in Chaos | La nuit prend vie | The night comes alive
+> Les monstres de la surface, et leur seigneur à tête de citrouille.
+< The monsters of the surface, and their pumpkin-headed lord.
+=== mutants | mutantmonsters:endersoul_hand | boss | GREEN | §a | Mutant Monsters | Mutant Monsters | Les mêmes, en pire | The same, but worse
+> Un zombie, un squelette, un creeper et un enderman… en trois fois plus fort.
+< A zombie, a skeleton, a creeper and an enderman… three times stronger.
+<< c_boss.chaos@mutantmonsters c_dragons.mutant
+=== maraisb | aquamirae:ship_graveyard_echo | mers | AQUA | §b | Aquamirae | Aquamirae | Le cimetière gelé | The frozen graveyard
+> Un labyrinthe de glace, des épaves, et leur capitaine.
+< A maze of ice, wrecks, and their captain.
+<< v_mers.aqua_a
+=== illagersb | illagerinvasion:primal_essence | village | STEEL | §7 | Illager Invasion | Illager Invasion | Les illageois s'organisent | The illagers get organized
+> Neuf nouveaux ennemis et leurs repaires.
+< Nine new enemies and their lairs.
+=== mortsb | majruszsdifficulty:undead_army_treasure_bag | necro | GREY | §7 | Majrusz's Difficulty | Majrusz's Difficulty | Un monde plus dur | A harder world
+> Il lie la difficulté du monde à ton palier. Saignements, armées et trésors.
+< It ties the world's difficulty to your tier. Bleeding, armies and treasures.
+
+@@ equipement
+=== apotheosem | apotheosis:gem_dust | equipement | GOLD | §6 | Apotheosis | Apotheosis | Enchanter, affiner, sertir | Enchant, affix, socket
+> Le mod qui change *toutes* tes armes : enchantements plus hauts, raretés, gemmes.
+< The mod that changes *all* your weapons: higher enchantments, rarities, gems.
+<< c_equip.apo c_equip.apo_a c_equip.apo_b
+=== relique | relics:midnight_robe | equipement | ORANGE | §6 | Relics | Relics | Des objets qui apprennent | Items that learn
+> Chaque relique gagne des niveaux quand tu t'en sers. Une est demandée pour *Aventurier*.
+< Each relic gains levels as you use it. One is asked for *Adventurer*.
+<< c_equip.reliques c_reliques.rel
+=== artefactsm | artifacts:umbrella | equipement | GREEN | §a | Artifacts | Artifacts | Rien à fabriquer, tout à trouver | Nothing to craft, all to find
+> Quarante objets à porter. Ils se cachent dans les *coffres* et sur les *mimiques*.
+< Forty items to wear. They hide in *chests* and on *mimics*.
+<< c_equip.artefacts c_reliques.art
+=== enigmatique | enigmaticlegacy:enigmatic_amulet | occulte | VIOLET | §d | Enigmatic Legacy | Enigmatic Legacy | Le prix du pouvoir | The price of power
+> Des objets très puissants, et un anneau que l'on n'enlève jamais. *Lis avant de le mettre.*
+< Very powerful items, and a ring that never comes off. *Read before you put it on.*
+<< c_equip.enigma c_reliques.enig
+=== reliquairem | reliquary:hero_medallion | equipement | BLUE | §9 | Reliquary | Reliquary | L'arsenal de l'alchimiste | The alchemist's arsenal
+> Des objets d'alchimiste : pierre de Midas, tombeau à torches, pistolet.
+< An alchemist's items: Midas stone, torch pouch, handgun.
+<< c_equip.reliquaire c_reliques.reliq
+=== coeursb | bhc:red_heart_canister | equipement | RED | §c | Baubley Heart Canisters | Baubley Heart Canisters | Plus de cœurs | More hearts
+> Les boss laissent des *cœurs*. Mis en bocal, ils agrandissent ta barre de vie.
+< Bosses drop *hearts*. Put in canisters, they extend your health bar.
+<< c_equip.plus@bhc c_equip.coeurs
+=== enderitem | enderite:enderite_ingot | end | TURQUOISE | §b | Enderite | Enderite | Après la netherite | After netherite
+> L'étape au-dessus de la netherite. Elle se mine dans l'End.
+< The step above netherite. It is mined in the End.
+<< e_end.enderite
+
+@@ magie
+=== m_ars | ars_nouveau:archmage_spell_book | ars | VIOLET | §d | Ars Nouveau | Ars Nouveau | Compose tes propres sorts | Compose your own spells
+> Tu *écris* tes sorts, morceau par morceau. La plus libre des magies, et la meilleure pour débuter.
+< You *write* your spells, piece by piece. The freest of magics, and the best to begin with.
+<< m_ars.debut m_ars.source m_ars.amis m_ars.loin m_ars.base_a m_ars.source_a m_ars.amis_a m_ars.armure_a m_ars.rituels_a
+=== arsn | ars_elemental:fire_focus | ars | SCARLET | §c | Ars : les extensions | Ars: the add-ons | Elemental, Additions, Technica | Elemental, Additions, Technica
+> Trois extensions d'Ars Nouveau : les éléments, le confort, et le pont avec Create.
+< Three Ars Nouveau add-ons: the elements, comfort, and the bridge to Create.
+<< m_ars.elements m_ars.elem_a@ars_elemental="Ars Elemental+" m_ars.elem_a@ars_additions="Ars Additions"
+=== m_sorts | irons_spellbooks:gold_spell_book | sorts | BLUE | §9 | Iron's Spells | Iron's Spells | Des sorts prêts à lancer | Spells ready to cast
+> Un livre, des parchemins, du mana : tu lances dès la première heure. La magie des *combattants*.
+< A book, scrolls, mana: you cast from the first hour. The *fighters'* magic.
+<< m_sorts.debut m_sorts.robes m_sorts.objets m_sorts.encres m_sorts.ecoles m_sorts.orbes
+=== traveloptic | traveloptics:aqua_rune | sorts | AQUA | §b | T.O Magic 'n Extras | T.O Magic 'n Extras | L'école de l'eau | The school of water
+> Iron's Spells, en plus grand : à partir d'*Expert*.
+< Iron's Spells, but bigger: from *Expert* on.
+=== grimoiresc | cataclysm_spellbooks:ignis_spell_book | sorts | ORANGE | §6 | Cataclysm: Spellbooks | Cataclysm: Spellbooks | La magie des boss | The bosses' magic
+> Pour les mages qui ont déjà battu un boss de Cataclysm.
+< For mages who have already beaten a Cataclysm boss.
+=== occultm | occultism:dictionary_of_spirits | occulte | MAGENTA | §d | Occultism | Occultism | Faire travailler les esprits | Put spirits to work
+> Des cercles de craie, un livre, et des esprits qui *trient, minent et gardent* pour toi.
+< Chalk circles, a book, and spirits who *sort, mine and guard* for you.
+<< m_occulte.occ m_occulte.plus@occultengineering m_occulte.craies m_occulte.mine_o
+=== evilc | evilcraft:dark_gem | occulte | RED | §c | EvilCraft | EvilCraft | Le sang | Blood
+> Une magie qui boit : le sang des monstres devient un carburant.
+< A magic that drinks: monsters' blood becomes a fuel.
+<< m_occulte.evil m_occulte.plus@evilcraft m_occulte.sang_e
+=== auram | naturesaura:eye | nature | GREEN | §a | Nature's Aura | Nature's Aura | L'énergie des plantes | The energy of plants
+> L'air porte une *aura*. Prends sans rendre et la nature meurt autour de toi.
+< The air carries an *aura*. Take without giving back and nature dies around you.
+<< m_nature.aura m_nature.aura_a
+=== arcanusm | forbidden_arcanus:hephaestus_forge | necro | GOLD | §6 | Forbidden and Arcanus | Forbidden and Arcanus | La forge d'Héphaïstos | The forge of Hephaestus
+> Une grande forge rituelle, et ce qu'elle réclame.
+< A great ritual forge, and what it demands.
+<< m_nature.forb m_nature.arcane_a
+=== goety | goety:dark_wand | necro | LIME | §a | Goety | Goety | L'autre côté de la magie | The other side of magic
+> Tu deviens le méchant : âmes, serviteurs et foyers. Long, mais très puissant.
+< You become the villain: souls, servants and focuses. Long, but very powerful.
+<< m_goety.debut m_goety.servir m_goety.maitres m_goety.atelier_g m_goety.foyers m_goety.tenues_g
+
+@@ machines
+=== a_create | create:cogwheel | create | BRASS | §6 | Create | Create | Rouages, tapis et trains | Cogs, belts and trains
+> Des machines qu'on *voit* tourner. Pas de câble : une roue, un axe, et tout bouge.
+< Machines you *see* turning. No cable: a wheel, a shaft, and everything moves.
+<< a_create.andesite a_create.laiton a_create.grand a_create.moteurs a_create.traitement a_create.objets2 a_create.fluides a_create.contraptions a_create.outils3
+=== elec | createaddition:alternator | create | SKY | §b | Create Crafts & Additions | Create Crafts & Additions | De la rotation à l'électricité | From rotation to electricity
+> Le pont entre *Create* et les machines électriques. Et l'enchantement automatique de *Enchantment Industry*.
+< The bridge between *Create* and electric machines. And *Enchantment Industry*'s automatic enchanting.
+<< a_create.addons a_create.electricite
+=== a_mek | mekanism:steel_casing | mekanism | AQUA | §b | Mekanism | Mekanism | Des machines pour tout | Machines for everything
+> Doubler tes minerais, puis tripler, quadrupler… Ce parcours commence par *une seule machine*.
+< Double your ores, then triple, quadruple… This path starts with *a single machine*.
+<< a_mek.base a_mek.outils a_mek.fin a_mek.depart a_mek.alliages a_mek.usines a_mek.minerais a_mek.transport a_mek.stock a_mek.outils2
+=== mekgen | mekanismgenerators:wind_generator | energie | GREEN | §a | Mekanism Generators | Mekanism Generators | De l'énergie, du vent à la fusion | Energy, from wind to fusion
+> Pour nourrir tes machines. Une *éolienne* en hauteur suffit longtemps.
+< To feed your machines. A *wind turbine* placed high is enough for long.
+<< a_mek.energie
+=== a_energie | powah:crystal_niotic | energie | SKY | §b | Powah | Powah | Produire et stocker | Produce and store
+> L'énergie simple : un bloc produit, un autre stocke, et *sept niveaux* pour grandir.
+< Simple energy: one block produces, another stores, and *seven levels* to grow.
+<< a_energie.powah a_energie.produire a_energie.partager a_energie.base2 a_energie.produire2 a_energie.stocker2 a_energie.ender2
+=== a_draco | draconicevolution:awakened_core | draconique | ORANGE | §6 | Draconic Evolution | Draconic Evolution | La puissance des dragons | The power of dragons
+> La fin du chemin technique. *Rien ici n'est pour débuter* : il faut des milliards d'énergie.
+< The end of the technical road. *Nothing here is for beginners*: it takes billions of energy.
+<< a_draco.draco a_draco.energie a_draco.cores a_draco.armes a_draco.energie3
+=== a_robots | behemoon_robotics:robot_controller | robots | STEEL | §b | AutonomRobotic | AutonomRobotic | Ils travaillent, tu décides | They work, you decide
+> Trois robots, trois magies : la mécanique, la Source et la technologie.
+< Three robots, three magics: mechanics, Source and technology.
+<< a_robots.robots a_robots.laser a_robots.robots_a a_robots.robots_b
+=== tourelles | sentinelles:gatling_turret | robots | SCARLET | §c | Sentinelles | Sentinelles | Défendre ta base | Defend your base
+> Des tourelles qui veillent quand tu dors. Une est demandée pour *Aventurier*.
+< Turrets that watch while you sleep. One is asked for *Adventurer*.
+<< a_robots.sent a_robots.sent_a a_robots.sent_b
+
+@@ reseaux
+=== pipezm | pipez:item_pipe | logistique | ORANGE | §6 | Pipez | Pipez | Déplacer | Move
+> Le tuyau le plus simple du pack : *une extrémité prend, l'autre donne*.
+< The simplest pipe of the pack: *one end takes, the other gives*.
+<< a_logi.pipez a_logi.pipez2
+=== routeursm | modularrouters:modular_router | logistique | SKY | §b | Modular Routers | Modular Routers | Un cube, mille métiers | One cube, a thousand jobs
+> Un bloc vide qui apprend ce que ses *modules* lui disent.
+< An empty block that learns what its *modules* tell it.
+<< a_logi.routeurs a_logi.routeurs2
+=== a_rs | refinedstorage:controller | rs | SKY | §b | Refined Storage | Refined Storage | Le stockage simple et rapide | Simple, fast storage
+> Tout ton stockage dans *un seul écran*. Le plus facile des deux réseaux : commence par lui.
+< All your storage in *one screen*. The easier of the two networks: start with it.
+<< a_rs.debut a_rs.auto a_rs.pieces a_rs.reseau2 a_rs.disques2 a_rs.craft2
+=== a_ae2 | ae2:controller | ae2 | VIOLET | §d | Applied Energistics 2 | Applied Energistics 2 | Tout, d'un seul écran | Everything, from one screen
+> Plus long à lancer que Refined Storage, mais sans limite. Tout commence par une *météorite*.
+< Slower to start than Refined Storage, but limitless. It all starts with a *meteorite*.
+<< a_ae2.debut a_ae2.auto a_ae2.loin a_ae2.meteore a_ae2.reseau a_ae2.disques a_ae2.fabriquer a_ae2.loin2
+=== ae2plus | advanced_ae:quantum_crafter | ae2 | MAGENTA | §d | AE2 : les extensions | AE2: the add-ons | Quantique, flux, source | Quantum, flux, source
+> Tout ce qui s'ajoute à AE2, une fois ton réseau debout.
+< All that adds to AE2, once your network stands.
+=== paquetsm | packagedauto:packager | logistique | BRASS | §6 | PackagedAuto | PackagedAuto | Des recettes en paquets | Recipes in packages
+> Pour automatiser les recettes géantes : fusion draconique, tables avancées…
+< To automate giant recipes: draconic fusion, advanced tables…
+<< a_logi.paquets a_logi.paquets2
+=== dimsto | dimstorage:dimensional_chest | dimensions | VIOLET | §d | DimStorage | DimStorage | Le même coffre partout | The same chest everywhere
+> Deux coffres de la même fréquence ont *le même contenu*, même d'un monde à l'autre.
+< Two chests on the same frequency hold *the same content*, even across worlds.
+<< a_logi.jets@dimstorage v_maison.atelier@dimstorage
+=== poubelles | trashcans:item_trash_can | logistique | GREY | §7 | Poubelles et aimants | Trash cans and magnets | Trash Cans, Item Collectors | Trash Cans, Item Collectors
+> Deux tout petits mods qui vont ensemble : l'un *ramasse*, l'autre *jette*.
+< Two tiny mods that go together: one *picks up*, the other *throws away*.
+<< a_logi.jets@trashcans,itemcollectors="Trash cans, collectors"
+=== securite | securitycraft:keypad | logistique | RED | §c | SecurityCraft | SecurityCraft | Protéger ta base | Protect your base
+> Portes à code, lasers, caméras : utile dès qu'on joue à plusieurs.
+< Keypads, lasers, cameras: useful as soon as you play with others.
+<< a_logi.secu a_logi.secu2
+=== redpen | redstonepen:pen | logistique | SCARLET | §c | Redstone Pen | Redstone Pen | Dessiner la redstone | Draw redstone
+> Un *stylo* trace des fils de redstone, même sur les murs.
+< A *pen* draws redstone wires, even on walls.
+<< a_logi.redstone a_logi.redstone2
+
+@@ ressources
+=== r_mystique | mysticalagriculture:inferium_essence | mystique | LIME | §a | Mystical Agriculture | Mystical Agriculture | Cultiver les métaux | Growing metals
+> Des graines de fer, de diamant, de netherite. *Impérium* pour Maître, *Supremium* pour Légende.
+< Iron, diamond, netherite seeds. *Imperium* for Master, *Supremium* for Legend.
+<< r_mystique.myst r_mystique.aide r_mystique.autel r_mystique.fermes r_mystique.ames r_mystique.tenues r_mystique.plus6
+=== r_graines | mysticalagriculture:diamond_seeds | mystique | GREEN | §a | Toutes les graines | Every seed | Mystical Agriculture, graine par graine | Mystical Agriculture, seed by seed
+> Chaque graine du mod, rangée par *niveau d'essence*. À faire dans l'ordre des cadres.
+< Every seed of the mod, sorted by *essence level*. Do them in the order of the frames.
+<< r_graines.t1 r_graines.t2 r_graines.t3 r_graines.t4 r_graines.t5 r_graines.t6
+=== potsb | botanypots:terracotta_botany_pot | nature | BROWN | §6 | Botany Pots | Botany Pots | Un champ dans un pot | A field in a pot
+> Un pot, de la terre, une graine : ça pousse *tout seul*, même sous terre.
+< A pot, some soil, a seed: it grows *by itself*, even underground.
+<< r_mystique.pots r_mystique.botany
+=== r_abeilles | productivebees:advanced_oak_beehive | abeilles | GOLD | §6 | Productive Bees | Productive Bees | Les abeilles | The bees
+> Une abeille par métal. Long à démarrer, puis *infini*.
+< One bee per metal. Slow to start, then *endless*.
+<< r_abeilles.debut r_abeilles.loin r_abeilles.outils_a r_abeilles.ruches r_abeilles.genes r_abeilles.abeilles_a r_abeilles.abeilles_b r_abeilles.abeilles_c
+=== reseauxn | hostilenetworks:deep_learner | donnees | TURQUOISE | §b | Hostile Neural Networks | Hostile Neural Networks | Du butin sans monstre | Loot without mobs
+> Tu apprends d'un monstre, puis une machine *simule* ses combats. Silencieux et sans danger.
+< You learn from a mob, then a machine *simulates* its fights. Silent and safe.
+<< r_monstres.hnn r_monstres.hnn_a r_monstres.mod_ow r_monstres.mod_nether r_monstres.mod_twi
+=== fermesm | mob_grinding_utils:saw | donnees | RED | §c | Mob Grinding Utils | Mob Grinding Utils | La ferme à monstres | The mob farm
+> La vraie ferme : une pièce sombre, des ventilateurs, une scie.
+< The real farm: a dark room, fans, a saw.
+<< r_monstres.mgu r_monstres.poulets r_monstres.mgu_a@mob_grinding_utils
+
+-- c_combat.epic c_combat.samourai c_boss.cata c_boss.mowzie c_boss.autres c_boss.chaos@born_in_chaos_v1 c_lunes.raids c_lunes.morts
+-- e_mondes.twilight e_mondes.aether e_mondes.under e_mondes.bumble e_mondes.star e_mondes.otherside e_nether.entrer e_nether.bygone e_nether.incendium
+-- e_end.base e_end.better v_mers.aqua v_village.recrues v_compagnons.prehist v_maison.blocs c_equip.plus@minecraft

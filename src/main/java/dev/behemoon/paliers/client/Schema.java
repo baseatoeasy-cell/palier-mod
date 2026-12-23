@@ -20,6 +20,7 @@ import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.ShapedRecipe;
+import net.minecraft.world.item.crafting.SmithingRecipe;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.client.event.RecipesUpdatedEvent;
@@ -88,7 +89,8 @@ public final class Schema {
         if (!picture.getNamespace().equals(Paliers.MODID)) {
             return false;
         }
-        String path = picture.getPath();
+        // FTB Library only makes a picture of a name ending with .png
+        String path = picture.getPath().endsWith(".png") ? picture.getPath().substring(0, picture.getPath().length() - 4) : picture.getPath();
         boolean recipe = path.startsWith("recipe/");
         if (!recipe && !path.startsWith("schema/")) {
             return false;
@@ -291,7 +293,7 @@ public final class Schema {
             return NOTHING;
         }
         int columns = best instanceof ShapedRecipe shaped ? shaped.getWidth() : 3;
-        List<Ingredient> grid = new ArrayList<>(best.getIngredients());
+        List<Ingredient> grid = new ArrayList<>(best instanceof SmithingRecipe smithing ? smithing(smithing) : best.getIngredients());
         ItemStack machine = ItemStack.EMPTY;
         try {
             machine = best instanceof CraftingRecipe ? new ItemStack(Items.CRAFTING_TABLE) : best.getToastSymbol();
@@ -301,8 +303,31 @@ public final class Schema {
         return new Shown(columns > 3 ? grid.subList(0, Math.min(9, grid.size())) : grid, Math.min(3, columns), machine, best.getResultItem(access));
     }
 
+    /** A smithing table recipe does not tell its ingredients: every object is tried in its three slots. */
+    private static List<Ingredient> smithing(SmithingRecipe recipe) {
+        List<ItemStack> template = new ArrayList<>();
+        List<ItemStack> base = new ArrayList<>();
+        List<ItemStack> addition = new ArrayList<>();
+        for (Item item : ForgeRegistries.ITEMS) {
+            ItemStack stack = new ItemStack(item);
+            if (recipe.isTemplateIngredient(stack)) {
+                template.add(stack);
+            }
+            if (recipe.isBaseIngredient(stack)) {
+                base.add(stack);
+            }
+            if (recipe.isAdditionIngredient(stack)) {
+                addition.add(stack);
+            }
+        }
+        return List.of(Ingredient.of(template.stream()), Ingredient.of(base.stream()), Ingredient.of(addition.stream()));
+    }
+
     /** The recipe a player would follow: a real assembly, not the block unpacked, the old one repainted or recycled. */
     private static int score(Recipe<?> recipe, Item item, ResourceLocation id) {
+        if (recipe instanceof SmithingRecipe) {
+            return 25;
+        }
         int real = 0;
         int score = recipe instanceof CraftingRecipe ? 20 : 10;
         java.util.Set<Item> kinds = new java.util.HashSet<>();

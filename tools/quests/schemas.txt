@@ -1,0 +1,374 @@
+# Drawings shown inside the quests (drawn in the game by Paliers, with the real objects).
+# @name build|plan|flow [w h]      then key lines "X = item" and the drawing
+# build: layers from the ground up, separated by a line "/"; plan: seen from above; flow: rows, "|" between steps,
+#        a lone object written [item] is a machine, others are slots "a b*3"
+# "item>other" = drawn as the first, named as the second in the list; "item>-" = not listed
+@portail_nether build
+O = minecraft:obsidian
+OOOO
+/
+O..O
+/
+O..O
+/
+O..O
+/
+OOOO
+@portail_aether build
+O = minecraft:glowstone
+OOOO
+/
+O..O
+/
+O..O
+/
+O..O
+/
+OOOO
+@portail_under build
+O = minecraft:stone_bricks
+OOOO
+/
+O..O
+/
+O..O
+/
+O..O
+/
+OOOO
+@portail_twilight build
+G = minecraft:grass_block>-
+W = minecraft:light_blue_stained_glass>minecraft:water_bucket
+F = minecraft:dandelion
+GGGG
+GWWG
+GWWG
+GGGG
+/
+FFFF
+F..F
+F..F
+FFFF
+@boss_twilight flow 220 118
+twilightforest:naga_trophy | twilightforest:lich_trophy
+twilightforest:meef_stroganoff | twilightforest:minoshroom_trophy | twilightforest:hydra_trophy
+twilightforest:knight_phantom_trophy | twilightforest:ur_ghast_trophy
+twilightforest:alpha_yeti_trophy | twilightforest:snow_queen_trophy
+@carte_twilight flow 210 74
+twilightforest:raven_feather twilightforest:torchberries minecraft:glowstone_dust | twilightforest:magic_map_focus
+twilightforest:magic_map_focus minecraft:paper*8 | twilightforest:magic_map
+@donjons_aether flow 200 40
+aether:bronze_dungeon_key | aether:silver_dungeon_key | aether:gold_dungeon_key
+@portail_end plan
+F = minecraft:end_portal_frame
+E = minecraft:ender_eye
+.FFF.
+F...F
+F...F
+F...F
+.FFF.
+@dragon plan
+C = minecraft:end_crystal
+B = minecraft:bedrock>-
+..BCB..
+.B...B.
+B.....B
+C..B..C
+B.....B
+.B...B.
+..BCB..
+@bumble flow 170 40
+minecraft:ender_pearl | [minecraft:bee_nest]
+@machine_temps build
+P = prehistoricfauna:portal_frame
+PPPPP
+/
+P...P
+/
+P...P
+/
+P...P
+/
+PPPPP
+@otherside flow 170 40
+deeperdarker:heart_of_the_deep | [minecraft:reinforced_deepslate]
+@starlight flow 200 40
+[explorerscompass:explorerscompass] | eternal_starlight:orb_of_prophecy | [eternal_starlight:chiseled_voidstone]
+@table_enchant plan
+E = minecraft:enchanting_table
+B = minecraft:bookshelf
+BBBBB
+B...B
+B.E.B
+B...B
+BB.BB
+@infusion plan
+A = mysticalagriculture:infusion_altar
+P = mysticalagriculture:infusion_pedestal
+...P...
+.P...P.
+.......
+P..A..P
+.......
+.P...P.
+...P...
+@infusion_recette flow 200 40
+mysticalagriculture:prosperity_seed_base mysticalagriculture:inferium_essence*4 minecraft:iron_ingot*4 | [mysticalagriculture:infusion_altar] | mysticalagriculture:iron_seeds
+@croissance build
+A = mysticalagriculture:inferium_growth_accelerator
+F = minecraft:farmland
+S = mysticalagriculture:iron_seeds
+A
+/
+A
+/
+F
+/
+S
+@ars_appareil build
+C = ars_nouveau:arcane_core
+E = ars_nouveau:enchanting_apparatus
+P = ars_nouveau:arcane_pedestal
+P.P.P
+.....
+P.C.P
+.....
+P.P.P
+/
+.....
+.....
+..E..
+@ars_source flow 200 74
+minecraft:wheat | [ars_nouveau:agronomic_sourcelink] | [ars_nouveau:source_jar]
+minecraft:coal | [ars_nouveau:volcanic_sourcelink] | [ars_nouveau:source_jar]
+@ars_imbue flow 180 40
+minecraft:amethyst_shard | [ars_nouveau:imbuement_chamber] | ars_nouveau:source_gem
+@occult_lunettes flow 200 40
+minecraft:diamond | [occultism:spirit_fire] | occultism:spirit_attuned_gem
+@occult_craies flow 210 40
+occultism:chalk_white occultism:candle_white occultism:sacrificial_bowl | [occultism:golden_sacrificial_bowl]
+@goety_autel build
+C = goety:cursed_cage
+A = goety:dark_altar
+P = goety:pedestal
+P...P
+.....
+..C..
+.....
+P...P
+/
+.....
+.....
+..A..
+@aura_arbre plan
+W = naturesaura:wood_stand
+G = naturesaura:gold_powder
+S = minecraft:oak_sapling
+....W....
+.W.....W.
+...GGG...
+..GG.GG..
+W.G.S.G.W
+..GG.GG..
+...GGG...
+.W.....W.
+....W....
+@powah_orbe plan
+O = powah:energizing_orb
+R = powah:energizing_rod_starter
+..R..
+.....
+R.O.R
+.....
+..R..
+@mek_x2 flow 220 40
+minecraft:raw_iron | [mekanism:enrichment_chamber] | mekanism:dust_iron*2 | [minecraft:furnace] | minecraft:iron_ingot*2
+@mek_x3 flow 240 74
+minecraft:raw_iron | [mekanism:purification_chamber] | mekanism:clump_iron*3 | [mekanism:crusher] | mekanism:dirty_dust_iron*3
+mekanism:dirty_dust_iron*3 | [mekanism:enrichment_chamber] | mekanism:dust_iron*3 | [minecraft:furnace] | minecraft:iron_ingot*3
+@mek_x4 flow 240 40
+minecraft:raw_iron | [mekanism:chemical_injection_chamber] | mekanism:shard_iron*4 | [mekanism:purification_chamber] | mekanism:clump_iron*4
+@mek_x5 flow 240 74
+minecraft:raw_iron | [mekanism:chemical_dissolution_chamber] | [mekanism:chemical_washer] | [mekanism:chemical_crystallizer]
+[mekanism:chemical_crystallizer] | mekanism:crystal_iron*5 | [mekanism:chemical_injection_chamber] | mekanism:shard_iron*5
+@mek_acier flow 230 74
+minecraft:iron_ingot minecraft:coal | [mekanism:metallurgic_infuser] | mekanism:enriched_iron minecraft:coal | [mekanism:metallurgic_infuser]
+mekanism:dust_steel | [minecraft:furnace] | mekanism:ingot_steel
+@mek_depart flow 220 40
+minecraft:lava_bucket | [mekanismgenerators:heat_generator] | mekanism:basic_universal_cable | [mekanism:metallurgic_infuser]
+@create_presse build
+D = create:depot
+P = create:mechanical_press
+D
+/
+.
+/
+P
+@create_laiton build
+B = create:blaze_burner
+A = create:basin
+M = create:mechanical_mixer
+B
+/
+A
+/
+.
+/
+M
+@create_vitesse build
+G = create:large_cogwheel
+C = create:cogwheel
+G.
+.C
+@create_soufflerie flow 210 110
+minecraft:water_bucket | [create:encased_fan] | minecraft:gravel | minecraft:flint
+minecraft:campfire | [create:encased_fan] | minecraft:beef | minecraft:cooked_beef
+minecraft:lava_bucket | [create:encased_fan] | minecraft:raw_iron | minecraft:iron_ingot
+@create_alternateur flow 200 40
+[create:water_wheel] | create:shaft | [createaddition:alternator] | [createaddition:connector]
+@ae_depart flow 230 110
+[ae2:meteorite_compass] | ae2:certus_quartz_crystal ae2:logic_processor_press
+ae2:certus_quartz_crystal | [ae2:charger] | ae2:charged_certus_quartz_crystal
+ae2:charged_certus_quartz_crystal minecraft:redstone minecraft:quartz | [minecraft:water_bucket] | ae2:fluix_crystal*2
+@ae_reseau flow 230 74
+[ae2:energy_acceptor] | [ae2:controller] | ae2:fluix_glass_cable | [ae2:drive] | ae2:item_storage_cell_1k
+[ae2:controller] | ae2:fluix_glass_cable | [ae2:crafting_terminal]
+@ae_auto flow 220 40
+ae2:blank_pattern | [ae2:pattern_encoding_terminal] | [ae2:pattern_provider] | [ae2:molecular_assembler]
+@rs_reseau flow 220 40
+[refinedstorage:controller] | refinedstorage:cable | [refinedstorage:disk_drive] | refinedstorage:1k_storage_disk | [refinedstorage:crafting_grid]
+@hnn_usine flow 240 74
+hostilenetworks:data_model hostilenetworks:prediction_matrix | [hostilenetworks:sim_chamber] | hostilenetworks:prediction hostilenetworks:overworld_prediction
+hostilenetworks:prediction | [hostilenetworks:loot_fabricator] | minecraft:bone minecraft:gunpowder
+@ferme_monstres plan
+F = mob_grinding_utils:fan
+D = mob_grinding_utils:dreadful_dirt
+S = mob_grinding_utils:saw
+H = mob_grinding_utils:absorption_hopper
+FDDDDDS.
+FDDDDDS.
+FDDDDDSH
+FDDDDDS.
+FDDDDDS.
+@abeilles_flux flow 240 74
+productivebees:honey_treat | [productivebees:nether_quartz_nest] | productivebees:bee_cage
+[productivebees:advanced_oak_beehive] | minecraft:honeycomb | [productivebees:centrifuge] | minecraft:iron_ingot
+@marmite build
+S = farmersdelight:stove
+P = farmersdelight:cooking_pot
+S
+/
+P
+@robot_create build 200 100
+A = create:andesite_casing
+B = create:brass_casing
+H = behemoon_robotics:mechanical_head
+A
+/
+B
+/
+H
+@robot_ars build 200 100
+A = ars_nouveau:sourcestone
+B = ars_nouveau:source_gem_block
+H = behemoon_robotics:arcane_head
+A
+/
+B
+/
+H
+@robot_mek build 200 100
+A = mekanism:block_steel
+B = mekanism:steel_casing
+H = behemoon_robotics:technological_head
+A
+/
+B
+/
+H
+@golem_fer build
+I = minecraft:iron_block
+C = minecraft:carved_pumpkin
+.I.
+/
+III
+/
+.C.
+@wither build
+S = minecraft:soul_sand
+W = minecraft:wither_skeleton_skull
+.S.
+/
+SSS
+/
+WWW
+@phare build
+I = minecraft:iron_block
+M = behemothmoon:meteor_beacon
+IIIII
+IIIII
+IIIII
+IIIII
+IIIII
+/
+.....
+.III.
+.III.
+.III.
+/
+.....
+.....
+..M..
+@chevalier_or build
+G = goldenwarden:ancient_gold_block
+S = goldenwarden:golden_knight_totem
+GGG
+GGG
+GGG
+/
+...
+.S.
+@fusion plan
+C = draconicevolution:crafting_core
+I = draconicevolution:basic_crafting_injector
+I...I
+.....
+I.C.I
+.....
+I...I
+@smith_netherite flow 200 40
+minecraft:netherite_upgrade_smithing_template minecraft:diamond_chestplate minecraft:netherite_ingot | [minecraft:smithing_table] | minecraft:netherite_chestplate
+@smith_enderite flow 200 40
+enderite:enderite_upgrade_smithing_template minecraft:netherite_chestplate enderite:enderite_ingot | [minecraft:smithing_table] | enderite:enderite_chestplate
+@betterend_infusion plan
+P = betterend:infusion_pedestal
+O = betterend:quartz_pedestal
+...O...
+.O...O.
+.......
+O..P..O
+.......
+.O...O.
+...O...
+@pipez flow 210 40
+[minecraft:chest] | pipez:item_pipe | [minecraft:furnace]
+@routeur flow 230 40
+[minecraft:chest] | modularrouters:puller_module_1 | [modularrouters:modular_router] | modularrouters:sender_module_1 | [minecraft:furnace]
+@tourelle flow 210 40
+sentinelles:turret_frame | [sentinelles:engineer_workbench] | [sentinelles:gatling_turret] | sentinelles:bullets*64
+@soul_dague flow 210 40
+mysticalagriculture:soulium_dagger mysticalagriculture:soul_jar | [minecraft:zombie_head] | mysticalagriculture:zombie_seeds
+@sauvegarde flow 200 40
+[waystones:waystone] | waystones:return_scroll | [waystones:waystone]
+@gourde flow 210 40
+toughasnails:empty_leather_canteen | [minecraft:water_bucket] | [toughasnails:water_purifier]
+@baril flow 210 40
+[sophisticatedstorage:controller] | [sophisticatedstorage:limited_barrel_1] | [sophisticatedstorage:limited_barrel_2] | [sophisticatedstorage:barrel]
+@golem_lune build
+S = behemothmoon:selenite_block
+C = minecraft:carved_pumpkin
+.S.
+/
+SSS
+/
+.C.

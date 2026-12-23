@@ -19,6 +19,9 @@ symbol_out:        #23806F
 
 context_menu:          hollow_rectangle:{{widget_border}}; round_edges + {{panel_bg}}; padding=1
 
+// quests touch each other: the frames drawn behind them keep the size they were made for
+quest_spacing: 0
+
 modpack_icon:         behemoon:textures/quests/icon.png
 pin_icon_on:          ftbquests:textures/gui/pin.png; color=#4FE0C6
 editor_icon_on:       ftbquests:textures/gui/editor.png; color=#B57BFF

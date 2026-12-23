@@ -42,6 +42,7 @@
 - soulstone*8 | La pierre des âmes, dans le Nether. | The soulstone, in the Nether.
 - soulium_ingot*4 | Le métal des âmes. | The metal of souls.
 - soulium_dagger | *Tue avec elle, bocal dans le sac* : le bocal prend les âmes. | *Kill with it, jar in your bag*: the jar takes the souls. | 50, m
+= soul_dague
 - soul_jar*4 | Il se remplit d'une seule sorte de monstre. | It fills with a single kind of monster.
 @ soulium_seed_base*2 soulium_gemstone experience_capsule*2 | La graine vierge des monstres, et la capsule qui garde l'expérience que tu ramasses. | The blank seed for mobs, and the capsule that stores the experience you pick up.
 --- tenues | mysticalagriculture:supremium_chestplate | SCARLET | Essence gear | Essence gear

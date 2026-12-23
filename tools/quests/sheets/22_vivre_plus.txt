@@ -45,7 +45,7 @@
 - controller | *Le chef d'orchestre* : il relie jusqu'à des dizaines de barils. Double-clic pour tout y vider. | *The conductor*: it links dozens of barrels. Double-click to empty your bag into them. | 100, m
 @ storage_link storage_input storage_output storage_io storage_tool | *Un entonnoir sur l'entrée* : toute la réserve se range seule. | *A hopper on the input*: the whole storage sorts itself. | m
 @ upgrade_base*2 stack_upgrade_tier_1 stack_upgrade_tier_2 stack_upgrade_tier_3 stack_upgrade_tier_4 hopper_upgrade compacting_upgrade advanced_compacting_upgrade void_upgrade compression_upgrade filter_upgrade | *Piles plus hautes*, compactage automatique, destruction du trop-plein. | *Taller stacks*, automatic compacting, voiding the overflow.
-@ packing_tape super_packing_tape paintbrush decoration_table shulker_box netherite_shulker_box tank netherite_tank | *Le ruban* emballe un coffre plein pour le déménager. | *Tape* wraps a full chest so you can move it.
+@ packing_tape super_packing_tape paintbrush decoration_table shulker_box netherite_shulker_box | *Le ruban* emballe un coffre plein pour le déménager. | *Tape* wraps a full chest so you can move it.
 --- sacs | sophisticatedbackpacks:netherite_backpack | ORANGE | Backpack: every upgrade | Backpack: every upgrade
 ? Touche B pour l'ouvrir. Sur le dos, il laisse ton plastron libre.
 ! B opens it. On your back, it leaves your chestplate free.
@@ -65,7 +65,7 @@
 - iron_furnace | *Plus rapide que la pierre.* Clic droit avec l'amélioration sur un four posé. | *Faster than stone.* Right-click a placed furnace with the upgrade. | 50, s
 @ copper_furnace silver_furnace gold_furnace diamond_furnace emerald_furnace crystal_furnace obsidian_furnace netherite_furnace million_furnace | Chaque métal double presque la vitesse. | Each metal almost doubles the speed.
 @ upgrade_iron upgrade_gold upgrade_diamond upgrade_obsidian upgrade_netherite | Pour ne rien démonter. | So you dismantle nothing.
-@ augment_blasting augment_smoking augment_speed augment_fuel augment_factory augment_generator heater item_heater item_linker rainbow_core | *Augments* : haut fourneau, fumoir, usine à six objets, *générateur d'énergie*. Le chauffeur marche au courant. | *Augments*: blast furnace, smoker, six-item factory, *power generator*. The heater runs on power. | m
+@ augment_blasting augment_smoking augment_speed augment_fuel augment_factory augment_generator heater item_heater rainbow_core | *Augments* : haut fourneau, fumoir, usine à six objets, *générateur d'énergie*. Le chauffeur marche au courant. | *Augments*: blast furnace, smoker, six-item factory, *power generator*. The heater runs on power. | m
 @ns ironchest
 @ copper_chest iron_chest gold_chest diamond_chest obsidian_chest crystal_chest dirt_chest | Les coffres classiques : simples, et très grands. | Classic chests: simple, and very big.
 --- lien | linkedcrafting:linked_crafting_table | TURQUOISE | Linked Crafting | Linked Crafting

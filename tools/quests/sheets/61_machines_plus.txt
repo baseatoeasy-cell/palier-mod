@@ -26,7 +26,7 @@
 - advanced_control_circuit | Circuit de base, entouré d'alliage infusé. | Basic circuit surrounded by infused alloy.
 - elite_control_circuit | Circuit avancé, entouré d'alliage renforcé. | Advanced circuit surrounded by reinforced alloy.
 - ultimate_control_circuit | Circuit élite, entouré d'alliage atomique. Une condition de palier l'attend. | Elite circuit surrounded by atomic alloy. A tier condition awaits it. | 75, m
-@ ingot_bronze ingot_refined_glowstone ingot_refined_obsidian hdpe_sheet hdpe_rod hdpe_stick lithium ingot_tin ingot_lead ingot_uranium fluorite_gem | Les matériaux de base des machines avancées. Le HDPE, un plastique, sort de la chambre à réaction. | The base materials of advanced machines. HDPE, a plastic, comes from the reaction chamber.
+@ ingot_bronze ingot_refined_glowstone ingot_refined_obsidian hdpe_sheet hdpe_rod hdpe_stick ingot_tin ingot_lead ingot_uranium fluorite_gem | Les matériaux de base des machines avancées. Le HDPE, un plastique, sort de la chambre à réaction. | The base materials of advanced machines. HDPE, a plastic, comes from the reaction chamber.
 --- usines | mekanism:basic_smelting_factory | GOLD | Factories | Factories
 ? Une machine améliorée garde ce qu'elle contient : un installateur suffit, pas besoin de la casser.
 ! An upgraded machine keeps its contents: a tier installer is enough, no need to break it.
@@ -50,9 +50,11 @@
 - electrolytic_separator | Sépare l'eau en *hydrogène et oxygène*. C'est lui qui nourrit la chambre de purification. | Splits water into *hydrogen and oxygen*. It feeds the purification chamber.
 - electric_pump | Pose-la au-dessus d'un point d'eau : elle remplit ton séparateur toute seule. | Place it above water: it fills your separator by itself.
 - chemical_injection_chamber | *Étape 3 : quadrupler.* Minerai et *chlorure d'hydrogène* donnent 4 éclats, qui passent ensuite à la purification. | *Step 3: quadruple.* Ore and *hydrogen chloride* give 4 shards, which then go to purification. | 50, m
+= mek_x4
 - chemical_infuser | Mélange deux gaz : hydrogène et chlore pour le chlorure d'hydrogène, dioxyde de soufre et oxygène pour l'acide. | Blends two gases: hydrogen and chlorine for hydrogen chloride, sulfur dioxide and oxygen for the acid.
 - chemical_oxidizer | Transforme un solide en gaz : le soufre devient dioxyde de soufre, le sel devient saumure. | Turns a solid into gas: sulfur becomes sulfur dioxide, salt becomes brine.
 - chemical_dissolution_chamber | *Étape 4 : quintupler.* Minerai et *acide sulfurique* donnent une boue sale. | *Step 4: quintuple.* Ore and *sulfuric acid* give a dirty slurry. | 75, m
+= mek_x5
 - chemical_washer | Lave la boue avec de l'eau. Il en boit beaucoup : prévois une pompe pour lui seul. | Washes the slurry with water. It drinks a lot: give it its own pump.
 - chemical_crystallizer | Fait des *cristaux* avec la boue propre. Cristaux → injection → purification → concassage → enrichissement → four. | Makes *crystals* from clean slurry. Crystals → injection → purification → crushing → enrichment → furnace. | 75, m
 - rotary_condensentrator | Fait passer un gaz en liquide, et l'inverse. | Turns a gas into a liquid and back.

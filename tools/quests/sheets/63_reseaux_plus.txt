@@ -35,7 +35,7 @@
 - import_bus | Aspire un coffre dans le réseau. | Pulls a chest into the network.
 - export_bus | Remplit une machine depuis le réseau. | Fills a machine from the network.
 - storage_bus | *Le réseau voit dans un coffre* sans le vider : barils, tiroirs, tout y passe. | *The network sees into a chest* without emptying it: barrels, drawers, anything.
-@ level_emitter energy_level_emitter toggle_bus cable_anchor me_p2p_tunnel*2 io_port condenser security_station cell_workbench | Pour régler finement : signal quand le stock baisse, *tunnel P2P* pour faire passer 32 canaux dans un câble, atelier des disques. | For fine control: a signal when stock drops, a *P2P tunnel* to carry 32 channels in one cable, a workbench for disks.
+@ level_emitter energy_level_emitter toggle_bus cable_anchor me_p2p_tunnel*2 io_port condenser cell_workbench | Pour régler finement : signal quand le stock baisse, *tunnel P2P* pour faire passer 32 canaux dans un câble, atelier des disques. | For fine control: a signal when stock drops, a *P2P tunnel* to carry 32 channels in one cable, a workbench for disks.
 @ annihilation_plane formation_plane | L'un *casse et aspire*, l'autre *pose* : une ferme en deux plaques. | One *breaks and absorbs*, the other *places*: a farm in two plates.
 @ storage_monitor conversion_monitor light_detector | Un compteur sur le mur, qui te donne l'objet d'un clic. | A counter on the wall that hands you the item with a click.
 --- disques | ae2:item_storage_cell_64k | GOLD | Storage cells | Storage cells

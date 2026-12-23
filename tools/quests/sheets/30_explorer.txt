@@ -2,7 +2,7 @@
 === e_voyage | explorer | explorerscompass:explorerscompass | exploration | SKY | §b | Voyager | Travelling | Trouver, atteindre, revenir | Find, reach, return
 > Le monde est immense et plein de ruines. Voici comment trouver ce que tu cherches, y aller, et en revenir vivant.
 < The world is huge and full of ruins. Here is how to find what you seek, get there, and come back alive.
---- trouver | naturescompass:naturescompass | GREEN | Trouver | Find
+--- trouver | naturescompass:naturescompass | GREEN | Trouver | Find | chain
 ? Les deux boussoles sont des conditions de palier, et font gagner des heures sur toutes les autres.
 ! Both compasses are tier conditions, and save hours on all the others.
 * biome | naturescompass:naturescompass | Nature's Compass | Nature's Compass | item:naturescompass:naturescompass | 25
@@ -21,6 +21,7 @@
 > Active chaque *Waystone* croisée : tu pourras y retourner contre un peu d'expérience.
 < Activate every *Waystone* you meet: you can go back to it for some experience.
 * parchemin | waystones:return_scroll | Rentrer vite | Get home fast | item:waystones:return_scroll*3 | 50
+= sauvegarde
 > Garde toujours un *parchemin de retour* dans ton sac. Il a sauvé plus de vies que les potions.
 < Always keep a *return scroll* in your bag. It has saved more lives than potions.
 * pierre2 | waystones:warp_stone | La pierre de téléportation | The warp stone | item:waystones:warp_stone | 100
@@ -335,15 +336,33 @@
 * aeternium | betterend:aeternium_sword | L'aeternium | Aeternium | item:betterend:aeternium_ingot | 250 | gear
 > Terminite et netherite réunies. Peu de métaux lui résistent.
 < Terminite and netherite joined. Few metals resist it.
---- enderite | enderite:enderite_chestplate | GREEN | Enderite | Enderite
-? L'armure complète est une condition de Légende, et la base du sac à dos Enderite.
-! The full armor is a Legend condition, and the base of the Enderite backpack.
+--- enderite | enderite:enderite_chestplate | TURQUOISE | Enderite | Enderite | chain
+? Légende demande une pièce d'armure en enderite. Prépare d'abord une armure complète en netherite.
+! Legend asks for a piece of enderite armor. First get a full netherite armor.
+* minerai | enderite:raw_enderite | Trouver le minerai | Find the ore | item:enderite:raw_enderite | 100
+> *Où ?* Dans l'End, *à l'intérieur* de la pierre des îles, loin du bord. Il faut une *pioche en netherite*.
+> _Creuse un tunnel au milieu d'une grande île, pas sur les bords : tu tomberais avec._
+< *Where?* In the End, *inside* the stone of the islands, far from the edge. You need a *netherite pickaxe*.
+< _Dig a tunnel in the middle of a large island, not at the edges: you would fall with it._
+* fragment | enderite:enderite_scrap | Le cuire | Smelt it | item:enderite:enderite_scrap*4 | 100
+> Au *haut fourneau* : un minerai, un fragment.
+< In a *blast furnace*: one ore, one scrap.
+* lingot | enderite:enderite_ingot | Le lingot | The ingot | item:enderite:enderite_ingot | 200
+> La recette est dessinée au-dessus. Il en faut *un par pièce* d'armure ou d'arme.
+< The recipe is drawn above. You need *one per piece* of armor or weapon.
 * epee | enderite:enderite_sword | Une lame d'enderite | An enderite blade | item:enderite:enderite_sword | 250
-> Le minerai se cache *dans l'End*, et ne se mine qu'avec de la netherite.
-< The ore hides *in the End*, and only netherite can mine it.
+= smith_enderite
+> À la *table de forge*, comme la netherite : modèle, pièce en netherite, lingot d'enderite.
+< At the *smithing table*, like netherite: template, netherite piece, enderite ingot.
 * armure | enderite:enderite_chestplate | L'armure | The armor | item:enderite:enderite_chestplate | 250
-> Elle ne tombe pas dans le vide. Toi, si.
-< It doesn't fall into the void. You do.
-* lunaire | lunardynasty:enderite_katana | Lunar Dynasty | Lunar Dynasty | item:lunardynasty:enderite_katana | 300 | gear
-> Le *katana* et l'armure de samouraï en Enderite. Il existe aussi une version en Béhémoth.
-< The Enderite *katana* and samurai armor. There is a Behemoth version too.
+> *Condition de Légende.* Elle protège mieux que la netherite, et le vide ne la détruit pas.
+< *Legend condition.* It protects better than netherite, and the void doesn't destroy it.
+* ailes | enderite:enderite_elytra_chestplate | Plastron et élytres | Chestplate and elytra | item:enderite:enderite_elytra_chestplate | 400
+> Un plastron *et* des ailes dans le même emplacement.
+< A chestplate *and* wings in the same slot.
+* ancre | enderite:end_respawn_anchor | Réapparaître dans l'End | Respawn in the End | item:enderite:end_respawn_anchor | 200
+> Comme l'ancre du Nether, mais pour les îles de l'End. À poser près de ton camp.
+< Like the Nether's anchor, but for the End's islands. Place it near your camp.
+* baton | enderite:ender_pearl_staff | Le bâton de perles | The pearl staff | item:enderite:ender_pearl_staff | 300 | gear
+> Il lance des perles sans fin.
+< It throws endless pearls.

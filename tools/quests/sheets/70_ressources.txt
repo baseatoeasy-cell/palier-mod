@@ -18,9 +18,11 @@
 > Ta première culture magique.
 < Your first magical crop.
 * autel | mysticalagriculture:infusion_altar | L'autel d'infusion | The infusion altar | item:mysticalagriculture:infusion_altar, item:mysticalagriculture:infusion_pedestal*8 | 100
+= infusion
 > *Huit piédestaux* autour : c'est lui qui crée les graines de ressources.
 < *Eight pedestals* around: it creates resource seeds.
 * fer | mysticalagriculture:iron_seeds | Du fer au potager | Iron in the garden | item:mysticalagriculture:iron_seeds | 100
+= infusion_recette
 > Chaque graine a besoin d'une terre et d'une essence de *son niveau*.
 < Each seed needs soil and essence of *its level*.
 * imperium | mysticalagriculture:imperium_essence | L'Imperium | Imperium | item:mysticalagriculture:imperium_essence*8 | 150
@@ -37,6 +39,7 @@
 > Accroupi + clic : il arrose *tout seul* devant toi.
 < Sneak + click: it waters *by itself* in front of you.
 * accel | mysticalagriculture:inferium_growth_accelerator | L'accélérateur | The accelerator | item:mysticalagriculture:inferium_growth_accelerator*4 | 75
+= croissance
 > Sous la terre, il fait pousser ce qui est au-dessus. Empile-les.
 < Under the soil, it grows what is above. Stack them.
 * moisson | mysticalagriculture:harvester | La moissonneuse | The harvester | item:mysticalagriculture:harvester | 150
@@ -77,6 +80,7 @@
 > Elle produit des *rayons* que tu récoltes sans te faire piquer.
 < It makes *combs* you collect without being stung.
 * centri | productivebees:centrifuge | La centrifugeuse | The centrifuge | item:productivebees:centrifuge | 100 | gear
+= abeilles_flux
 > Un rayon entre, du miel et *la ressource* sortent.
 < A comb goes in, honey and *the resource* come out.
 --- loin | productivebees:gene | ORANGE | Plus loin | Further
@@ -106,12 +110,13 @@
 > Clic droit sur un monstre : le modèle prend son nom.
 < Right-click a monster: the model takes its name.
 * chambre | hostilenetworks:sim_chamber | La chambre de simulation | The simulation chamber | item:hostilenetworks:sim_chamber | 150
+= hnn_usine
 > Modèle, matrice et énergie : elle *simule* le combat et sort des prédictions.
 < Model, matrix and energy: it *simulates* the fight and outputs predictions.
 * fabric | hostilenetworks:loot_fabricator | Le fabricateur | The fabricator | item:hostilenetworks:loot_fabricator | 200, bag:sac_maitre | gear
 > Une prédiction devient *le butin que tu choisis*.
 < A prediction becomes *the loot you choose*.
---- mgu | mob_grinding_utils:saw | RED | Mob Grinding Utils | Mob Grinding Utils
+--- mgu | mob_grinding_utils:saw | RED | Mob Grinding Utils | Mob Grinding Utils | chain
 * terre | mob_grinding_utils:dreadful_dirt | Une terre maudite | Cursed soil | item:mob_grinding_utils:dreadful_dirt*4 | 75
 > Les monstres y apparaissent *sans arrêt*, dans le noir. La version délicieuse attire les animaux.
 < Monsters spawn on it *non-stop*, in the dark. The delightful version attracts animals.
@@ -122,6 +127,7 @@
 > Elle tue *comme un joueur* : butin rare et expérience compris.
 < It kills *like a player*: rare loot and experience included.
 * tremie | mob_grinding_utils:absorption_hopper | La trémie d'absorption | The absorption hopper | item:mob_grinding_utils:absorption_hopper | 100
+= ferme_monstres
 > Elle avale les objets et l'expérience autour d'elle.
 < It swallows items and experience around it.
 * reservoir | mob_grinding_utils:tank | Le réservoir d'expérience | The experience tank | item:mob_grinding_utils:tank, item:mob_grinding_utils:xp_tap | 75

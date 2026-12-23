@@ -9,6 +9,7 @@
 > L'eau de rivière peut te rendre malade. *Fais-la cuire* dans un four, ou passe-la au purificateur.
 < River water can make you sick. *Cook it* in a furnace, or run it through a purifier.
 * gourde | toughasnails:empty_leather_canteen | Une gourde | A canteen | item:toughasnails:empty_leather_canteen | 25
+= gourde
 > Elle contient plusieurs gorgées. Il en existe en cuivre, en fer, en or, en diamant et en netherite.
 < It holds several drinks. There are copper, iron, gold, diamond and netherite ones.
 * pluie | toughasnails:rain_collector | La pluie est propre | Rain is clean | item:toughasnails:rain_collector | 50
@@ -40,7 +41,7 @@
 > Le nom des saisons fertiles s'affiche en survolant les graines.
 < Under a *glass roof*, with light, crops grow in any season.
 < Hover the seeds to see their fertile seasons.
---- farmers | farmersdelight:cooking_pot | GREEN | Farmer's Delight | Farmer's Delight
+--- farmers | farmersdelight:cooking_pot | GREEN | Farmer's Delight | Farmer's Delight | chain
 ? Un vrai plat nourrit longtemps et donne des effets. Avant un boss, c'est l'avantage le moins cher du pack.
 ! A real dish feeds you for long and gives effects. Before a boss, it is the cheapest edge in the pack.
 * couteau | farmersdelight:flint_knife | Le couteau | The knife | item:farmersdelight:flint_knife | 25
@@ -56,6 +57,7 @@
 > Elle chauffe la marmite et la poêle posées dessus, et grille six aliments à la fois.
 < It heats the pot and skillet placed on top, and grills six foods at once.
 * marmite | farmersdelight:cooking_pot | La marmite | The cooking pot | item:farmersdelight:cooking_pot | 50
+= marmite
 > Elle prépare les vrais plats. Pose-la sur un feu, remplis-la, et garde des *bols*.
 < It makes real dishes. Place it over a fire, fill it, and keep *bowls* at hand.
 * ragout | farmersdelight:beef_stew | Un vrai repas | A real meal | item:farmersdelight:beef_stew | 50
@@ -83,7 +85,7 @@
 === v_maison | vivre | minecraft:lantern | maison | GOLD | §6 | Ta base | Your base | Ranger, meubler, décorer | Store, furnish, decorate
 > Un endroit sûr, bien rangé, qui te ressemble. Tout ce qu'il faut pour en faire plus qu'une cabane.
 < A safe, tidy place that looks like you. Everything to make it more than a hut.
---- sstorage | sophisticatedstorage:diamond_barrel | BROWN | Sophisticated Storage | Sophisticated Storage
+--- sstorage | sophisticatedstorage:diamond_barrel | BROWN | Sophisticated Storage | Sophisticated Storage | chain
 ? Ses coffres gardent leur contenu quand on les casse, et se branchent plus tard sur AE2 ou Refined Storage.
 ! Its chests keep their content when broken, and plug into AE2 or Refined Storage later.
 * tonneau | sophisticatedstorage:barrel | Coffres et tonneaux | Chests and barrels | item:sophisticatedstorage:barrel | 25
@@ -96,9 +98,10 @@
 > Aimant, compactage, filtre, four, établi : chaque coffre a ses emplacements d'amélioration.
 < Magnet, compacting, filter, furnace, crafting: each chest has upgrade slots.
 * controleur | sophisticatedstorage:controller | Le contrôleur | The controller | item:sophisticatedstorage:controller | 100 | gear
+= baril
 > Il relie les coffres proches : vide ton sac dedans, tout se range *au bon endroit*.
 < It links nearby chests: empty your bag into it and everything goes *where it belongs*.
---- sac | sophisticatedbackpacks:backpack | ORANGE | Sophisticated Backpacks | Sophisticated Backpacks
+--- sac | sophisticatedbackpacks:backpack | ORANGE | Sophisticated Backpacks | Sophisticated Backpacks | chain
 ? Un sac est demandé pour Aventurier. Le tout dernier, en héliorite, l'est pour Héros astral.
 ! A backpack is asked for Adventurer. The very last one, in heliorite, for Astral Hero.
 * sac1 | sophisticatedbackpacks:iron_backpack | Un sac en fer | An iron backpack | item:sophisticatedbackpacks:iron_backpack | 50
@@ -210,13 +213,20 @@
 * luxe | hedges_bestiary:hearty_treat | La meilleure | The best one | item:hedges_bestiary:hearty_treat | 75
 > Pour gagner la confiance des plus méfiantes.
 < To win the trust of the wariest.
-* lait | hedges_bestiary:fine_milk_bottle | Un lait riche | Rich milk | item:hedges_bestiary:fine_milk_bottle | 50
-> Certaines de ces bêtes ont de quoi nourrir toute une base.
-< Some of these beasts can feed a whole base.
+* oeuf | hedges_bestiary:murk_egg | Un Murk à toi | A Murk of your own | item:hedges_bestiary:murk_egg | 100
+> Deux Murks bien nourris pondent un *œuf* : le petit qui en sort est à toi. *Maître* demande d'en apprivoiser un.
+< Two well-fed Murks lay an *egg*: the young that hatches is yours. *Master* asks you to tame one.
+* dent | hedges_bestiary:tearacuda_tooth | Le Tearacuda | The Tearacuda | item:hedges_bestiary:tearacuda_tooth | 75
+> Il nage dans les eaux chaudes et mord fort. Garde sa dent.
+< It swims in warm waters and bites hard. Keep its tooth.
+* endgel | hedges_bestiary:endgelic_heart | L'Endgel | The Endgel | item:hedges_bestiary:endgelic_heart | 200 | gear
+> Une créature de l'End. Son cœur fait l'une des armes du mod.
+< A creature of the End. Its heart makes one of the mod's weapons.
 --- golems | golems:golem_head | STEEL | Extra Golems | Extra Golems
 ? Or pour Expert, diamant pour Maître, netherite pour Légende : garde tes blocs.
 ! Gold for Expert, diamond for Master, netherite for Legend: save your blocks.
 * tete | golems:golem_head | La tête de golem | The golem head | item:golems:golem_head | 50
+= golem_fer
 > Presque *n'importe quel bloc* en T, avec cette tête, devient un golem.
 < Almost *any block* in a T, with this head, becomes a golem.
 * livre | golems:guide_book | Le livre des golems | The golem book | item:golems:guide_book | 25
@@ -273,7 +283,7 @@
 * village2 | minecraft:white_banner | Tenir une place | Hold a place | item:minecraft:white_banner, item:minecraft:bell | 50
 > Un village défendu par tes hommes ne craint presque plus les raids.
 < A village defended by your men hardly fears raids any more.
---- nains | dwarfs_tyranny:mythril_ingot | GOLD | Dwarf's Tyranny | Dwarf's Tyranny
+--- nains | dwarfs_tyranny:mythril_ingot | GOLD | Dwarf's Tyranny | Dwarf's Tyranny | chain
 ? Acheter à un nain est demandé pour Maître. Avec une bonne réputation, leur mythril et leurs machines sont à toi.
 ! Buying from a dwarf is asked for Master. With a good reputation, their mythril and machines are yours.
 * cite | dwarfs_tyranny:lumite | La cité sous la pierre | The city beneath the stone | adv:dwarfs_tyranny:progression/down_where_the_stone_sings | 100
@@ -299,7 +309,7 @@
 === v_mers | vivre | thieves_tides:ship_wheel | mers | AQUA | §b | Mers et pirates | Seas and pirates | Ce qui flotte et ce qui coule | What floats and what sinks
 > La mer a ses propres lois : celles des pirates, de la Marine, et de ce qui attend en dessous.
 < The sea has its own laws: the pirates', the Navy's, and those of what waits below.
---- tides | thieves_tides:captain_saber | SCARLET | Thieves of the Tides | Thieves of the Tides
+--- tides | thieves_tides:captain_saber | SCARLET | Thieves of the Tides | Thieves of the Tides | chain
 ? Quatre paliers demandent quelque chose en mer. Choisis ton camp avant que la rancune ne choisisse pour toi.
 ! Four tiers ask for something at sea. Choose your side before the grudge chooses for you.
 * ile | minecraft:filled_map | Terre en vue ! | Land ho! | adv:thieves_tides:land_ho | 75

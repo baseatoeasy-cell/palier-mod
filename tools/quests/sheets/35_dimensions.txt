@@ -1,0 +1,742 @@
+# ------------------------------------------------------------------ one chapter per dimension, each with its path, step by step
++== twilight
+--- parcours | twilightforest:naga_trophy | GREEN | Le parcours | The path | chain
+? Ici l'ordre des boss est obligatoire. Une zone interdite te blesse tant que tu n'as pas battu le boss d'avant.
+! Here the order of the bosses is mandatory. A forbidden zone hurts you until you have beaten the boss before it.
+* porte | minecraft:diamond | Ouvrir le portail | Open the portal | dim:twilightforest:twilight_forest | 100
+= portail_twilight
+> *1.* Dans l'herbe, creuse un trou de *2 blocs sur 2*, profond d'un seul bloc.
+> *2.* Remplis-le d'eau avec un seau.
+> *3.* Plante *12 fleurs* tout autour : n'importe lesquelles, sans laisser de trou.
+> *4.* Jette *un diamant* dans l'eau et *recule* : un éclair tombe. Saute dans l'eau violette.
+> _Le portail de l'autre côté te ramène chez toi. Note sa position avec B._
+< *1.* In the grass, dig a hole of *2 blocks by 2*, only one block deep.
+< *2.* Fill it with water from a bucket.
+< *3.* Plant *12 flowers* all around: any kind, without a gap.
+< *4.* Throw *one diamond* in the water and *step back*: lightning strikes. Jump into the purple water.
+< _The portal on the other side brings you home. Mark its place with B._
+* plume | twilightforest:raven_feather | Une plume de corbeau | A raven feather | item:twilightforest:raven_feather | 50
+> *Première chose à faire en arrivant.* Tue un *corbeau* : un petit oiseau noir posé dans l'herbe. Il laisse une plume.
+> Ramasse aussi des *baies-torches* : elles brillent au plafond des grottes, dans les collines creuses.
+< *First thing to do on arrival.* Kill a *raven*: a small black bird in the grass. It drops a feather.
+< Also pick some *torchberries*: they glow on cave ceilings, inside the hollow hills.
+* carte | twilightforest:magic_map | La carte magique | The magic map | adv:twilightforest:magic_map | 75
+= carte_twilight
+> *Indispensable.* Plume + baies-torches + poudre lumineuse donnent le _focus_. Le focus entouré de *8 papiers* donne la carte.
+> *Clic droit* avec la carte en main : elle montre les zones et *un dessin pour chaque boss*. C'est elle qui te dit où aller, à chaque étape.
+< *Essential.* Feather + torchberries + glowstone dust give the _focus_. The focus surrounded by *8 papers* gives the map.
+< *Right-click* with the map in hand: it shows the zones and *a drawing for each boss*. It tells you where to go, at every step.
+* ordre | twilightforest:trophy_pedestal | L'ordre des boss | The order of the bosses | ok | 10
+= boss_twilight
+> Lis le dessin ligne par ligne :
+> *1.* Naga, puis Liche. *2.* La Liche ouvre *trois chemins*, dans l'ordre que tu veux :
+> • le _marais_ : Minoshroom, puis l'Hydre ;
+> • la _forêt sombre_ : les chevaliers fantômes, puis l'Ur-Ghast ;
+> • la _forêt enneigée_ : le Yéti Alpha, puis la Reine des neiges.
+> *3.* Les trois finis, les _hautes terres_ s'ouvrent.
+< Read the drawing line by line:
+< *1.* Naga, then Lich. *2.* The Lich opens *three roads*, in the order you like:
+< • the _swamp_: Minoshroom, then the Hydra;
+< • the _dark forest_: the knight phantoms, then the Ur-Ghast;
+< • the _snowy forest_: the Alpha Yeti, then the Snow Queen.
+< *3.* Once all three are done, the _highlands_ open.
+* naga | twilightforest:naga_trophy | 1. Le Naga | 1. The Naga | kill:twilightforest:naga | 200
+> *Où ?* Une cour de pierre avec des piliers : le serpent vert sur ta carte.
+> *Avant* : armure de fer, bouclier, arc.
+> *Comment ?* Il fonce en ligne droite. *Lève ton bouclier* au moment du choc : il reste sonné. Frappe sa *tête*.
+> *Ramasse son écaille !* Sans elle, la tour de la Liche reste fermée.
+< *Where?* A stone courtyard with pillars: the green snake on your map.
+< *Before*: iron armor, shield, bow.
+< *How?* It charges in a straight line. *Raise your shield* at the moment of impact: it is stunned. Hit its *head*.
+< *Pick up its scale!* Without it, the Lich's tower stays closed.
+* liche | twilightforest:lich_trophy | 2. La Liche | 2. The Lich | kill:twilightforest:lich | 250
+> *Où ?* La plus haute tour de la carte. Monte *tout en haut*, sans oublier les bibliothèques et leurs coffres.
+> *Comment ?* Trois étapes. *1.* Ses boucliers : *frappe ses perles* avec ton épée pour les lui renvoyer (pas les bombes rouges). Il y a trois Liches : la vraie est celle qui est entourée de *boucliers*.
+> *2.* Elle appelle des zombies : tue-les. *3.* Elle prend une épée d'or : frappe-la normalement.
+> *Prends son sceptre* : c'est lui qui ouvre les trois chemins.
+< *Where?* The tallest tower of the map. Climb *to the very top*, without forgetting the libraries and their chests.
+< *How?* Three stages. *1.* Its shields: *hit its pearls* with your sword to send them back (not the red bombs). There are three Liches: the real one is surrounded by *shields*.
+< *2.* It calls zombies: kill them. *3.* It takes a golden sword: hit it normally.
+< *Take its scepter*: it opens the three roads.
+* mino | twilightforest:minoshroom_trophy | 3a. Le Minoshroom | 3a. The Minoshroom | adv:twilightforest:progress_labyrinth | 250 | a=liche
+> *Où ?* Dans le marais, une petite butte cache l'entrée d'un *labyrinthe* de deux étages. Le boss est en bas.
+> *Avant* : des torches (pose-les toujours à droite) et du lait. Ne casse pas les murs avec ta meilleure pioche : ils l'usent.
+> *Mange son ragoût* (le _Stroganoff de Meuh_). Sans ça, le marais de feu te brûle !
+< *Where?* In the swamp, a small hill hides the entrance of a *labyrinth* with two floors. The boss is at the bottom.
+< *Before*: torches (always place them on the right) and milk. Don't break the walls with your best pickaxe: they wear it out.
+< *Eat its stew* (the _Meef Stroganoff_). Without it, the fire swamp burns you!
+* hydre | twilightforest:hydra_trophy | 3b. L'Hydre | 3b. The Hydra | kill:twilightforest:hydra | 400 | a=mino
+> *Où ?* Au milieu du marais de feu, dans une grotte à ciel ouvert.
+> *Avant* : résistance au feu, et *beaucoup de flèches*.
+> *Comment ?* Tire dans les *gueules ouvertes* : ailleurs, tu ne lui fais presque rien. Une tête coupée repousse en deux, continue.
+> *Condition de Légende.* Son sang forge l'équipement ardent.
+< *Where?* In the middle of the fire swamp, in an open cave.
+< *Before*: fire resistance, and *a lot of arrows*.
+< *How?* Shoot into the *open mouths*: anywhere else you barely hurt it. A cut head grows back as two, keep going.
+< *Legend condition.* Its blood forges fiery gear.
+* socle | twilightforest:trophy_pedestal | 4a. Le socle au trophée | 4a. The trophy pedestal | adv:twilightforest:progress_trophy_pedestal | 100 | a=liche
+> *Où ?* Dans la forêt sombre, une petite ruine avec un *socle*.
+> Pose dessus *un trophée de boss* (la tête du Naga suffit) : les boucliers de pierre tombent et la *crypte des chevaliers* s'ouvre.
+> _Il fait très noir : garde une vision nocturne._
+< *Where?* In the dark forest, a small ruin with a *pedestal*.
+< Place *a boss trophy* on it (the Naga's head is enough): the stone shields fall and the *knights' crypt* opens.
+< _It is very dark: keep a night vision potion._
+* fantomes | twilightforest:knight_phantom_trophy | 4b. Les chevaliers fantômes | 4b. The knight phantoms | adv:twilightforest:progress_knights | 250 | a=socle
+> *Où ?* Tout au fond de cette crypte.
+> *Comment ?* Ils sont *six*. Un seul se rend visible pour attaquer : frappe celui-là, puis recule.
+< *Where?* At the very bottom of this crypt.
+< *How?* There are *six*. Only one shows itself to attack: strike that one, then step back.
+* ghast | twilightforest:ur_ghast_trophy | 4c. L'Ur-Ghast | 4c. The Ur-Ghast | adv:twilightforest:progress_ur_ghast | 350 | a=fantomes
+> *Où ?* En haut de la *tour noire*, au cœur de la forêt sombre. Il faut des clés de tour pour monter.
+> *Comment ?* Il vole trop haut. Sur le toit, tue des petits ghasts près d'un *piège à ghast*, puis *active-le* : il tombe au sol. Frappe-le là, et recommence.
+> *Touche ses larmes rouges* pour valider.
+< *Where?* On top of the *dark tower*, in the heart of the dark forest. You need tower keys to go up.
+< *How?* It flies too high. On the roof, kill small ghasts near a *ghast trap*, then *activate it*: it is pulled down. Hit it there, and repeat.
+< *Pick up its red tears* to validate.
+* yeti | twilightforest:alpha_yeti_trophy | 5a. Le Yéti Alpha | 5a. The Alpha Yeti | adv:twilightforest:progress_yeti | 250 | a=liche
+> *Où ?* Une grotte de glace dans la forêt enneigée.
+> *Comment ?* Quand il est essoufflé, il s'assoit : c'est le moment de frapper. S'il t'attrape, il te lance au plafond.
+> *Prends sa fourrure* : elle te protège du froid du glacier.
+< *Where?* An ice cave in the snowy forest.
+< *How?* When it is out of breath, it sits down: that's the time to hit. If it grabs you, it throws you at the ceiling.
+< *Take its fur*: it protects you from the glacier's cold.
+* reine | twilightforest:snow_queen_trophy | 5b. La Reine des neiges | 5b. The Snow Queen | adv:twilightforest:progress_glacier | 500 | a=yeti
+> *Où ?* Tout en haut du *palais d'Aurora*, sur le glacier.
+> *Comment ?* Elle est assise sur ses blocs de glace : casse-les ou frappe-la quand elle descend. Ne reste jamais sous elle.
+< *Where?* At the very top of the *Aurora Palace*, on the glacier.
+< *How?* She sits on her ice blocks: break them or hit her when she comes down. Never stay below her.
+* trolls | twilightforest:lamp_of_cinders | 6. La lampe des cendres | 6. The lamp of cinders | adv:twilightforest:progress_troll | 300 | a=hydre+ghast+reine
+> *Hydre, Ur-Ghast et Reine battus ?* La pluie acide des *hautes terres* s'arrête pour toi.
+> Descends dans les *grottes des trolls* : leur coffre-fort garde la *lampe des cendres*. Elle brûle les ronces géantes qui barrent la suite.
+< *Hydra, Ur-Ghast and Queen beaten?* The acid rain of the *highlands* stops for you.
+< Go down into the *troll caves*: their vault keeps the *lamp of cinders*. It burns the giant thorns that block the way.
+* geants | twilightforest:giant_pickaxe | 7. Au-dessus des nuages | 7. Above the clouds | adv:twilightforest:giants | 300
+> Dans les grottes des trolls, plante un *haricot magique* sur le *sol fertile* qui brille : une tige géante monte jusqu'au ciel.
+> En haut, des *géants*. Prends-leur la *pioche de géant* : elle casse les murs d'obsidienne géante du coffre-fort.
+< In the troll caves, plant a *magic bean* on the glowing *uberous soil*: a giant stalk climbs up to the sky.
+< Up there, *giants*. Take their *giant pickaxe*: it breaks the giant obsidian walls of the vault.
+* chateau | twilightforest:final_boss_boss_spawner | 8. Le château final | 8. The final castle | adv:twilightforest:progression_end | 500, bag:sac_maitre | gear
+> Au milieu des ronces se dresse un *château*. Le mod s'arrête là pour l'instant : son boss n'existe pas encore.
+> !!Tu as fini la Twilight Forest.!! Reste tout l'équipement, dans l'arbre à côté.
+< In the middle of the thorns stands a *castle*. The mod ends there for now: its boss doesn't exist yet.
+< !!You have finished the Twilight Forest.!! All its gear remains, in the tree next to this.
+--- coins | twilightforest:charm_of_keeping_3 | LIME | Bons coins | Good spots
+? Rien d'obligatoire ici, mais ces lieux rendent chaque boss plus facile.
+! Nothing mandatory here, but these places make every boss easier.
+* collines | twilightforest:ironwood_ingot | Les collines creuses | The hollow hills | adv:twilightforest:hill1 | 50
+> Les bosses rondes sur ta carte sont *creuses* et pleines de minerais. Trois tailles : commence par les petites.
+< The round bumps on your map are *hollow* and full of ore. Three sizes: start with the small ones.
+* haie | twilightforest:hedge | Le labyrinthe de haies | The hedge maze | adv:twilightforest:hedge | 50
+> Ses murs piquent et brûlent. Au centre des petites cours : des coffres, et des araignées.
+< Its walls prick you. In the small courts: chests, and spiders.
+* charme | twilightforest:charm_of_keeping_1 | Garder ses affaires | Keep your things | item:twilightforest:charm_of_keeping_1 | 75
+> Un *charme de conservation* dans l'inventaire : si tu meurs, tu gardes une partie de tes affaires. Il se trouve dans les coffres.
+< A *charm of keeping* in your inventory: if you die, you keep some of your things. Found in chests.
+* belier | twilightforest:quest_ram_trophy | Le bélier de la quête | The questing ram | adv:twilightforest:quest_ram | 150
+> Dans un bosquet, un grand bélier gris a perdu ses couleurs. Donne-lui *une laine de chacune des 16 couleurs* : belle récompense.
+< In a grove, a big grey ram has lost its colors. Give it *one wool of each of the 16 colors*: a fine reward.
+
++== aetherd
+--- parcours | aether:gold_dungeon_key | SKY | Le parcours | The path | chain
+? Trois donjons à faire dans l'ordre : bronze, argent, or. Chacun donne l'équipement qu'il faut pour le suivant.
+! Three dungeons to do in order: bronze, silver, gold. Each gives the gear you need for the next.
+* porte | minecraft:glowstone | Ouvrir le portail | Open the portal | dim:aether:the_aether | 100
+= portail_aether
+> *1.* Construis ce cadre avec *14 pierres lumineuses* (la pierre qui éclaire, dans le Nether). Comme un portail du Nether.
+> *2.* Verse un *seau d'eau* à l'intérieur : le portail devient bleu. Entre.
+> _Tu arrives sur une île dans le ciel. Si tu tombes, tu retombes dans le monde normal : tu ne meurs pas du vide._
+< *1.* Build this frame with *14 glowstone* (the shining stone of the Nether). Like a Nether portal.
+< *2.* Pour a *water bucket* inside: the portal turns blue. Go in.
+< _You arrive on an island in the sky. If you fall, you drop back into the normal world: the void doesn't kill you._
+* parachute | aether:cold_parachute | Un parachute, tout de suite | A parachute, right away | item:aether:cold_parachute | 50
+> Les *nuages* se cassent à la main. Quatre *nuages froids* font un *parachute* : il s'ouvre tout seul quand tu tombes.
+> Les *nuages bleus* te font rebondir très haut.
+< *Clouds* break by hand. Four *cold clouds* make a *parachute*: it opens by itself when you fall.
+< *Blue clouds* bounce you very high.
+* bois | aether:skyroot_pickaxe | Tout recommencer | Start over | item:aether:holystone_pickaxe | 50
+> Tes outils normaux sont *lents* ici. Refais-les : bois de *Skyroot*, puis *pierre sacrée*.
+> Un outil en Skyroot *double* ce que tu ramasses.
+< Your normal tools are *slow* here. Make new ones: *Skyroot* wood, then *holystone*.
+< A Skyroot tool *doubles* what you gather.
+* autel | aether:altar | L'autel | The altar | adv:aether:craft_altar | 75
+> L'*autel* répare les outils et enchante les objets. Son carburant : les *éclats d'ambrosium*, le minerai jaune, partout.
+< The *altar* repairs tools and enchants items. Its fuel: *ambrosium shards*, the yellow ore, everywhere.
+* zanite | aether:zanite_gemstone | La zanite | Zanite | item:aether:zanite_gemstone*8 | 75
+> Le minerai violet, sous les îles. Un outil en *zanite* va *de plus en plus vite* quand il s'use : ne le répare pas trop tôt.
+< The purple ore, under the islands. A *zanite* tool gets *faster and faster* as it wears out: don't repair it too early.
+* gravitite | aether:enchanted_gravitite | La gravitite | Gravitite | adv:aether:enchanted_gravitite | 100
+> Le minerai rose, *tout en bas des îles*. Il tombe… vers le haut. Mets-le dans l'*autel* : il sert à la meilleure armure à fabriquer. Elle fait sauter très haut.
+< The pink ore, *at the very bottom of the islands*. It falls… upwards. Put it in the *altar*: it makes the best armor you can craft. It lets you jump very high.
+* moa | aether:blue_moa_egg | Une monture : le Moa | A mount: the Moa | adv:aether:incubate_moa | 100
+> *1.* Vole un *œuf* dans un nid de Moa. *2.* Pose-le dans un *incubateur* avec de l'ambrosium. *3.* Nourris le petit avec des *pétales d'aechor*.
+> Grand, il se selle, et il *saute plusieurs fois dans le vide*. C'est lui qui te mène au donjon d'argent.
+< *1.* Steal an *egg* from a Moa nest. *2.* Put it in an *incubator* with ambrosium. *3.* Feed the chick *aechor petals*.
+< Once grown, it takes a saddle, and *jumps several times over the void*. It takes you to the silver dungeon.
+* bronze | aether:bronze_dungeon_key | Donjon 1 : le bronze | Dungeon 1: bronze | adv:aether:bronze_dungeon | 250
+= donjons_aether
+> *Où ?* Sous terre, dans une île : des murs de pierre taillée avec des lumières. Attention aux faux coffres et aux blocs-pièges.
+> *Le Slider* est un gros cube de pierre qui dort au fond. *Frappe-le avec une pioche* : une épée ne lui fait rien ! Il fonce droit : écarte-toi, puis frappe quand il s'arrête.
+> Il donne une *clé de bronze* : ouvre le coffre.
+< *Where?* Underground, inside an island: carved stone walls with lights. Beware of fake chests and trap blocks.
+< *The Slider* is a big stone cube asleep at the back. *Hit it with a pickaxe*: a sword does nothing! It charges straight: step aside, then hit when it stops.
+< It gives a *bronze key*: open the chest.
+* argent | aether:silver_dungeon_key | Donjon 2 : l'argent | Dungeon 2: silver | adv:aether:silver_dungeon | 350
+> *Où ?* Un grand temple blanc *posé sur les nuages*. Viens à dos de Moa.
+> *1.* Parle aux *valkyries* et bats-en *dix* : chacune donne une *médaille*. *2.* Montre les dix médailles à la *Reine*, au fond. *3.* Bats-la.
+> Tu gagnes la *clé d'argent* et des objets de valkyrie : garde la lance, elle frappe de loin.
+< *Where?* A big white temple *resting on the clouds*. Come riding a Moa.
+< *1.* Talk to the *valkyries* and beat *ten*: each gives a *medal*. *2.* Show the ten medals to the *Queen*, at the back. *3.* Beat her.
+< You win the *silver key* and valkyrie items: keep the lance, it strikes from afar.
+* or | aether:gold_dungeon_key | Donjon 3 : l'or | Dungeon 3: gold | adv:aether:gold_dungeon | 500, bag:sac_maitre | gear
+> *Où ?* Une île ronde et chaude, couverte d'arbres dorés. L'entrée est un petit tunnel.
+> *L'Esprit du soleil* ne craint qu'une chose : ses *cristaux de glace* bleus. *Frappe-les pour les lui renvoyer.* Rien d'autre ne le blesse. Évite les cristaux de feu, ne les touche pas.
+> Prends une *résistance au feu*. L'armure de *glace* ou de *phénix* aide beaucoup.
+> !!Tu as fini l'Aether.!!
+< *Where?* A round, hot island covered with golden trees. The entrance is a small tunnel.
+< *The Sun Spirit* fears only one thing: its blue *ice crystals*. *Hit them to send them back.* Nothing else hurts it. Dodge the fire crystals, don't touch them.
+< Take *fire resistance*. The *ice* or *phoenix* armor helps a lot.
+< !!You have finished the Aether.!!
+--- profond | deep_aether:brass_dungeon_key | GOLD | Deep Aether | Deep Aether
+? Une extension de l'Aether : un quatrième donjon, de nouvelles îles, et de quoi voler plus loin.
+! An Aether add-on: a fourth dungeon, new islands, and ways to fly further.
+* antidote | deep_aether:antidote | L'antidote | The antidote | adv:deep_aether:transform_poison | 50
+> Le poison d'aechor se change en *antidote*. Garde-en un : beaucoup de bêtes d'ici empoisonnent.
+< Aechor poison turns into an *antidote*. Keep one: many beasts here are venomous.
+* cuivre | deep_aether:brass_dungeon_key | Le donjon de laiton | The brass dungeon | adv:deep_aether:brass_dungeon | 400 | big
+> Un temple dans les nuages, plus dur que l'argent. À faire *après* la Reine des valkyries. Une tempête vivante t'y attend.
+< A temple in the clouds, harder than silver. Do it *after* the Valkyrie Queen. A living storm awaits you there.
+* stratus | deep_aether:stratus_ingot | L'armure de stratus | Stratus armor | adv:deep_aether:stratus_armor | 300 | gear
+> Le butin du donjon de laiton améliore l'armure de *gravitite* en *stratus*, à la table de forge.
+< The brass dungeon's loot upgrades *gravitite* armor into *stratus*, at the smithing table.
+* selle | deep_aether:aerwhale_saddle | Chevaucher une baleine | Ride a whale | item:deep_aether:aerwhale_saddle | 150
+> Une *selle d'aerwhale* : ces grandes baleines du ciel deviennent des montures.
+< An *aerwhale saddle*: these big sky whales become mounts.
+--- redux | aether_redux:enchanted_ring | VIOLET | The Aether: Redux | The Aether: Redux
+* veridium | aether_redux:infused_veridium_pickaxe | Le véridium | Veridium | adv:aether_redux:infuse_veridium | 100
+> Un métal bleu des nouvelles îles. Frotte l'outil avec de l'*ambrosium* pour le *charger* : il mine et frappe plus fort, un moment.
+< A blue metal of the new islands. Rub the tool with *ambrosium* to *charge* it: it mines and hits harder, for a while.
+* anneau | aether_redux:enchanted_ring | L'anneau dans la lave | The ring in the lava | adv:aether_redux:throw_ring_in_lava | 50
+> Certains anneaux n'attendent qu'une chose : être jetés dans la lave. Essaie.
+< Some rings wait for only one thing: to be thrown into lava. Try.
+* saut | aether_redux:airbound_cape | Le double saut | The double jump | adv:aether_redux:double_jump | 100
+> Avec la *cape des airs*, saute une deuxième fois en l'air.
+< With the *airbound cape*, jump a second time in mid-air.
+* medaille | aether_redux:grand_victory_medal | La grande médaille | The grand medal | adv:aether_redux:obtain_grand_medal | 300 | gear
+> Elle récompense ceux qui ont vaincu la Reine des valkyries à la régulière.
+< It rewards those who beat the Valkyrie Queen fair and square.
+--- aetherite | aetherite:aetherite_ingot | PINK | Aetherite | Aetherite | chain
+? L'équivalent de la netherite pour l'Aether : l'étape d'après la gravitite.
+! The Aether's own netherite: the step after gravitite.
+* debris | aetherite:aetherite_debris | Des débris d'aetherite | Aetherite debris | item:aetherite:aetherite_debris | 100
+> Un minerai très rare, au cœur des îles. Il résiste à tout, sauf aux meilleures pioches.
+< A very rare ore, in the heart of the islands. It resists everything but the best pickaxes.
+* lingot | aetherite:aetherite_ingot | Le lingot | The ingot | item:aetherite:aetherite_ingot | 200
+> Les débris donnent des fragments ; les fragments, un lingot. La recette est dessinée au-dessus.
+< The debris gives scraps; the scraps, an ingot. The recipe is drawn above.
+* armure | aetherite:aetherite_chestplate | L'armure | The armor | item:aetherite:aetherite_chestplate | 400 | gear
+> À la *table de forge*, avec un *modèle d'amélioration* trouvé dans les donjons.
+< At the *smithing table*, with an *upgrade template* found in dungeons.
+
++== undergd
+--- parcours | undergarden:catalyst | GREEN | Le parcours | The path | chain
+? Un monde souterrain, sombre mais simple : idéal comme deuxième ou troisième dimension.
+! An underground world, dark but simple: ideal as a second or third dimension.
+* catalyseur | undergarden:catalyst | Le catalyseur | The catalyst | item:undergarden:catalyst | 75
+> C'est la clé du portail. Sa recette est juste au-dessus.
+< It is the key of the portal. Its recipe is just above.
+* porte | minecraft:stone_bricks | Ouvrir le portail | Open the portal | dim:undergarden:undergarden | 100
+= portail_under
+> *1.* Construis ce cadre en *pierre taillée* (briques de pierre). Même forme qu'un portail du Nether.
+> *2.* *Clic droit* à l'intérieur avec le *catalyseur*. Il s'use, il ne disparaît pas.
+> _Prends des torches et une pioche en fer. Il n'y a pas de soleil : les monstres sortent tout le temps._
+< *1.* Build this frame out of *stone bricks*. Same shape as a Nether portal.
+< *2.* *Right-click* inside with the *catalyst*. It wears out, it doesn't disappear.
+< _Bring torches and an iron pickaxe. There is no sun: monsters are out all the time._
+* fronde | undergarden:slingshot | Une fronde | A slingshot | adv:undergarden:undergarden/slingshot | 50
+> Des cailloux par terre, une *fronde* : ton arme à distance ici. Certains fruits explosent quand tu les tires.
+< Pebbles on the ground, a *slingshot*: your ranged weapon here. Some fruits explode when you shoot them.
+* cloggrum | undergarden:cloggrum_ingot | Le cloggrum | Cloggrum | item:undergarden:cloggrum_ingot*8 | 75
+> Le métal de base, plus solide que le fer. Fais d'abord *l'armure*, puis *le bouclier*.
+< The basic metal, tougher than iron. Make *the armor* first, then *the shield*.
+* froststeel | undergarden:froststeel_ingot | Le givracier | Froststeel | item:undergarden:froststeel_ingot*4 | 75
+> Dans les zones glacées. Ses armes *ralentissent* tes ennemis.
+< In the icy zones. Its weapons *slow* your enemies.
+* utherium | undergarden:utherium_crystal | L'utherium | Utherium | item:undergarden:utherium_crystal*4 | 100
+> Un cristal rouge et profond. Ses armes font *bien plus mal aux créatures pourries* (rotling, rotwalker, rotbeast).
+< A red, deep crystal. Its weapons hurt *rotten creatures* (rotling, rotwalker, rotbeast) much more.
+* echange | undergarden:regalium_crystal | Les Stoneborn | The Stoneborn | adv:undergarden:undergarden/stoneborn_trade | 75
+> Ces géants de pierre sont *pacifiques* : ils échangent contre du *régalium*, le cristal doré.
+< These stone giants are *peaceful*: they trade for *regalium*, the golden crystal.
+* catacombes | undergarden:depthrock_bricks | Les catacombes | The catacombs | adv:undergarden:undergarden/catacombs | 100
+> *Où ?* L'_Explorer's Compass_ les trouve : cherche « Catacombs ». Avance lentement, une torche tous les cinq blocs.
+< *Where?* The _Explorer's Compass_ finds them: search "Catacombs". Move slowly, one torch every five blocks.
+* gardien | undergarden:forgotten_ingot | Le Gardien oublié | The Forgotten Guardian | adv:undergarden:undergarden/kill_forgotten_guardian | 400
+> *Le boss.* Il attend dans la plus grande salle des catacombes. Lent, mais son coup t'envoie voler : ne te bats pas dos à un trou, et garde ton bouclier levé.
+< *The boss.* It waits in the largest hall of the catacombs. Slow, but its blow sends you flying: don't fight with your back to a hole, and keep your shield up.
+* oublie | undergarden:forgotten_battleaxe | Le métal oublié | The forgotten metal | adv:undergarden:undergarden/forgotten_ingot | 300, bag:sac_expert | gear
+> Ses pépites font un *lingot oublié*. À la *table de forge*, il améliore les outils en cloggrum.
+> !!Tu as fini l'Undergarden.!!
+< Its nuggets make a *forgotten ingot*. At the *smithing table*, it upgrades cloggrum tools.
+< !!You have finished the Undergarden.!!
+
++== othersd
+--- parcours | deeperdarker:heart_of_the_deep | AQUA | Le parcours | The path | chain
+? À garder pour Maître : il faut tuer un Warden pour entrer, et tout ce qui vit là-bas t'entend.
+! Keep it for Master: you must kill a Warden to get in, and everything living there hears you.
+* cite | minecraft:sculk_shrieker | Trouver une cité antique | Find an ancient city | adv:deeperdarker:main/find_ancient_city | 100
+> *Où ?* Tout au fond, sous les montagnes (couche -52). L'_Explorer's Compass_ les trouve : « Ancient City ».
+> Marche *accroupi*. Les blocs bleus qui clignotent entendent le bruit ; au quatrième cri, le *Warden* sort.
+> Au milieu de la cité : un grand *cadre de pierre renforcée*. C'est le portail. Retiens sa place.
+< *Where?* At the very bottom, under mountains (layer -52). The _Explorer's Compass_ finds them: "Ancient City".
+< Walk *crouched*. The blinking blue blocks hear noise; at the fourth shriek, the *Warden* comes out.
+< In the middle of the city: a big *frame of reinforced stone*. It is the portal. Remember its place.
+* warden | deeperdarker:heart_of_the_deep | Battre le Warden | Beat the Warden | adv:deeperdarker:main/kill_warden | 400
+> *Avant* : armure en netherite, vision nocturne, régénération, et un arc.
+> *Comment ?* Monte sur un pilier d'*au moins 10 blocs* : il ne grimpe pas, mais son cri sonique porte loin. Bouge, ne t'arrête pas.
+> Il laisse le *Cœur des profondeurs*.
+< *Before*: netherite armor, night vision, regeneration, and a bow.
+< *How?* Climb a pillar *at least 10 blocks* tall: it doesn't climb, but its sonic boom reaches far. Move, don't stop.
+< It drops the *Heart of the Deep*.
+* porte | minecraft:reinforced_deepslate | Entrer dans l'Otherside | Enter the Otherside | dim:deeperdarker:otherside | 200
+= otherside
+> Retourne au grand cadre de la cité. *Clic droit* dessus avec le *Cœur des profondeurs* : il s'ouvre.
+> _Ne perds pas le cœur : il rouvre le portail autant de fois que tu veux._
+< Go back to the big frame of the city. *Right-click* it with the *Heart of the Deep*: it opens.
+< _Don't lose the heart: it reopens the portal as many times as you want._
+* resonarium | deeperdarker:resonarium | Le résonarium | Resonarium | item:deeperdarker:resonarium*4 | 100
+> Le métal de ce monde, caché dans la roche de sculk. De bons outils pour tenir sur place.
+< The metal of this world, hidden in sculk stone. Good tools to hold out here.
+* betes | deeperdarker:sculk_bone | Ce qui vit là | What lives there | adv:deeperdarker:main/kill_all_sculk_mobs | 200
+> Mille-pattes, sangsues, vers hurleurs, *Stalkers* cachés dans des vases… Ne casse pas un vase sans arme en main.
+< Centipedes, leeches, shriek worms, *Stalkers* hidden in vases… Don't break a vase without a weapon in hand.
+* temple | deeperdarker:ancient_vase | Le temple antique | The ancient temple | adv:deeperdarker:main/find_ancient_temple | 200
+> Une ruine immense. Ses coffres gardent ce qu'on ne trouve nulle part ailleurs.
+< A huge ruin. Its chests keep what is found nowhere else.
+* armure | deeperdarker:warden_chestplate | L'armure du Warden | The Warden's armor | adv:deeperdarker:main/warden_armor | 400, bag:sac_legende | gear
+> À la *table de forge* : un *modèle du Warden*, ta pièce en netherite, un *éclat d'écho renforcé*. La recette de chaque pièce est dans JEI.
+> !!Tu as fini l'Otherside.!!
+< At the *smithing table*: a *Warden template*, your netherite piece, a *reinforced echo shard*. Each piece's recipe is in JEI.
+< !!You have finished the Otherside.!!
+
++== starld
+--- parcours | eternal_starlight:orb_of_prophecy | BLUE | Le parcours | The path | chain
+? Une nuit sans fin, et trois boss dans leurs propres repaires. À partir d'Expert.
+! An endless night, and three bosses in their own lairs. From Expert on.
+* ruine | eternal_starlight:chiseled_voidstone | Trouver le portail en ruine | Find the ruined portal | ok | 25
+> *Où ?* Dans le monde normal. L'_Explorer's Compass_ le trouve : cherche « Portal Ruins ». Plusieurs formes : forêt, désert, jungle, froid.
+> À côté du cadre t'attend un personnage : le *Gardien de la porte*.
+< *Where?* In the normal world. The _Explorer's Compass_ finds it: search "Portal Ruins". Several looks: forest, desert, jungle, cold.
+< Next to the frame a character is waiting: the *Gatekeeper*.
+* gardien | eternal_starlight:orb_of_prophecy | Défier le Gardien | Challenge the Gatekeeper | adv:eternal_starlight:challenge_gatekeeper | 250
+> *Parle-lui* et choisis *Défier*. C'est un vrai combat de boss : épée, arc, marteau, boules de feu. Mange, bois, équipe-toi avant.
+> Une fois battu, il te respecte : il devient *marchand*.
+> !!Ne lui dis pas de partir!! : tu ne pourrais plus commercer avec lui.
+< *Talk to him* and choose *Challenge*. It is a real boss fight: sword, bow, hammer, fireballs. Eat, drink, gear up before.
+< Once beaten, he respects you: he becomes a *trader*.
+< !!Don't tell him to leave!!: you could no longer trade with him.
+* orbe | eternal_starlight:orb_of_prophecy | L'orbe de prophétie | The orb of prophecy | adv:eternal_starlight:obtain_orb_of_prophecy | 100
+= starlight
+> La clé du portail. *Clic droit sur le cadre* avec l'orbe.
+< The key of the portal. *Right-click the frame* with the orb.
+* porte | eternal_starlight:starlight_flower | Entrer | Enter | dim:eternal_starlight:starlight | 100
+> Il fait toujours nuit, et c'est normal. Ramasse des *fleurs d'étoile* : tu en as besoin tout de suite.
+< It is always night, and that's normal. Pick *starlight flowers*: you need them right away.
+* oeil | eternal_starlight:seeking_eye | L'œil chercheur | The seeking eye | adv:eternal_starlight:obtain_seeking_eye | 75
+> *Ta boussole ici.* Clic droit : une *carte des étoiles* s'ouvre. Choisis un lieu, l'œil flotte devant toi et montre la direction. Touche-le pour le reprendre (il casse parfois).
+> C'est avec lui que tu trouveras les trois boss.
+< *Your compass here.* Right-click: a *star map* opens. Choose a place, the eye floats before you and shows the way. Touch it to take it back (it sometimes breaks).
+< With it you will find the three bosses.
+* metal | eternal_starlight:deepsilver_ingot | L'argent profond | Deepsilver | adv:eternal_starlight:obtain_deepsilver_ingot | 100
+> Le métal à chercher en premier, sous terre. Les *Stranghouls* du marais sombre en ont peur.
+< The metal to look for first, underground. The *Stranghouls* of the dark swamp fear it.
+* meteores | eternal_starlight:aethersent_ingot | Pluie de météores | Meteor shower | adv:eternal_starlight:obtain_aethersent_ingot | 150
+> Parfois, le ciel tombe. *Abrite-toi*, puis fouille les cratères : leur métal, l'*éthérien*, fait une armure et des fusées.
+< Sometimes, the sky falls. *Take cover*, then search the craters: their metal, *aethersent*, makes armor and rockets.
+* forge | eternal_starlight:golem_steel_ingot | Boss 1 : la forge | Boss 1: the forge | adv:eternal_starlight:enter_golem_forge | 100
+> Œil chercheur → *Golem Forge*. Une vieille usine, gardée par des esprits de glace, les *Freezes* : prends une armure qui protège du froid.
+< Seeking eye → *Golem Forge*. An old factory, guarded by ice spirits, the *Freezes*: wear armor that protects from cold.
+* permafrost | eternal_starlight:frozen_tube | Le Permafrost | The Permafrost | adv:eternal_starlight:kill_permafrost | 250
+> Le gardien de la forge. Son souffle gèle le sol. Garde ses *tubes gelés* : ils servent contre le golem.
+< The guardian of the forge. Its breath freezes the ground. Keep its *frozen tubes*: they help against the golem.
+* golem | eternal_starlight:golem_steel_ingot | Le Golem stellaire | The Starlight Golem | adv:eternal_starlight:kill_golem | 350
+> Son bouclier est *incassable*. *1.* Lance-lui un *tube gelé* pour qu'il s'arrête recharger. *2.* Pendant ce temps, *clic droit sur les blocs d'énergie* autour de lui pour les éteindre. *3.* Le bouclier tombe : frappe !
+> Il ne bouge pas de sa place.
+< Its shield is *unbreakable*. *1.* Throw a *frozen tube* at it so it stops to recharge. *2.* Meanwhile, *right-click the energy blocks* around it to switch them off. *3.* The shield falls: strike!
+< It never moves from its place.
+* jardin | eternal_starlight:tangled_skull | Boss 2 : le jardin maudit | Boss 2: the cursed garden | adv:eternal_starlight:chain_tangled_skull_explosion | 150
+> Œil chercheur → *Cursed Garden*. Un labyrinthe plein de morts-plantes, les *Tangled*. Leur crâne explose : sers-t'en contre les autres.
+< Seeking eye → *Cursed Garden*. A maze full of plant-dead, the *Tangled*. Their skull explodes: use it against the others.
+* monstre | eternal_starlight:crescent_spear | La Monstruosité lunaire | The Lunar Monstrosity | adv:eternal_starlight:kill_lunar_monstrosity | 500, bag:sac_maitre | gear
+> Une plante géante. *Sa peau ne craint que le feu* : enflamme-la d'abord (briquet, flèche de feu), frappe ensuite.
+> !!Tu as fini Eternal Starlight.!!
+< A giant plant. *Its skin only fears fire*: ignite it first (flint and steel, fire arrow), then strike.
+< !!You have finished Eternal Starlight.!!
+
++== bumbled
+--- parcours | the_bumblezone:honey_compass | GOLD | Le parcours | The path | chain
+? Un monde de miel, calme tant que tu respectes les abeilles. Facile dès Aventurier.
+! A world of honey, calm as long as you respect the bees. Easy from Adventurer.
+* porte | minecraft:bee_nest | Entrer | Enter | dim:the_bumblezone:the_bumblezone | 100
+= bumble
+> *Pas de cadre à construire.* Prends une *perle de l'Ender*, vise une *ruche* ou un *nid d'abeilles*, et lance.
+> _Pour sortir : monte ou descends tout au bout du monde, tu retombes près de ta ruche._
+< *No frame to build.* Take an *ender pearl*, aim at a *beehive* or *bee nest*, and throw.
+< _To leave: go to the very top or bottom of the world, you come back near your hive._
+* regles | minecraft:honey_block | Les règles | The rules | ok | 10
+> !!Ne casse pas les nids, ne prends pas le miel, ne frappe pas une abeille!! : elles attaquent *toutes ensemble* (la colère de la ruche).
+> Nourris-les de fleurs et de miel : tu reçois l'effet inverse, la *protection de la ruche*.
+< !!Don't break nests, don't take honey, don't hit a bee!!: they attack *all together* (Wrath of the Hive).
+< Feed them flowers and honey: you get the opposite effect, *Protection of the Hive*.
+* boussole | the_bumblezone:honey_compass | La boussole de miel | The honey compass | item:the_bumblezone:honey_compass | 75
+> Clic droit : elle montre un lieu du monde. Cherche le *trône de la reine* (Throne Pillar).
+< Right-click: it points to a place of the world. Look for the *queen's throne* (Throne Pillar).
+* cristal | the_bumblezone:glistering_honey_crystal | Les cristaux de miel | Honey crystals | item:the_bumblezone:honey_crystal_shield | 75
+> De quoi faire un *bouclier de miel* et des armes. Les cristaux poussent dans les grottes.
+< Enough to make a *honey shield* and weapons. Crystals grow in caves.
+* reine | the_bumblezone:royal_jelly_bottle | La reine | The queen | ok | 50
+> Elle est énorme et *gentille*. *Clic droit avec un objet* : elle te rend quelque chose en échange. Elle te donne aussi une *liste de missions* (dans les progrès, touche L).
+< She is huge and *kind*. *Right-click with an item*: she gives something back. She also gives you a *list of tasks* (in the advancements, L key).
+* essence | the_bumblezone:essence_of_the_bees | L'essence des abeilles | The essence of the bees | adv:the_bumblezone:essence/bee_essence_infusion | 400
+> Finis *toutes* ses missions puis parle-lui encore : elle t'offre cette essence. *Bois-la* : les abeilles t'acceptent pour toujours.
+< Finish *all* her tasks then talk to her again: she offers you this essence. *Drink it*: bees accept you forever.
+* sanctuaires | the_bumblezone:essence_raging | Les sanctuaires | The sanctums | adv:the_bumblezone:essence/essence_life | 400, bag:sac_expert | gear
+> L'essence bue, six *sanctuaires* de couleur s'ouvrent à toi (boussole de miel). Chacun est une épreuve et donne un pouvoir à tenir dans l'autre main. Commence par le *vert* : il soigne.
+> !!Tu as fait le tour de la Bumblezone.!!
+< With the essence drunk, six colored *sanctums* open to you (honey compass). Each is a trial and gives a power to hold in the other hand. Start with the *green* one: it heals.
+< !!You have been all around the Bumblezone.!!
+
++== prehistd
+--- parcours | prehistoricfauna:cretaceous_time_totem | ORANGE | Le parcours | The path | chain
+? Trois époques à visiter, avec leurs dinosaures. Leurs œufs se rapportent et éclosent chez toi.
+! Three ages to visit, with their dinosaurs. Their eggs can be brought back and hatch at your place.
+* fossiles | prehistoricfauna:cretaceous_fossil | Trouver des fossiles | Find fossils | adv:prehistoricfauna:prehistoricfauna/general/digger_man | 50
+> Creuse sous terre : certaines pierres contiennent des *os*. Il en existe *un par époque* : Trias, Jurassique, Crétacé. *Garde-en un de chaque* : ils règlent la machine.
+< Dig underground: some stones hold *bones*. There is *one kind per age*: Triassic, Jurassic, Cretaceous. *Keep one of each*: they set the machine.
+* table | prehistoricfauna:paleontology_table | La table de paléontologie | The paleontology table | item:prehistoricfauna:paleontology_table | 50
+> Elle nettoie les fossiles et en fait des squelettes à exposer.
+< It cleans fossils and turns them into skeletons to display.
+* temple | prehistoricfauna:henostone | Le temple du temps | The Temple of Time | adv:prehistoricfauna:prehistoricfauna/general/time_temple | 100
+> *Où ?* Dans le monde normal. _Explorer's Compass_ → « Time Temple ». Murs piégés : flèches, feu, trous.
+< *Where?* In the normal world. _Explorer's Compass_ → "Time Temple". Trapped walls: arrows, fire, pits.
+* henos | prehistoricfauna:time_totem | Battre un Henos | Beat a Henos | item:prehistoricfauna:time_totem | 200
+> Le gardien du temple. Il laisse à coup sûr une *gemme du temps*, et de la *hénopierre*.
+< The guardian of the temple. It always drops a *time gem*, and some *henostone*.
+* cadre | prehistoricfauna:portal_frame | Construire la machine | Build the machine | item:prehistoricfauna:portal_frame*16 | 100
+= machine_temps
+> *1.* Un cadre debout, avec *au moins 3 sur 3* de vide au milieu : il faut *16 cadres de portail*.
+> Un cadre = 8 hénopierres autour d'une horloge. Casse les murs du temple si tu en manques.
+< *1.* A standing frame, with *at least 3 by 3* of empty space in the middle: you need *16 portal frames*.
+< One frame = 8 henostone around a clock. Break the temple's walls if you lack some.
+* cretace | prehistoricfauna:cretaceous_time_totem | Le Crétacé | The Cretaceous | dim:prehistoricfauna:cretaceous | 150
+> *2.* Gemme du temps + *fossile du Crétacé* = le *totem du Crétacé*. *3.* Clic droit sur le bas du cadre, à l'intérieur.
+> Tu arrives chez le *Tyrannosaure*. Ne reste pas en terrain ouvert.
+< *2.* Time gem + *Cretaceous fossil* = the *totem of the Cretaceous*. *3.* Right-click the bottom of the frame, on the inside.
+< You arrive at the *Tyrannosaurus'* home. Don't stay in the open.
+* jurassique | prehistoricfauna:jurassic_time_totem | Le Jurassique | The Jurassic | dim:prehistoricfauna:jurassic | 150
+> Même machine, avec un *totem du Jurassique* (gemme + fossile du Jurassique). Allosaures, stégosaures, et de vraies forêts de fougères.
+< Same machine, with a *totem of the Jurassic* (gem + Jurassic fossil). Allosaurus, stegosaurus, and real fern forests.
+* trias | prehistoricfauna:triassic_time_totem | Le Trias | The Triassic | dim:prehistoricfauna:triassic | 150
+> La plus vieille époque, la plus sèche : emporte de l'eau.
+< The oldest age, the driest: bring water.
+* oeuf | prehistoricfauna:paleoscribe | Ton premier dinosaure | Your first dinosaur | item:prehistoricfauna:paleoscribe | 100
+> Rapporte un *œuf* et attends qu'il éclose. Un dinosaure n'est pas un chien : garde les carnivores derrière un mur solide.
+> Le *Paléoscribe* décrit chaque animal : ce qu'il mange, et à quel point il est dangereux.
+< Bring back an *egg* and wait for it to hatch. A dinosaur is no dog: keep the meat-eaters behind a solid wall.
+< The *Paleoscribe* describes each animal: what it eats, and how dangerous it is.
+* chasse | prehistoricfauna:paleopainting | Le tour des époques | Around the ages | adv:prehistoricfauna:prehistoricfauna/general/warpaholic | 400, bag:sac_expert | gear
+> Les *trois* époques visitées. !!Tu as fini Prehistoric Fauna.!!
+< The *three* ages visited. !!You have finished Prehistoric Fauna.!!
+
++== netherd
+--- parcours | minecraft:obsidian | SCARLET | Le parcours | The path | chain
+? Le Nether est exigé pour Expert, et tout ce qui suit passe par lui : blazes, quartz, débris antiques.
+! The Nether is required for Expert, and all that follows goes through it: blazes, quartz, ancient debris.
+* portail | minecraft:obsidian | Ouvrir le portail | Open the portal | dim:minecraft:the_nether | 50
+= portail_nether
+> *1.* Il faut *14 obsidiennes* : verse de l'eau sur de la lave immobile, puis mine le bloc noir avec une *pioche en diamant*.
+> *2.* Construis le cadre. *3.* Allume l'intérieur avec un *briquet*.
+> !!Prends beaucoup d'eau!! (gourde) : il fait très chaud, et l'eau en seau s'évapore.
+< *1.* You need *14 obsidian*: pour water on still lava, then mine the black block with a *diamond pickaxe*.
+< *2.* Build the frame. *3.* Light the inside with *flint and steel*.
+< !!Bring a lot of water!! (canteen): it is very hot, and bucket water evaporates.
+* or | minecraft:golden_boots | Porte de l'or | Wear gold | item:minecraft:golden_boots | 25
+> *Une seule pièce en or* sur toi, et les *piglins* te laissent tranquille. Ne casse pas leur or et n'ouvre pas leurs coffres devant eux.
+< *A single gold piece* on you, and *piglins* leave you alone. Don't break their gold and don't open their chests in front of them.
+* quartz | minecraft:quartz | Du quartz | Quartz | item:minecraft:quartz*32 | 50
+> Le minerai blanc, partout dans la roche rouge. Toutes les machines en demandent : remplis tes poches.
+< The white ore, everywhere in the red rock. Every machine asks for some: fill your pockets.
+* blaze | minecraft:blaze_rod | La forteresse | The fortress | adv:minecraft:nether/obtain_blaze_rod | 100
+> *Où ?* De grands ponts sombres. _Explorer's Compass_ → « Fortress ».
+> Les *Blazes* volent et tirent du feu : bouclier, ou *boules de neige* (elles les blessent). Il te faut *au moins 6 bâtons* : potions, End, Create.
+< *Where?* Big dark bridges. _Explorer's Compass_ → "Fortress".
+< *Blazes* fly and shoot fire: shield, or *snowballs* (they hurt them). You need *at least 6 rods*: potions, End, Create.
+* bastion | minecraft:gilded_blackstone | Le bastion | The bastion | adv:minecraft:nether/find_bastion | 100
+> Better Bastions les a rendus immenses. Dans leurs coffres : le *modèle d'amélioration* de netherite. Sans lui, pas d'armure en netherite.
+< Better Bastions made them huge. In their chests: the netherite *upgrade template*. Without it, no netherite armor.
+* debris | minecraft:ancient_debris | Les débris antiques | Ancient debris | adv:minecraft:nether/obtain_ancient_debris | 150
+> *Où ?* Couche *15* (appuie sur F3, regarde Y). Creuse un long tunnel droit. Pose un *lit* au bout, recule derrière un bloc et clique : il explose et dégage tout.
+< *Where?* Layer *15* (press F3, look at Y). Dig a long straight tunnel. Place a *bed* at the end, stand behind a block and click: it explodes and clears everything.
+* lingot | minecraft:netherite_ingot | La netherite | Netherite | item:minecraft:netherite_ingot | 200
+> *4 fragments* (débris cuits) + *4 lingots d'or*.
+< *4 scraps* (smelted debris) + *4 gold ingots*.
+* armure | minecraft:netherite_chestplate | L'armure | The armor | item:minecraft:netherite_chestplate | 200
+= smith_netherite
+> À la *table de forge* : le modèle, ta pièce en diamant, un lingot. Les enchantements restent. *Copie le modèle* avant : 7 diamants + 1 netherrack autour de lui.
+< At the *smithing table*: the template, your diamond piece, one ingot. Enchantments stay. *Copy the template* first: 7 diamonds + 1 netherrack around it.
+* wither | minecraft:nether_star | Le Wither | The Wither | item:minecraft:nether_star | 300
+= wither
+> *3 crânes de Wither squelette* (forteresse, rares) sur *4 sables des âmes* en T. !!Pose le dernier crâne et cours!! : il explose en naissant.
+> *Astuce* : fais-le *sous terre*, dans un couloir : il ne peut pas voler autour de toi.
+< *3 wither skeleton skulls* (fortress, rare) on *4 soul sand* in a T. !!Place the last skull and run!!: it explodes when born.
+< *Tip*: do it *underground*, in a corridor: it can't fly around you.
+* balise | minecraft:beacon | Une balise | A beacon | adv:minecraft:nether/create_beacon | 250, bag:sac_expert | gear
+> Son étoile, du verre et de l'obsidienne : posée sur une pyramide de fer, la balise te donne vitesse ou force autour de ta base.
+< Its star, glass and obsidian: on an iron pyramid, the beacon gives you speed or strength around your base.
+--- incendium | minecraft:crying_obsidian | MAGENTA | Incendium | Incendium
+? Il change le paysage du Nether : biomes, volcans, et de grands châteaux dangereux.
+! It changes the Nether's landscape: biomes, volcanoes, and big dangerous castles.
+* biomes | minecraft:crying_obsidian | Un Nether réinventé | A reinvented Nether | item:minecraft:crying_obsidian*8 | 75
+> Rien à fabriquer : explore. Chaque biome a ses pièges.
+< Nothing to craft: explore. Every biome has its traps.
+* chateau | minecraft:nether_bricks | Le château interdit | The forbidden castle | ok | 50
+> L'_Explorer's Compass_ liste ses lieux : cherche « incendium ». Leurs coffres contiennent des *armes uniques* dont le pouvoir est écrit dessus.
+< The _Explorer's Compass_ lists its places: search "incendium". Their chests hold *unique weapons* with their power written on them.
+
++== bygoned
+--- parcours | bygonenether:netherite_bell | GREY | Le parcours | The path
+? Trois lieux oubliés du Nether, et des alliés : des piglins à délivrer.
+! Three forgotten places of the Nether, and allies: piglins to free.
+* trouver | bygonenether:withered_blackstone | Les trois lieux | The three places | adv:bygonenether:explore_structures | 100
+> _Explorer's Compass_ → « bygonenether » : *Citadel*, *Catacomb*, *Piglin Manor*.
+< _Explorer's Compass_ → "bygonenether": *Citadel*, *Catacomb*, *Piglin Manor*.
+* prison | bygonenether:netherite_bell | Délivrer un prisonnier | Free a prisoner | adv:bygonenether:rescue_piglin_prisoner | 100
+> Dans le manoir, des *piglins prisonniers*. Sonne la *cloche de netherite* : il est libre, te suit et se bat pour toi.
+< In the manor, *piglin prisoners*. Ring the *netherite bell*: it is free, follows you and fights for you.
+* corpor | bygonenether:soul_stone | Ce qui rôde | What prowls | kill:bygonenether:corpor*3 | 100
+> Il porte la peste du Wither : garde du *lait*.
+< It carries the Wither's blight: keep some *milk*.
+* enderman | bygonenether:warped_ender_pearl | L'enderman tordu | The warped enderman | adv:bygonenether:summon_enderman | 75
+> Dans la forêt biscornue. Des *cisailles* le débarrassent de ses champignons.
+< In the warped forest. *Shears* rid it of its fungus.
+* cheval | minecraft:saddle | Un cheval de Wither | A wither horse | adv:bygonenether:ride_wither_skeleton_horse | 150 | big
+> Bats le chevalier, prends sa monture. Elle ne craint ni le feu ni la lave.
+< Beat the knight, take his mount. It fears neither fire nor lava.
+* bouclier | bygonenether:gilded_netherite_shield | Les chevaliers | The knights | kill:bygonenether:wither_skeleton_knight*3 | 150 | gear
+> Des *Wither squelettes en armure*, dans la citadelle. Casse leur bouclier avec une *hache*. Leurs crânes appellent le Wither.
+< *Armored wither skeletons*, in the citadel. Break their shield with an *axe*. Their skulls call the Wither.
+
++== endd
+--- parcours | minecraft:dragon_egg | MAGENTA | Le parcours | The path | chain
+? L'End reste scellé avant le palier Maître. Prépare tout avant : on n'en revient qu'en gagnant, ou en mourant.
+! The End stays sealed before the Master tier. Prepare everything first: you only come back by winning, or by dying.
+* yeux | minecraft:ender_eye | Douze yeux | Twelve eyes | item:minecraft:ender_eye*12 | 75
+> *Œil de l'Ender* = perle de l'Ender + poudre de Blaze. Il en faut *12*, plus quelques-uns pour chercher.
+< *Eye of ender* = ender pearl + blaze powder. You need *12*, plus a few to search.
+* forteresse | minecraft:end_portal_frame | La forteresse | The stronghold | adv:minecraft:story/follow_ender_eye | 100
+= portail_end
+> *Lance un œil* en l'air et suis-le. Quand il descend dans le sol, creuse (jamais tout droit sous toi).
+> Trouve la salle au-dessus de la lave et mets *un œil dans chaque cadre*.
+< *Throw an eye* in the air and follow it. When it goes down into the ground, dig (never straight down).
+< Find the room above the lava and put *an eye in each frame*.
+* sac | minecraft:carved_pumpkin | Le sac pour l'End | The bag for the End | item:minecraft:carved_pumpkin | 25
+> Citrouille sur la tête : les *Endermen* ne s'énervent plus quand tu les regardes. Emporte aussi : arc et *64 flèches*, blocs, seau d'eau, potions de *chute lente*, bonne nourriture.
+< Pumpkin on your head: *Endermen* no longer get angry when you look at them. Also bring: bow and *64 arrows*, blocks, water bucket, *slow falling* potions, good food.
+* entrer | minecraft:end_stone | Entrer dans l'End | Enter the End | dim:minecraft:the_end | 100
+> Saute dans le portail. Tu arrives sur un petit bloc noir : fais un pont vers la grande île.
+< Jump into the portal. You arrive on a small black platform: bridge to the big island.
+* cristaux | minecraft:end_crystal | Détruire les cristaux | Destroy the crystals | ok | 25
+= dragon
+> Vu d'en haut : des *piliers* en cercle, un *cristal* sur chacun. Tant qu'il en reste un, *le dragon se soigne*. Tire-les à l'arc. Deux sont en cage : grimpe pour casser les barreaux.
+< Seen from above: *pillars* in a circle, a *crystal* on each. As long as one remains, *the dragon heals*. Shoot them with a bow. Two are caged: climb to break the bars.
+* dragon | minecraft:dragon_head | Le dragon | The dragon | adv:minecraft:end/kill_dragon | 500
+> Quand il se *pose au centre*, frappe-le à la tête. Écarte-toi de son souffle violet. En vol : l'arc.
+< When it *lands in the center*, hit its head. Get out of its purple breath. In the air: the bow.
+* iles | minecraft:ender_pearl | Les îles lointaines | The far islands | adv:minecraft:end/enter_end_gateway | 100
+> Un petit portail flotte au bord de l'île. *Lance une perle dedans* : te voilà à mille blocs.
+< A small gateway floats at the edge of the island. *Throw a pearl into it*: you are a thousand blocks away.
+* cite | minecraft:shulker_shell | La cité et ses shulkers | The city and its shulkers | adv:minecraft:end/find_end_city | 150
+> Une tour violette. Les *shulkers* te font flotter : garde des chutes lentes. Leurs coquilles font les *boîtes de shulker*, des coffres qu'on emporte pleins.
+< A purple tower. *Shulkers* make you float: keep slow falling. Their shells make *shulker boxes*, chests you carry full.
+* elytres | minecraft:elytra | Des élytres | Elytra | adv:minecraft:end/elytra | 400, bag:sac_maitre | gear
+> Un *bateau volant* près de la cité, tout au fond, dans un cadre. Saute, appuie encore sur *Espace* : tu voles. Une fusée te propulse.
+< A *flying ship* near the city, at the very back, in a frame. Jump, press *Space* again: you fly. A firework boosts you.
+
++== bettend
+--- parcours | betterend:infusion_pedestal | PINK | Le parcours | The path | chain
+? Better End change les îles lointaines : forêts, lacs, villages, et trois nouveaux métaux.
+! Better End changes the far islands: forests, lakes, villages, and three new metals.
+* entrer | betterend:thallasium_ingot | Le premier métal | The first metal | adv:betterend:enter_end | 50
+> Bats d'abord le dragon et passe par le petit portail. *Le thallasium* se mine partout sur ces îles.
+< Beat the dragon first and go through the small gateway. *Thallasium* is mined everywhere on these islands.
+* enclume | betterend:thallasium_anvil | Le marteau et l'enclume | Hammer and anvil | adv:betterend:thallasium_anvil | 75
+> Ici, on *forge* : pose un lingot sur l'enclume, frappe avec un *marteau* pour en faire une *plaque*, une tête d'outil…
+< Here you *forge*: put an ingot on the anvil, use a *hammer* to make a *plate*, a tool head…
+* terminite | betterend:terminite_ingot | La terminite | Terminite | item:betterend:terminite_ingot*4 | 100
+> *Fonderie de l'End* (End Stone Smelter) : fer ou thallasium + poudre d'Ender. Deuxième étage de l'équipement.
+< *End Stone Smelter*: iron or thallasium + ender dust. Second level of gear.
+* infusion | betterend:infusion_pedestal | Le rituel d'infusion | The infusion ritual | adv:betterend:infusion_finished | 200
+= betterend_infusion
+> Un *socle d'infusion* au centre, *huit socles* autour (le dessin est vu d'en haut). L'objet à changer au milieu, les ingrédients autour. JEI donne la liste de chaque rituel.
+< An *infusion pedestal* in the center, *eight pedestals* around (the drawing is seen from above). The object to change in the middle, the ingredients around. JEI lists every ritual.
+* aeternium | betterend:aeternium_ingot | L'aeternium | Aeternium | item:betterend:aeternium_ingot | 200
+> *Terminite + netherite* à la fonderie. C'est l'un des meilleurs métaux du pack.
+< *Terminite + netherite* in the smelter. One of the best metals of the pack.
+* portail | betterend:eternal_crystal | Le portail éternel | The eternal portal | adv:betterend:portal_on | 200
+> Une grande ruine ronde. Pose un *cristal éternel* sur chaque socle : il s'allume et relie l'End à ton monde.
+< A big round ruin. Place an *eternal crystal* on each pedestal: it lights up and links the End to your world.
+* village | minecraft:end_stone_bricks | Un village dans l'End | A village in the End | adv:betterend:village | 100
+> Oui, des villageois vivent ici. Ils achètent ce que tu ramasses sur les îles.
+< Yes, villagers live here. They buy what you gather on the islands.
+* biomes | betterend:elytra_armored | Tout voir | See it all | adv:betterend:all_the_biomes | 500, bag:sac_legende | gear
+> Tous les biomes de l'End visités. !!Tu connais l'End mieux que le dragon.!!
+< Every biome of the End visited. !!You know the End better than the dragon.!!
+
++== skyd
+--- parcours | flying_stuff:celestium | SKY | Le parcours | The path | chain
+? Des îles dans le ciel du monde normal, avec des donjons et leurs robots. Pas de portail : il suffit de monter.
+! Islands in the sky of the normal world, with dungeons and their robots. No portal: just go up.
+* monter | flying_stuff:glider | Monter | Go up | adv:flying_stuff:sky_lands | 75
+> *Où ?* Lève la tête : de grandes îles flottent. _Explorer's Compass_ → « flying_stuff ».
+> *Comment ?* Un dirigeable (Immersive Aircraft), un jetpack, ou une colonne de blocs. Prends un *planeur* pour redescendre.
+< *Where?* Look up: big islands float. _Explorer's Compass_ → "flying_stuff".
+< *How?* An airship (Immersive Aircraft), a jetpack, or a column of blocks. Take a *glider* to come down.
+* celestium | flying_stuff:celestium | Le célestium | Celestium | item:flying_stuff:celestium*4 | 75
+> Le métal des îles. Il sert aux outils et aux épées « du ciel ».
+< The metal of the islands. It makes the "of the sky" tools and swords.
+* cles | flying_stuff:goldenlevel_1_key | Les clés | The keys | ok | 25
+> Chaque donjon a *deux niveaux de coffres*. Tue les *automates* pour gagner les clés : niveau 1, puis niveau 2.
+< Each dungeon has *two levels of chests*. Kill the *automatons* to win the keys: level 1, then level 2.
+* dore | flying_stuff:golden_level_2_key | L'archipel doré | The golden archipelago | adv:flying_stuff:golden_victory | 200
+> Le plus facile des quatre : commence ici. Au fond du donjon, l'automate en chef.
+< The easiest of the four: start here. At the end of the dungeon, the chief automaton.
+* aride | flying_stuff:arid_level_2_key | L'archipel aride | The arid archipelago | adv:flying_stuff:arid_victory | 250
+> Un temple de sable dans le ciel, et son *pharaon*.
+< A sand temple in the sky, and its *pharaoh*.
+* glace | flying_stuff:ice_staff | L'archipel glacé | The glaciated archipelago | adv:flying_stuff:glaciated_victory | 300
+> Un château de glace et son *dragon*. Habille-toi chaudement (Tough As Nails).
+< An ice castle and its *dragon*. Dress warmly (Tough As Nails).
+* lave | flying_stuff:igneus_war_axe | L'archipel de lave | The lavic archipelago | adv:flying_stuff:lavic_victory | 350
+> Usines et volcans. Résistance au feu obligatoire.
+< Factories and volcanoes. Fire resistance is a must.
+* abysse | flying_stuff:master_key | Ce qui est dessous | What lies below | adv:flying_stuff:abyssal_discovery | 400, bag:sac_expert | gear
+> Les îles cachent aussi une entrée… vers le bas. Une cité et un vieux phare t'y attendent.
+< The islands also hide an entrance… going down. A city and an old lighthouse await you there.
+
++== portes
+--- facile | minecraft:obsidian | GREEN | 1. Pour commencer | 1. To begin with | chain
+? Quatre dimensions suffisent pour Expert : ces quatre-là sont les plus simples.
+! Four dimensions are enough for Expert: these four are the easiest.
+* nether | minecraft:netherrack | Le Nether | The Nether | dim:minecraft:the_nether | 50
+= portail_nether
+> *Dès le diamant.* Un cadre d'*obsidienne*, allumé au *briquet*. Sa page : « Le Nether ».
+< *From diamond on.* An *obsidian* frame, lit with *flint and steel*. Its page: "The Nether".
+* bumble | the_bumblezone:honey_compass | The Bumblezone | The Bumblezone | dim:the_bumblezone:the_bumblezone | 50
+= bumble
+> *Dès ta première perle de l'Ender.* Lance-la sur une *ruche*.
+< *From your first ender pearl.* Throw it at a *beehive*.
+* twilight | twilightforest:naga_trophy | Twilight Forest | Twilight Forest | dim:twilightforest:twilight_forest | 100
+= portail_twilight
+> *Dès le fer, avec un diamant.* Un bassin de 2 sur 2, douze fleurs, un diamant jeté dedans.
+< *From iron on, with a diamond.* A 2 by 2 pool, twelve flowers, a diamond thrown in.
+* under | undergarden:catalyst | The Undergarden | The Undergarden | dim:undergarden:undergarden | 100
+= portail_under
+> *Dès le diamant.* Un cadre en *pierre taillée*, ouvert avec un *catalyseur*.
+< *From diamond on.* A *stone brick* frame, opened with a *catalyst*.
+--- moyen | aether:blue_moa_egg | SKY | 2. Bien équipé | 2. Well equipped | chain
+? À faire pendant Expert, en diamant enchanté ou mieux.
+! To do during Expert, in enchanted diamond or better.
+* aether | aether:blue_moa_egg | The Aether | The Aether | dim:aether:the_aether | 100
+= portail_aether
+> Un cadre en *pierre lumineuse*, ouvert avec un *seau d'eau*.
+< A *glowstone* frame, opened with a *water bucket*.
+* trias | prehistoricfauna:triassic_time_totem | Le Trias | The Triassic | dim:prehistoricfauna:triassic | 100
+= machine_temps
+> La *machine à remonter le temps*. Il faut battre un Henos dans un temple. Page « Prehistoric Fauna ».
+< The *time machine*. You must beat a Henos in a temple. Page "Prehistoric Fauna".
+* jura | prehistoricfauna:jurassic_time_totem | Le Jurassique | The Jurassic | dim:prehistoricfauna:jurassic | 100
+> La même machine, un autre totem.
+< The same machine, another totem.
+* cretace | prehistoricfauna:cretaceous_time_totem | Le Crétacé | The Cretaceous | dim:prehistoricfauna:cretaceous | 100
+> Et le dernier. Attention au Tyrannosaure.
+< And the last one. Beware of the Tyrannosaurus.
+--- dur | minecraft:dragon_egg | SCARLET | 3. Pour les forts | 3. For the strong | chain
+? Attends le palier Maître : ces mondes tuent en deux coups.
+! Wait for the Master tier: these worlds kill in two blows.
+* star | eternal_starlight:orb_of_prophecy | Eternal Starlight | Eternal Starlight | dim:eternal_starlight:starlight | 150
+= starlight
+> Trouve un *portail en ruine*, bats son *Gardien*, prends l'orbe.
+< Find a *ruined portal*, beat its *Gatekeeper*, take the orb.
+* end | minecraft:end_portal_frame | L'End | The End | dim:minecraft:the_end | 150
+= portail_end
+> *Scellé avant Maître.* Douze yeux de l'Ender dans la forteresse.
+< *Sealed before Master.* Twelve eyes of ender in the stronghold.
+* other | deeperdarker:heart_of_the_deep | L'Otherside | The Otherside | dim:deeperdarker:otherside | 200
+= otherside
+> Le cadre géant d'une *cité antique*, ouvert avec le *cœur d'un Warden*.
+< The giant frame of an *ancient city*, opened with a *Warden's heart*.
+* lune | behemothmoon:chronicles_of_behemoon | La dernière porte | The last door | cond:ascendant_voyage | 300, bag:sac_legende | gear
+> Elle ne s'ouvre qu'à la fin d'*Ascendant*. Personne ne te dira où elle mène.
+< It only opens at the end of the *Ascendant* tier. Nobody will tell you where it leads.
+
++== b_ciel
+--- parcours | behemothmoon:chronicles_of_behemoon | TURQUOISE | Le parcours | The path | chain
+? Tu arrives fort, mais ici tu redeviens faible. Suis ces étapes : chaque région prépare à la suivante.
+! You arrive strong, but here you become weak again. Follow these steps: each region prepares you for the next.
+* arrivee | behemothmoon:bouquet | De l'autre côté | On the other side | dim:behemothmoon:behemoon | 300
+> Tu y es. La lumière t'a posé dans le *Val*, la seule région où rien ne te veut du mal tout de suite.
+> _Regarde le ciel, puis tes pieds. Le reste, personne ne te le dira ici._
+< You are there. The light set you down in the *Vale*, the only region where nothing wants to harm you right away.
+< _Look at the sky, then at your feet. The rest, nobody will tell you here._
+* livre | behemothmoon:chronicles_of_behemoon | Les Chroniques | The Chronicles | adv:behemothmoon:chronicles | 100
+> *Le seul guide de ce monde.* Il se remplit à mesure que tu découvres. Garde-le toujours sur toi.
+< *This world's only guide.* It fills up as you discover. Always keep it on you.
+* peuple | behemothmoon:jade_bell | Se faire des amis | Make friends | adv:behemothmoon:val_comptoir | 100
+> Des gens vivent dans le Val. Ils ne veulent pas d'émeraudes : *troque*. Leurs plats et leurs outils t'aideront plus que ton épée.
+< People live in the Vale. They want no emeralds: *barter*. Their dishes and tools will help you more than your sword.
+* etabli | behemothmoon:jade_crafting_table | L'établi du pays | The local workbench | adv:behemothmoon:etabli_jade | 75
+> Le bois d'ici fait un *établi* à lui : certaines recettes ne se font que dessus.
+< The wood here makes a *workbench* of its own: some recipes only work on it.
+* argent | behemothmoon:lunar_silver_chestplate | L'argent lunaire | Lunar silver | adv:behemothmoon:lunar_silver_armure_complete | 300
+> Premier métal, première vraie armure de ce monde. *Complète-la avant de quitter le Val.*
+< First metal, first real armor of this world. *Complete it before leaving the Vale.*
+* golem | behemothmoon:selenite_block | Un allié de pierre | An ally of stone | adv:behemothmoon:golem_de_selenite | 150
+= golem_lune
+> *4 blocs de sélénite* en T, une *citrouille sculptée* au sommet. Il garde ton camp.
+< *4 selenite blocks* in a T, a *carved pumpkin* on top. It guards your camp.
+* enclume | behemothmoon:enclume_selenite | L'enclume | The anvil | adv:behemothmoon:enclume_regionale | 200
+> C'est ici qu'on *trempe* : ton équipement gagne des rangs, au-delà de tout enchantement.
+< This is where you *temper*: your gear gains ranks, beyond any enchantment.
+* heliorite | behemothmoon:heliorite_chestplate | L'héliorite | Heliorite | adv:behemothmoon:heliorite_armure_complete | 500
+> Le métal des terres rouges. *Il faut y aller pour le prendre, et il faut l'avoir pour y rester.*
+< The metal of the red lands. *You must go there to take it, and you need it to stay there.*
+* legion | behemothmoon:legion_gong | Les soldats rouges | The red soldiers | adv:behemothmoon:legion_entiere | 500
+> Ils sont neuf sortes. Apprends chacun d'eux avant de défier ceux qui les commandent.
+< There are nine kinds. Learn each of them before defying those who command them.
+* coeur | behemothmoon:legion_banniere_chef | Le Cœur Noir | The Black Heart | adv:behemothmoon:kharzuul_first_victory | 2000, bag:sac_legende | gear
+> Tout ce monde t'a mené à lui. !!Il n'y a rien après.!!
+> _Rien que l'on t'ait raconté, en tout cas._
+< This whole world led you to him. !!There is nothing after.!!
+< _Nothing you were told of, at least._
+
++== alexsc
+--- grottes | alexscaves:cave_map | TURQUOISE | L'ordre conseillé | The advised order | chain
+? Les six grottes, de la plus douce à la plus dangereuse. Une seule suffit pour Aventurier, trois pour Maître.
+! The six caves, from the gentlest to the most dangerous. One is enough for Adventurer, three for Master.
+* bonbon | alexscaves:lollipop_bunch | La grotte aux bonbons | The Candy Cavity | adv:alexscaves:alexscaves/discover_candy_cavity | 100
+> *Presque tout s'y mange.* Le danger : la soude violette et la sorcière. Bon premier essai.
+< *Almost everything is edible.* The danger: the purple soda and the witch. A good first try.
+* primo | alexscaves:amber_curiosity | La grotte primitive | The Primordial Caves | adv:alexscaves:alexscaves/discover_primordial_caves | 100
+> Des dinosaures. Les herbivores te laissent, le *Tremorsaure* non. Vole un œuf, pars en courant.
+< Dinosaurs. Herbivores leave you alone, the *Tremorsaurus* doesn't. Steal an egg, run away.
+* magnet | alexscaves:scarlet_magnet | La grotte magnétique | The Magnetic Caves | adv:alexscaves:alexscaves/discover_magnetic_caves | 100
+> *Enlève ton armure en fer* : les aimants t'attrapent. Cuir ou diamant.
+< *Take off your iron armor*: magnets grab you. Leather or diamond.
+* toxique | alexscaves:hazmat_mask | La grotte toxique | The Toxic Caves | adv:alexscaves:alexscaves/discover_toxic_caves | 150
+> Fais la *combinaison* avant d'entrer. Acide au sol, radiations dans l'air.
+< Make the *hazmat suit* before going in. Acid on the ground, radiation in the air.
+* abysse | alexscaves:submarine | Le gouffre abyssal | The Abyssal Chasm | adv:alexscaves:alexscaves/discover_abyssal_chasm | 150
+> Sous l'océan. *Tenue de plongée* ou *sous-marin* : au fond, rien ne t'éclaire.
+< Under the ocean. *Diving gear* or *submarine*: nothing lights your way at the bottom.
+* oublies | alexscaves:dreadbow | Les creux oubliés | The Forlorn Hollows | adv:alexscaves:alexscaves/discover_forlorn_hollows | 200, bag:sac_expert | gear
+> Le noir complet, et ce qui y vit. Beaucoup de torches, un arc, et personne derrière toi.
+< Complete darkness, and what lives in it. Many torches, a bow, and nobody behind you.

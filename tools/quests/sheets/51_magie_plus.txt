@@ -147,6 +147,6 @@
 @ dark_robe grand_robe necro_cape frost_robe wind_robe storm_robe geo_robe wild_robe abyss_robe illusion_robe | Les robes assorties. | Matching robes. | m
 @ cursed_knight_helmet cursed_knight_chestplate cursed_knight_leggings cursed_knight_boots dark_helmet dark_chestplate dark_leggings dark_boots | *Pour se battre de près* : le chevalier maudit, puis le métal noir. | *For close combat*: the cursed knight, then dark metal. | m
 @ dark_scythe death_scythe great_hammer fanged_dagger hungry_dagger hunters_bow blade_of_ender frozen_blade bonehead_hammer | Les armes. | Weapons. | m
-@ ring_of_want targeting_monocle warding_charm wayfarers_belt sea_amulet feline_amulet star_amulet alarming_charm | Les bijoux. | Jewels.
+@ ring_of_want targeting_monocle wayfarers_belt sea_amulet feline_amulet star_amulet alarming_charm | Les bijoux. | Jewels.
 @ command_horn call_focus command_focus soul_mender shade_gravestone | *Commander, soigner, bâtir* des serviteurs géants. | *Command, heal, build* giant servants. | m
 @ witch_cauldron cauldron_ladle blazing_horn | *La sorcellerie* : un chaudron, une louche, et des brassins qui durent. | *Witchcraft*: a cauldron, a ladle, and brews that last.

@@ -154,7 +154,6 @@
 +== e_end
 --- bet_a | betterend:aeternium_chestplate | MAGENTA | Better End: gear | Better End: gear
 @ns betterend
-- guidebook | Le livre du mod : ses rituels y sont dessinés. | The mod's book: its rituals are drawn inside. | 25, s
 @ thallasium_ingot*4 thallasium_sword thallasium_pickaxe thallasium_helmet thallasium_chestplate thallasium_leggings thallasium_boots | *Le thallasium* : le fer de l'End. | *Thallasium*: the End's iron.
 - end_stone_smelter | *La fonderie* marie deux métaux. | *The smelter* joins two metals. | 50, m
 @ terminite_ingot*4 terminite_sword terminite_pickaxe terminite_helmet terminite_chestplate terminite_leggings terminite_boots | *La terminite*, sur une enclume. | *Terminite*, on an anvil. | m
