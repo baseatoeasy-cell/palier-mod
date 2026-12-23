@@ -806,11 +806,11 @@ G2 = [
         "icon": "tex:tier_mystere",
         "title": T("Ascendant", "Ascendant"),
         "desc": D([
-            "Après Légende vient §dAscendant§r : les plus grandes épreuves de ce monde (Ignivorus, un dragon de stade 5 à tuer et un autre à chevaucher, 10 Grands Corsaires, 10 raids, 10 000 récoltes…) et tes premiers pas sur Béhémoon, porté par la lumière d'un autel sélénien. Dans l'ordre que tu veux : le palier vient tout seul.",
+            "Après Légende vient §dAscendant§r : les plus grandes épreuves de ce monde (Ignivorus, un dragon de stade 5 à tuer et un autre à chevaucher, 10 Grands Corsaires, 10 raids, 10 000 récoltes…) dans l'ordre que tu veux. La toute dernière : tes premiers pas sur Béhémoon. Avant d'avoir fini les autres, la lumière de l'autel sélénien te repousse.",
             "",
             "Au-delà, un dernier palier attend : §6Héros astral§r. Il se gagne sur Béhémoon : ses peuples, ses créatures, ses poissons, la Légion et ses deux bras, puis Khar'Zuul, le Cœur Noir.",
         ], [
-            "After Legend comes §dAscendant§r: the greatest trials of this world (Ignivorus, a stage 5 dragon to kill and another to ride, 10 Grand Corsairs, 10 raids, 10,000 crops…) and your first steps on Behemoon, carried by the light of a Selenian altar. In any order: the tier comes by itself.",
+            "After Legend comes §dAscendant§r: the greatest trials of this world (Ignivorus, a stage 5 dragon to kill and another to ride, 10 Grand Corsairs, 10 raids, 10,000 crops…) in any order. The very last one: your first steps on Behemoon. Until the others are done, the light of the Selenian altar pushes you back.",
             "",
             "Beyond it, one last tier waits: §6Astral Hero§r. It is won on Behemoon: its peoples, its creatures, its fish, the Legion and its two arms, then Khar'Zuul, the Black Heart.",
         ]),

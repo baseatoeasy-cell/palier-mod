@@ -26,7 +26,7 @@ public final class PaliersConfig {
 
     private static final String DEFAULT_RESOURCE = "/paliers/default_config.json";
     /** Bumped when the defaults change in a way old files must follow (the old file is backed up). */
-    private static final int CONFIG_VERSION = 10;
+    private static final int CONFIG_VERSION = 11;
     private static volatile PaliersConfig current = null;
 
     // ------------------------------------------------------------------ values
@@ -87,6 +87,20 @@ public final class PaliersConfig {
 
     public int readyPromptMinutes = 20;
     public int menuDelayTicks = 40;
+
+    /** 1.10.0: entering the world. */
+    public boolean intro = true;
+    public boolean startClear = true;
+    public int startClearTicks = 100;
+    public int startWatchTicks = 1200;
+    public PatternList startKeep = PatternList.EMPTY;
+    public PatternList startRemove = PatternList.EMPTY;
+    public boolean chatClean = true;
+    public List<String> chatHidden = List.of();
+
+    /** 1.10.0: the journey to Behemoon, closed until every other condition of the Ascendant is met. */
+    public String journeyDimension = "behemothmoon:behemoon";
+    public PatternList journeyAltars = PatternList.EMPTY;
 
     public String endDimension = "minecraft:the_end";
     public int endTier = Tier.MAITRE;
@@ -298,6 +312,20 @@ public final class PaliersConfig {
         JsonObject menu = obj(json, "menu");
         readyPromptMinutes = Math.max(0, Cond.integer(menu, "ready_prompt_minutes", readyPromptMinutes));
         menuDelayTicks = Math.max(0, Cond.integer(menu, "menu_delay_ticks", menuDelayTicks));
+
+        JsonObject arrival = obj(json, "arrival");
+        intro = Cond.bool(arrival, "intro", intro);
+        startClear = Cond.bool(arrival, "empty_hands", startClear);
+        startClearTicks = Cond.integer(arrival, "empty_hands_ticks", startClearTicks);
+        startWatchTicks = Cond.integer(arrival, "remove_ticks", startWatchTicks);
+        startKeep = new PatternList(Cond.strings(arrival, "keep"));
+        startRemove = new PatternList(Cond.strings(arrival, "remove"));
+        chatClean = Cond.bool(arrival, "clean_chat", chatClean);
+        chatHidden = List.copyOf(Cond.strings(arrival, "hidden_messages"));
+
+        JsonObject journey = obj(json, "journey");
+        journeyDimension = Cond.str(journey, "dimension", journeyDimension);
+        journeyAltars = new PatternList(Cond.strings(journey, "altars"));
 
         JsonObject end = obj(json, "end_door");
         endDimension = Cond.str(end, "dimension", endDimension);

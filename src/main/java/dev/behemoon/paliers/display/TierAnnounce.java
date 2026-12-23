@@ -35,6 +35,9 @@ public final class TierAnnounce {
                 || adv.getDisplay() == null || !(event.getEntity() instanceof ServerPlayer player)) {
             return;
         }
+        if (adv.getId().getPath().equals("paliers/debutant")) {
+            return;     // said by logic/Arrival, once the opening scene is over
+        }
         Component line = line(player, adv, LEGENDARY.contains(adv.getId().getPath()));
         if (player.serverLevel().getGameRules().getBoolean(GameRules.RULE_ANNOUNCE_ADVANCEMENTS)) {
             player.server.getPlayerList().broadcastSystemMessage(line, false);

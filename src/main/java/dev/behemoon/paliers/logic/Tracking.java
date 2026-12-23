@@ -82,16 +82,17 @@ public final class Tracking {
             p.tier = Tier.DEBUTANT;
             PaliersData.get(player.server).setDirty();
         }
+        if (p.arrivedBehemoon && p.tier < Tier.ASCENDANT && !Progression.mayJourney(p)) {
+            p.arrivedBehemoon = false;      // 1.10.0: a journey made before the other trials has to be made again
+            PaliersData.get(player.server).setDirty();
+        }
+        Arrival.begin(player, first);
         UUID id = player.getUUID();
         MinecraftServer server = player.server;
         Scheduler.later(20, () -> {
             ServerPlayer online = server.getPlayerList().getPlayer(id);
             if (online != null) {
                 Majrusz.sync(online, Progression.tier(online));
-                if (first) {
-                    online.sendSystemMessage(Component.translatable("paliers.msg.welcome",
-                            Component.keybind("key.paliers.open").withStyle(net.minecraft.ChatFormatting.YELLOW)));
-                }
             }
         });
     }

@@ -325,11 +325,11 @@
 > Les plus grandes épreuves de ton monde, et *tes premiers pas sur Béhémoon*.
 > ~
 > Il n'y a pas de bouton pour ce palier : il vient tout seul, dès que tout est rempli.
-> Tu peux partir avant d'avoir fini : le voyage est ouvert à toutes les Légendes.
+> Béhémoon est la *dernière étape* : tant que les autres épreuves ne sont pas faites, la lumière de l'autel te repousse.
 < The greatest trials of your world, and *your first steps on Behemoon*.
 < ~
 < There is no button for this tier: it comes by itself, as soon as everything is met.
-< You can leave before you are done: the journey is open to every Legend.
+< Behemoon is the *last step*: until the other trials are done, the altar's light pushes you back.
 --- boss | cataclysm:ignitium_chestplate | SCARLET | Boss | Boss | plain
 * ascendant_ignivorus | saintsdragons:ignivorus_heart | Ignivorus | Ignivorus | cond:ascendant_ignivorus | 600
 > Le dragon de feu de Saint's Dragons. Prépare de la résistance au feu et ne reste jamais face à lui.
@@ -396,8 +396,10 @@
 > Bâtis et éveille l'*autel sélénien*. Les Chroniques de Béhémoon montrent sa forme et ce qu'il demande.
 < Build and wake the *Selenian altar*. The Chronicles of Behemoon show its shape and what it asks for.
 * ascendant_voyage | behemothmoon:meteor_beacon | Premiers pas là-haut | First steps up there | cond:ascendant_voyage | 1000 | big
-> Entre dans la lumière de l'autel. Elle n'emporte que les *Légendes*.
-< Step into the altar's light. It only carries *Legends*.
+> La *dernière étape*. Toutes les autres épreuves sont faites ? Entre dans la lumière de l'autel et ne bouge plus.
+> Sinon, elle te repousse et te dit combien il t'en reste.
+< The *last step*. Are all the other trials done? Step into the altar's light and stand still.
+< If not, it pushes you back and tells you how many are left.
 
 === t6_heros | chemin | tex:tier_heros | behemoon | WHITE | §b | Béhémoon | Behemoon | Ascendant → Héros astral | Ascendant → Astral Hero
 > Un autre monde, trois peuples et une guerre plus vieille que toi.

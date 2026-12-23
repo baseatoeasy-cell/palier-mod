@@ -14,6 +14,7 @@ public final class ActionPacket {
     public static final int READY = 1;
     public static final int CLOSE = 2;
     public static final int END_CONSENT = 3;
+    public static final int INTRO_DONE = 4;
 
     public final int action;
 
@@ -32,7 +33,11 @@ public final class ActionPacket {
     public void handle(Supplier<NetworkEvent.Context> ctx) {
         ServerPlayer player = ctx.get().getSender();
         if (player != null) {
-            Menus.onAction(player, action);
+            if (action == INTRO_DONE) {
+                dev.behemoon.paliers.logic.Arrival.introDone(player);
+            } else {
+                Menus.onAction(player, action);
+            }
         }
         ctx.get().setPacketHandled(true);
     }

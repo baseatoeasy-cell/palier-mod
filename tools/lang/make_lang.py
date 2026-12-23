@@ -23,8 +23,16 @@ for k,(f,e) in tiers.items():
 add("paliers.unknown", "?", "?")
 
 # messages
-add("paliers.msg.welcome", "Bienvenue dans Behemoon ! Tu commences au palier Débutant. Appuie sur %s pour ouvrir le menu des paliers.",
-    "Welcome to Behemoon! You start at the Beginner tier. Press %s to open the tier menu.")
+add("paliers.msg.awaken", "☾ %1$s ouvre les yeux sous %2$s.", "☾ %1$s opens their eyes under %2$s.")
+add("paliers.msg.awaken.place", "la Lune de Behemoon", "the Moon of Behemoon")
+add("paliers.intro.first", "La Lune s'est levée. Elle t'attendait, %s.", "The Moon has risen. It was waiting for you, %s.")
+add("paliers.intro.first2", "Tout le monde commence en bas. Personne n'est forcé d'y rester.", "Everyone starts at the bottom. No one has to stay there.")
+add("paliers.intro.back", "La Lune se souvient de toi, %s.", "The Moon remembers you, %s.")
+add("paliers.intro.back2", "Palier : %s", "Tier: %s")
+add("paliers.intro.loading", "Le monde s'éveille... %s %%", "The world awakens... %s%%")
+add("paliers.intro.ready", "Le monde est prêt", "The world is ready")
+add("paliers.schema.no_recipe", "Pas de recette : il se trouve, se gagne ou s'obtient autrement. L'explication est juste en dessous.", "No recipe: it is found, won or obtained another way. The explanation is just below.")
+add("paliers.schema.layer", "Étage %s / %s", "Layer %s / %s")
 add("paliers.msg.ready", "Tu peux passer au palier %s ! Ouvre le menu des paliers (%s) quand tu te sens prêt.",
     "You can move up to the %s tier! Open the tier menu (%s) when you feel ready.")
 add("paliers.msg.door_open", "L'End s'ouvre à toi. Entre dans un portail de l'End pour tenter de devenir %s.",
@@ -43,6 +51,8 @@ add("paliers.msg.ascendant_waits", "Tu as marché sur Béhémoon ! Il reste des 
     "You have walked on Behemoon! Trials remain before you become %s: %s/%s met. Tier menu: %s.")
 add("paliers.msg.hero_waits", "Khar'Zuul est tombé ! Il reste des épreuves avant de devenir %s : %s/%s remplies. Menu des paliers : %s.",
     "Khar'Zuul has fallen! Trials remain before you become %s: %s/%s met. Tier menu: %s.")
+add("paliers.msg.journey_sealed", "La lumière te repousse : Béhémoon est la dernière épreuve. %s/%s autres réussies.", "The light pushes you back: Behemoon is the last trial. %s/%s others passed.")
+add("paliers.msg.journey_tier", "La lumière te repousse : elle n'emporte personne en dessous de %s.", "The light pushes you back: it carries no one below %s.")
 # info / commands
 add("paliers.cmd.verify_all_possible", "Les %s conditions des paliers peuvent toutes être remplies dans ce pack.", "All %s tier conditions can be met in this pack.")
 add("paliers.cmd.verify_impossible", "%s condition(s) impossibles dans ce pack, donc plus demandées : %s", "%s condition(s) impossible in this pack, so no longer asked for: %s")
@@ -117,14 +127,14 @@ add("paliers.change.legende",
     "Le sommet de ton monde. Atteindre Légende, c'est avoir tout affronté ici-bas... et pouvoir enfin rejoindre Béhémoon.",
     "The summit of your world. Reaching Legend means having faced everything down here... and being able to join Behemoon at last.")
 add("paliers.change.mystere",
-    "Le passage vers Béhémoon. Remplis les plus grandes épreuves de ton monde et pose le pied sur la lune, porté par la lumière d'un autel sélénien : dans l'ordre que tu veux.",
-    "The passage to Behemoon. Meet the greatest trials of your world and set foot on the moon, carried by the light of a Selenian altar: in any order.")
+    "Le passage vers Béhémoon. Remplis les plus grandes épreuves de ton monde, dans l'ordre que tu veux. Alors seulement, la lumière d'un autel sélénien te portera sur la lune : c'est la dernière.",
+    "The passage to Behemoon. Pass the greatest trials of your world, in any order. Only then will the light of a Selenian altar carry you to the moon: the last one.")
 add("paliers.change.heros_astral",
     "Le dernier palier. Connais chaque peuple, chaque créature et chaque rivage de Béhémoon, abats les deux bras de la Légion et leur Chef, puis Khar'Zuul, le Cœur Noir.",
     "The last tier. Know every people, every creature and every shore of Behemoon, bring down both arms of the Legion and their Chief, then Khar'Zuul, the Black Heart.")
 add("paliers.event.mystere",
-    "Pour devenir Ascendant : remplis toutes ces conditions, dont tes premiers pas sur Béhémoon (l'autel sélénien n'emmène que les Légendes). Le palier vient alors tout seul.",
-    "To become Ascendant: meet all these conditions, your first steps on Behemoon included (the Selenian altar only carries Legends). The tier then comes by itself.")
+    "Pour devenir Ascendant : remplis toutes ces conditions, puis pars pour Béhémoon. Ce voyage est la dernière étape : avant, la lumière de l'autel sélénien te repousse. Le palier vient alors tout seul.",
+    "To become Ascendant: meet all these conditions, then leave for Behemoon. That journey is the last step: until then, the light of the Selenian altar pushes you back. The tier then comes by itself.")
 add("paliers.event.heros_astral",
     "Pour devenir Héros astral : vis pleinement sur Béhémoon et mets fin au règne de Khar'Zuul. Remplis toutes ces conditions, dans l'ordre que tu veux : le palier vient alors tout seul.",
     "To become an Astral Hero: live fully on Behemoon and end the reign of Khar'Zuul. Meet all these conditions, in any order: the tier then comes by itself.")
@@ -238,7 +248,7 @@ conds.update({
  "ascendant_recoltes": ("Récolter %s cultures mûres, tous mods confondus", "Harvest %s ripe crops, all mods together"),
  "ascendant_dragon_tue": ("Tuer un dragon de stade 5 (Ice and Fire)", "Kill a stage 5 dragon (Ice and Fire)"),
  "ascendant_dragon_monte": ("Chevaucher ton propre dragon de stade 5 (Ice and Fire)", "Ride your own stage 5 dragon (Ice and Fire)"),
- "ascendant_voyage": ("Faire tes premiers pas sur Béhémoon, par la lumière d'un autel sélénien", "Take your first steps on Behemoon, through the light of a Selenian altar"),
+ "ascendant_voyage": ("En dernier : tes premiers pas sur Béhémoon, par la lumière d'un autel sélénien", "Last: your first steps on Behemoon, through the light of a Selenian altar"),
  "heros_voyage": ("Fouler les %s régions de Béhémoon : le Val, les mers de Régolithe, les Terres et la Mer écarlates", "Set foot in the %s regions of Behemoon: the Vale, the Regolith Seas, the Scarlet Wastes and Sea"),
  "heros_faune": ("Vaincre chaque créature sauvage de Béhémoon (%s espèces)", "Defeat every wild creature of Behemoon (%s species)"),
  "heros_legion": ("Vaincre chaque soldat de la Légion (%s troupes)", "Defeat every soldier of the Legion (%s troops)"),
@@ -341,7 +351,7 @@ add("paliers.cmd.quests_files", "Détail dans %s, et liste des objets du pack da
 add("paliers.badge.hover", "Palier : %s", "Tier: %s")
 add("paliers.msg.condition_done", "✔ %1$s (%2$s/%3$s pour %4$s)", "✔ %1$s (%2$s/%3$s for %4$s)")
 for tid, fr_t, fr_d, en_t, en_d in [
-    ("debutant", "Behemoon", "Tout commence ici. Touche P : tes paliers.", "Behemoon", "It all starts here. P key: your tiers."),
+    ("debutant", "Sous la Lune de Behemoon", "Tout commence ici. Touche P : tes paliers.", "Under the Moon of Behemoon", "It all starts here. P key: your tiers."),
     ("aventurier", "Aventurier", "Atteindre le palier Aventurier.", "Adventurer", "Reach the Adventurer tier."),
     ("expert", "Expert", "Atteindre le palier Expert.", "Expert", "Reach the Expert tier."),
     ("maitre", "Maître", "Atteindre le palier Maître.", "Master", "Reach the Master tier."),

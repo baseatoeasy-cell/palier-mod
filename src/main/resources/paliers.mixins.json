@@ -9,7 +9,8 @@
   "client": [
     "QuestChapterLineMixin",
     "QuestGroupLineMixin",
-    "QuestPageMixin"
+    "QuestPageMixin",
+    "QuestPictureMixin"
   ],
   "injectors": {
     "defaultRequire": 0

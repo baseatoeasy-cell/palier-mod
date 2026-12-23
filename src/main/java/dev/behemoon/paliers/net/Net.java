@@ -11,7 +11,7 @@ import net.minecraftforge.network.simple.SimpleChannel;
 
 public final class Net {
 
-    private static final String VERSION = "6";
+    private static final String VERSION = "7";
 
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(Paliers.MODID, "main"), () -> VERSION, VERSION::equals, VERSION::equals);
@@ -37,6 +37,8 @@ public final class Net {
                 .encoder(TiersPacket::encode).decoder(TiersPacket::decode).consumerMainThread(TiersPacket::handle).add();
         CHANNEL.messageBuilder(ActionPacket.class, id++, NetworkDirection.PLAY_TO_SERVER)
                 .encoder(ActionPacket::encode).decoder(ActionPacket::decode).consumerMainThread(ActionPacket::handle).add();
+        CHANNEL.messageBuilder(IntroPacket.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(IntroPacket::encode).decoder(IntroPacket::decode).consumerMainThread(IntroPacket::handle).add();
     }
 
     public static void toPlayer(ServerPlayer player, Object message) {

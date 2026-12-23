@@ -1,5 +1,5 @@
 {
-  "config_version": 10,
+  "config_version": 11,
 
   "_info": [
     "Behemoon : Paliers - configuration (config/paliers/paliers.json).",
@@ -11,6 +11,37 @@
     "levels.stats : bonus de vie / degats / resistance au niveau le plus bas puis le plus haut du palier (0.10 = 10 %).",
     "La resistance reduit les degats recus par le monstre (apres son armure)."
   ],
+
+  "journey": {
+    "_info": "Le voyage vers Behemoon est la derniere epreuve d'Ascendant : la lumiere de l'autel repousse un joueur tant que les autres conditions ne sont pas remplies. altars vide = voyage libre.",
+    "dimension": "behemothmoon:behemoon",
+    "altars": ["behemothmoon:selenian_altar"]
+  },
+
+  "arrival": {
+    "_info": "Entree dans le monde. empty_hands : un nouveau joueur commence sans les livres et anneaux donnes par les mods. hidden_messages : messages d'accueil caches dans le chat (les 5 premieres minutes).",
+    "intro": true,
+    "empty_hands": true,
+    "empty_hands_ticks": 100,
+    "remove_ticks": 1200,
+    "keep": [],
+    "remove": [
+      "enigmaticlegacy:(enigmatic_amulet|cursed_ring)",
+      "ars_nouveau:worn_notebook",
+      "prehistoricfauna:ancient_journal",
+      "patchouli:guide_book",
+      "modonomicon:.*",
+      "irons_spellbooks:chronicle",
+      "flying_stuff:sky_lands_starter_guide",
+      "minecraft:written_book"
+    ],
+    "clean_chat": true,
+    "hidden_messages": [
+      "DE Render Patcher", "CustomNpcs installed", "Thanks for using SecurityCraft", "Thanks for Downloading", "thank you for downloading",
+      "Need help with Saint", "Join our Discord", "Changelog/Discord", "ZAP-Hosting", "Issue Tracker", "Disable this message",
+      "Living Villages", "/rvguide", "is a beta version", "update available", "new version", "Patreon", "Ko-fi"
+    ]
+  },
 
   "majrusz_stages": ["normal", "adventurer", "expert", "master", "legend", "legend"],
 

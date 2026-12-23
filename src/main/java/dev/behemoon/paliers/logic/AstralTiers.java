@@ -17,7 +17,7 @@ import net.minecraftforge.fml.common.Mod;
  * <ul>
  *     <li><b>Ascendant</b> (5, id "mystere" kept): a Legend who has truly set foot on Behemoon - landed by the light of
  *     an altar, the title gone, walked off the altar onto the ground (Behemoth Moon 2.18+ calls {@link #firstSteps}),
- *     and who has met every condition of the tier, before or after the journey (1.6.0).</li>
+ *     and who had met every other condition of the tier before leaving (1.10.0: the light pushes the others back).</li>
  *     <li><b>Astral Hero</b> (6): the first victory over Khar'Zuul - the advancement
  *     {@code behemothmoon:kharzuul_first_victory} (or {@link #astralVictory}) - and, since 1.7.0, everything else the
  *     tier asks on Behemoon, in any order.</li>
@@ -36,8 +36,10 @@ public final class AstralTiers {
     /** Behemoth Moon: this player stands on Behemoon, off the altar. */
     public static void firstSteps(ServerPlayer player) {
         PlayerProgress p = Progression.progress(player);
-        p.arrivedBehemoon = true;
-        Progression.data(player.server).setDirty();
+        if (Progression.mayJourney(p)) {
+            p.arrivedBehemoon = true;       // 1.10.0: the last step only counts once the others are done
+            Progression.data(player.server).setDirty();
+        }
         if (p.tier == Tier.LEGENDE && !tryAscend(player, p)) {
             int met = 0;
             java.util.List<dev.behemoon.paliers.config.Cond> conds = dev.behemoon.paliers.config.PaliersConfig.get().conditions(Tier.ASCENDANT);

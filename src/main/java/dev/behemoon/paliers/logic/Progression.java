@@ -307,6 +307,31 @@ public final class Progression {
         return true;
     }
 
+    /** 1.10.0: {met, asked} of the Ascendant tier, the journey to Behemoon left out (it is the last step). */
+    public static int[] beforeJourney(PlayerProgress p) {
+        int met = 0;
+        int asked = 0;
+        for (Cond c : PaliersConfig.get().conditions(Tier.ASCENDANT)) {
+            if (c.type == Cond.Type.ARRIVAL) {
+                continue;
+            }
+            asked++;
+            if (isDone(p, c)) {
+                met++;
+            }
+        }
+        return new int[]{met, asked};
+    }
+
+    /** 1.10.0 (Alexandre): a Legend may only leave for Behemoon once every other trial of the Ascendant is behind them. */
+    public static boolean mayJourney(PlayerProgress p) {
+        if (p.tier >= Tier.ASCENDANT) {
+            return true;
+        }
+        int[] count = beforeJourney(p);
+        return p.tier == Tier.LEGENDE && count[0] >= count[1];
+    }
+
     /** The "I am ready" button can be used for the next tier. */
     public static boolean readyForMenu(PlayerProgress p) {
         PaliersConfig cfg = PaliersConfig.get();

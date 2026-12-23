@@ -277,12 +277,29 @@ public final class PaliersGameTests {
         PlayerProgress prog = Progression.progress(p);
         prog.tier = Tier.LEGENDE;
         AstralTiers.firstSteps(p);
-        h.assertTrue(prog.tier == Tier.LEGENDE, "Ascendant without its conditions");
+        h.assertTrue(prog.tier == Tier.LEGENDE && !prog.arrivedBehemoon, "a journey made before the other trials must not count");
+        h.assertTrue(!Progression.mayJourney(prog), "the light should push back a Legend with trials left");
         for (Cond c : PaliersConfig.get().conditions(Tier.ASCENDANT)) {
-            prog.forced.add(c.id);
+            if (c.type != Cond.Type.ARRIVAL) {
+                prog.forced.add(c.id);
+            }
         }
         Progression.refresh(p);
-        h.assertTrue(prog.tier == Tier.ASCENDANT, "every condition met after the journey: Ascendant should come by itself, tier " + prog.tier);
+        h.assertTrue(prog.tier == Tier.LEGENDE, "Ascendant without the journey");
+        h.assertTrue(Progression.mayJourney(prog), "every other trial is done: the light should open");
+        AstralTiers.firstSteps(p);
+        h.assertTrue(prog.tier == Tier.ASCENDANT, "last step made: Ascendant should come by itself, tier " + prog.tier);
+        h.succeed();
+    }
+
+    @GameTest(template = "platform")
+    public static void emptyHands(GameTestHelper h) {
+        ServerPlayer p = player(h, new BlockPos(1, 2, 1));
+        p.getInventory().add(new ItemStack(Items.WRITTEN_BOOK));
+        p.getInventory().add(new ItemStack(Items.APPLE));
+        h.assertTrue(Arrival.clear(p.getInventory(), PaliersConfig.get(), false) == 1, "only the books of the mods should go");
+        h.assertTrue(p.getInventory().countItem(Items.APPLE) == 1, "the apple should stay");
+        h.assertTrue(Arrival.clear(p.getInventory(), PaliersConfig.get(), true) == 1 && p.getInventory().isEmpty(), "a new player starts with empty hands");
         h.succeed();
     }
 

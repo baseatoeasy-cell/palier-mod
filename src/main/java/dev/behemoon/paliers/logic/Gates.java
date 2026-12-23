@@ -79,6 +79,90 @@ public final class Gates {
         }
     }
 
+    // ------------------------------------------------------------------ the light of the altars (Behemoon)
+
+    /**
+     * 1.10.0 (Alexandre): walking on Behemoon is the last of the Ascendant's trials. Before the others are done, the light of an
+     * awakened altar gently pushes the player out: it only takes those who stand still in it. Behemoth Moon itself is not touched.
+     */
+    @SubscribeEvent
+    public static void onTick(net.minecraftforge.event.TickEvent.PlayerTickEvent event) {
+        if (event.phase != net.minecraftforge.event.TickEvent.Phase.END || event.player.tickCount % 2 != 0
+                || !(event.player instanceof ServerPlayer player) || player instanceof FakePlayer) {
+            return;
+        }
+        PaliersConfig cfg = PaliersConfig.get();
+        if (cfg.journeyAltars.isEmpty() || player.isCreative() || player.isSpectator()
+                || player.level().dimension().location().toString().equals(cfg.journeyDimension)) {
+            return;
+        }
+        net.minecraft.core.BlockPos altar = altarBelow(player, cfg);
+        if (altar == null) {
+            return;
+        }
+        PlayerProgress p = Progression.progress(player);
+        if (Progression.mayJourney(p)) {
+            return;
+        }
+        double dx = player.getX() - (altar.getX() + 0.5);
+        double dz = player.getZ() - (altar.getZ() + 0.5);
+        double d = Math.sqrt(dx * dx + dz * dz);
+        if (d < 0.05) {
+            double a = player.getRandom().nextDouble() * Math.PI * 2;
+            dx = Math.cos(a);
+            dz = Math.sin(a);
+            d = 1;
+        }
+        player.setDeltaMovement(dx / d * 0.42, 0.22, dz / d * 0.42);
+        player.hurtMarked = true;
+        if (cooledDown(player, 30L)) {
+            tellJourney(player, p);
+            player.playNotifySound(net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_RESONATE, net.minecraft.sounds.SoundSource.BLOCKS, 1.0F, 0.5F);
+        }
+    }
+
+    /** The awakened altar whose light this player stands in, or null. */
+    @javax.annotation.Nullable
+    private static net.minecraft.core.BlockPos altarBelow(ServerPlayer player, PaliersConfig cfg) {
+        net.minecraft.core.BlockPos feet = player.blockPosition();
+        for (int down = 0; down <= 5; down++) {
+            net.minecraft.core.BlockPos pos = feet.below(down);
+            net.minecraft.world.level.block.state.BlockState state = player.level().getBlockState(pos);
+            if (state.isAir() || !cfg.journeyAltars.matches(Ids.of(state.getBlock()))) {
+                continue;
+            }
+            for (var property : state.getProperties()) {
+                if (property.getName().equals("awake") && Boolean.FALSE.equals(state.getValue(property))) {
+                    return null;    // asleep: one may stand on it
+                }
+            }
+            return pos;
+        }
+        return null;
+    }
+
+    private static void tellJourney(ServerPlayer player, PlayerProgress p) {
+        int[] count = Progression.beforeJourney(p);
+        Component text = p.tier < Tier.LEGENDE ? Component.translatable("paliers.msg.journey_tier", Tier.name(Tier.LEGENDE))
+                : Component.translatable("paliers.msg.journey_sealed", count[0], count[1]);
+        player.displayClientMessage(text.copy().withStyle(ChatFormatting.LIGHT_PURPLE), true);
+    }
+
+    /** The last lock, should anything else carry the player there. */
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void onJourney(EntityTravelToDimensionEvent event) {
+        PaliersConfig cfg = PaliersConfig.get();
+        if (!(event.getEntity() instanceof ServerPlayer player) || player instanceof FakePlayer || player.isCreative() || player.isSpectator()
+                || cfg.journeyAltars.isEmpty() || !event.getDimension().location().toString().equals(cfg.journeyDimension)) {
+            return;
+        }
+        PlayerProgress p = Progression.progress(player);
+        if (!Progression.mayJourney(p)) {
+            event.setCanceled(true);
+            tellJourney(player, p);
+        }
+    }
+
     private static boolean cooledDown(ServerPlayer player, long ticks) {
         long now = player.server.overworld().getGameTime();
         Long last = LAST_MESSAGE.get(player.getUUID());
