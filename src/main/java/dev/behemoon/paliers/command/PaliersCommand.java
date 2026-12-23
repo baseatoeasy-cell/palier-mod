@@ -40,7 +40,7 @@ import java.util.stream.Collectors;
  * /paliers                     your tier and what the next one asks
  * /paliers menu                opens the tier menu
  * /paliers info &lt;player&gt;       (op) another player's tier
- * /paliers set &lt;player&gt; &lt;0-5&gt;  (op) sets a tier
+ * /paliers set &lt;player&gt; &lt;0-5&gt;  (op) sets a tier, and every Just Leveling skill at its level
  * /paliers verifier            (op) ids of the config that match nothing in this pack
  * /paliers candidats           (op) strong mobs (150+ health) not treated as bosses
  * /paliers jlf                 (op) checks Just Leveling's lock list and recomputes the modded gear per tier
@@ -112,6 +112,11 @@ public final class PaliersCommand {
         }
         Progression.setTier(player, tier, true);
         ctx.getSource().sendSuccess(() -> Component.translatable("paliers.cmd.set", player.getDisplayName(), Tier.name(tier)), true);
+        // the skills follow, or the gear of the tier would stay locked
+        int skills = dev.behemoon.paliers.compat.JustLeveling.levelAll(player, tier);
+        if (skills > 0) {
+            ctx.getSource().sendSuccess(() -> Component.translatable("paliers.cmd.set_skills", skills), false);
+        }
         return 1;
     }
 

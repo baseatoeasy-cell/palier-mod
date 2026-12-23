@@ -163,6 +163,44 @@ public final class JustLeveling {
         }
     }
 
+    /**
+     * Every aptitude (strength, constitution, dexterity, defense, intelligence, building, magic, luck) at the level
+     * the tier allows, in one go and synced to the client. Used by /paliers set.
+     *
+     * @return the level given, -1 if nothing was changed
+     */
+    @SuppressWarnings("unchecked")
+    public static int levelAll(ServerPlayer player, int tier) {
+        PaliersConfig cfg = PaliersConfig.get();
+        if (!loaded() || !cfg.jlfEnabled) {
+            return -1;
+        }
+        int asked = cfg.jlfCap(tier);
+        try {
+            asked = Math.min(asked, (Integer) Class.forName("com.seniors.justlevelingfork.common.config.CommonConfigService")
+                    .getMethod("aptitudeMaxLevel").invoke(null));
+        } catch (Throwable ignored) {
+            // its own limit cannot be read: the tier's is used
+        }
+        int level = Math.max(1, asked);
+        try {
+            Class<?> service = Class.forName("com.seniors.justlevelingfork.common.player.PlayerProgressService");
+            java.util.function.Consumer<Object> raise = progress -> {
+                try {
+                    Map<String, Integer> levels = (Map<String, Integer>) progress.getClass().getField("aptitudeLevel").get(progress);
+                    levels.replaceAll((name, old) -> level);
+                } catch (ReflectiveOperationException e) {
+                    throw new IllegalStateException(e);
+                }
+            };
+            Object done = service.getMethod("update", ServerPlayer.class, java.util.function.Consumer.class).invoke(null, player, raise);
+            return Boolean.TRUE.equals(done) ? level : -1;
+        } catch (Throwable t) {
+            Paliers.LOGGER.warn("[Paliers] Just Leveling Fork: the aptitudes could not be set: {}", t.toString());
+            return -1;
+        }
+    }
+
     /** Aptitude level of the local player (client side, JLF's own synced copy), -1 if unknown. */
     public static int clientLevel(String aptitude) {
         if (!loaded()) {

@@ -53,6 +53,7 @@
   "paliers.info.next": "For the %s tier:",
   "paliers.cmd.reload": "Tier config reloaded (%s).",
   "paliers.cmd.set": "%s is now at the %s tier.",
+  "paliers.cmd.set_skills": "Every skill is at level %s.",
   "paliers.cmd.verify_ok": "Every id of the config exists in the pack.",
   "paliers.cmd.verify_problems": "%s id(s) match nothing in the pack:",
   "paliers.cmd.verify_extra_dim": "Dimension counted but missing from the \"counted\" list: %s",

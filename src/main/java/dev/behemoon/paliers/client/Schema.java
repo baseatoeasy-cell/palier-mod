@@ -153,7 +153,10 @@ public final class Schema {
         return o.has(key) ? o.get(key).getAsString() : or;
     }
 
-    private static ItemStack stack(String spec) {
+    /** "a>b": drawn as a, listed as b ("a>-": not listed). */
+    private static ItemStack stack(String full) {
+        int as = full.indexOf('>');
+        String spec = as < 0 ? full : full.substring(0, as);
         int star = spec.indexOf('*');
         String id = star < 0 ? spec : spec.substring(0, star);
         Item item = ForgeRegistries.ITEMS.getValue(new ResourceLocation(id));
@@ -395,11 +398,12 @@ public final class Schema {
     }
 
     private static void legend(GuiGraphics g, Map<String, Integer> needed, int x, int y, int w, int h) {
+        needed.keySet().removeIf(k -> k.endsWith(">-"));
         int each = Math.min(18, h / Math.max(1, needed.size()));
         float s = Math.min(1F, each / 17F);
         int i = 0;
         for (Map.Entry<String, Integer> e : needed.entrySet()) {
-            ItemStack stack = stack(e.getKey());
+            ItemStack stack = stack(e.getKey().substring(e.getKey().indexOf('>') + 1));
             g.pose().pushPose();
             g.pose().translate(x, y + i * each, 0);
             g.pose().scale(s, s, 1F);

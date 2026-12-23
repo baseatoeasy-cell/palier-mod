@@ -74,6 +74,7 @@ add("paliers.info.none", "Aucun palier suivant disponible pour l'instant.", "No 
 add("paliers.info.next", "Pour le palier %s :", "For the %s tier:")
 add("paliers.cmd.reload", "Config des paliers relue (%s).", "Tier config reloaded (%s).")
 add("paliers.cmd.set", "%s est maintenant au palier %s.", "%s is now at the %s tier.")
+add("paliers.cmd.set_skills", "Toutes les compétences sont au niveau %s.", "Every skill is at level %s.")
 add("paliers.cmd.verify_ok", "Tous les identifiants de la config existent dans le pack.", "Every id of the config exists in the pack.")
 add("paliers.cmd.verify_problems", "%s identifiant(s) ne trouvent rien dans le pack :", "%s id(s) match nothing in the pack:")
 add("paliers.cmd.verify_extra_dim", "Dimension comptée mais absente de la liste « counted » : %s", "Dimension counted but missing from the \"counted\" list: %s")
