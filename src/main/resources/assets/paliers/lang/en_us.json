@@ -305,7 +305,7 @@
   "paliers.help.title": "Everything about the tiers",
   "paliers.help.back": "Back",
   "paliers.help.2.line": "(lv. %s-%s): health +%s%%, damage +%s%%, resistance %s%%",
-  "paliers.help.2.more": "• +%1$s%% experience per level above 1.\n• Resistance reduces the damage the mob takes, after its armor.\n• The level and the resistance show under the mob's health when you look at it (Jade).\n• Dwarf's Tyranny dwarves, recruits and the sailors of the Navy have a level too.\n• Your tamed creatures and recruits take YOUR tier: they level up with you, never with another player.\n• In multiplayer, a mob takes the nearest player's tier: levels mix when players of different tiers play together.",
+  "paliers.help.2.more": "• +%1$s%% experience per level above 1.\n• Resistance reduces the damage the mob takes, after its armor.\n• The level and the resistance show under the mob's health when you look at it (Jade).\n• Dwarf's Tyranny dwarves, recruits and the sailors of the Navy have a level too.\n• Your tamed creatures and recruits take YOUR tier: they level up with you, never with another player.\n• In multiplayer, a mob takes the nearest player's tier: levels mix when players of different tiers play together.\n• Once you are Ascendant or Astral Hero, these levels follow you in every dimension, the Overworld included. Bosses too.",
   "paliers.help.3.line": "health +%s%%, damage +%s%%, resistance %s%%",
   "paliers.help.3.none": "no bonus",
   "paliers.help.3.more": "• This covers the Wither, the Ender Dragon, the bosses of Cataclysm, the Twilight Forest, the Aether, BOMD, the Ice and Fire and Saint's Dragons dragons, Mowzie's, Goety (Apostle, Vizier), Alex's Caves, the skeleton dwarf king...",

@@ -84,7 +84,7 @@ public final class MobLevels {
 
             String id = Ids.of(mob);
             if (isBoss(mob, id)) {
-                if (!data.contains(TAG_BOSS)) {
+                if (!data.contains(TAG_BOSS) || heldBack(level, mob, data.getInt(TAG_BOSS)) && mob.getHealth() >= mob.getMaxHealth()) {
                     scaleBoss(level, mob);
                 }
                 return;
@@ -109,6 +109,8 @@ public final class MobLevels {
                     if (data.getInt(TAG_TIER) < want) {
                         assign(mob, want, false);
                     }
+                } else if (Reflect.owner(mob) == null && data.getInt(TAG_LEVEL) > 0 && heldBack(level, mob, data.getInt(TAG_TIER))) {
+                    assign(mob, nearestTier(level, mob), false);
                 }
                 return;
             }
@@ -174,15 +176,20 @@ public final class MobLevels {
     }
 
     /**
-     * 1.5.1: the levels of the two astral tiers (41-50, 51-70) are only for what lives on Behemoon; anywhere else an
-     * Ascendant or an Astral Hero meets the Legend band.
+     * 1.13.0 (Alexandre): the two astral tiers (41-50, 51-70) count in every dimension, bosses included - before, an
+     * Ascendant or an Astral Hero met the Legend band again as soon as they left Behemoon.
      */
     static int effectiveTier(net.minecraft.world.level.Level level, int tier) {
         if (onBehemoon(level)) {
             // 1.5.2: on Behemoon everything is at least Ascendant (41-50), Héros astral near a Héros astral (51-70)
             return Math.max(tier, Tier.ASCENDANT);
         }
-        return tier >= Tier.ASCENDANT ? Tier.LEGENDE : tier;
+        return tier;
+    }
+
+    /** 1.13.0: a creature the older versions stopped at the Legend band, met again by someone who is past it. */
+    private static boolean heldBack(ServerLevel level, Mob mob, int tier) {
+        return tier == Tier.LEGENDE && nearestTier(level, mob) >= Tier.ASCENDANT;
     }
 
     /** Draws a level in the tier's band and applies it. */

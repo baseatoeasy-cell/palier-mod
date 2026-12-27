@@ -139,6 +139,43 @@ public final class PaliersGameTests {
         h.succeed();
     }
 
+    /** 1.13.0: the levels of the two last tiers, and what they give to the bosses, outside Behemoon too. */
+    @GameTest(template = "platform")
+    public static void astralLevelsInTheOverworld(GameTestHelper h) {
+        PaliersConfig cfg = PaliersConfig.get();
+        ServerPlayer player = player(h, new BlockPos(1, 2, 1));
+        int before = Progression.progress(player).tier;
+        for (int tier : new int[]{Tier.LEGENDE, Tier.ASCENDANT, Tier.HEROS_ASTRAL}) {
+            Progression.progress(player).tier = tier;
+            int low = 999;
+            int high = 0;
+            for (int i = 0; i < 40; i++) {
+                net.minecraft.world.entity.monster.Zombie z = net.minecraft.world.entity.EntityType.ZOMBIE.create(h.getLevel());
+                z.moveTo(h.absolutePos(new BlockPos(1, 2, 1)).getCenter());
+                h.getLevel().addFreshEntity(z);
+                int level = z.getPersistentData().getInt(MobLevels.TAG_LEVEL);
+                low = Math.min(low, level);
+                high = Math.max(high, level);
+                double health = z.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).getBaseValue() * (1 + cfg.atLevel(cfg.health, tier, level));
+                h.assertTrue(Math.abs(z.getMaxHealth() - health) < 1.0, "tier " + tier + ", level " + level + ": " + z.getMaxHealth() + " of health, " + health + " expected");
+                if (i == 0) {
+                    dev.behemoon.paliers.Paliers.LOGGER.info("[test] {}, zombie level {}: {} health, {} damage", Tier.IDS[tier], level, z.getMaxHealth(), z.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE));
+                }
+                z.discard();
+            }
+            h.assertTrue(low >= cfg.band(tier)[0] && high <= cfg.band(tier)[1], "tier " + tier + ": levels " + low + " to " + high);
+            net.minecraft.world.entity.boss.wither.WitherBoss w = net.minecraft.world.entity.EntityType.WITHER.create(h.getLevel());
+            w.moveTo(h.absolutePos(new BlockPos(1, 2, 1)).getCenter());
+            w.setNoAi(true);
+            h.getLevel().addFreshEntity(w);
+            dev.behemoon.paliers.Paliers.LOGGER.info("[test] {}, zombies level {} to {}, the Wither: {} health", Tier.IDS[tier], low, high, w.getMaxHealth());
+            h.assertTrue(w.getMaxHealth() >= 300 * (1 + cfg.bossHealth[tier]) - 1, "tier " + tier + ": the Wither has " + w.getMaxHealth());
+            w.discard();
+        }
+        Progression.progress(player).tier = before;
+        h.succeed();
+    }
+
     @GameTest(template = "platform")
     public static void impossibleConditionsAreNotAsked(GameTestHelper h) {
         PaliersConfig cfg = PaliersConfig.get();
