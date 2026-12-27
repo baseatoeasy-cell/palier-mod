@@ -145,6 +145,7 @@ public final class PaliersGameTests {
         PaliersConfig cfg = PaliersConfig.get();
         ServerPlayer player = player(h, new BlockPos(1, 2, 1));
         int before = Progression.progress(player).tier;
+        h.getLevel().addNewPlayer(player); // (known to the world: the creatures look for the nearest one)
         for (int tier : new int[]{Tier.LEGENDE, Tier.ASCENDANT, Tier.HEROS_ASTRAL}) {
             Progression.progress(player).tier = tier;
             int low = 999;
@@ -173,6 +174,7 @@ public final class PaliersGameTests {
             w.discard();
         }
         Progression.progress(player).tier = before;
+        h.getLevel().removePlayerImmediately(player, net.minecraft.world.entity.Entity.RemovalReason.DISCARDED);
         h.succeed();
     }
 
